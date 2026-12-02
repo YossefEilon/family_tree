@@ -5,6 +5,7 @@ import Link from "next/link";
 import { calculateFamilyLayout, edgePath, NODE_HEIGHT, NODE_WIDTH } from "@/lib/layout";
 import { ageLabel, currentHebrewMonth, descendants, findPersonInGraph, formatBirthDate, isBirthdayInCurrentHebrewMonth, monthlyEvents, spouses, type FamilyGraph, type Person } from "@/lib/domain";
 import { fetchGoogleSheetGraph, getCachedGoogleSheetGraph, GoogleSheetRequestError, saveGoogleSheetGraph } from "@/lib/google-sheet";
+import { renderTextWithLinks } from "@/lib/linkify";
 import MobileFamilyTree, { Avatar, personMeta, relativesOf } from "./mobile-tree";
 
 type PersonStats = { children: number; descendants: number };
@@ -1262,7 +1263,11 @@ function ProfileViewPanel({
         {(isDeceased || person.lifeStory?.trim()) && (
           <section className="story-section">
             <h4>📖 סיפור חיים</h4>
-            <p>{person.lifeStory || "עדיין לא נכתב סיפור חיים עבור אדם זה."}</p>
+            <p>
+              {person.lifeStory
+                ? renderTextWithLinks(person.lifeStory)
+                : "עדיין לא נכתב סיפור חיים עבור אדם זה."}
+            </p>
           </section>
         )}
 
