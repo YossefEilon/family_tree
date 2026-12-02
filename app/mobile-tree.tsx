@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ageLabel, childrenOf, isBirthdayInCurrentHebrewMonth, spouses, type FamilyGraph, type Person } from "@/lib/domain";
+import { renderTextWithLinks } from "@/lib/linkify";
 
 export type Relatives = { parents: Person[]; siblings: Person[]; partners: Person[]; children: Person[] };
 
@@ -359,7 +360,7 @@ export default function MobileFamilyTree({ graph, initialId, canEdit, onSelectPe
                 <strong>📖 מתוך סיפור החיים:</strong>
                 <span className="story-read-more">קריאה מלאה ↗</span>
               </div>
-              <p className="mobile-focus-story-preview">{focus.lifeStory}</p>
+              <p className="mobile-focus-story-preview">{renderTextWithLinks(focus.lifeStory)}</p>
             </div>
           )}
 
