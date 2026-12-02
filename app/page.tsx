@@ -949,6 +949,58 @@ function PhotoQuickChangeModal({
   );
 }
 
+// A person's shareable link: the current page URL with ?person=<id>.
+// The id is the stable person id (UUID / sheet id); opening the link
+// focuses the graph on that person and opens their card.
+function personShareUrl(personId: string): string {
+  const url = new URL(window.location.href);
+  url.searchParams.set("person", personId);
+  return url.toString();
+}
+
+async function copyTextToClipboard(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    // Clipboard API unavailable (older browser / non-secure context):
+    // fall back to the classic hidden-textarea copy.
+    try {
+      const el = document.createElement("textarea");
+      el.value = text;
+      el.style.position = "fixed";
+      el.style.opacity = "0";
+      document.body.appendChild(el);
+      el.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(el);
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+}
+
+function SharePersonButton({ personId }: { personId: string }) {
+  const [copied, setCopied] = useState(false);
+  const timerRef = useRef<number | null>(null);
+  useEffect(() => () => {
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+  }, []);
+  const share = async () => {
+    const ok = await copyTextToClipboard(personShareUrl(personId));
+    if (!ok) return;
+    setCopied(true);
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    timerRef.current = window.setTimeout(() => setCopied(false), 2000);
+  };
+  return (
+    <button type="button" className="button small-btn" onClick={share}>
+      {copied ? "✓ הקישור הועתק" : "🔗 שיתוף"}
+    </button>
+  );
+}
+
 function ProfileViewPanel({
   person,
   graph,
@@ -1004,6 +1056,7 @@ function ProfileViewPanel({
               <button className="button small-btn" onClick={onEdit}>✏️ עריכת פרטים</button>
             </>
           )}
+          <SharePersonButton personId={person.id} />
           <button className="button ghost close-btn" onClick={onClose} aria-label="סגירה">✕</button>
         </div>
       </div>
@@ -2239,10 +2292,13 @@ export default function HomePage() {
   }, [graph, viewportWidth]);
 
   useEffect(() => {
+    // Back/forward: make the open card match the URL. A history entry
+    // without a person closes the card; one with a person opens it.
     const handleUrlChange = () => {
       if (!graph) return;
       const urlPersonParam = new URLSearchParams(window.location.search).get("person");
-      if (urlPersonParam && urlPersonParam !== lastFocusedPersonParam.current) {
+      if (urlPersonParam) {
+        if (urlPersonParam === selectedId) return;
         const person = findPersonInGraph(graph, urlPersonParam);
         if (person) {
           const fullLayout = calculateFamilyLayout(graph, viewportWidth);
@@ -2257,11 +2313,30 @@ export default function HomePage() {
           setExplorerPersonId(person.id);
           lastFocusedPersonParam.current = urlPersonParam;
         }
+      } else if (selectedId) {
+        setSelectedId(null);
+        lastFocusedPersonParam.current = null;
       }
     };
     window.addEventListener("popstate", handleUrlChange);
     return () => window.removeEventListener("popstate", handleUrlChange);
-  }, [graph, viewportWidth]);
+  }, [graph, viewportWidth, selectedId]);
+
+  // Keep the address bar on the open card: every open card has a unique,
+  // shareable URL (?person=<id>). pushState so the back button steps
+  // through previously viewed cards; the popstate handler above reopens
+  // them. Skipped until the initial focus ran, so a shared link opened
+  // fresh is not stripped before it is read.
+  useEffect(() => {
+    if (typeof window === "undefined" || !didInitialFocus.current) return;
+    const url = new URL(window.location.href);
+    const current = url.searchParams.get("person");
+    if (selectedId === current) return;
+    if (selectedId) url.searchParams.set("person", selectedId);
+    else url.searchParams.delete("person");
+    window.history.pushState(null, "", url.toString());
+    lastFocusedPersonParam.current = selectedId;
+  }, [selectedId]);
 
   const activeGraph = graph ?? { people: [], relationships: [] };
   const personStats = useMemo(() => {
