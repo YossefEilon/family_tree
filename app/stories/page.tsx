@@ -11,6 +11,7 @@ import {
   type RosterPerson,
 } from "@/lib/stories-data";
 import { storyPortraits } from "@/lib/stories-portraits";
+import MobileBottomNav from "../mobile-nav";
 
 const LOCAL_STORAGE_KEY = "family_stories_custom_data";
 
@@ -1817,6 +1818,8 @@ export default function StoriesPage() {
 
       {/* TOAST NOTIFICATION */}
       {toastMessage && <div className="stories-toast">{toastMessage}</div>}
+
+      <MobileBottomNav active="stories" />
     </div>
   );
 }

@@ -6,7 +6,10 @@ import { calculateFamilyLayout, edgePath, NODE_HEIGHT, NODE_WIDTH } from "@/lib/
 import { ageLabel, currentHebrewMonth, descendants, findPersonInGraph, formatBirthDate, isBirthdayInCurrentHebrewMonth, monthlyEvents, spouses, type FamilyGraph, type Person } from "@/lib/domain";
 import { fetchGoogleSheetGraph, getCachedGoogleSheetGraph, GoogleSheetRequestError, saveGoogleSheetGraph } from "@/lib/google-sheet";
 import { renderTextWithLinks } from "@/lib/linkify";
+import type { RelationshipResult } from "@/lib/relationship";
 import MobileFamilyTree, { Avatar, personMeta, relativesOf } from "./mobile-tree";
+import MobileBottomNav from "./mobile-nav";
+import RelationshipFinderModal from "./relationship-finder";
 
 // Deepest zoom the tree map allows. The map starts at scale 1 (whole tree
 // fits the screen) and focuses a person at 4; 60 lets a single card fill
@@ -79,6 +82,224 @@ function searchResultSubtitle(person: Person, graph: FamilyGraph): string | unde
     parts.push(`הורים: ${rels.parents.map(p => p.name).join(" ו-")}`);
   }
   return parts.length > 0 ? parts.join(" · ") : undefined;
+}
+
+function MobileSearchSheet({
+  graph,
+  onClose,
+  onSelectPerson,
+}: {
+  graph: FamilyGraph;
+  onClose: () => void;
+  onSelectPerson: (id: string) => void;
+}) {
+  const [sheetQuery, setSheetQuery] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => inputRef.current?.focus(), 60);
+    const handleKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", handleKey);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("keydown", handleKey);
+    };
+  }, [onClose]);
+
+  const trimmed = sheetQuery.trim();
+  const results = useMemo(() => {
+    if (!trimmed) return [];
+    return graph.people
+      .filter(p => [p.name, p.previousLastName, p.role, p.birthCountry].filter(Boolean).join(" ").includes(trimmed))
+      .slice(0, 20);
+  }, [graph.people, trimmed]);
+
+  const quickSuggestions = useMemo(() => {
+    const root = graph.people.find(p => p.name.trim() === "יצחק אילון");
+    const birthdays = graph.people.filter(p => isBirthdayInCurrentHebrewMonth(p) && p.id !== root?.id);
+    return [root, ...birthdays].filter((p): p is Person => Boolean(p)).slice(0, 6);
+  }, [graph.people]);
+
+  return (
+    <div className="overlay overlay-mobile-sheet" role="presentation" onPointerDown={e => { if (e.target === e.currentTarget) onClose(); }}>
+      <section className="panel mobile-search-sheet" role="dialog" aria-modal="true" aria-labelledby="mobile-search-title">
+        <div className="panel-header">
+          <h2 id="mobile-search-title">🔍 חיפוש בעץ המשפחה</h2>
+          <button type="button" className="button ghost close-btn" onClick={onClose} aria-label="סגירה">✕</button>
+        </div>
+
+        <div className="mobile-search-input-wrap">
+          <span className="search-icon" aria-hidden="true">🔍</span>
+          <input
+            ref={inputRef}
+            type="search"
+            inputMode="search"
+            className="search mobile-sheet-search-input"
+            placeholder="חיפוש לפי שם או ארץ לידה…"
+            value={sheetQuery}
+            onChange={e => setSheetQuery(e.target.value)}
+            aria-label="חיפוש בן משפחה"
+          />
+          {sheetQuery && (
+            <button type="button" className="search-clear" onClick={() => setSheetQuery("")} aria-label="ניקוי חיפוש">✕</button>
+          )}
+        </div>
+
+        <div className="mobile-search-results">
+          {trimmed ? (
+            results.length > 0 ? (
+              results.map(p => {
+                const subtitle = searchResultSubtitle(p, graph);
+                return (
+                  <button
+                    key={p.id}
+                    type="button"
+                    className="mobile-search-result-btn"
+                    onClick={() => {
+                      onSelectPerson(p.id);
+                      onClose();
+                    }}
+                  >
+                    <Avatar person={p} size="small" />
+                    <div className="search-result-text">
+                      <strong>{p.name}{p.previousLastName ? ` (${p.previousLastName})` : ""}</strong>
+                      {subtitle && <small>{subtitle}</small>}
+                    </div>
+                  </button>
+                );
+              })
+            ) : (
+              <div className="mobile-search-empty">
+                לא נמצא בן משפחה בשם &ldquo;{trimmed}&rdquo;
+              </div>
+            )
+          ) : (
+            <div className="mobile-search-suggestions">
+              <span className="mobile-search-section-label">גישה מהירה</span>
+              {quickSuggestions.map(p => {
+                const isBday = isBirthdayInCurrentHebrewMonth(p);
+                const subtitle = searchResultSubtitle(p, graph);
+                return (
+                  <button
+                    key={p.id}
+                    type="button"
+                    className="mobile-search-result-btn"
+                    onClick={() => {
+                      onSelectPerson(p.id);
+                      onClose();
+                    }}
+                  >
+                    <Avatar person={p} size="small" />
+                    <div className="search-result-text">
+                      <strong>{p.name}{isBday ? " 🎂" : ""}</strong>
+                      {subtitle && <small>{subtitle}</small>}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function MobileMoreSheet({
+  canEdit,
+  onClose,
+  onOpenRelationshipFinder,
+  onOpenNewEntity,
+  onToggleEdit,
+  onOpenHelp,
+}: {
+  canEdit: boolean;
+  onClose: () => void;
+  onOpenRelationshipFinder: () => void;
+  onOpenNewEntity: () => void;
+  onToggleEdit: () => void;
+  onOpenHelp: () => void;
+}) {
+  useEffect(() => {
+    const handleKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [onClose]);
+
+  return (
+    <div className="overlay overlay-mobile-sheet" role="presentation" onPointerDown={e => { if (e.target === e.currentTarget) onClose(); }}>
+      <section className="panel mobile-more-sheet" role="dialog" aria-modal="true" aria-labelledby="mobile-more-title">
+        <div className="panel-header">
+          <h2 id="mobile-more-title">כלים ואפשרויות</h2>
+          <button type="button" className="button ghost close-btn" onClick={onClose} aria-label="סגירה">✕</button>
+        </div>
+
+        <div className="mobile-more-list">
+          <button
+            type="button"
+            className="mobile-more-item"
+            onClick={() => {
+              onClose();
+              onOpenRelationshipFinder();
+            }}
+          >
+            <span className="mobile-more-icon" aria-hidden="true">🔗</span>
+            <div className="mobile-more-text">
+              <strong>בדיקת קשר משפחתי</strong>
+              <small>גלו את הקשר והמסלול בין כל שני בני משפחה</small>
+            </div>
+          </button>
+
+          {canEdit && (
+            <button
+              type="button"
+              className="mobile-more-item highlight"
+              onClick={() => {
+                onClose();
+                onOpenNewEntity();
+              }}
+            >
+              <span className="mobile-more-icon" aria-hidden="true">➕</span>
+              <div className="mobile-more-text">
+                <strong>הוספת אדם חדש לעץ</strong>
+                <small>יצירת כרטיס חדש או ענף עצמאי</small>
+              </div>
+            </button>
+          )}
+
+          <button
+            type="button"
+            className={`mobile-more-item ${canEdit ? "danger" : ""}`}
+            onClick={() => {
+              onClose();
+              onToggleEdit();
+            }}
+          >
+            <span className="mobile-more-icon" aria-hidden="true">{canEdit ? "🔓" : "✏️"}</span>
+            <div className="mobile-more-text">
+              <strong>{canEdit ? "יציאה ממצב עריכה" : "כניסה למצב עריכה"}</strong>
+              <small>{canEdit ? "חזרה לצפייה בלבד" : "הוספה ועדכון של בני משפחה וקשרים"}</small>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            className="mobile-more-item"
+            onClick={() => {
+              onClose();
+              onOpenHelp();
+            }}
+          >
+            <span className="mobile-more-icon" aria-hidden="true">❓</span>
+            <div className="mobile-more-text">
+              <strong>איך מנווטים בעץ?</strong>
+              <small>מדריך קצר לתצוגות ולחיפוש</small>
+            </div>
+          </button>
+        </div>
+      </section>
+    </div>
+  );
 }
 
 function QuickHelpPanel({ onClose, onSelectMode }: { onClose: () => void; onSelectMode: (mode: ViewMode) => void }) {
@@ -432,7 +653,7 @@ function BirthDateFields({ birthDate, hebrewBirthDate, onChange }: { birthDate?:
   </>;
 }
 
-function PersonCard({ person, stats, selected, canEdit, onClick, onAddMember }: { person: Person & { x: number; y: number }; stats: PersonStats; selected: boolean; canEdit?: boolean; onClick: () => void; onAddMember?: () => void }) {
+function PersonCard({ person, stats, selected, pathState, canEdit, onClick, onAddMember }: { person: Person & { x: number; y: number }; stats: PersonStats; selected: boolean; pathState?: "highlighted" | "dimmed"; canEdit?: boolean; onClick: () => void; onAddMember?: () => void }) {
   const childrenCount = stats.children;
   const descendantsCount = stats.descendants;
   const requestAddMember = () => { if (onAddMember) onAddMember(); else if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent("family:add-member", { detail: person.id })); };
@@ -448,7 +669,7 @@ function PersonCard({ person, stats, selected, canEdit, onClick, onAddMember }: 
   const showAddButton = Boolean(canEdit);
   const initial = person.name.trim().charAt(0) || "?";
 
-  return <g className={`person-card ${selected ? "selected" : ""} ${isDeceased ? "deceased" : ""}`} transform={`translate(${person.x - NODE_WIDTH / 2},${person.y - NODE_HEIGHT / 2})`} onClick={onClick} role="button" tabIndex={0} onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onClick(); } }}>
+  return <g className={`person-card ${selected ? "selected" : ""} ${pathState ? `path-${pathState}` : ""} ${isDeceased ? "deceased" : ""}`} transform={`translate(${person.x - NODE_WIDTH / 2},${person.y - NODE_HEIGHT / 2})`} onClick={onClick} role="button" tabIndex={0} onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onClick(); } }}>
     <rect className="person-card-bg" width={NODE_WIDTH} height={NODE_HEIGHT} rx="18" />
     <path className={`person-card-accent ${person.gender}`} d="M 18 2 H 232 A 16 16 0 0 1 248 18 V 12 H 2 V 18 A 16 16 0 0 1 18 2 Z" />
     <path className="person-card-footer-bg" d="M 2 92 H 248 V 114 A 16 16 0 0 1 232 130 H 18 A 16 16 0 0 1 2 114 Z" />
@@ -1018,6 +1239,7 @@ function ProfileViewPanel({
   onFocusOnMap,
   onOpenInExplorer,
   onFilter,
+  onFindRelationship,
   onEdit,
   onAddRelative,
   onUpdatePhoto,
@@ -1032,6 +1254,7 @@ function ProfileViewPanel({
   onFocusOnMap: () => void;
   onOpenInExplorer: () => void;
   onFilter: () => void;
+  onFindRelationship: () => void;
   onEdit: () => void;
   onAddRelative: () => void;
   onUpdatePhoto?: (url: string | undefined) => void;
@@ -1279,6 +1502,7 @@ function ProfileViewPanel({
         <div className="profile-action-grid">
           <button className="button primary" onClick={onFocusOnMap}>🎯 מיקוד במפת העץ</button>
           <button className="button" onClick={onOpenInExplorer}>🧭 פתיחה בסייר המשפחה</button>
+          <button className="button" onClick={onFindRelationship}>🔗 בדיקת קשר עם אדם אחר</button>
           {childrenCount > 0 && <button className="button" onClick={onFilter}>🌿 הצג ענף צאצאים בלבד</button>}
         </div>
       </div>
@@ -1647,6 +1871,7 @@ function PersonPanel({
   onFocusOnMap,
   onOpenInExplorer,
   onFilter,
+  onFindRelationship,
   onAddRelative,
   canEdit,
 }: {
@@ -1661,6 +1886,7 @@ function PersonPanel({
   onFocusOnMap: () => void;
   onOpenInExplorer: () => void;
   onFilter: () => void;
+  onFindRelationship: () => void;
   onAddRelative: () => void;
   canEdit: boolean;
 }) {
@@ -1692,6 +1918,7 @@ function PersonPanel({
       onFocusOnMap={onFocusOnMap}
       onOpenInExplorer={onOpenInExplorer}
       onFilter={onFilter}
+      onFindRelationship={onFindRelationship}
       onEdit={() => setIsEditing(true)}
       onAddRelative={onAddRelative}
       onUpdatePhoto={url => onSave({ ...person, profileImageUrl: url })}
@@ -2156,6 +2383,17 @@ export default function HomePage() {
   const [, refreshDate] = useState(() => Date.now());
   const [helpOpen, setHelpOpen] = useState(false);
   const [calendarOpen, setCalendarOpen] = useState(false);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+  const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
+  const [relationshipFinderOpen, setRelationshipFinderOpen] = useState(false);
+  const [relationshipInitialIds, setRelationshipInitialIds] = useState<{ fromId?: string | null; toId?: string | null }>({});
+  const [highlightedPath, setHighlightedPath] = useState<{
+    fromId: string;
+    toId: string;
+    personIds: Set<string>;
+    edgeKeys: Set<string>;
+    summary: string;
+  } | null>(null);
   const [calendarDate, setCalendarDate] = useState(() => {
     const now = new Date();
     const currentMonth = currentHebrewMonth(now);
@@ -2549,6 +2787,51 @@ export default function HomePage() {
     setExplorerPersonId(personId);
   };
 
+  const openRelationshipFinder = (fromId?: string | null, toId?: string | null) => {
+    setRelationshipInitialIds({ fromId: fromId ?? null, toId: toId ?? null });
+    setRelationshipFinderOpen(true);
+  };
+
+  const showRelationshipPathOnMap = (result: RelationshipResult) => {
+    if (!result.connected || result.path.length === 0) return;
+    const personIds = new Set(result.path.map(person => person.id));
+    const edgeKeys = new Set<string>();
+    for (const step of result.steps) {
+      edgeKeys.add(`${step.fromId}|${step.toId}`);
+      edgeKeys.add(`${step.toId}|${step.fromId}`);
+    }
+    setFilter(null);
+    setViewMode("canvas");
+    setSelectedId(null);
+    setSpouseFocusId(null);
+    setHighlightedPath({
+      fromId: result.fromPerson.id,
+      toId: result.toPerson.id,
+      personIds,
+      edgeKeys,
+      summary: result.summary,
+    });
+
+    const fullLayout = calculateFamilyLayout(graph, viewportWidth);
+    const pathNodes = fullLayout.people.filter(person => personIds.has(person.id));
+    if (pathNodes.length > 0) {
+      const minX = Math.min(...pathNodes.map(node => node.x - NODE_WIDTH / 2));
+      const maxX = Math.max(...pathNodes.map(node => node.x + NODE_WIDTH / 2));
+      const minY = Math.min(...pathNodes.map(node => node.y - NODE_HEIGHT / 2));
+      const maxY = Math.max(...pathNodes.map(node => node.y + NODE_HEIGHT / 2));
+      const boxW = Math.max(NODE_WIDTH, maxX - minX) + 160;
+      const boxH = Math.max(NODE_HEIGHT, maxY - minY) + 180;
+      const nextScale = Math.max(0.6, Math.min(4, Math.min(fullLayout.width / boxW, fullLayout.height / boxH)));
+      const centerX = (minX + maxX) / 2;
+      const centerY = (minY + maxY) / 2;
+      setScale(nextScale);
+      setOffset({
+        x: fullLayout.width / 2 - nextScale * centerX,
+        y: fullLayout.height / 2 - nextScale * centerY,
+      });
+    }
+  };
+
   const fitTreeToScreen = () => {
     setScale(1);
     setOffset({ x: 0, y: 0 });
@@ -2592,13 +2875,43 @@ export default function HomePage() {
   return <main className="app-shell">
     <header className="topbar">
       <div className="topbar-right">
-        <div className="brand">
-          <span className="brand-mark" aria-hidden="true">🌳</span>
-          <div className="brand-text">
-            <span className="brand-title">משפחת אילון</span>
-            <small className="brand-subtitle">{graph.people.length} בני משפחה בעץ</small>
+        <div className="brand-row">
+          <div className="brand">
+            <span className="brand-mark" aria-hidden="true">🌳</span>
+            <div className="brand-text">
+              <span className="brand-title">משפחת אילון</span>
+              <small className="brand-subtitle">{graph.people.length} בני משפחה בעץ</small>
+            </div>
+            {canEdit && <span className="status">עריכה</span>}
           </div>
-          {canEdit && <span className="status">מצב עריכה פעיל</span>}
+
+          <div className="mobile-header-actions">
+            <button
+              type="button"
+              className="mobile-icon-btn"
+              onClick={() => setMobileSearchOpen(true)}
+              aria-label="חיפוש בעץ המשפחה"
+            >
+              🔍
+            </button>
+            <button
+              type="button"
+              className="mobile-icon-btn mobile-events-btn"
+              onClick={() => setCalendarOpen(true)}
+              aria-label="אירועים וימי הולדת החודש"
+            >
+              🎂
+              {currentMonthEvents.length > 0 && <span className="mobile-icon-badge">{currentMonthEvents.length}</span>}
+            </button>
+            <button
+              type="button"
+              className="mobile-icon-btn"
+              onClick={() => setMobileMoreOpen(true)}
+              aria-label="כלים ואפשרויות נוספות"
+            >
+              ⋯
+            </button>
+          </div>
         </div>
 
         <nav
@@ -2718,6 +3031,15 @@ export default function HomePage() {
 
           <button
             type="button"
+            className="button relation-trigger"
+            onClick={() => openRelationshipFinder()}
+            title="בדיקת קשר משפחתי בין שני אנשים"
+          >
+            🔗 <span className="btn-label">בדיקת קשר</span>
+          </button>
+
+          <button
+            type="button"
             className="button events-trigger"
             onClick={() => setCalendarOpen(true)}
             title="אירועים וימי הולדת החודש"
@@ -2764,6 +3086,28 @@ export default function HomePage() {
           </div>
         )}
 
+        {highlightedPath && (
+          <div className="filter-banner path-banner" role="status">
+            <span>🔗 {highlightedPath.summary}</span>
+            <div className="path-banner-actions">
+              <button
+                type="button"
+                className="button small-btn"
+                onClick={() => openRelationshipFinder(highlightedPath.fromId, highlightedPath.toId)}
+              >
+                פרטי הקשר
+              </button>
+              <button
+                type="button"
+                className="button small-btn primary"
+                onClick={() => setHighlightedPath(null)}
+              >
+                ניקוי הדגשה ✕
+              </button>
+            </div>
+          </div>
+        )}
+
         <svg
           className="graph-svg"
           ref={svgRef}
@@ -2780,18 +3124,32 @@ export default function HomePage() {
               const path = edgePath(r, layout.people);
               const directlyConnected = spouseFocusId !== null && (r.sourceId === spouseFocusId || r.targetId === spouseFocusId);
               const highlighted = directlyConnected || (r.type === "parent" && highlightedDescendants.has(r.targetId));
-              return path ? <path key={`${r.sourceId}-${r.targetId}-${i}`} className={`edge ${r.type}${highlighted ? " highlighted" : ""}`} d={path} /> : null;
+              const onPath = highlightedPath !== null && highlightedPath.edgeKeys.has(`${r.sourceId}|${r.targetId}`);
+              const dimmed = highlightedPath !== null && !onPath;
+              return path ? (
+                <path
+                  key={`${r.sourceId}-${r.targetId}-${i}`}
+                  className={`edge ${r.type}${highlighted ? " highlighted" : ""}${onPath ? " path-highlighted" : ""}${dimmed ? " path-dimmed" : ""}`}
+                  d={path}
+                />
+              ) : null;
             })}
-            {layout.people.map(p => (
-              <PersonCard
-                key={p.id}
-                person={p}
-                stats={personStats.get(p.id) ?? { children: 0, descendants: 0 }}
-                selected={p.id === selectedId || p.id === spouseFocusId}
-                canEdit={canEdit}
-                onClick={() => activatePerson(p.id)}
-              />
-            ))}
+            {layout.people.map(p => {
+              const pathState = highlightedPath
+                ? (highlightedPath.personIds.has(p.id) ? "highlighted" : "dimmed")
+                : undefined;
+              return (
+                <PersonCard
+                  key={p.id}
+                  person={p}
+                  stats={personStats.get(p.id) ?? { children: 0, descendants: 0 }}
+                  selected={p.id === selectedId || p.id === spouseFocusId}
+                  pathState={pathState}
+                  canEdit={canEdit}
+                  onClick={() => activatePerson(p.id)}
+                />
+              );
+            })}
           </g>
         </svg>
 
@@ -2811,12 +3169,14 @@ export default function HomePage() {
           </button>
         </div>
 
-        <div className="legend">
-          <span className="legend-dot male">●</span><span>זכר</span>
-          <span className="legend-dot female">●</span><span>נקבה</span>
-          <span className="legend-sep">|</span>
-          <span className="legend-hint">💡 לחצו על אדם לפתיחת כרטיס מלא</span>
-        </div>
+        {!filterPerson && !highlightedPath && (
+          <div className="legend">
+            <span className="legend-dot male">●</span><span>זכר</span>
+            <span className="legend-dot female">●</span><span>נקבה</span>
+            <span className="legend-sep">|</span>
+            <span className="legend-hint">💡 לחצו על אדם לפתיחת כרטיס מלא</span>
+          </div>
+        )}
 
         {saveError && (
           <div className="save-error" role="alert">
@@ -2841,6 +3201,7 @@ export default function HomePage() {
         onFocusOnMap={() => { focusOnPerson(selected.id); setSelectedId(null); }}
         onOpenInExplorer={() => { setExplorerPersonId(selected.id); setViewMode("explorer"); setSelectedId(null); }}
         onAddRelative={() => { const id = selected.id; setSelectedId(null); setAddMemberForId(id); }}
+        onFindRelationship={() => { const id = selected.id; setSelectedId(null); openRelationshipFinder(id); }}
         onFilter={() => {
           const filteredLayout = calculateFamilyLayout(graphForFilter(selected.id), viewportWidth);
           const positionedSelected = filteredLayout.people.find(person => person.id === selected.id);
@@ -2897,5 +3258,41 @@ export default function HomePage() {
     )}
 
     {helpOpen && <QuickHelpPanel onClose={() => setHelpOpen(false)} onSelectMode={mode => setViewMode(mode)} />}
+
+    {relationshipFinderOpen && (
+      <RelationshipFinderModal
+        graph={graph}
+        initialFromId={relationshipInitialIds.fromId}
+        initialToId={relationshipInitialIds.toId}
+        onClose={() => setRelationshipFinderOpen(false)}
+        onSelectPerson={id => {
+          setExplorerPersonId(id);
+          if (viewMode === "canvas") focusOnPerson(id);
+          setSelectedId(id);
+        }}
+        onShowPathOnMap={showRelationshipPathOnMap}
+      />
+    )}
+
+    {mobileSearchOpen && (
+      <MobileSearchSheet
+        graph={graph}
+        onClose={() => setMobileSearchOpen(false)}
+        onSelectPerson={selectSearchMatch}
+      />
+    )}
+
+    {mobileMoreOpen && (
+      <MobileMoreSheet
+        canEdit={canEdit}
+        onClose={() => setMobileMoreOpen(false)}
+        onOpenRelationshipFinder={() => openRelationshipFinder()}
+        onOpenNewEntity={() => setNewEntityOpen(true)}
+        onToggleEdit={() => (canEdit ? leaveManageMode() : setManagePasswordOpen(true))}
+        onOpenHelp={() => setHelpOpen(true)}
+      />
+    )}
+
+    <MobileBottomNav active={viewMode} onSelectView={setViewMode} />
   </main>;
 }
