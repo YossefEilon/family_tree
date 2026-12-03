@@ -8,6 +8,11 @@ import { fetchGoogleSheetGraph, getCachedGoogleSheetGraph, GoogleSheetRequestErr
 import { renderTextWithLinks } from "@/lib/linkify";
 import MobileFamilyTree, { Avatar, personMeta, relativesOf } from "./mobile-tree";
 
+// Deepest zoom the tree map allows. The map starts at scale 1 (whole tree
+// fits the screen) and focuses a person at 4; 60 lets a single card fill
+// several phone screens, so names and dates stay readable up close.
+const MAX_MAP_SCALE = 60;
+
 type PersonStats = { children: number; descendants: number };
 type RelationshipDetails = { hebrewMarriageDate?: string };
 type ViewMode = "canvas" | "explorer" | "directory";
@@ -2174,7 +2179,7 @@ export default function HomePage() {
   const setScale: React.Dispatch<React.SetStateAction<number>> = updater =>
     setScaleState(current => {
       const next = typeof updater === "function" ? updater(current) : updater;
-      return Math.max(0.4, Math.min(20, next));
+      return Math.max(0.4, Math.min(MAX_MAP_SCALE, next));
     });
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const [viewportWidth, setViewportWidth] = useState(1200);
@@ -2232,7 +2237,7 @@ export default function HomePage() {
   useEffect(() => {
     const svg = svgRef.current;
     if (!svg) return;
-    const handleWheel = (event: WheelEvent) => { event.preventDefault(); zoomAt(event.clientX, event.clientY, Math.max(0.4, Math.min(12, scale - event.deltaY * 0.003))); };
+    const handleWheel = (event: WheelEvent) => { event.preventDefault(); zoomAt(event.clientX, event.clientY, Math.max(0.4, Math.min(MAX_MAP_SCALE, scale - event.deltaY * 0.003))); };
     svg.addEventListener("wheel", handleWheel, { passive: false });
     return () => svg.removeEventListener("wheel", handleWheel);
   }, [scale, viewMode]);
@@ -2453,7 +2458,7 @@ export default function HomePage() {
     point.x = clientX;
     point.y = clientY;
     const viewPoint = point.matrixTransform(matrix);
-    const clampedScale = Math.max(0.4, Math.min(20, nextScale));
+    const clampedScale = Math.max(0.4, Math.min(MAX_MAP_SCALE, nextScale));
     setOffset(current => ({ x: viewPoint.x - (viewPoint.x - current.x) * clampedScale / scale, y: viewPoint.y - (viewPoint.y - current.y) * clampedScale / scale }));
     setScale(clampedScale);
   };
@@ -2489,7 +2494,7 @@ export default function HomePage() {
     const points = [...pointers.current.values()];
     if (points.length >= 2 && pinchStart.current) {
       const distance = Math.hypot(points[0].x - points[1].x, points[0].y - points[1].y);
-      const nextScale = Math.max(0.4, Math.min(20, pinchStart.current.scale * distance / pinchStart.current.distance));
+      const nextScale = Math.max(0.4, Math.min(MAX_MAP_SCALE, pinchStart.current.scale * distance / pinchStart.current.distance));
       const midpoint = svgPoint((points[0].x + points[1].x) / 2, (points[0].y + points[1].y) / 2);
       const worldPoint = { x: (midpoint.x - offset.x) / scale, y: (midpoint.y - offset.y) / scale };
       setScale(nextScale);
@@ -2525,7 +2530,7 @@ export default function HomePage() {
     const isDoubleTap = previousTap && now - previousTap.time < 350 && Math.hypot(event.clientX - previousTap.x, event.clientY - previousTap.y) < 32;
     if (isDoubleTap) {
       lastTouchTap.current = null;
-      zoomAt(event.clientX, event.clientY, Math.min(20, scale * 2));
+      zoomAt(event.clientX, event.clientY, Math.min(MAX_MAP_SCALE, scale * 2));
     } else {
       lastTouchTap.current = { time: now, x: event.clientX, y: event.clientY };
     }
@@ -2791,10 +2796,10 @@ export default function HomePage() {
         </svg>
 
         <div className="canvas-controls-dock" role="toolbar" aria-label="כלי שליטה במפה">
-          <button type="button" className="dock-btn" onClick={() => setScale(s => Math.min(12, s + 0.5))} title="התקרבות (+)">
+          <button type="button" className="dock-btn" onClick={() => setScale(s => s * 1.3)} title="התקרבות (+)">
             ＋
           </button>
-          <button type="button" className="dock-btn" onClick={() => setScale(s => Math.max(0.4, s - 0.5))} title="התרחקות (-)">
+          <button type="button" className="dock-btn" onClick={() => setScale(s => s / 1.3)} title="התרחקות (-)">
             −
           </button>
           <span className="dock-divider" aria-hidden="true" />
