@@ -92,7 +92,6 @@ function PersonTile({
         <button type="button" className="mobile-tile-action focus-btn" onClick={onFocus} aria-label={`התמקד ב${person.name}`}>
           🎯 התמקד בענף
         </button>
-        <span className="mobile-tile-footer-sep" aria-hidden="true" />
         <button type="button" className="mobile-tile-action details-btn" onClick={onDetails} aria-label={`פתיחת כרטיס פרטים עבור ${person.name}`}>
           📋 כרטיס מלא
         </button>

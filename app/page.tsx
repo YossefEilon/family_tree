@@ -8,6 +8,7 @@ import { fetchGoogleSheetGraph, getCachedGoogleSheetGraph, GoogleSheetRequestErr
 import { renderTextWithLinks } from "@/lib/linkify";
 import type { RelationshipResult } from "@/lib/relationship";
 import MobileFamilyTree, { Avatar, personMeta, relativesOf } from "./mobile-tree";
+import MobileBottomNav from "./mobile-nav";
 import RelationshipFinderModal from "./relationship-finder";
 
 type PersonStats = { children: number; descendants: number };
@@ -76,6 +77,224 @@ function searchResultSubtitle(person: Person, graph: FamilyGraph): string | unde
     parts.push(`הורים: ${rels.parents.map(p => p.name).join(" ו-")}`);
   }
   return parts.length > 0 ? parts.join(" · ") : undefined;
+}
+
+function MobileSearchSheet({
+  graph,
+  onClose,
+  onSelectPerson,
+}: {
+  graph: FamilyGraph;
+  onClose: () => void;
+  onSelectPerson: (id: string) => void;
+}) {
+  const [sheetQuery, setSheetQuery] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => inputRef.current?.focus(), 60);
+    const handleKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", handleKey);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("keydown", handleKey);
+    };
+  }, [onClose]);
+
+  const trimmed = sheetQuery.trim();
+  const results = useMemo(() => {
+    if (!trimmed) return [];
+    return graph.people
+      .filter(p => [p.name, p.previousLastName, p.role, p.birthCountry].filter(Boolean).join(" ").includes(trimmed))
+      .slice(0, 20);
+  }, [graph.people, trimmed]);
+
+  const quickSuggestions = useMemo(() => {
+    const root = graph.people.find(p => p.name.trim() === "יצחק אילון");
+    const birthdays = graph.people.filter(p => isBirthdayInCurrentHebrewMonth(p) && p.id !== root?.id);
+    return [root, ...birthdays].filter((p): p is Person => Boolean(p)).slice(0, 6);
+  }, [graph.people]);
+
+  return (
+    <div className="overlay overlay-mobile-sheet" role="presentation" onPointerDown={e => { if (e.target === e.currentTarget) onClose(); }}>
+      <section className="panel mobile-search-sheet" role="dialog" aria-modal="true" aria-labelledby="mobile-search-title">
+        <div className="panel-header">
+          <h2 id="mobile-search-title">🔍 חיפוש בעץ המשפחה</h2>
+          <button type="button" className="button ghost close-btn" onClick={onClose} aria-label="סגירה">✕</button>
+        </div>
+
+        <div className="mobile-search-input-wrap">
+          <span className="search-icon" aria-hidden="true">🔍</span>
+          <input
+            ref={inputRef}
+            type="search"
+            inputMode="search"
+            className="search mobile-sheet-search-input"
+            placeholder="חיפוש לפי שם או ארץ לידה…"
+            value={sheetQuery}
+            onChange={e => setSheetQuery(e.target.value)}
+            aria-label="חיפוש בן משפחה"
+          />
+          {sheetQuery && (
+            <button type="button" className="search-clear" onClick={() => setSheetQuery("")} aria-label="ניקוי חיפוש">✕</button>
+          )}
+        </div>
+
+        <div className="mobile-search-results">
+          {trimmed ? (
+            results.length > 0 ? (
+              results.map(p => {
+                const subtitle = searchResultSubtitle(p, graph);
+                return (
+                  <button
+                    key={p.id}
+                    type="button"
+                    className="mobile-search-result-btn"
+                    onClick={() => {
+                      onSelectPerson(p.id);
+                      onClose();
+                    }}
+                  >
+                    <Avatar person={p} size="small" />
+                    <div className="search-result-text">
+                      <strong>{p.name}{p.previousLastName ? ` (${p.previousLastName})` : ""}</strong>
+                      {subtitle && <small>{subtitle}</small>}
+                    </div>
+                  </button>
+                );
+              })
+            ) : (
+              <div className="mobile-search-empty">
+                לא נמצא בן משפחה בשם &ldquo;{trimmed}&rdquo;
+              </div>
+            )
+          ) : (
+            <div className="mobile-search-suggestions">
+              <span className="mobile-search-section-label">גישה מהירה</span>
+              {quickSuggestions.map(p => {
+                const isBday = isBirthdayInCurrentHebrewMonth(p);
+                const subtitle = searchResultSubtitle(p, graph);
+                return (
+                  <button
+                    key={p.id}
+                    type="button"
+                    className="mobile-search-result-btn"
+                    onClick={() => {
+                      onSelectPerson(p.id);
+                      onClose();
+                    }}
+                  >
+                    <Avatar person={p} size="small" />
+                    <div className="search-result-text">
+                      <strong>{p.name}{isBday ? " 🎂" : ""}</strong>
+                      {subtitle && <small>{subtitle}</small>}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function MobileMoreSheet({
+  canEdit,
+  onClose,
+  onOpenRelationshipFinder,
+  onOpenNewEntity,
+  onToggleEdit,
+  onOpenHelp,
+}: {
+  canEdit: boolean;
+  onClose: () => void;
+  onOpenRelationshipFinder: () => void;
+  onOpenNewEntity: () => void;
+  onToggleEdit: () => void;
+  onOpenHelp: () => void;
+}) {
+  useEffect(() => {
+    const handleKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [onClose]);
+
+  return (
+    <div className="overlay overlay-mobile-sheet" role="presentation" onPointerDown={e => { if (e.target === e.currentTarget) onClose(); }}>
+      <section className="panel mobile-more-sheet" role="dialog" aria-modal="true" aria-labelledby="mobile-more-title">
+        <div className="panel-header">
+          <h2 id="mobile-more-title">כלים ואפשרויות</h2>
+          <button type="button" className="button ghost close-btn" onClick={onClose} aria-label="סגירה">✕</button>
+        </div>
+
+        <div className="mobile-more-list">
+          <button
+            type="button"
+            className="mobile-more-item"
+            onClick={() => {
+              onClose();
+              onOpenRelationshipFinder();
+            }}
+          >
+            <span className="mobile-more-icon" aria-hidden="true">🔗</span>
+            <div className="mobile-more-text">
+              <strong>בדיקת קשר משפחתי</strong>
+              <small>גלו את הקשר והמסלול בין כל שני בני משפחה</small>
+            </div>
+          </button>
+
+          {canEdit && (
+            <button
+              type="button"
+              className="mobile-more-item highlight"
+              onClick={() => {
+                onClose();
+                onOpenNewEntity();
+              }}
+            >
+              <span className="mobile-more-icon" aria-hidden="true">➕</span>
+              <div className="mobile-more-text">
+                <strong>הוספת אדם חדש לעץ</strong>
+                <small>יצירת כרטיס חדש או ענף עצמאי</small>
+              </div>
+            </button>
+          )}
+
+          <button
+            type="button"
+            className={`mobile-more-item ${canEdit ? "danger" : ""}`}
+            onClick={() => {
+              onClose();
+              onToggleEdit();
+            }}
+          >
+            <span className="mobile-more-icon" aria-hidden="true">{canEdit ? "🔓" : "✏️"}</span>
+            <div className="mobile-more-text">
+              <strong>{canEdit ? "יציאה ממצב עריכה" : "כניסה למצב עריכה"}</strong>
+              <small>{canEdit ? "חזרה לצפייה בלבד" : "הוספה ועדכון של בני משפחה וקשרים"}</small>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            className="mobile-more-item"
+            onClick={() => {
+              onClose();
+              onOpenHelp();
+            }}
+          >
+            <span className="mobile-more-icon" aria-hidden="true">❓</span>
+            <div className="mobile-more-text">
+              <strong>איך מנווטים בעץ?</strong>
+              <small>מדריך קצר לתצוגות ולחיפוש</small>
+            </div>
+          </button>
+        </div>
+      </section>
+    </div>
+  );
 }
 
 function QuickHelpPanel({ onClose, onSelectMode }: { onClose: () => void; onSelectMode: (mode: ViewMode) => void }) {
@@ -2159,6 +2378,8 @@ export default function HomePage() {
   const [, refreshDate] = useState(() => Date.now());
   const [helpOpen, setHelpOpen] = useState(false);
   const [calendarOpen, setCalendarOpen] = useState(false);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+  const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
   const [relationshipFinderOpen, setRelationshipFinderOpen] = useState(false);
   const [relationshipInitialIds, setRelationshipInitialIds] = useState<{ fromId?: string | null; toId?: string | null }>({});
   const [highlightedPath, setHighlightedPath] = useState<{
@@ -2649,13 +2870,43 @@ export default function HomePage() {
   return <main className="app-shell">
     <header className="topbar">
       <div className="topbar-right">
-        <div className="brand">
-          <span className="brand-mark" aria-hidden="true">🌳</span>
-          <div className="brand-text">
-            <span className="brand-title">משפחת אילון</span>
-            <small className="brand-subtitle">{graph.people.length} בני משפחה בעץ</small>
+        <div className="brand-row">
+          <div className="brand">
+            <span className="brand-mark" aria-hidden="true">🌳</span>
+            <div className="brand-text">
+              <span className="brand-title">משפחת אילון</span>
+              <small className="brand-subtitle">{graph.people.length} בני משפחה בעץ</small>
+            </div>
+            {canEdit && <span className="status">עריכה</span>}
           </div>
-          {canEdit && <span className="status">מצב עריכה פעיל</span>}
+
+          <div className="mobile-header-actions">
+            <button
+              type="button"
+              className="mobile-icon-btn"
+              onClick={() => setMobileSearchOpen(true)}
+              aria-label="חיפוש בעץ המשפחה"
+            >
+              🔍
+            </button>
+            <button
+              type="button"
+              className="mobile-icon-btn mobile-events-btn"
+              onClick={() => setCalendarOpen(true)}
+              aria-label="אירועים וימי הולדת החודש"
+            >
+              🎂
+              {currentMonthEvents.length > 0 && <span className="mobile-icon-badge">{currentMonthEvents.length}</span>}
+            </button>
+            <button
+              type="button"
+              className="mobile-icon-btn"
+              onClick={() => setMobileMoreOpen(true)}
+              aria-label="כלים ואפשרויות נוספות"
+            >
+              ⋯
+            </button>
+          </div>
         </div>
 
         <nav
@@ -2913,12 +3164,14 @@ export default function HomePage() {
           </button>
         </div>
 
-        <div className="legend">
-          <span className="legend-dot male">●</span><span>זכר</span>
-          <span className="legend-dot female">●</span><span>נקבה</span>
-          <span className="legend-sep">|</span>
-          <span className="legend-hint">💡 לחצו על אדם לפתיחת כרטיס מלא</span>
-        </div>
+        {!filterPerson && !highlightedPath && (
+          <div className="legend">
+            <span className="legend-dot male">●</span><span>זכר</span>
+            <span className="legend-dot female">●</span><span>נקבה</span>
+            <span className="legend-sep">|</span>
+            <span className="legend-hint">💡 לחצו על אדם לפתיחת כרטיס מלא</span>
+          </div>
+        )}
 
         {saveError && (
           <div className="save-error" role="alert">
@@ -3015,5 +3268,26 @@ export default function HomePage() {
         onShowPathOnMap={showRelationshipPathOnMap}
       />
     )}
+
+    {mobileSearchOpen && (
+      <MobileSearchSheet
+        graph={graph}
+        onClose={() => setMobileSearchOpen(false)}
+        onSelectPerson={selectSearchMatch}
+      />
+    )}
+
+    {mobileMoreOpen && (
+      <MobileMoreSheet
+        canEdit={canEdit}
+        onClose={() => setMobileMoreOpen(false)}
+        onOpenRelationshipFinder={() => openRelationshipFinder()}
+        onOpenNewEntity={() => setNewEntityOpen(true)}
+        onToggleEdit={() => (canEdit ? leaveManageMode() : setManagePasswordOpen(true))}
+        onOpenHelp={() => setHelpOpen(true)}
+      />
+    )}
+
+    <MobileBottomNav active={viewMode} onSelectView={setViewMode} />
   </main>;
 }
