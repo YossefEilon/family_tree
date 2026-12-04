@@ -45,8 +45,9 @@ import { Avatar, relativesOf } from "./mobile-tree";
 
 // With a 1:1 screen-pixel SVG viewBox, scale = 1.0 renders each 250x132 card
 // at its exact 250x132 CSS pixel size regardless of total tree width.
-export const MAX_MAP_SCALE = 3.5;
+export const MAX_MAP_SCALE = 5;
 const ABSOLUTE_MIN_SCALE = 0.03;
+const ZOOM_BUTTON_FACTOR = 1.45;
 
 export type PersonStats = { children: number; descendants: number };
 
@@ -463,10 +464,11 @@ export default function TreeMap({
     height: 700,
   });
 
-  // Camera state with ref mirror for smooth rAF interpolation
+  // Camera state with ref mirrors for smooth rAF interpolation & stacked zoom clicks
   const [camera, setCamera] = useState<CameraState>({ scale: 0.95, x: 0, y: 0 });
   const cameraRef = useRef<CameraState>(camera);
   cameraRef.current = camera;
+  const targetCameraRef = useRef<CameraState | null>(null);
   const animFrameRef = useRef<number | null>(null);
 
   const svgRef = useRef<SVGSVGElement>(null);
@@ -582,6 +584,7 @@ export default function TreeMap({
       window.cancelAnimationFrame(animFrameRef.current);
       animFrameRef.current = null;
     }
+    targetCameraRef.current = null;
   }, []);
 
   const animateCameraTo = useCallback(
@@ -593,10 +596,13 @@ export default function TreeMap({
         y: target.y,
       };
       if (prefersReducedMotion() || durationMs <= 0) {
+        cameraRef.current = clampedTarget;
+        targetCameraRef.current = null;
         setCamera(clampedTarget);
         return;
       }
       const start = { ...cameraRef.current };
+      targetCameraRef.current = clampedTarget;
       const startTime = performance.now();
       const step = (now: number) => {
         const elapsed = now - startTime;
@@ -607,11 +613,13 @@ export default function TreeMap({
           x: start.x + (clampedTarget.x - start.x) * eased,
           y: start.y + (clampedTarget.y - start.y) * eased,
         };
+        cameraRef.current = next;
         setCamera(next);
         if (tNorm < 1) {
           animFrameRef.current = window.requestAnimationFrame(step);
         } else {
           animFrameRef.current = null;
+          targetCameraRef.current = null;
         }
       };
       animFrameRef.current = window.requestAnimationFrame(step);
@@ -752,17 +760,18 @@ export default function TreeMap({
 
   const zoomByFactor = useCallback(
     (factor: number) => {
-      const curr = cameraRef.current;
-      const nextScale = clampScale(curr.scale * factor, dynamicMinScale);
+      const base = targetCameraRef.current ?? cameraRef.current;
+      const nextScale = clampScale(base.scale * factor, dynamicMinScale);
+      if (Math.abs(nextScale - base.scale) < 0.0001) return;
       const cx = svgSize.width / 2;
       const cy = svgSize.height / 2;
       animateCameraTo(
         {
           scale: nextScale,
-          x: cx - ((cx - curr.x) * nextScale) / curr.scale,
-          y: cy - ((cy - curr.y) * nextScale) / curr.scale,
+          x: cx - ((cx - base.x) * nextScale) / base.scale,
+          y: cy - ((cy - base.y) * nextScale) / base.scale,
         },
-        220
+        180
       );
     },
     [svgSize.width, svgSize.height, dynamicMinScale, animateCameraTo]
@@ -791,10 +800,10 @@ export default function TreeMap({
       if (selectedId) return; // Don't hijack when full PersonPanel modal is open
       if (event.key === "+" || event.key === "=") {
         event.preventDefault();
-        zoomByFactor(1.32);
+        zoomByFactor(ZOOM_BUTTON_FACTOR);
       } else if (event.key === "-" || event.key === "_") {
         event.preventDefault();
-        zoomByFactor(1 / 1.32);
+        zoomByFactor(1 / ZOOM_BUTTON_FACTOR);
       } else if (event.key === "0") {
         event.preventDefault();
         fitTreeToScreen();
@@ -1514,31 +1523,45 @@ export default function TreeMap({
 
       {/* Bottom-Left Camera & Display Controls Dock */}
       <div className="canvas-controls-dock studio-dock" role="toolbar" aria-label={t.canvas.dockAria}>
-        <button type="button" className="dock-btn" onClick={() => zoomByFactor(1.32)} title={t.canvas.zoomIn} aria-label={t.canvas.zoomIn}>
+        <button
+          type="button"
+          className="dock-btn"
+          onClick={() => zoomByFactor(ZOOM_BUTTON_FACTOR)}
+          disabled={camera.scale >= MAX_MAP_SCALE - 0.01}
+          title={t.canvas.zoomIn}
+          aria-label={t.canvas.zoomIn}
+        >
           ＋
         </button>
         <button
           type="button"
           className="dock-btn studio-zoom-readout"
           onClick={() => {
-            const curr = cameraRef.current;
+            const base = targetCameraRef.current ?? cameraRef.current;
             const cx = svgSize.width / 2;
             const cy = svgSize.height / 2;
             const targetScale = 1;
             animateCameraTo(
               {
                 scale: targetScale,
-                x: cx - ((cx - curr.x) * targetScale) / curr.scale,
-                y: cy - ((cy - curr.y) * targetScale) / curr.scale,
+                x: cx - ((cx - base.x) * targetScale) / base.scale,
+                y: cy - ((cy - base.y) * targetScale) / base.scale,
               },
-              320
+              260
             );
           }}
           title={t.canvas.resetZoomTitle}
         >
           {zoomPercent}%
         </button>
-        <button type="button" className="dock-btn" onClick={() => zoomByFactor(1 / 1.32)} title={t.canvas.zoomOut} aria-label={t.canvas.zoomOut}>
+        <button
+          type="button"
+          className="dock-btn"
+          onClick={() => zoomByFactor(1 / ZOOM_BUTTON_FACTOR)}
+          disabled={camera.scale <= dynamicMinScale + 0.002}
+          title={t.canvas.zoomOut}
+          aria-label={t.canvas.zoomOut}
+        >
           −
         </button>
 

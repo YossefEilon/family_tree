@@ -7357,9 +7357,15 @@ img.mobile-avatar { object-fit: cover; }
 
 /* Upgraded Camera & Display Dock */
 .map-studio .studio-dock {
+  z-index: 9;
   background: var(--studio-hud-bg);
   border-color: var(--studio-hud-border);
   box-shadow: var(--studio-hud-shadow);
+}
+
+.map-studio .studio-dock .dock-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
 }
 
 .map-studio .studio-dock .dock-btn {
