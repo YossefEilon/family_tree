@@ -20,20 +20,26 @@ model Person {
   id                String         @id @default(cuid())
   familyId          String
   family            Family         @relation(fields: [familyId], references: [id], onDelete: Cascade)
-  name              String
-  previousLastName  String?
-  role              String?
-  birthYear         Int?
-  birthDate         String?
-  hebrewBirthDate   String?
-  deathYear         Int?
-  hebrewDeathDate   String?
-  burialPlace       String?
-  isAlive           Boolean        @default(true)
-  gender            String         @default("neutral")
-  birthCountry      String?
-  lifeStory         String?
-  profileImageUrl   String?
+  name               String
+  nameEn             String?
+  previousLastName   String?
+  previousLastNameEn String?
+  role               String?
+  roleEn             String?
+  birthYear          Int?
+  birthDate          String?
+  hebrewBirthDate    String?
+  deathYear          Int?
+  hebrewDeathDate    String?
+  burialPlace        String?
+  burialPlaceEn      String?
+  isAlive            Boolean        @default(true)
+  gender             String         @default("neutral")
+  birthCountry       String?
+  birthCountryEn     String?
+  lifeStory          String?
+  lifeStoryEn        String?
+  profileImageUrl    String?
   createdAt         DateTime       @default(now())
   updatedAt         DateTime       @updatedAt
   outgoing          Relationship[] @relation("source")

@@ -56,13 +56,22 @@ function toPerson(raw: SheetPerson): Person {
   const birthDate = birthDateFrom(raw.birthDate ?? raw.birth);
   return {
     id: String(raw.id), familyId: String(raw.familyId ?? "default"), name: String(raw.name ?? ""),
-    previousLastName: String(raw.previousLastName ?? "") || undefined, role: String(raw.role ?? "") || undefined,
+    nameEn: String(raw.nameEn ?? "") || undefined,
+    previousLastName: String(raw.previousLastName ?? "") || undefined,
+    previousLastNameEn: String(raw.previousLastNameEn ?? "") || undefined,
+    role: String(raw.role ?? "") || undefined,
+    roleEn: String(raw.roleEn ?? "") || undefined,
     birthDate, birthYear: yearFrom(raw.birthYear ?? birthDate ?? raw.birth), hebrewBirthDate: String(raw.hebrewBirthDate ?? "") || undefined,
     deathYear: yearFrom(raw.deathYear ?? raw.death), hebrewDeathDate: String(raw.hebrewDeathDate ?? "") || undefined,
     significantDates: significantDatesFrom(raw.significantDates),
     isAlive: raw.isAlive === undefined ? !raw.death : Boolean(raw.isAlive),
     gender: raw.gender === "male" || raw.gender === "female" ? raw.gender : "neutral",
-    birthCountry: String(raw.birthCountry ?? "") || undefined, burialPlace: String(raw.burialPlace ?? "") || undefined, lifeStory: String(raw.lifeStory ?? "") || undefined,
+    birthCountry: String(raw.birthCountry ?? "") || undefined,
+    birthCountryEn: String(raw.birthCountryEn ?? "") || undefined,
+    burialPlace: String(raw.burialPlace ?? "") || undefined,
+    burialPlaceEn: String(raw.burialPlaceEn ?? "") || undefined,
+    lifeStory: String(raw.lifeStory ?? "") || undefined,
+    lifeStoryEn: String(raw.lifeStoryEn ?? "") || undefined,
     profileImageUrl: typeof (raw.profileImageUrl ?? raw.profilePic ?? raw.image) === "string" ? String(raw.profileImageUrl ?? raw.profilePic ?? raw.image) || undefined : undefined,
   };
 }
@@ -176,9 +185,15 @@ export function parseGoogleSheetGraph(data: { nodes?: SheetPerson[]; links?: Rec
 export async function saveGoogleSheetGraph(graph: FamilyGraph): Promise<void> {
   setCachedGoogleSheetGraph(graph);
   const nodes = graph.people.map(person => ({
-    id: person.id, name: person.name, previousLastName: person.previousLastName ?? "", role: person.role ?? "",
+    id: person.id, name: person.name, nameEn: person.nameEn ?? "",
+    previousLastName: person.previousLastName ?? "", previousLastNameEn: person.previousLastNameEn ?? "",
+    role: person.role ?? "", roleEn: person.roleEn ?? "",
     birth: birthDateForStorage(person.birthDate) || String(person.birthYear ?? ""), birthDate: birthDateForStorage(person.birthDate), hebrewBirthDate: person.hebrewBirthDate ?? "", hebrewDeathDate: person.hebrewDeathDate ?? "", significantDates: person.significantDates, death: person.deathYear?.toString() ?? "", isAlive: person.isAlive,
-    gender: person.gender, birthCountry: person.birthCountry ?? "", burialPlace: person.burialPlace ?? "", lifeStory: person.lifeStory ?? "", profilePic: person.profileImageUrl ?? "", profileImageUrl: person.profileImageUrl ?? "", level: 0,
+    gender: person.gender,
+    birthCountry: person.birthCountry ?? "", birthCountryEn: person.birthCountryEn ?? "",
+    burialPlace: person.burialPlace ?? "", burialPlaceEn: person.burialPlaceEn ?? "",
+    lifeStory: person.lifeStory ?? "", lifeStoryEn: person.lifeStoryEn ?? "",
+    profilePic: person.profileImageUrl ?? "", profileImageUrl: person.profileImageUrl ?? "", level: 0,
   }));
   const links = uniqueRelationships(graph.relationships).map(link => ({ source: link.sourceId, target: link.targetId, type: link.type, hebrewMarriageDate: link.hebrewMarriageDate ?? "" }));
   const response = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ nodes, links }) });

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { initialStoriesData, storiesDataSchema } from "./stories-data";
+import { initialStoriesDataEn } from "./stories-data-en";
 import { storyPortraits } from "./stories-portraits";
 
 describe("Family Stories Data", () => {
@@ -44,5 +45,15 @@ describe("Family Stories Data", () => {
     expect(storyPortraits.moshe_m).toBeDefined();
     expect(storyPortraits.perla).toBeDefined();
     expect(initialStoriesData.peopleRoster.length).toBeGreaterThanOrEqual(18);
+  });
+
+  it("validates initialStoriesDataEn and keeps full structural parity with Hebrew stories", () => {
+    const parsed = storiesDataSchema.safeParse(initialStoriesDataEn);
+    expect(parsed.success).toBe(true);
+    expect(initialStoriesDataEn.elbazChapters.length).toBe(initialStoriesData.elbazChapters.length);
+    expect(initialStoriesDataEn.amzalagChapters.length).toBe(initialStoriesData.amzalagChapters.length);
+    expect(initialStoriesDataEn.geoStations.map((s) => s.id)).toEqual(initialStoriesData.geoStations.map((s) => s.id));
+    expect(Object.keys(initialStoriesDataEn.nameChains)).toEqual(Object.keys(initialStoriesData.nameChains));
+    expect(initialStoriesDataEn.peopleRoster.map((p) => p.key)).toEqual(initialStoriesData.peopleRoster.map((p) => p.key));
   });
 });

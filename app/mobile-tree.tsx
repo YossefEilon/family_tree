@@ -2,7 +2,16 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ageLabel, childrenOf, isBirthdayInCurrentHebrewMonth, spouses, type FamilyGraph, type Person } from "@/lib/domain";
+import {
+  personBirthCountry,
+  personLifeStory,
+  personName,
+  personPreviousLastName,
+  personRole,
+  type Locale,
+} from "@/lib/i18n";
 import { renderTextWithLinks } from "@/lib/linkify";
+import { useLanguage } from "./language-provider";
 
 export type Relatives = { parents: Person[]; siblings: Person[]; partners: Person[]; children: Person[] };
 
@@ -34,15 +43,22 @@ export function relativesOf(graph: FamilyGraph, id: string): Relatives {
   };
 }
 
-export function personMeta(person: Person): string {
+export function personMeta(person: Person, locale: Locale = "he"): string {
   const years = person.birthYear ? `${person.birthYear}${person.deathYear ? `–${person.deathYear}` : ""}` : "";
-  const age = ageLabel(person);
-  if (!person.isAlive || person.deathYear !== undefined) return [age ? `נפטר/ה בגיל ${age}` : "נפטר/ה", years].filter(Boolean).join(" · ");
+  const age = ageLabel(person, new Date(), locale);
+  if (!person.isAlive || person.deathYear !== undefined) {
+    const deceasedLabel = locale === "en"
+      ? (age ? `Passed at ${age}` : "Deceased")
+      : (age ? `נפטר/ה בגיל ${age}` : "נפטר/ה");
+    return [deceasedLabel, years].filter(Boolean).join(" · ");
+  }
   return [age ?? "", years].filter(Boolean).join(" · ");
 }
 
 export function Avatar({ person, size }: { person: Person; size: "large" | "small" }) {
-  const initial = person.name.trim().charAt(0) || "?";
+  const { locale } = useLanguage();
+  const displayName = personName(person, locale);
+  const initial = displayName.trim().charAt(0) || "?";
   if (person.profileImageUrl) {
     return (
       <span className={`mobile-avatar-ring ${size} ${person.gender}`}>
@@ -66,34 +82,38 @@ function PersonTile({
   onFocus: () => void;
   onDetails: () => void;
 }) {
+  const { locale, t } = useLanguage();
   const hasBirthday = isBirthdayInCurrentHebrewMonth(person);
   const isDeceased = !person.isAlive || person.deathYear !== undefined;
+  const displayName = personName(person, locale);
+  const prevLast = personPreviousLastName(person, locale);
+  const meta = personMeta(person, locale);
 
   return (
     <article className={`mobile-tile ${person.gender} ${isDeceased ? "deceased" : ""}`}>
       <div className={`mobile-tile-top-bar ${person.gender}`} aria-hidden="true" />
-      <button className="mobile-tile-main" onClick={onFocus} aria-label={`מעבר אל ${person.name}`}>
+      <button className="mobile-tile-main" onClick={onFocus} aria-label={t.explorer.goToAria(displayName)}>
         <div className="mobile-tile-avatar-wrap">
           <Avatar person={person} size="small" />
-          {hasBirthday && <span className="mobile-tile-birthday" title="יום הולדת החודש">🎂</span>}
+          {hasBirthday && <span className="mobile-tile-birthday" title={t.explorer.birthdayTitle}>🎂</span>}
         </div>
         <div className="mobile-tile-text">
           <div className="mobile-tile-badges">
             {relationHint && <span className={`mobile-tile-relation ${person.gender}`}>{relationHint}</span>}
-            {isDeceased && <span className="mobile-tile-Memorial" title="נפטר/ה">🕯️</span>}
-            {childCount > 0 && <span className="mobile-tile-branch-pill">🌿 {childCount} {childCount === 1 ? "ילד/ה" : "ילדים"}</span>}
+            {isDeceased && <span className="mobile-tile-Memorial" title={t.explorer.deceasedTitle}>🕯️</span>}
+            {childCount > 0 && <span className="mobile-tile-branch-pill">🌿 {t.explorer.childrenCount(childCount)}</span>}
           </div>
-          <span className="mobile-tile-name">{person.name}</span>
-          {person.previousLastName && <small className="mobile-tile-maiden">לבית {person.previousLastName}</small>}
-          {personMeta(person) && <small className="mobile-tile-meta">{personMeta(person)}</small>}
+          <span className="mobile-tile-name">{displayName}</span>
+          {prevLast && <small className="mobile-tile-maiden">{t.canvas.maidenPrefix(prevLast)}</small>}
+          {meta && <small className="mobile-tile-meta">{meta}</small>}
         </div>
       </button>
       <div className="mobile-tile-footer">
-        <button type="button" className="mobile-tile-action focus-btn" onClick={onFocus} aria-label={`התמקד ב${person.name}`}>
-          🎯 התמקד בענף
+        <button type="button" className="mobile-tile-action focus-btn" onClick={onFocus} aria-label={t.explorer.focusAriaBtn(displayName)}>
+          {t.explorer.focusBranch}
         </button>
-        <button type="button" className="mobile-tile-action details-btn" onClick={onDetails} aria-label={`פתיחת כרטיס פרטים עבור ${person.name}`}>
-          📋 כרטיס מלא
+        <button type="button" className="mobile-tile-action details-btn" onClick={onDetails} aria-label={t.explorer.detailsAriaBtn(displayName)}>
+          {t.explorer.fullCardShort}
         </button>
       </div>
     </article>
@@ -117,6 +137,7 @@ function RelativesSection({
   onFocus: (id: string) => void;
   onDetails: (id: string) => void;
 }) {
+  const { t } = useLanguage();
   if (people.length === 0) return null;
   return (
     <section className="mobile-relatives" aria-label={title}>
@@ -126,7 +147,7 @@ function RelativesSection({
           <span>{title}</span>
           <span className="mobile-relatives-count">{people.length}</span>
         </h3>
-        <small className="mobile-relatives-hint">לחצו על כרטיס כדי להתמקד או לפתוח פרטים</small>
+        <small className="mobile-relatives-hint">{t.explorer.relativesHint}</small>
       </div>
       <div className="mobile-tiles-grid">
         {people.map(person => (
@@ -168,6 +189,7 @@ export default function MobileFamilyTree({ graph, initialId, canEdit, onSelectPe
   onAddMember: (id: string) => void;
   onShowCanvas: (focusId?: string) => void;
 }) {
+  const { locale, t } = useLanguage();
   const peopleById = useMemo(() => new Map(graph.people.map(person => [person.id, person])), [graph]);
   const childCounts = useMemo(() => {
     const counts = new Map<string, number>();
@@ -247,40 +269,45 @@ export default function MobileFamilyTree({ graph, initialId, canEdit, onSelectPe
     setFocusId(isaac.id);
   };
 
-  if (!focus) return <div className="mobile-tree"><p className="mobile-empty">אין אנשים להצגה עדיין.</p></div>;
+  if (!focus) return <div className="mobile-tree"><p className="mobile-empty">{t.explorer.empty}</p></div>;
 
   const isDeceased = !focus.isAlive || focus.deathYear !== undefined;
   const hasBirthday = isBirthdayInCurrentHebrewMonth(focus);
-  const focusAge = ageLabel(focus);
+  const focusAge = ageLabel(focus, new Date(), locale);
+  const focusDisplayName = personName(focus, locale);
+  const focusPrevLast = personPreviousLastName(focus, locale);
+  const focusRole = personRole(focus, locale);
+  const focusBirthCountry = personBirthCountry(focus, locale);
+  const focusStory = personLifeStory(focus, locale);
 
   return <div className="mobile-tree">
     <div className="explorer-container">
       <div className="mobile-tree-topbar">
         <div className="explorer-nav-buttons">
-          <button className="button mobile-back" onClick={goBack} disabled={history.length === 0} aria-label="חזרה לאדם הקודם">
-            → חזרה
+          <button className="button mobile-back" onClick={goBack} disabled={history.length === 0} aria-label={t.explorer.backAria}>
+            {t.explorer.back}
           </button>
-          <button className="button ghost" onClick={resetToRoot} title="חזרה לראש המשפחה">
-            ⌂ ראש המשפחה
+          <button className="button ghost" onClick={resetToRoot} title={t.explorer.rootTitle}>
+            {t.explorer.rootBtn}
           </button>
         </div>
         <button className="button explorer-map-btn" onClick={() => onShowCanvas(focus.id)}>
-          🌳 הצג במפת העץ
+          {t.explorer.showOnMap}
         </button>
       </div>
 
       {history.length > 0 && (
-        <nav className="explorer-breadcrumbs" aria-label="מסלול ניווט">
-          <span className="explorer-breadcrumbs-label">מסלול:</span>
+        <nav className="explorer-breadcrumbs" aria-label={t.explorer.breadcrumbsAria}>
+          <span className="explorer-breadcrumbs-label">{t.explorer.breadcrumbsLabel}</span>
           {history.map((histId, idx) => {
             const histPerson = peopleById.get(histId);
             if (!histPerson) return null;
             return (
               <span key={`${histId}-${idx}`} className="explorer-breadcrumb-item">
                 <button type="button" className="explorer-breadcrumb-btn" onClick={() => jumpToHistoryIndex(idx)}>
-                  {histPerson.name}
+                  {personName(histPerson, locale)}
                 </button>
-                <span className="explorer-breadcrumb-sep" aria-hidden="true">←</span>
+                <span className="explorer-breadcrumb-sep" aria-hidden="true">{t.explorer.breadcrumbSep}</span>
               </span>
             );
           })}
@@ -288,9 +315,9 @@ export default function MobileFamilyTree({ graph, initialId, canEdit, onSelectPe
             type="button"
             className="explorer-breadcrumb-current-btn"
             onClick={centerCurrentFocus}
-            title="מיקוד במרכז המסך"
+            title={t.explorer.centerFocusTitle}
           >
-            <strong className="explorer-breadcrumb-current">{focus.name}</strong>
+            <strong className="explorer-breadcrumb-current">{focusDisplayName}</strong>
           </button>
         </nav>
       )}
@@ -298,9 +325,9 @@ export default function MobileFamilyTree({ graph, initialId, canEdit, onSelectPe
       {relatives.parents.length > 0 && (
         <>
           <RelativesSection
-            title="הורים (דור קודם)"
+            title={t.explorer.parentsTitle}
             icon="⬆️"
-            relationHint={p => p.gender === "female" ? "אם" : p.gender === "male" ? "אב" : "הורה"}
+            relationHint={p => p.gender === "female" ? t.explorer.mother : p.gender === "male" ? t.explorer.father : t.explorer.parent}
             people={relatives.parents}
             childCounts={childCounts}
             onFocus={goTo}
@@ -313,7 +340,7 @@ export default function MobileFamilyTree({ graph, initialId, canEdit, onSelectPe
       <section
         ref={focusSectionRef}
         className={`mobile-focus ${focus.gender} focus-card-interactive`}
-        aria-label={`במוקד כעת: ${focus.name} — לחצו לפתיחת כרטיס מלא`}
+        aria-label={t.explorer.focusAria(focusDisplayName)}
         role="button"
         tabIndex={0}
         onClick={() => onSelectPerson(focus.id)}
@@ -327,11 +354,11 @@ export default function MobileFamilyTree({ graph, initialId, canEdit, onSelectPe
         <div className={`mobile-focus-banner ${focus.gender}`} aria-hidden="true" />
         <div className="mobile-focus-content">
           <div className="mobile-focus-badge-row">
-            <span className="focus-pill">✨ במוקד כעת</span>
-            {hasBirthday && <span className="focus-birthday-pill">🎂 חוגג/ת יום הולדת החודש</span>}
-            {isDeceased && <span className="focus-deceased-pill">🕯️ לזכרו/ה</span>}
+            <span className="focus-pill">{t.explorer.inFocusBadge}</span>
+            {hasBirthday && <span className="focus-birthday-pill">{t.explorer.birthdayBadge}</span>}
+            {isDeceased && <span className="focus-deceased-pill">{t.explorer.deceasedBadge}</span>}
             <span className="focus-interactive-hint" aria-hidden="true">
-              📋 לחצו על הכרטיס לפתיחה מלאה ↗
+              {t.explorer.clickCardHint}
             </span>
           </div>
 
@@ -340,26 +367,28 @@ export default function MobileFamilyTree({ graph, initialId, canEdit, onSelectPe
               <Avatar person={focus} size="large" />
             </div>
             <div className="mobile-focus-info">
-              <h2>{focus.name}</h2>
-              {focus.previousLastName && <p className="mobile-focus-maiden">לבית {focus.previousLastName}</p>}
-              {focus.role?.trim() && <span className="mobile-focus-role-badge">{focus.role}</span>}
+              <h2>{focusDisplayName}</h2>
+              {focusPrevLast && <p className="mobile-focus-maiden">{t.canvas.maidenPrefix(focusPrevLast)}</p>}
+              {focusRole && <span className="mobile-focus-role-badge">{focusRole}</span>}
               <div className="mobile-focus-chips">
-                {focusAge && <span className="focus-info-chip">⏳ {isDeceased ? `נפטר/ה בגיל ${focusAge}` : `גיל: ${focusAge}`}</span>}
+                {focusAge && <span className="focus-info-chip">⏳ {isDeceased ? t.explorer.ageDeceased(focusAge) : t.explorer.ageLiving(focusAge)}</span>}
                 {focus.birthYear && <span className="focus-info-chip">📅 {focus.birthYear}{focus.deathYear ? `–${focus.deathYear}` : ""}</span>}
                 {focus.hebrewBirthDate && <span className="focus-info-chip">✡️ {focus.hebrewBirthDate}</span>}
-                {focus.birthCountry && <span className="focus-info-chip">📍 {focus.birthCountry}</span>}
-                {relatives.children.length > 0 && <span className="focus-info-chip">👶 {relatives.children.length} {relatives.children.length === 1 ? "ילד/ה" : "ילדים"}</span>}
+                {focusBirthCountry && <span className="focus-info-chip">📍 {focusBirthCountry}</span>}
+                {relatives.children.length > 0 && <span className="focus-info-chip">👶 {t.explorer.childrenCount(relatives.children.length)}</span>}
               </div>
             </div>
           </div>
 
-          {focus.lifeStory?.trim() && (
+          {focusStory.text && (
             <div className="mobile-focus-story-box">
               <div className="story-box-header">
-                <strong>📖 מתוך סיפור החיים:</strong>
-                <span className="story-read-more">קריאה מלאה ↗</span>
+                <strong>{t.explorer.lifeStoryHeader}</strong>
+                <span className="story-read-more">{t.explorer.readMore}</span>
               </div>
-              <p className="mobile-focus-story-preview">{renderTextWithLinks(focus.lifeStory)}</p>
+              <p className="mobile-focus-story-preview" dir={focusStory.isFallbackHebrew ? "rtl" : undefined}>
+                {renderTextWithLinks(focusStory.text)}
+              </p>
             </div>
           )}
 
@@ -369,7 +398,7 @@ export default function MobileFamilyTree({ graph, initialId, canEdit, onSelectPe
               className="button primary"
               onClick={() => onSelectPerson(focus.id)}
             >
-              📋 פתיחת כרטיס מלא
+              {t.explorer.openFullCard}
             </button>
             {canEdit && (
               <button
@@ -377,7 +406,7 @@ export default function MobileFamilyTree({ graph, initialId, canEdit, onSelectPe
                 className="button accent-outline"
                 onClick={() => onAddMember(focus.id)}
               >
-                + הוספת קשר משפחתי
+                {t.explorer.addRelation}
               </button>
             )}
           </div>
@@ -388,13 +417,13 @@ export default function MobileFamilyTree({ graph, initialId, canEdit, onSelectPe
         <RelativesSection
           title={
             relatives.partners.length === 1
-              ? (relatives.partners[0].gender === "female" || (relatives.partners[0].gender === "neutral" && focus.gender === "male") ? "בת זוג" : "בן זוג")
+              ? (relatives.partners[0].gender === "female" || (relatives.partners[0].gender === "neutral" && focus.gender === "male") ? t.explorer.partnerFemale : t.explorer.partnerMale)
               : relatives.partners.every(p => p.gender === "female")
-                ? "בנות זוג"
-                : "בני זוג"
+                ? t.explorer.partnersFemale
+                : t.explorer.partnersMale
           }
           icon="💍"
-          relationHint={p => p.gender === "female" || (p.gender === "neutral" && focus.gender === "male") ? "בת זוג" : "בן זוג"}
+          relationHint={p => p.gender === "female" || (p.gender === "neutral" && focus.gender === "male") ? t.explorer.partnerFemale : t.explorer.partnerMale}
           people={relatives.partners}
           childCounts={childCounts}
           onFocus={goTo}
@@ -406,9 +435,9 @@ export default function MobileFamilyTree({ graph, initialId, canEdit, onSelectPe
         <>
           <GenerationConnector />
           <RelativesSection
-            title="ילדים (הדור הבא)"
+            title={t.explorer.childrenTitle}
             icon="⬇️"
-            relationHint={p => p.gender === "female" ? "בת" : p.gender === "male" ? "בן" : "ילד/ה"}
+            relationHint={p => p.gender === "female" ? t.explorer.daughter : p.gender === "male" ? t.explorer.son : t.explorer.child}
             people={relatives.children}
             childCounts={childCounts}
             onFocus={goTo}
@@ -419,9 +448,9 @@ export default function MobileFamilyTree({ graph, initialId, canEdit, onSelectPe
 
       {relatives.siblings.length > 0 && (
         <RelativesSection
-          title="אחים ואחיות"
+          title={t.explorer.siblingsTitle}
           icon="👥"
-          relationHint={p => p.gender === "female" ? "אחות" : p.gender === "male" ? "אח" : "אח/ות"}
+          relationHint={p => p.gender === "female" ? t.explorer.sister : p.gender === "male" ? t.explorer.brother : t.explorer.sibling}
           people={relatives.siblings}
           childCounts={childCounts}
           onFocus={goTo}
@@ -431,8 +460,8 @@ export default function MobileFamilyTree({ graph, initialId, canEdit, onSelectPe
 
       {!hasAnyRelatives && (
         <div className="mobile-empty">
-          <p>עדיין לא הוגדרו קשרים משפחתיים לאדם זה.</p>
-          {canEdit && <button className="button primary" onClick={() => onAddMember(focus.id)}>+ הוספת בן משפחה ראשון</button>}
+          <p>{t.explorer.noRelatives}</p>
+          {canEdit && <button className="button primary" onClick={() => onAddMember(focus.id)}>{t.explorer.addFirstRelative}</button>}
         </div>
       )}
     </div>

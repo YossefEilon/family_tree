@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useLanguage } from "./language-provider";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -22,6 +23,7 @@ function recentlyDismissed(): boolean {
 
 /** Registers the service worker and shows a Hebrew "install app" banner on Chrome for Android. */
 export function PwaProvider() {
+  const { t } = useLanguage();
   const [installEvent, setInstallEvent] = useState<BeforeInstallPromptEvent | null>(null);
 
   useEffect(() => {
@@ -68,14 +70,14 @@ export function PwaProvider() {
   };
 
   return (
-    <div className="pwa-install" role="dialog" aria-live="polite" aria-label="התקנת האפליקציה">
+    <div className="pwa-install" role="dialog" aria-live="polite" aria-label={t.pwa.ariaLabel}>
       <img className="pwa-install-icon" src="/pwa-icon/192" alt="" width={40} height={40} />
       <div className="pwa-install-text">
-        <strong>התקינו את עץ המשפחה</strong>
-        <span>גישה מהירה ממסך הבית, גם ללא חיבור</span>
+        <strong>{t.pwa.title}</strong>
+        <span>{t.pwa.subtitle}</span>
       </div>
-      <button type="button" className="pwa-install-accept" onClick={() => void install()}>התקנה</button>
-      <button type="button" className="pwa-install-dismiss" onClick={dismiss} aria-label="סגירה">✕</button>
+      <button type="button" className="pwa-install-accept" onClick={() => void install()}>{t.pwa.install}</button>
+      <button type="button" className="pwa-install-dismiss" onClick={dismiss} aria-label={t.pwa.dismissAria}>✕</button>
     </div>
   );
 }
