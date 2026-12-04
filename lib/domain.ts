@@ -207,7 +207,10 @@ export function monthlyEvents(graph: FamilyGraph, date = new Date()): MonthlyEve
   const month = currentHebrewMonth(date);
   const events: MonthlyEvent[] = [];
   for (const person of graph.people) {
-    if (person.hebrewBirthDate && hebrewMonthOf(person.hebrewBirthDate) === month) events.push({ id: `birthday-${person.id}`, type: "birthday", label: `יום הולדת — ${person.name}`, date: person.hebrewBirthDate, personIds: [person.id] });
+    // A deceased person has no birthday in the events list — only their
+    // memorial day. A recorded Hebrew death date alone marks them deceased.
+    const isDeceased = !person.isAlive || person.deathYear !== undefined || person.hebrewDeathDate !== undefined;
+    if (!isDeceased && person.hebrewBirthDate && hebrewMonthOf(person.hebrewBirthDate) === month) events.push({ id: `birthday-${person.id}`, type: "birthday", label: `יום הולדת — ${person.name}`, date: person.hebrewBirthDate, personIds: [person.id] });
     if (person.hebrewDeathDate && hebrewMonthOf(person.hebrewDeathDate) === month) events.push({ id: `memorial-${person.id}`, type: "memorial", label: `יום זיכרון — ${person.name}`, date: person.hebrewDeathDate, personIds: [person.id] });
     for (const [index, event] of (person.significantDates ?? []).entries()) if (hebrewMonthOf(event.date) === month) events.push({ id: `significant-${person.id}-${index}`, type: "significant", label: `${event.label} — ${person.name}`, date: event.date, personIds: [person.id] });
   }
