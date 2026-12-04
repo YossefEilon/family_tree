@@ -6543,3 +6543,12 @@ img.mobile-avatar { object-fit: cover; }
     color: #5eead4;
   }
 }
+
+/* English (LTR) mode: components that right-align text in Hebrew align
+ * left instead. The page direction itself follows <html dir>. */
+html[dir="ltr"] .search-result-item,
+html[dir="ltr"] .profile-rel-card,
+html[dir="ltr"] .help-card,
+html[dir="ltr"] .existing-person-item {
+  text-align: left;
+}

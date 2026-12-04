@@ -12,6 +12,7 @@ import {
 } from "@/lib/stories-data";
 import { storyPortraits } from "@/lib/stories-portraits";
 import MobileBottomNav from "../mobile-nav";
+import { useLocale } from "@/lib/locale-context";
 
 const LOCAL_STORAGE_KEY = "family_stories_custom_data";
 
@@ -54,6 +55,7 @@ function renderWithLinks(text: string): React.ReactNode {
 export default function StoriesPage() {
   const [data, setData] = useState<StoriesData>(initialStoriesData);
   const [activeTab, setActiveTab] = useState<"overview" | "elbaz" | "amzalag" | "atlas" | "generations">("overview");
+  const { toggleLocale, t } = useLocale();
 
   // Flow navigation index state
   const [elbazIdx, setElbazIdx] = useState(0);
@@ -292,6 +294,17 @@ export default function StoriesPage() {
                 title="הטמעה וייצוא JSON של הסיפורים"
               >
                 ייצוא JSON
+              </button>
+
+              <button
+                type="button"
+                className="button ghost"
+                style={{ padding: "0.35rem 0.65rem", fontSize: "0.82rem", minHeight: "32px" }}
+                onClick={toggleLocale}
+                title={t("languageToggle")}
+                aria-label={t("languageToggle")}
+              >
+                🌐 {t("languageToggleShort")}
               </button>
             </div>
           </div>

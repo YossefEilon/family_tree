@@ -25,7 +25,7 @@ This repository is a Next.js App Router application. It is a Hebrew, RTL family-
 ## Conventions
 
 1. Use strict TypeScript and React components; do not reintroduce the deleted zero-build HTML/JavaScript architecture.
-2. Keep user-facing copy in Hebrew and preserve `lang="he" dir="rtl"`.
+2. Hebrew is the default language and the source language of the sheet data; the default render stays `lang="he" dir="rtl"`. English is an opt-in display layer via `lib/i18n.ts` + `lib/locale-context.tsx` (toggle button in the topbars) — every new UI string must be added to both dictionaries in `lib/i18n.ts`.
 3. Validate all external input with Zod before persistence or graph operations.
 4. Keep graph layout deterministic; do not replace it with force-directed physics.
 5. Keep secrets in environment variables. Never expose database credentials or admin passwords in client code.

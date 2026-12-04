@@ -6,6 +6,7 @@ import { calculateFamilyLayout, edgePath, NODE_HEIGHT, NODE_WIDTH } from "@/lib/
 import { ageLabel, currentHebrewMonth, descendants, findPersonInGraph, formatBirthDate, isBirthdayInCurrentHebrewMonth, monthlyEvents, spouses, type FamilyGraph, type Person } from "@/lib/domain";
 import { fetchGoogleSheetGraph, getCachedGoogleSheetGraph, GoogleSheetRequestError, saveGoogleSheetGraph } from "@/lib/google-sheet";
 import { renderTextWithLinks } from "@/lib/linkify";
+import { useLocale } from "@/lib/locale-context";
 import type { RelationshipResult } from "@/lib/relationship";
 import MobileFamilyTree, { Avatar, personMeta, relativesOf } from "./mobile-tree";
 import MobileBottomNav from "./mobile-nav";
@@ -2381,6 +2382,7 @@ function LoadingScreen({ error, onRetry }: { error: string | null; onRetry: () =
 
 export default function HomePage() {
   const [, refreshDate] = useState(() => Date.now());
+  const { toggleLocale, t } = useLocale();
   const [helpOpen, setHelpOpen] = useState(false);
   const [calendarOpen, setCalendarOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
@@ -2879,10 +2881,10 @@ export default function HomePage() {
           <div className="brand">
             <span className="brand-mark" aria-hidden="true">🌳</span>
             <div className="brand-text">
-              <span className="brand-title">משפחת אילון</span>
-              <small className="brand-subtitle">{graph.people.length} בני משפחה בעץ</small>
+              <span className="brand-title">{t("brandTitle")}</span>
+              <small className="brand-subtitle">{t("brandSubtitle", { count: graph.people.length })}</small>
             </div>
-            {canEdit && <span className="status">עריכה</span>}
+            {canEdit && <span className="status">{t("editBadge")}</span>}
           </div>
 
           <div className="mobile-header-actions">
@@ -2890,7 +2892,7 @@ export default function HomePage() {
               type="button"
               className="mobile-icon-btn"
               onClick={() => setMobileSearchOpen(true)}
-              aria-label="חיפוש בעץ המשפחה"
+              aria-label={t("mobileSearchAria")}
             >
               🔍
             </button>
@@ -2898,7 +2900,7 @@ export default function HomePage() {
               type="button"
               className="mobile-icon-btn mobile-events-btn"
               onClick={() => setCalendarOpen(true)}
-              aria-label="אירועים וימי הולדת החודש"
+              aria-label={t("mobileEventsAria")}
             >
               🎂
               {currentMonthEvents.length > 0 && <span className="mobile-icon-badge">{currentMonthEvents.length}</span>}
@@ -2907,7 +2909,7 @@ export default function HomePage() {
               type="button"
               className="mobile-icon-btn"
               onClick={() => setMobileMoreOpen(true)}
-              aria-label="כלים ואפשרויות נוספות"
+              aria-label={t("mobileMoreAria")}
             >
               ⋯
             </button>
@@ -2916,7 +2918,7 @@ export default function HomePage() {
 
         <nav
           className="view-switcher"
-          aria-label="בחירת תצוגה"
+          aria-label={t("viewSwitcherAria")}
           onWheel={e => {
             if (e.deltaY !== 0 && e.currentTarget.scrollWidth > e.currentTarget.clientWidth) {
               e.currentTarget.scrollBy({ left: -e.deltaY, behavior: "auto" });
@@ -2928,30 +2930,30 @@ export default function HomePage() {
             className={`view-tab ${viewMode === "canvas" ? "active" : ""}`}
             onClick={() => setViewMode("canvas")}
           >
-            🌳 <span>מפת העץ</span>
+            🌳 <span>{t("viewCanvas")}</span>
           </button>
           <button
             type="button"
             className={`view-tab ${viewMode === "explorer" ? "active" : ""}`}
             onClick={() => setViewMode("explorer")}
           >
-            🧭 <span>סייר משפחה</span>
+            🧭 <span>{t("viewExplorer")}</span>
           </button>
           <button
             type="button"
             className={`view-tab ${viewMode === "directory" ? "active" : ""}`}
             onClick={() => setViewMode("directory")}
           >
-            📖 <span>אלפון</span>
+            📖 <span>{t("viewDirectory")}</span>
           </button>
           <Link
             href="/stories"
             prefetch
             className="view-tab"
-            title="מסע השורשים — שושלות אלבז ואמזלג"
+            title={t("storiesTitle")}
             style={{ textDecoration: "none" }}
           >
-            📜 <span>סיפורי המשפחות</span>
+            📜 <span>{t("viewStories")}</span>
           </Link>
         </nav>
       </div>
@@ -2961,8 +2963,8 @@ export default function HomePage() {
           <span className="search-icon" aria-hidden="true">🔍</span>
           <input
             className="search"
-            aria-label="חיפוש בני משפחה"
-            placeholder="חיפוש בן משפחה לפי שם…"
+            aria-label={t("searchAria")}
+            placeholder={t("searchPlaceholder")}
             value={query}
             onChange={e => { setQuery(e.target.value); setSearchHighlightIdx(0); }}
             onKeyDown={e => {
@@ -2972,7 +2974,7 @@ export default function HomePage() {
               else if (e.key === "Enter" && matches[searchHighlightIdx]) { e.preventDefault(); selectSearchMatch(matches[searchHighlightIdx].id); }
             }}
           />
-          {query && <button type="button" className="search-clear" onClick={() => setQuery("")} aria-label="ניקוי חיפוש">✕</button>}
+          {query && <button type="button" className="search-clear" onClick={() => setQuery("")} aria-label={t("searchClear")}>✕</button>}
           {matches.length > 0 && (
             <div className="search-dropdown" role="listbox">
               {matches.map((p, index) => {
@@ -2998,7 +3000,7 @@ export default function HomePage() {
           )}
           {trimmedQuery.length >= 1 && matches.length === 0 && (
             <div className="search-dropdown search-empty" role="status">
-              לא נמצא בן משפחה בשם &ldquo;{trimmedQuery}&rdquo;
+              {t("searchNoResults", { query: trimmedQuery })}
             </div>
           )}
         </div>
@@ -3006,7 +3008,7 @@ export default function HomePage() {
         <div className="topbar-actions">
           {canEdit && (
             <button type="button" className="button primary" onClick={() => setNewEntityOpen(true)}>
-              + <span className="btn-label">אדם חדש</span>
+              + <span className="btn-label">{t("newPerson")}</span>
             </button>
           )}
 
@@ -3014,17 +3016,17 @@ export default function HomePage() {
             type="button"
             className={`button ${canEdit ? "danger" : "ghost"}`}
             onClick={() => (canEdit ? leaveManageMode() : setManagePasswordOpen(true))}
-            title={canEdit ? "יציאה ממצב עריכה" : "כניסה לניהול ועריכת העץ"}
+            title={canEdit ? t("exitEditTitle") : t("editTitle")}
           >
-            {canEdit ? "יציאה מעריכה" : "✏️ עריכה"}
+            {canEdit ? t("exitEdit") : `✏️ ${t("edit")}`}
           </button>
 
           <button
             type="button"
             className="button ghost help-trigger"
             onClick={() => setHelpOpen(true)}
-            aria-label="עזרה והסבר על השימוש באתר"
-            title="איך מנווטים בעץ?"
+            aria-label={t("helpAria")}
+            title={t("helpTitle")}
           >
             ❓
           </button>
@@ -3033,19 +3035,29 @@ export default function HomePage() {
             type="button"
             className="button relation-trigger"
             onClick={() => openRelationshipFinder()}
-            title="בדיקת קשר משפחתי בין שני אנשים"
+            title={t("relationTitle")}
           >
-            🔗 <span className="btn-label">בדיקת קשר</span>
+            🔗 <span className="btn-label">{t("relationLabel")}</span>
           </button>
 
           <button
             type="button"
             className="button events-trigger"
             onClick={() => setCalendarOpen(true)}
-            title="אירועים וימי הולדת החודש"
+            title={t("eventsTitle")}
           >
-            🎂 <span className="btn-label">אירועי החודש</span>
+            🎂 <span className="btn-label">{t("eventsLabel")}</span>
             {currentMonthEvents.length > 0 && <span className="events-badge">{currentMonthEvents.length}</span>}
+          </button>
+
+          <button
+            type="button"
+            className="button ghost lang-trigger"
+            onClick={toggleLocale}
+            title={t("languageToggle")}
+            aria-label={t("languageToggle")}
+          >
+            🌐 {t("languageToggleShort")}
           </button>
         </div>
       </div>
