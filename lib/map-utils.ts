@@ -1,0 +1,270 @@
+import { descendants, spouses, type FamilyGraph, type Person } from "./domain";
+import { personBirthCountry, type Locale } from "./i18n";
+import { NODE_HEIGHT, NODE_WIDTH, type LayoutResult, type PositionedPerson } from "./layout";
+
+export type MapLens = "default" | "living" | "countries" | "generations" | "stories";
+export type MapTheme = "light" | "dark";
+export type SemanticLod = "overview" | "standard" | "detail";
+
+export type LineageTrace = {
+  focusId: string;
+  ancestors: Set<string>;
+  descendants: Set<string>;
+  spouses: Set<string>;
+  allHighlighted: Set<string>;
+  ancestorEdgeKeys: Set<string>;
+  descendantEdgeKeys: Set<string>;
+  spouseEdgeKeys: Set<string>;
+};
+
+export type GenerationBand = {
+  level: number;
+  index: number; // 1-based display number
+  y: number;
+  count: number;
+  minBirthYear?: number;
+  maxBirthYear?: number;
+  personIds: string[];
+};
+
+export type CountrySwatch = {
+  country: string;
+  color: string;
+  softBg: string;
+  count: number;
+};
+
+export type TimelineStatus = "unborn" | "alive" | "deceased" | "unknown";
+
+export const GENERATION_PALETTE = [
+  "#6366f1", // indigo
+  "#0ea5e9", // sky
+  "#10b981", // emerald
+  "#f59e0b", // amber
+  "#ec4899", // pink
+  "#8b5cf6", // violet
+  "#14b8a6", // teal
+  "#f97316", // orange
+];
+
+const COUNTRY_SWATCHES = [
+  { color: "#4f46e5", softBg: "#eef2ff" },
+  { color: "#0284c7", softBg: "#e0f2fe" },
+  { color: "#059669", softBg: "#d1fae5" },
+  { color: "#d97706", softBg: "#fef3c7" },
+  { color: "#db2777", softBg: "#fce7f3" },
+  { color: "#7c3aed", softBg: "#ede9fe" },
+  { color: "#0d9488", softBg: "#ccfbf1" },
+  { color: "#ea580c", softBg: "#ffedd5" },
+];
+
+export function semanticLodForScale(scale: number): SemanticLod {
+  if (scale < 0.72) return "overview";
+  if (scale >= 2.3) return "detail";
+  return "standard";
+}
+
+export function ancestorsOf(graph: FamilyGraph, personId: string): Set<string> {
+  const result = new Set<string>();
+  const visit = (id: string) => {
+    for (const r of graph.relationships) {
+      if (r.type === "parent" && r.targetId === id && !result.has(r.sourceId)) {
+        result.add(r.sourceId);
+        visit(r.sourceId);
+      }
+    }
+  };
+  visit(personId);
+  return result;
+}
+
+export function lineageOf(graph: FamilyGraph, focusId: string): LineageTrace {
+  const ancestorSet = ancestorsOf(graph, focusId);
+  const descendantSet = descendants(graph, focusId);
+  descendantSet.delete(focusId);
+  const spouseSet = spouses(graph, focusId);
+
+  const allHighlighted = new Set<string>([focusId, ...ancestorSet, ...descendantSet, ...spouseSet]);
+  const ancestorEdgeKeys = new Set<string>();
+  const descendantEdgeKeys = new Set<string>();
+  const spouseEdgeKeys = new Set<string>();
+
+  const ancestorWithFocus = new Set<string>([focusId, ...ancestorSet]);
+  const descendantWithFocus = new Set<string>([focusId, ...descendantSet, ...spouseSet]);
+
+  for (const r of graph.relationships) {
+    if (r.type === "spouse") {
+      if (r.sourceId === focusId || r.targetId === focusId) {
+        spouseEdgeKeys.add(`${r.sourceId}|${r.targetId}`);
+        spouseEdgeKeys.add(`${r.targetId}|${r.sourceId}`);
+      }
+    } else if (r.type === "parent") {
+      if (ancestorWithFocus.has(r.targetId) && ancestorSet.has(r.sourceId)) {
+        ancestorEdgeKeys.add(`${r.sourceId}|${r.targetId}`);
+      }
+      if (descendantWithFocus.has(r.sourceId) && descendantSet.has(r.targetId)) {
+        descendantEdgeKeys.add(`${r.sourceId}|${r.targetId}`);
+      }
+    }
+  }
+
+  return {
+    focusId,
+    ancestors: ancestorSet,
+    descendants: descendantSet,
+    spouses: spouseSet,
+    allHighlighted,
+    ancestorEdgeKeys,
+    descendantEdgeKeys,
+    spouseEdgeKeys,
+  };
+}
+
+/**
+ * Deterministically removes descendants of collapsed parent nodes (and spouses
+ * of those hidden descendants) while keeping the collapsed nodes themselves visible.
+ */
+export function pruneCollapsedSubtrees(
+  graph: FamilyGraph,
+  collapsedIds: ReadonlySet<string>
+): { graph: FamilyGraph; hiddenCountByPersonId: Map<string, number> } {
+  const hiddenCountByPersonId = new Map<string, number>();
+  if (collapsedIds.size === 0) {
+    return { graph, hiddenCountByPersonId };
+  }
+
+  const hiddenIds = new Set<string>();
+
+  for (const rootId of collapsedIds) {
+    const sub = descendants(graph, rootId);
+    sub.delete(rootId);
+    if (sub.size === 0) continue;
+
+    // Also hide spouses of hidden descendants (unless they are kept via another uncollapsed branch)
+    const toHide = new Set<string>(sub);
+    for (const id of sub) {
+      for (const spouseId of spouses(graph, id)) {
+        if (spouseId !== rootId && !collapsedIds.has(spouseId)) {
+          toHide.add(spouseId);
+        }
+      }
+    }
+
+    hiddenCountByPersonId.set(rootId, sub.size);
+    // Also attach badge count to spouses of the collapsed person who share children
+    for (const spouseId of spouses(graph, rootId)) {
+      if (!hiddenCountByPersonId.has(spouseId)) {
+        hiddenCountByPersonId.set(spouseId, sub.size);
+      }
+    }
+
+    toHide.forEach(id => hiddenIds.add(id));
+  }
+
+  if (hiddenIds.size === 0) {
+    return { graph, hiddenCountByPersonId };
+  }
+
+  return {
+    graph: {
+      people: graph.people.filter(p => !hiddenIds.has(p.id)),
+      relationships: graph.relationships.filter(
+        r => !hiddenIds.has(r.sourceId) && !hiddenIds.has(r.targetId)
+      ),
+    },
+    hiddenCountByPersonId,
+  };
+}
+
+export function computeGenerations(people: PositionedPerson[]): GenerationBand[] {
+  const byLevel = new Map<number, PositionedPerson[]>();
+  for (const p of people) {
+    const arr = byLevel.get(p.level) ?? [];
+    arr.push(p);
+    byLevel.set(p.level, arr);
+  }
+
+  const sortedLevels = [...byLevel.keys()].sort((a, b) => a - b);
+  return sortedLevels.map((level, idx) => {
+    const members = byLevel.get(level)!;
+    const birthYears = members
+      .map(m => m.birthYear)
+      .filter((y): y is number => typeof y === "number" && Number.isFinite(y));
+    return {
+      level,
+      index: idx + 1,
+      y: members[0].y,
+      count: members.length,
+      minBirthYear: birthYears.length ? Math.min(...birthYears) : undefined,
+      maxBirthYear: birthYears.length ? Math.max(...birthYears) : undefined,
+      personIds: members.map(m => m.id),
+    };
+  });
+}
+
+export function extractBirthCountries(people: Person[], locale: Locale): CountrySwatch[] {
+  const counts = new Map<string, number>();
+  for (const person of people) {
+    const country = personBirthCountry(person, locale);
+    if (!country) continue;
+    counts.set(country, (counts.get(country) ?? 0) + 1);
+  }
+
+  return [...counts.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], locale))
+    .map(([country, count], idx) => {
+      const swatch = COUNTRY_SWATCHES[idx % COUNTRY_SWATCHES.length];
+      return { country, count, color: swatch.color, softBg: swatch.softBg };
+    });
+}
+
+export function timelineYearBounds(people: Person[], currentYear = new Date().getFullYear()): { minYear: number; maxYear: number } {
+  const years = people
+    .map(p => p.birthYear)
+    .filter((y): y is number => typeof y === "number" && y >= 1700 && y <= currentYear);
+  if (years.length === 0) return { minYear: currentYear - 80, maxYear: currentYear };
+  return {
+    minYear: Math.min(...years),
+    maxYear: currentYear,
+  };
+}
+
+export function timelineStatusForYear(person: Person, year: number): TimelineStatus {
+  if (person.birthYear === undefined) return "unknown";
+  if (year < person.birthYear) return "unborn";
+  if (person.deathYear !== undefined && year > person.deathYear) return "deceased";
+  if (!person.isAlive && person.deathYear === undefined && year >= new Date().getFullYear()) return "deceased";
+  return "alive";
+}
+
+export function computeBoundsCamera(
+  nodes: Array<{ x: number; y: number }>,
+  layout: Pick<LayoutResult, "width" | "height">,
+  options?: { paddingX?: number; paddingY?: number; minScale?: number; maxScale?: number }
+): { scale: number; offset: { x: number; y: number } } {
+  if (nodes.length === 0) {
+    return { scale: 1, offset: { x: 0, y: 0 } };
+  }
+  const padX = options?.paddingX ?? 160;
+  const padY = options?.paddingY ?? 180;
+  const minScale = options?.minScale ?? 0.55;
+  const maxScale = options?.maxScale ?? 4;
+
+  const minX = Math.min(...nodes.map(n => n.x - NODE_WIDTH / 2));
+  const maxX = Math.max(...nodes.map(n => n.x + NODE_WIDTH / 2));
+  const minY = Math.min(...nodes.map(n => n.y - NODE_HEIGHT / 2));
+  const maxY = Math.max(...nodes.map(n => n.y + NODE_HEIGHT / 2));
+  const boxW = Math.max(NODE_WIDTH, maxX - minX) + padX;
+  const boxH = Math.max(NODE_HEIGHT, maxY - minY) + padY;
+  const nextScale = Math.max(minScale, Math.min(maxScale, Math.min(layout.width / boxW, layout.height / boxH)));
+  const centerX = (minX + maxX) / 2;
+  const centerY = (minY + maxY) / 2;
+
+  return {
+    scale: nextScale,
+    offset: {
+      x: layout.width / 2 - nextScale * centerX,
+      y: layout.height / 2 - nextScale * centerY,
+    },
+  };
+}

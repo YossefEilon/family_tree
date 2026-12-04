@@ -2,8 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { calculateFamilyLayout, edgePath, NODE_HEIGHT, NODE_WIDTH } from "@/lib/layout";
-import { ageLabel, currentHebrewMonth, descendants, findPersonInGraph, formatBirthDate, isBirthdayInCurrentHebrewMonth, monthlyEvents, spouses, type FamilyGraph, type Person } from "@/lib/domain";
+import { ageLabel, currentHebrewMonth, findPersonInGraph, formatBirthDate, isBirthdayInCurrentHebrewMonth, monthlyEvents, spouses, type FamilyGraph, type Person } from "@/lib/domain";
 import { fetchGoogleSheetGraph, getCachedGoogleSheetGraph, GoogleSheetRequestError, saveGoogleSheetGraph } from "@/lib/google-sheet";
 import {
   formatHebrewMonth,
@@ -24,13 +23,8 @@ import { LanguageToggle } from "./language-toggle";
 import MobileFamilyTree, { Avatar, personMeta, relativesOf } from "./mobile-tree";
 import MobileBottomNav from "./mobile-nav";
 import RelationshipFinderModal from "./relationship-finder";
+import TreeMap, { type HighlightedPathState, type MapFocusRequest, type PersonStats } from "./tree-map";
 
-// Deepest zoom the tree map allows. The map starts at scale 1 (whole tree
-// fits the screen) and focuses a person at 4; 60 lets a single card fill
-// several phone screens, so names and dates stay readable up close.
-const MAX_MAP_SCALE = 60;
-
-type PersonStats = { children: number; descendants: number };
 type RelationshipDetails = { hebrewMarriageDate?: string };
 type ViewMode = "canvas" | "explorer" | "directory";
 
@@ -696,57 +690,6 @@ function BirthDateFields({ birthDate, hebrewBirthDate, onChange }: { birthDate?:
     <label className="field">{t.editor.gregorianBirth}<div className="date-picker"><input className="date-display" type="text" dir="ltr" inputMode="numeric" value={typedBirthDate} placeholder={t.editor.gregorianBirthPlaceholder} onChange={event => updateTypedBirthDate(event.target.value)} onBlur={() => setTypedBirthDate(formattedBirthDate)} aria-label={t.editor.gregorianBirthAria} /><input ref={datePickerRef} className="calendar-input" type="date" lang={locale === "en" ? "en-US" : "he-IL"} value={birthDate ?? ""} onChange={event => { setBirthDate(event.target.value); onChange("birthYear", event.target.value ? Number(event.target.value.slice(0, 4)) : undefined); }} aria-label={t.editor.gregorianPickerAria} /></div></label>
     <HebrewDateFields value={hebrewBirthDate} label={t.editor.hebrewBirth} onChange={value => onChange("hebrewBirthDate", value)} />
   </>;
-}
-
-function PersonCard({ person, stats, selected, pathState, canEdit, onClick, onAddMember }: { person: Person & { x: number; y: number }; stats: PersonStats; selected: boolean; pathState?: "highlighted" | "dimmed"; canEdit?: boolean; onClick: () => void; onAddMember?: () => void }) {
-  const { locale, t } = useLanguage();
-  const childrenCount = stats.children;
-  const descendantsCount = stats.descendants;
-  const requestAddMember = () => { if (onAddMember) onAddMember(); else if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent("family:add-member", { detail: person.id })); };
-  const isDeceased = !person.isAlive || person.deathYear !== undefined;
-  const personAge = ageLabel(person, new Date(), locale);
-  const status = isDeceased ? t.canvas.cardDeceased(person.deathYear !== undefined ? personAge : undefined) : (personAge ?? "");
-  const yearsText = person.birthYear ? `${person.birthYear}${person.deathYear ? `–${person.deathYear}` : ""}` : "";
-  const statusLine = [status, yearsText].filter(Boolean).join(" · ") || t.canvas.cardClickPrompt;
-  const familyMeta = childrenCount > 0 ? t.canvas.cardChildren(childrenCount, descendantsCount) : t.canvas.cardClickFull;
-  const hasBirthdayThisMonth = isBirthdayInCurrentHebrewMonth(person);
-  const fullDisplayName = personName(person, locale);
-  const displayName = fullDisplayName.length > 18 ? `${fullDisplayName.slice(0, 17)}…` : fullDisplayName;
-  const roleText = personRole(person, locale);
-  const prevLast = personPreviousLastName(person, locale);
-  const subTitle = roleText ? roleText : prevLast ? t.canvas.maidenPrefix(prevLast) : "";
-  const displaySubTitle = subTitle.length > 22 ? `${subTitle.slice(0, 21)}…` : subTitle;
-  const showAddButton = Boolean(canEdit);
-  const initial = fullDisplayName.trim().charAt(0) || "?";
-
-  return <g className={`person-card ${selected ? "selected" : ""} ${pathState ? `path-${pathState}` : ""} ${isDeceased ? "deceased" : ""}`} transform={`translate(${person.x - NODE_WIDTH / 2},${person.y - NODE_HEIGHT / 2})`} onClick={onClick} role="button" tabIndex={0} onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onClick(); } }}>
-    <rect className="person-card-bg" width={NODE_WIDTH} height={NODE_HEIGHT} rx="18" />
-    <path className={`person-card-accent ${person.gender}`} d="M 18 2 H 232 A 16 16 0 0 1 248 18 V 12 H 2 V 18 A 16 16 0 0 1 18 2 Z" />
-    <path className="person-card-footer-bg" d="M 2 92 H 248 V 114 A 16 16 0 0 1 232 130 H 18 A 16 16 0 0 1 2 114 Z" />
-    {hasBirthdayThisMonth && <g className="birthday-card-balloons" aria-hidden="true">
-      <g className="card-balloon card-balloon-pink"><ellipse cx="218" cy="20" rx="7" ry="9" /><path d="M218 29v18" /></g>
-      <g className="card-balloon card-balloon-blue"><ellipse cx="235" cy="31" rx="7" ry="9" /><path d="M235 40v15" /></g>
-      <g className="card-balloon card-balloon-yellow"><ellipse cx="202" cy="35" rx="7" ry="9" /><path d="M202 44v12" /></g>
-    </g>}
-    <circle className={`person-card-ring ${person.gender}`} cx="39" cy="48" r="24" />
-    {person.profileImageUrl ? (
-      <image className="profile-image" href={person.profileImageUrl} x="17" y="26" width="44" height="44" preserveAspectRatio="xMidYMid slice" />
-    ) : (
-      <g>
-        <circle className={`dot ${person.gender}`} cx="39" cy="48" r="21" />
-        <text className="avatar-initial" x="39" y="54" textAnchor="middle">{initial}</text>
-      </g>
-    )}
-    <text className="name" x="72" y="38" textAnchor="start" direction="ltr" unicodeBidi="plaintext"><title>{fullDisplayName}</title>{displayName}</text>
-    {displaySubTitle ? (
-      <text className={`meta ${roleText ? "role" : ""}`} x="72" y="56" textAnchor="start" direction="ltr" unicodeBidi="plaintext">{displaySubTitle}</text>
-    ) : null}
-    <text className="meta status-line" x="72" y={displaySubTitle ? "74" : "60"} textAnchor="start" direction="ltr" unicodeBidi="plaintext">{statusLine}</text>
-    <line x1="12" y1="92" x2="238" y2="92" stroke="#e6ecf5" strokeWidth="1" />
-    {hasBirthdayThisMonth && <g className="birthday-badge"><title>{t.canvas.cardBirthdayTitle}</title><rect x="150" y="99" width="88" height="24" rx="12" /><text x="194" y="115" textAnchor="middle">{t.canvas.cardBirthdayPill}</text></g>}
-    {!showAddButton && <text className={`meta family-meta ${childrenCount > 0 ? "has-children" : ""}`} x="16" y="115" textAnchor="start" direction="ltr" unicodeBidi="plaintext">{familyMeta}</text>}
-    {showAddButton && <g className="add-member-button" role="button" tabIndex={0} onClick={event => { event.stopPropagation(); requestAddMember(); }} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.stopPropagation(); requestAddMember(); } }}><rect x="14" y="99" width="110" height="24" rx="12" /><text x="69" y="115" textAnchor="middle">{t.canvas.cardAddRelation}</text></g>}
-  </g>;
 }
 
 function BirthdayBalloons() {
@@ -2582,13 +2525,7 @@ export default function HomePage() {
   const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
   const [relationshipFinderOpen, setRelationshipFinderOpen] = useState(false);
   const [relationshipInitialIds, setRelationshipInitialIds] = useState<{ fromId?: string | null; toId?: string | null }>({});
-  const [highlightedPath, setHighlightedPath] = useState<{
-    fromId: string;
-    toId: string;
-    personIds: Set<string>;
-    edgeKeys: Set<string>;
-    summary: string;
-  } | null>(null);
+  const [highlightedPath, setHighlightedPath] = useState<HighlightedPathState | null>(null);
   const [calendarDate, setCalendarDate] = useState(() => {
     const now = new Date();
     const currentMonth = currentHebrewMonth(now);
@@ -2603,18 +2540,11 @@ export default function HomePage() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [explorerPersonId, setExplorerPersonId] = useState<string | undefined>(undefined);
   const [addMemberForId, setAddMemberForId] = useState<string | null>(null);
-  const [spouseFocusId, setSpouseFocusId] = useState<string | null>(null);
+  const [mapFocusRequest, setMapFocusRequest] = useState<MapFocusRequest | null>(null);
   const [query, setQuery] = useState("");
   const [searchHighlightIdx, setSearchHighlightIdx] = useState(0);
   const [filter, setFilter] = useState<string | null>(null);
   const [canEdit, setCanEdit] = useState(false);
-  const [scale, setScaleState] = useState(1);
-  const setScale: React.Dispatch<React.SetStateAction<number>> = updater =>
-    setScaleState(current => {
-      const next = typeof updater === "function" ? updater(current) : updater;
-      return Math.max(0.4, Math.min(MAX_MAP_SCALE, next));
-    });
-  const [offset, setOffset] = useState({ x: 0, y: 0 });
   const [viewportWidth, setViewportWidth] = useState(1200);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
@@ -2629,16 +2559,15 @@ export default function HomePage() {
     }
   }, [isMobile]);
 
-  const svgRef = useRef<SVGSVGElement>(null);
-  const didDrag = useRef(false);
   const didInitialFocus = useRef(false);
   const lastFocusedPersonParam = useRef<string | null>(null);
-  const pointers = useRef(new Map<number, { x: number; y: number }>());
-  const panStart = useRef<{ x: number; y: number; offset: { x: number; y: number } } | null>(null);
-  const pinchStart = useRef<{ distance: number; scale: number } | null>(null);
-  const lastTouchTap = useRef<{ time: number; x: number; y: number } | null>(null);
   const saveQueue = useRef<Promise<void>>(Promise.resolve());
   const latestSave = useRef(0);
+  const focusNonce = useRef(0);
+  const requestMapFocus = (req: Omit<MapFocusRequest, "nonce">) => {
+    focusNonce.current += 1;
+    setMapFocusRequest({ ...req, nonce: focusNonce.current });
+  };
 
   const graphsHaveSameRecords = (left: FamilyGraph, right: FamilyGraph) => {
     const canonical = (g: FamilyGraph) => JSON.stringify({
@@ -2667,13 +2596,6 @@ export default function HomePage() {
 
   useEffect(() => { const timer = window.setInterval(() => refreshDate(Date.now()), 60_000); return () => window.clearInterval(timer); }, []);
   useEffect(() => { const updateViewportWidth = () => setViewportWidth(window.innerWidth); updateViewportWidth(); window.addEventListener("resize", updateViewportWidth); return () => window.removeEventListener("resize", updateViewportWidth); }, []);
-  useEffect(() => {
-    const svg = svgRef.current;
-    if (!svg) return;
-    const handleWheel = (event: WheelEvent) => { event.preventDefault(); zoomAt(event.clientX, event.clientY, Math.max(0.4, Math.min(MAX_MAP_SCALE, scale - event.deltaY * 0.003))); };
-    svg.addEventListener("wheel", handleWheel, { passive: false });
-    return () => svg.removeEventListener("wheel", handleWheel);
-  }, [scale, viewMode]);
 
   useEffect(() => { const openAddMember = (event: Event) => { if (canEdit) setAddMemberForId((event as CustomEvent<string>).detail); }; window.addEventListener("family:add-member", openAddMember); return () => window.removeEventListener("family:add-member", openAddMember); }, [canEdit]);
   useEffect(() => { document.body.dataset.familyEdit = String(canEdit); return () => { delete document.body.dataset.familyEdit; }; }, [canEdit]);
@@ -2718,21 +2640,14 @@ export default function HomePage() {
       graph.people[0];
     if (!person) return;
 
-    const fullLayout = calculateFamilyLayout(graph, viewportWidth);
-    const positionedPerson = fullLayout.people.find(candidate => candidate.id === person.id);
-    if (positionedPerson) {
-      const initialScale = 4;
-      setScale(initialScale);
-      setOffset({ x: fullLayout.width / 2 - initialScale * positionedPerson.x, y: fullLayout.height / 2 - initialScale * positionedPerson.y });
-    }
+    requestMapFocus({ personId: person.id, openInspector: false });
     if (urlPersonParam) {
       setSelectedId(person.id);
     }
-    setSpouseFocusId(person.id);
     setExplorerPersonId(person.id);
     lastFocusedPersonParam.current = urlPersonParam;
     didInitialFocus.current = true;
-  }, [graph, viewportWidth]);
+  }, [graph]);
 
   useEffect(() => {
     // Back/forward: make the open card match the URL. A history entry
@@ -2744,15 +2659,8 @@ export default function HomePage() {
         if (urlPersonParam === selectedId) return;
         const person = findPersonInGraph(graph, urlPersonParam);
         if (person) {
-          const fullLayout = calculateFamilyLayout(graph, viewportWidth);
-          const positionedPerson = fullLayout.people.find(candidate => candidate.id === person.id);
-          if (positionedPerson) {
-            const initialScale = 4;
-            setScale(initialScale);
-            setOffset({ x: fullLayout.width / 2 - initialScale * positionedPerson.x, y: fullLayout.height / 2 - initialScale * positionedPerson.y });
-          }
+          requestMapFocus({ personId: person.id, openInspector: false });
           setSelectedId(person.id);
-          setSpouseFocusId(person.id);
           setExplorerPersonId(person.id);
           lastFocusedPersonParam.current = urlPersonParam;
         }
@@ -2763,7 +2671,7 @@ export default function HomePage() {
     };
     window.addEventListener("popstate", handleUrlChange);
     return () => window.removeEventListener("popstate", handleUrlChange);
-  }, [graph, viewportWidth, selectedId]);
+  }, [graph, selectedId]);
 
   // Keep the address bar on the open card: every open card has a unique,
   // shareable URL (?person=<id>). pushState so the back button steps
@@ -2815,18 +2723,9 @@ export default function HomePage() {
 
   const currentMonthEvents = useMemo(() => monthlyEvents(activeGraph, new Date(), locale), [activeGraph, locale]);
 
-  const graphForFilter = (rootId: string): FamilyGraph => {
-    const ids = descendants(activeGraph, rootId);
-    spouses(activeGraph, rootId).forEach(id => ids.add(id));
-    return { people: activeGraph.people.filter(p => ids.has(p.id)), relationships: activeGraph.relationships.filter(r => ids.has(r.sourceId) && ids.has(r.targetId)) };
-  };
-
-  const layout = useMemo(() => calculateFamilyLayout(filter ? graphForFilter(filter) : activeGraph, viewportWidth), [activeGraph, filter, viewportWidth]);
-
   if (!graph) return <LoadingScreen error={loadError} onRetry={loadGraph} />;
 
   const selected = graph.people.find(p => p.id === selectedId);
-  const filterPerson = filter ? graph.people.find(p => p.id === filter) : null;
   const trimmedQuery = query.trim();
   const lowerQuery = trimmedQuery.toLowerCase();
   const matches = trimmedQuery.length >= 1
@@ -2834,8 +2733,6 @@ export default function HomePage() {
         .filter(p => personSearchText(p).toLowerCase().includes(lowerQuery))
         .slice(0, 8)
     : [];
-  const highlightedPersonId = spouseFocusId;
-  const highlightedDescendants = highlightedPersonId ? descendants(activeGraph, highlightedPersonId) : new Set<string>();
 
   const savePerson = (person: Person) => {
     const next = { ...graph, people: graph.people.map(p => p.id === person.id ? person : p) };
@@ -2851,7 +2748,6 @@ export default function HomePage() {
     };
     setGraph(next);
     setSelectedId(null);
-    setSpouseFocusId(current => current === personId ? null : current);
     setFilter(current => current === personId ? null : current);
     void persistGraph(next);
   };
@@ -2884,103 +2780,11 @@ export default function HomePage() {
     void persistGraph(next);
   };
 
-  const zoomAt = (clientX: number, clientY: number, nextScale: number) => {
-    const svg = svgRef.current;
-    const matrix = svg?.getScreenCTM()?.inverse();
-    if (!svg || !matrix) return;
-    const point = svg.createSVGPoint();
-    point.x = clientX;
-    point.y = clientY;
-    const viewPoint = point.matrixTransform(matrix);
-    const clampedScale = Math.max(0.4, Math.min(MAX_MAP_SCALE, nextScale));
-    setOffset(current => ({ x: viewPoint.x - (viewPoint.x - current.x) * clampedScale / scale, y: viewPoint.y - (viewPoint.y - current.y) * clampedScale / scale }));
-    setScale(clampedScale);
-  };
-
-  const svgPoint = (clientX: number, clientY: number) => {
-    const svg = svgRef.current;
-    const matrix = svg?.getScreenCTM()?.inverse();
-    if (!svg || !matrix) return { x: 0, y: 0 };
-    const point = svg.createSVGPoint();
-    point.x = clientX;
-    point.y = clientY;
-    const viewPoint = point.matrixTransform(matrix);
-    return { x: viewPoint.x, y: viewPoint.y };
-  };
-
-  const handlePointerDown = (event: React.PointerEvent<SVGSVGElement>) => {
-    pointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
-    didDrag.current = false;
-    if (pointers.current.size === 1) panStart.current = { x: event.clientX, y: event.clientY, offset };
-    else {
-      lastTouchTap.current = null;
-      const points = [...pointers.current.values()];
-      pinchStart.current = { distance: Math.hypot(points[0].x - points[1].x, points[0].y - points[1].y), scale };
-      panStart.current = null;
-      didDrag.current = true;
-      event.currentTarget.setPointerCapture(event.pointerId);
-    }
-  };
-
-  const handlePointerMove = (event: React.PointerEvent<SVGSVGElement>) => {
-    if (!pointers.current.has(event.pointerId)) return;
-    pointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
-    const points = [...pointers.current.values()];
-    if (points.length >= 2 && pinchStart.current) {
-      const distance = Math.hypot(points[0].x - points[1].x, points[0].y - points[1].y);
-      const nextScale = Math.max(0.4, Math.min(MAX_MAP_SCALE, pinchStart.current.scale * distance / pinchStart.current.distance));
-      const midpoint = svgPoint((points[0].x + points[1].x) / 2, (points[0].y + points[1].y) / 2);
-      const worldPoint = { x: (midpoint.x - offset.x) / scale, y: (midpoint.y - offset.y) / scale };
-      setScale(nextScale);
-      setOffset({ x: midpoint.x - worldPoint.x * nextScale, y: midpoint.y - worldPoint.y * nextScale });
-      return;
-    }
-    if (points.length === 1 && panStart.current) {
-      const rect = svgRef.current!.getBoundingClientRect();
-      const movementMultiplier = 1.6;
-      const svgScale = Math.min(rect.width / layout.width, rect.height / layout.height);
-      const dx = (event.clientX - panStart.current.x) / svgScale * movementMultiplier;
-      const dy = (event.clientY - panStart.current.y) / svgScale * movementMultiplier;
-      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
-        didDrag.current = true;
-        event.currentTarget.setPointerCapture(event.pointerId);
-      }
-      setOffset({ x: panStart.current.offset.x + dx, y: panStart.current.offset.y + dy });
-    }
-  };
-
-  const handlePointerUp = (event: React.PointerEvent<SVGSVGElement>) => {
-    const wasSinglePointer = pointers.current.size === 1;
-    pointers.current.delete(event.pointerId);
-    const points = [...pointers.current.values()];
-    if (points.length < 2) pinchStart.current = null;
-    panStart.current = points.length === 1 ? { x: points[0].x, y: points[0].y, offset } : null;
-    if (event.type === "pointercancel" || event.pointerType !== "touch" || !wasSinglePointer || didDrag.current) {
-      lastTouchTap.current = null;
-      return;
-    }
-    const now = Date.now();
-    const previousTap = lastTouchTap.current;
-    const isDoubleTap = previousTap && now - previousTap.time < 350 && Math.hypot(event.clientX - previousTap.x, event.clientY - previousTap.y) < 32;
-    if (isDoubleTap) {
-      lastTouchTap.current = null;
-      zoomAt(event.clientX, event.clientY, Math.min(MAX_MAP_SCALE, scale * 2));
-    } else {
-      lastTouchTap.current = { time: now, x: event.clientX, y: event.clientY };
-    }
-  };
-
-  const focusOnPerson = (personId: string) => {
-    const fullLayout = calculateFamilyLayout(graph, viewportWidth);
-    const positionedPerson = fullLayout.people.find(candidate => candidate.id === personId);
-    if (!positionedPerson) return;
-    const focusScale = 4;
+  const focusOnPerson = (personId: string, openInspector = true) => {
     setFilter(null);
     setViewMode("canvas");
-    setScale(focusScale);
-    setOffset({ x: fullLayout.width / 2 - focusScale * positionedPerson.x, y: fullLayout.height / 2 - focusScale * positionedPerson.y });
-    setSpouseFocusId(personId);
     setExplorerPersonId(personId);
+    requestMapFocus({ personId, openInspector });
   };
 
   const openRelationshipFinder = (fromId?: string | null, toId?: string | null) => {
@@ -2999,7 +2803,6 @@ export default function HomePage() {
     setFilter(null);
     setViewMode("canvas");
     setSelectedId(null);
-    setSpouseFocusId(null);
     setHighlightedPath({
       fromId: result.fromPerson.id,
       toId: result.toPerson.id,
@@ -3007,59 +2810,16 @@ export default function HomePage() {
       edgeKeys,
       summary: result.summary,
     });
-
-    const fullLayout = calculateFamilyLayout(graph, viewportWidth);
-    const pathNodes = fullLayout.people.filter(person => personIds.has(person.id));
-    if (pathNodes.length > 0) {
-      const minX = Math.min(...pathNodes.map(node => node.x - NODE_WIDTH / 2));
-      const maxX = Math.max(...pathNodes.map(node => node.x + NODE_WIDTH / 2));
-      const minY = Math.min(...pathNodes.map(node => node.y - NODE_HEIGHT / 2));
-      const maxY = Math.max(...pathNodes.map(node => node.y + NODE_HEIGHT / 2));
-      const boxW = Math.max(NODE_WIDTH, maxX - minX) + 160;
-      const boxH = Math.max(NODE_HEIGHT, maxY - minY) + 180;
-      const nextScale = Math.max(0.6, Math.min(4, Math.min(fullLayout.width / boxW, fullLayout.height / boxH)));
-      const centerX = (minX + maxX) / 2;
-      const centerY = (minY + maxY) / 2;
-      setScale(nextScale);
-      setOffset({
-        x: fullLayout.width / 2 - nextScale * centerX,
-        y: fullLayout.height / 2 - nextScale * centerY,
-      });
-    }
-  };
-
-  const fitTreeToScreen = () => {
-    setScale(1);
-    setOffset({ x: 0, y: 0 });
-  };
-
-  const focusOnIsaacAylon = () => {
-    const person = graph.people.find(candidate => candidate.name.trim() === "יצחק אילון") ?? graph.people[0];
-    if (!person) return;
-    const fullLayout = calculateFamilyLayout(graph, viewportWidth);
-    const positionedPerson = fullLayout.people.find(candidate => candidate.id === person.id);
-    if (!positionedPerson) return;
-    setFilter(null);
-    const focusScale = 4;
-    setScale(focusScale);
-    setOffset({ x: fullLayout.width / 2 - focusScale * positionedPerson.x, y: fullLayout.height / 2 - focusScale * positionedPerson.y });
-    setSpouseFocusId(person.id);
-    setSelectedId(null);
-  };
-
-  const activatePerson = (id: string) => {
-    if (didDrag.current) return;
-    setSpouseFocusId(id);
-    setExplorerPersonId(id);
-    setSelectedId(id);
+    requestMapFocus({ pathIds: [...personIds], openInspector: false });
   };
 
   const selectSearchMatch = (personId: string) => {
     setExplorerPersonId(personId);
     if (viewMode === "canvas") {
-      focusOnPerson(personId);
+      focusOnPerson(personId, true);
+    } else {
+      setSelectedId(personId);
     }
-    setSelectedId(personId);
     setQuery("");
   };
 
@@ -3256,10 +3016,10 @@ export default function HomePage() {
         graph={graph}
         initialId={explorerPersonId ?? selectedId ?? undefined}
         canEdit={canEdit}
-        onSelectPerson={id => { setSelectedId(id); setSpouseFocusId(id); setExplorerPersonId(id); }}
+        onSelectPerson={id => { setSelectedId(id); setExplorerPersonId(id); }}
         onAddMember={id => setAddMemberForId(id)}
         onShowCanvas={id => {
-          if (id) focusOnPerson(id);
+          if (id) focusOnPerson(id, true);
           else setViewMode("canvas");
         }}
       />
@@ -3269,122 +3029,41 @@ export default function HomePage() {
       <FamilyDirectoryView
         graph={graph}
         personStats={personStats}
-        onSelectPerson={id => { setSelectedId(id); setSpouseFocusId(id); setExplorerPersonId(id); }}
+        onSelectPerson={id => { setSelectedId(id); setExplorerPersonId(id); }}
         onOpenExplorer={id => { setExplorerPersonId(id); setViewMode("explorer"); }}
-        onFocusOnMap={id => focusOnPerson(id)}
+        onFocusOnMap={id => focusOnPerson(id, true)}
       />
     )}
 
     {viewMode === "canvas" && (
-      <section className="canvas-shell">
-        {filterPerson && (
-          <div className="filter-banner" role="status">
-            <span>{t.canvas.filterBanner(personName(filterPerson, locale))}<strong>{personName(filterPerson, locale)}</strong></span>
-            <button type="button" className="button small-btn primary" onClick={() => { setFilter(null); fitTreeToScreen(); }}>
-              {t.canvas.showAllTree}
-            </button>
-          </div>
-        )}
-
-        {highlightedPath && (
-          <div className="filter-banner path-banner" role="status">
-            <span>🔗 {highlightedPath.summary}</span>
-            <div className="path-banner-actions">
-              <button
-                type="button"
-                className="button small-btn"
-                onClick={() => openRelationshipFinder(highlightedPath.fromId, highlightedPath.toId)}
-              >
-                {t.canvas.pathDetails}
-              </button>
-              <button
-                type="button"
-                className="button small-btn primary"
-                onClick={() => setHighlightedPath(null)}
-              >
-                {t.canvas.clearHighlight}
-              </button>
-            </div>
-          </div>
-        )}
-
-        <svg
-          className="graph-svg"
-          ref={svgRef}
-          viewBox={`0 0 ${layout.width} ${layout.height}`}
-          onTouchMove={e => { if (e.touches.length > 1) e.preventDefault(); }}
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerUp}
-          onPointerCancel={handlePointerUp}
-          aria-label={t.canvas.svgAria}
-        >
-          <g transform={`translate(${offset.x} ${offset.y}) scale(${scale})`}>
-            {layout.relationships.map((r, i) => {
-              const path = edgePath(r, layout.people);
-              const directlyConnected = spouseFocusId !== null && (r.sourceId === spouseFocusId || r.targetId === spouseFocusId);
-              const highlighted = directlyConnected || (r.type === "parent" && highlightedDescendants.has(r.targetId));
-              const onPath = highlightedPath !== null && highlightedPath.edgeKeys.has(`${r.sourceId}|${r.targetId}`);
-              const dimmed = highlightedPath !== null && !onPath;
-              return path ? (
-                <path
-                  key={`${r.sourceId}-${r.targetId}-${i}`}
-                  className={`edge ${r.type}${highlighted ? " highlighted" : ""}${onPath ? " path-highlighted" : ""}${dimmed ? " path-dimmed" : ""}`}
-                  d={path}
-                />
-              ) : null;
-            })}
-            {layout.people.map(p => {
-              const pathState = highlightedPath
-                ? (highlightedPath.personIds.has(p.id) ? "highlighted" : "dimmed")
-                : undefined;
-              return (
-                <PersonCard
-                  key={p.id}
-                  person={p}
-                  stats={personStats.get(p.id) ?? { children: 0, descendants: 0 }}
-                  selected={p.id === selectedId || p.id === spouseFocusId}
-                  pathState={pathState}
-                  canEdit={canEdit}
-                  onClick={() => activatePerson(p.id)}
-                />
-              );
-            })}
-          </g>
-        </svg>
-
-        <div className="canvas-controls-dock" role="toolbar" aria-label={t.canvas.dockAria}>
-          <button type="button" className="dock-btn" onClick={() => setScale(s => s * 1.3)} title={t.canvas.zoomIn}>
-            ＋
-          </button>
-          <button type="button" className="dock-btn" onClick={() => setScale(s => s / 1.3)} title={t.canvas.zoomOut}>
-            −
-          </button>
-          <span className="dock-divider" aria-hidden="true" />
-          <button type="button" className="dock-btn dock-text-btn" onClick={fitTreeToScreen} title={t.canvas.fitTreeTitle}>
-            {t.canvas.fitTree}
-          </button>
-          <button type="button" className="dock-btn dock-text-btn" onClick={focusOnIsaacAylon} title={t.canvas.focusRootTitle}>
-            {t.canvas.focusRoot}
-          </button>
-        </div>
-
-        {!filterPerson && !highlightedPath && (
-          <div className="legend">
-            <span className="legend-dot male">●</span><span>{t.canvas.male}</span>
-            <span className="legend-dot female">●</span><span>{t.canvas.female}</span>
-            <span className="legend-sep">|</span>
-            <span className="legend-hint">{t.canvas.legendHint}</span>
-          </div>
-        )}
-
-        {saveError && (
-          <div className="save-error" role="alert">
-            <span>{saveError}</span>
-            <button className="button" onClick={() => setSaveError(null)} aria-label={t.canvas.closeErrorAria}>✕</button>
-          </div>
-        )}
-      </section>
+      <TreeMap
+        graph={graph}
+        personStats={personStats}
+        marriageDatesByPerson={marriageDatesByPerson}
+        selectedId={selectedId}
+        focusRequest={mapFocusRequest}
+        filter={filter}
+        onSetFilter={personId => {
+          setFilter(personId);
+          if (personId) requestMapFocus({ fitAll: true });
+        }}
+        highlightedPath={highlightedPath}
+        onClearHighlightedPath={() => setHighlightedPath(null)}
+        onOpenRelationshipFinder={openRelationshipFinder}
+        onOpenFullProfile={id => {
+          setSelectedId(id);
+          setExplorerPersonId(id);
+        }}
+        onAddMember={id => setAddMemberForId(id)}
+        onFocusChange={id => {
+          if (id) setExplorerPersonId(id);
+        }}
+        canEdit={canEdit}
+        viewportWidth={viewportWidth}
+        isMobile={isMobile}
+        saveError={saveError}
+        onClearSaveError={() => setSaveError(null)}
+      />
     )}
 
     {selected && (
@@ -3397,20 +3076,16 @@ export default function HomePage() {
         canEdit={canEdit}
         onClose={() => setSelectedId(null)}
         onDelete={deletePerson}
-        onSelectRelative={id => { setSelectedId(id); setSpouseFocusId(id); setExplorerPersonId(id); }}
-        onFocusOnMap={() => { focusOnPerson(selected.id); setSelectedId(null); }}
+        onSelectRelative={id => { setSelectedId(id); setExplorerPersonId(id); }}
+        onFocusOnMap={() => { focusOnPerson(selected.id, true); setSelectedId(null); }}
         onOpenInExplorer={() => { setExplorerPersonId(selected.id); setViewMode("explorer"); setSelectedId(null); }}
         onAddRelative={() => { const id = selected.id; setSelectedId(null); setAddMemberForId(id); }}
         onFindRelationship={() => { const id = selected.id; setSelectedId(null); openRelationshipFinder(id); }}
         onFilter={() => {
-          const filteredLayout = calculateFamilyLayout(graphForFilter(selected.id), viewportWidth);
-          const positionedSelected = filteredLayout.people.find(person => person.id === selected.id);
           setFilter(selected.id);
           setViewMode("canvas");
-          setScale(1);
-          if (positionedSelected) setOffset({ x: filteredLayout.width / 2 - positionedSelected.x, y: NODE_HEIGHT / 2 + 24 - positionedSelected.y });
           setSelectedId(null);
-          setSpouseFocusId(null);
+          requestMapFocus({ fitAll: true });
         }}
         onSave={savePerson}
       />
