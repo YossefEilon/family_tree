@@ -1,9 +1,10 @@
 import type { FamilyGraph, Person, Relationship } from "./domain";
 
 export const NODE_WIDTH = 250, NODE_HEIGHT = 132, LEVEL_GAP = 320, SPOUSE_GAP = 280;
-export type PositionedPerson = Person & { x: number; y: number };
+export type PositionedPerson = Person & { x: number; y: number; level: number };
 export type LayoutRelationship = Relationship & { parentIds?: string[] };
 export type LayoutResult = { people: PositionedPerson[]; relationships: LayoutRelationship[]; width: number; height: number };
+export type EdgeStyle = "curved" | "orthogonal";
 
 type Unit = { people: Person[]; children: Unit[]; parents: Unit[]; level: number; width: number; treeWidth: number; centerX: number };
 
@@ -142,7 +143,7 @@ export function calculateFamilyLayout(graph: FamilyGraph, viewportWidth = 1200):
     });
   }
 
-  const raw = graph.people.map(p => { const u = byPerson.get(p.id)!; const i = u.people.findIndex(x => x.id === p.id); return { ...p, x: u.centerX - ((u.people.length - 1) * SPOUSE_GAP)/2 + i*SPOUSE_GAP, y: 150 + u.level*LEVEL_GAP }; });
+  const raw = graph.people.map(p => { const u = byPerson.get(p.id)!; const i = u.people.findIndex(x => x.id === p.id); return { ...p, x: u.centerX - ((u.people.length - 1) * SPOUSE_GAP)/2 + i*SPOUSE_GAP, y: 150 + u.level*LEVEL_GAP, level: u.level }; });
   const min = Math.min(...raw.map(p => p.x)), max = Math.max(...raw.map(p => p.x)); const shift = viewportWidth/2 - (min+max)/2; raw.forEach(p => p.x += shift);
   // Render one connector per parent unit and child. The persisted graph still
   // keeps both parent relationships; parentIds only describes the visual edge.
@@ -176,12 +177,34 @@ export function calculateFamilyLayout(graph: FamilyGraph, viewportWidth = 1200):
   return { people: raw, relationships, width: Math.max(viewportWidth, max-min+NODE_WIDTH), height: Math.max(700, (Math.max(...raw.map(p=>p.y),0)+NODE_HEIGHT)) };
 }
 
-export function edgePath(r: LayoutRelationship, people: PositionedPerson[]): string | null {
+export function edgePath(r: LayoutRelationship, people: PositionedPerson[], style: EdgeStyle = "curved"): string | null {
   const s = people.find(p => p.id === r.sourceId), t = people.find(p => p.id === r.targetId);
   if (!s || !t) return null;
-  if (r.type === "spouse") return `M ${s.x} ${s.y} Q ${(s.x+t.x)/2} ${s.y+70} ${t.x} ${t.y}`;
+  if (r.type === "spouse") {
+    if (style === "orthogonal") {
+      const y = s.y + 36;
+      return `M ${s.x} ${s.y} L ${s.x} ${y} L ${t.x} ${y} L ${t.x} ${t.y}`;
+    }
+    return `M ${s.x} ${s.y} Q ${(s.x+t.x)/2} ${s.y+70} ${t.x} ${t.y}`;
+  }
   const parentPeople = (r.parentIds ?? [r.sourceId]).map(id => people.find(p => p.id === id)).filter((p): p is PositionedPerson => Boolean(p));
   const sourceX = parentPeople.reduce((sum, person) => sum + person.x, 0) / parentPeople.length;
   const sy=s.y+NODE_HEIGHT/2, ey=t.y-NODE_HEIGHT/2, mid=(sy+ey)/2;
+  if (style === "orthogonal") {
+    const rRadius = Math.min(18, Math.abs(t.x - sourceX) / 2, Math.abs(ey - sy) / 4);
+    if (rRadius < 2) return `M ${sourceX} ${sy} L ${t.x} ${ey}`;
+    const dir = t.x > sourceX ? 1 : -1;
+    return `M ${sourceX} ${sy} L ${sourceX} ${mid - rRadius} Q ${sourceX} ${mid} ${sourceX + dir * rRadius} ${mid} L ${t.x - dir * rRadius} ${mid} Q ${t.x} ${mid} ${t.x} ${mid + rRadius} L ${t.x} ${ey}`;
+  }
   return `M ${sourceX} ${sy} C ${sourceX} ${mid}, ${t.x} ${mid}, ${t.x} ${ey}`;
+}
+
+export function spouseConnectorMidpoint(r: LayoutRelationship, people: PositionedPerson[], style: EdgeStyle = "curved"): { x: number; y: number } | null {
+  if (r.type !== "spouse") return null;
+  const s = people.find(p => p.id === r.sourceId), t = people.find(p => p.id === r.targetId);
+  if (!s || !t) return null;
+  return {
+    x: (s.x + t.x) / 2,
+    y: style === "orthogonal" ? s.y + 36 : s.y + 35,
+  };
 }
