@@ -2913,6 +2913,15 @@ export default function HomePage() {
             >
               ⋯
             </button>
+            <button
+              type="button"
+              className="mobile-icon-btn"
+              onClick={toggleLocale}
+              aria-label={t("languageToggle")}
+              title={t("languageToggle")}
+            >
+              🌐
+            </button>
           </div>
         </div>
 
