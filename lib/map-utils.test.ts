@@ -72,9 +72,9 @@ describe("map-utils", () => {
   });
 
   it("maps zoom scale to semantic LOD tiers", () => {
-    expect(semanticLodForScale(0.5)).toBe("overview");
-    expect(semanticLodForScale(1.2)).toBe("standard");
-    expect(semanticLodForScale(3.0)).toBe("detail");
+    expect(semanticLodForScale(0.25)).toBe("overview");
+    expect(semanticLodForScale(0.95)).toBe("standard");
+    expect(semanticLodForScale(1.6)).toBe("detail");
   });
 
   it("supports orthogonal edge paths and spouse connector midpoints", () => {

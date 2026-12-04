@@ -59,8 +59,8 @@ const COUNTRY_SWATCHES = [
 ];
 
 export function semanticLodForScale(scale: number): SemanticLod {
-  if (scale < 0.72) return "overview";
-  if (scale >= 2.3) return "detail";
+  if (scale < 0.42) return "overview";
+  if (scale >= 1.25) return "detail";
   return "standard";
 }
 
@@ -237,18 +237,48 @@ export function timelineStatusForYear(person: Person, year: number): TimelineSta
   return "alive";
 }
 
+export type TreeBounds = {
+  minX: number;
+  minY: number;
+  maxX: number;
+  maxY: number;
+  width: number;
+  height: number;
+};
+
+export function computeTreeBounds(
+  nodes: Array<{ x: number; y: number }>,
+  padding = 80
+): TreeBounds {
+  if (nodes.length === 0) {
+    return { minX: 0, minY: 0, maxX: 1200, maxY: 700, width: 1200, height: 700 };
+  }
+  const minX = Math.min(...nodes.map(n => n.x - NODE_WIDTH / 2)) - padding;
+  const maxX = Math.max(...nodes.map(n => n.x + NODE_WIDTH / 2)) + padding;
+  const minY = Math.min(...nodes.map(n => n.y - NODE_HEIGHT / 2)) - padding;
+  const maxY = Math.max(...nodes.map(n => n.y + NODE_HEIGHT / 2)) + padding;
+  return {
+    minX,
+    minY,
+    maxX,
+    maxY,
+    width: Math.max(NODE_WIDTH, maxX - minX),
+    height: Math.max(NODE_HEIGHT, maxY - minY),
+  };
+}
+
 export function computeBoundsCamera(
   nodes: Array<{ x: number; y: number }>,
-  layout: Pick<LayoutResult, "width" | "height">,
+  viewport: Pick<LayoutResult, "width" | "height">,
   options?: { paddingX?: number; paddingY?: number; minScale?: number; maxScale?: number }
 ): { scale: number; offset: { x: number; y: number } } {
   if (nodes.length === 0) {
     return { scale: 1, offset: { x: 0, y: 0 } };
   }
-  const padX = options?.paddingX ?? 160;
-  const padY = options?.paddingY ?? 180;
-  const minScale = options?.minScale ?? 0.55;
-  const maxScale = options?.maxScale ?? 4;
+  const padX = options?.paddingX ?? 120;
+  const padY = options?.paddingY ?? 140;
+  const minScale = options?.minScale ?? 0.04;
+  const maxScale = options?.maxScale ?? 1.1;
 
   const minX = Math.min(...nodes.map(n => n.x - NODE_WIDTH / 2));
   const maxX = Math.max(...nodes.map(n => n.x + NODE_WIDTH / 2));
@@ -256,15 +286,15 @@ export function computeBoundsCamera(
   const maxY = Math.max(...nodes.map(n => n.y + NODE_HEIGHT / 2));
   const boxW = Math.max(NODE_WIDTH, maxX - minX) + padX;
   const boxH = Math.max(NODE_HEIGHT, maxY - minY) + padY;
-  const nextScale = Math.max(minScale, Math.min(maxScale, Math.min(layout.width / boxW, layout.height / boxH)));
+  const nextScale = Math.max(minScale, Math.min(maxScale, Math.min(viewport.width / boxW, viewport.height / boxH)));
   const centerX = (minX + maxX) / 2;
   const centerY = (minY + maxY) / 2;
 
   return {
     scale: nextScale,
     offset: {
-      x: layout.width / 2 - nextScale * centerX,
-      y: layout.height / 2 - nextScale * centerY,
+      x: viewport.width / 2 - nextScale * centerX,
+      y: viewport.height / 2 - nextScale * centerY,
     },
   };
 }

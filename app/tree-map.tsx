@@ -27,6 +27,7 @@ import {
 import {
   computeBoundsCamera,
   computeGenerations,
+  computeTreeBounds,
   extractBirthCountries,
   GENERATION_PALETTE,
   lineageOf,
@@ -42,8 +43,10 @@ import {
 import { useLanguage } from "./language-provider";
 import { Avatar, relativesOf } from "./mobile-tree";
 
-export const MAX_MAP_SCALE = 60;
-const MIN_MAP_SCALE = 0.35;
+// With a 1:1 screen-pixel SVG viewBox, scale = 1.0 renders each 250x132 card
+// at its exact 250x132 CSS pixel size regardless of total tree width.
+export const MAX_MAP_SCALE = 3.5;
+const ABSOLUTE_MIN_SCALE = 0.03;
 
 export type PersonStats = { children: number; descendants: number };
 
@@ -86,8 +89,8 @@ type TreeMapProps = {
   onClearSaveError: () => void;
 };
 
-function clampScale(value: number): number {
-  return Math.max(MIN_MAP_SCALE, Math.min(MAX_MAP_SCALE, value));
+function clampScale(value: number, minScale = ABSOLUTE_MIN_SCALE): number {
+  return Math.max(minScale, Math.min(MAX_MAP_SCALE, value));
 }
 
 function prefersReducedMotion(): boolean {
@@ -189,7 +192,7 @@ function MapPersonNode({
 
   const showCollapseButton = stats.children > 0 && (isCollapsed || isFocused || isHovered);
 
-  // Bird's-eye semantic LOD: bold, uncluttered pill that stays readable when zoomed way out
+  // Bird's-eye semantic LOD: bold, high-contrast tile that stays unmistakably visible even at 8%–35% zoom
   if (lod === "overview") {
     return (
       <g
@@ -206,45 +209,30 @@ function MapPersonNode({
         <title>{fullDisplayName}{yearsText ? ` (${yearsText})` : ""}</title>
         <rect
           className="person-card-bg studio-overview-bg"
-          x="4"
-          y="10"
-          width={NODE_WIDTH - 8}
-          height={NODE_HEIGHT - 20}
-          rx="26"
-          style={{ stroke: isFocused ? undefined : accentColor }}
+          x="2"
+          y="4"
+          width={NODE_WIDTH - 4}
+          height={NODE_HEIGHT - 8}
+          rx="28"
+          style={{
+            fill: accentColor,
+            stroke: isFocused ? "#f59e0b" : "#ffffff",
+            strokeWidth: isFocused ? 10 : 6,
+          }}
         />
         <rect
-          x="4"
-          y="10"
-          width="14"
-          height={NODE_HEIGHT - 20}
-          rx="7"
-          fill={accentColor}
-          opacity="0.92"
+          x="10"
+          y="12"
+          width={NODE_WIDTH - 20}
+          height={NODE_HEIGHT - 24}
+          rx="22"
+          fill="rgba(15, 23, 42, 0.22)"
         />
-        {person.profileImageUrl ? (
-          <image
-            className="profile-image"
-            href={person.profileImageUrl}
-            x="28"
-            y="36"
-            width="60"
-            height="60"
-            preserveAspectRatio="xMidYMid slice"
-          />
-        ) : (
-          <g>
-            <circle cx="58" cy="66" r="28" fill={accentColor} opacity="0.9" />
-            <text className="avatar-initial" x="58" y="75" textAnchor="middle" style={{ fontSize: "24px" }}>
-              {initial}
-            </text>
-          </g>
-        )}
         <text
-          className="name studio-overview-name"
-          x="100"
-          y="64"
-          textAnchor="start"
+          className="studio-overview-name-solid"
+          x={NODE_WIDTH / 2}
+          y={yearsText ? "62" : "74"}
+          textAnchor="middle"
           direction="ltr"
           unicodeBidi="plaintext"
         >
@@ -252,10 +240,10 @@ function MapPersonNode({
         </text>
         {yearsText && (
           <text
-            className="meta studio-overview-years"
-            x="100"
-            y="92"
-            textAnchor="start"
+            className="studio-overview-years-solid"
+            x={NODE_WIDTH / 2}
+            y="96"
+            textAnchor="middle"
             direction="ltr"
             unicodeBidi="plaintext"
           >
@@ -265,11 +253,11 @@ function MapPersonNode({
         {isCollapsed && hiddenCount > 0 && (
           <g
             className="studio-collapse-pill collapsed"
-            transform={`translate(${NODE_WIDTH / 2}, ${NODE_HEIGHT - 6})`}
+            transform={`translate(${NODE_WIDTH / 2}, ${NODE_HEIGHT - 4})`}
             onClick={e => { e.stopPropagation(); onToggleCollapse(); }}
           >
-            <rect x="-32" y="-13" width="64" height="26" rx="13" />
-            <text x="0" y="5" textAnchor="middle">+{hiddenCount}</text>
+            <rect x="-38" y="-16" width="76" height="32" rx="16" />
+            <text x="0" y="6" textAnchor="middle" style={{ fontSize: "16px" }}>+{hiddenCount}</text>
           </g>
         )}
       </g>
@@ -469,8 +457,14 @@ export default function TreeMap({
   const [timelineYear, setTimelineYear] = useState<number>(yearBounds.maxYear);
   const [timelinePlaying, setTimelinePlaying] = useState(false);
 
+  // Real CSS pixel dimensions of the SVG canvas (1:1 screen-pixel coordinate space)
+  const [svgSize, setSvgSize] = useState<{ width: number; height: number }>({
+    width: Math.max(320, viewportWidth),
+    height: 700,
+  });
+
   // Camera state with ref mirror for smooth rAF interpolation
-  const [camera, setCamera] = useState<CameraState>({ scale: 1, x: 0, y: 0 });
+  const [camera, setCamera] = useState<CameraState>({ scale: 0.95, x: 0, y: 0 });
   const cameraRef = useRef<CameraState>(camera);
   cameraRef.current = camera;
   const animFrameRef = useRef<number | null>(null);
@@ -485,6 +479,30 @@ export default function TreeMap({
   const minimapDragging = useRef(false);
   const didInitialFit = useRef(false);
   const lastHandledNonce = useRef<number>(-1);
+
+  // Measure actual rendered SVG container size so 100% zoom = exact 250x132 CSS px cards
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg) return;
+    const updateSize = () => {
+      const rect = svg.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        setSvgSize(prev =>
+          Math.abs(prev.width - rect.width) > 1 || Math.abs(prev.height - rect.height) > 1
+            ? { width: rect.width, height: rect.height }
+            : prev
+        );
+      }
+    };
+    updateSize();
+    if (typeof ResizeObserver !== "undefined") {
+      const ro = new ResizeObserver(updateSize);
+      ro.observe(svg);
+      return () => ro.disconnect();
+    }
+    window.addEventListener("resize", updateSize);
+    return () => window.removeEventListener("resize", updateSize);
+  }, []);
 
   // Sync minimap default when transitioning desktop <-> mobile
   useEffect(() => {
@@ -510,6 +528,12 @@ export default function TreeMap({
     () => calculateFamilyLayout(visibleGraph, viewportWidth),
     [visibleGraph, viewportWidth]
   );
+
+  const treeBounds = useMemo(() => computeTreeBounds(layout.people, 120), [layout.people]);
+  const dynamicMinScale = useMemo(() => {
+    const fitScale = Math.min(svgSize.width / treeBounds.width, svgSize.height / treeBounds.height);
+    return Math.max(ABSOLUTE_MIN_SCALE, Math.min(0.25, fitScale * 0.7));
+  }, [svgSize.width, svgSize.height, treeBounds.width, treeBounds.height]);
 
   const generations = useMemo(() => computeGenerations(layout.people), [layout.people]);
   const countrySwatches = useMemo(() => extractBirthCountries(graph.people, locale), [graph.people, locale]);
@@ -564,7 +588,7 @@ export default function TreeMap({
     (target: CameraState, durationMs = 420) => {
       cancelAnimation();
       const clampedTarget: CameraState = {
-        scale: clampScale(target.scale),
+        scale: clampScale(target.scale, dynamicMinScale),
         x: target.x,
         y: target.y,
       };
@@ -592,7 +616,7 @@ export default function TreeMap({
       };
       animFrameRef.current = window.requestAnimationFrame(step);
     },
-    [cancelAnimation]
+    [cancelAnimation, dynamicMinScale]
   );
 
   useEffect(() => () => cancelAnimation(), [cancelAnimation]);
@@ -601,12 +625,12 @@ export default function TreeMap({
     (personId: string, options?: { openInspector?: boolean; targetScale?: number; instant?: boolean }) => {
       const positioned = layout.people.find(p => p.id === personId);
       if (!positioned) return;
-      const targetScale = options?.targetScale ?? (isMobile ? 2.6 : 2.8);
+      const targetScale = options?.targetScale ?? (isMobile ? 0.85 : 0.95);
       animateCameraTo(
         {
           scale: targetScale,
-          x: layout.width / 2 - targetScale * positioned.x,
-          y: layout.height / 2 - targetScale * positioned.y,
+          x: svgSize.width / 2 - targetScale * positioned.x,
+          y: svgSize.height / 2 - targetScale * positioned.y,
         },
         options?.instant ? 0 : 420
       );
@@ -616,20 +640,20 @@ export default function TreeMap({
         setInspectorId(personId);
       }
     },
-    [layout, isMobile, animateCameraTo, onFocusChange]
+    [layout.people, svgSize.width, svgSize.height, isMobile, animateCameraTo, onFocusChange]
   );
 
   const fitTreeToScreen = useCallback(
     (instant = false) => {
-      const cam = computeBoundsCamera(layout.people, layout, {
+      const cam = computeBoundsCamera(layout.people, svgSize, {
         paddingX: 120,
-        paddingY: 140,
-        minScale: 0.45,
-        maxScale: 1.5,
+        paddingY: 160,
+        minScale: ABSOLUTE_MIN_SCALE,
+        maxScale: 1.0,
       });
       animateCameraTo({ scale: cam.scale, x: cam.offset.x, y: cam.offset.y }, instant ? 0 : 420);
     },
-    [layout, animateCameraTo]
+    [layout.people, svgSize, animateCameraTo]
   );
 
   const focusRoot = useCallback(() => {
@@ -639,38 +663,39 @@ export default function TreeMap({
     if (!rootPerson) return;
     if (filter) onSetFilter(null);
     if (collapsedIds.size > 0) setCollapsedIds(new Set());
-    focusNode(rootPerson.id, { openInspector: false, targetScale: isMobile ? 2.4 : 2.6 });
+    focusNode(rootPerson.id, { openInspector: false, targetScale: isMobile ? 0.85 : 0.95 });
   }, [graph.people, layout.people, filter, onSetFilter, collapsedIds.size, focusNode, isMobile]);
 
   const jumpToGeneration = useCallback(
     (level: number) => {
       const nodesInGen = layout.people.filter(p => p.level === level);
       if (nodesInGen.length === 0) return;
-      const cam = computeBoundsCamera(nodesInGen, layout, {
-        paddingX: 160,
-        paddingY: 220,
-        minScale: 0.65,
-        maxScale: 2.2,
+      // Keep generation jumps at a readable scale (>= 0.55) so cards stay legible even on very wide rows
+      const cam = computeBoundsCamera(nodesInGen, svgSize, {
+        paddingX: 140,
+        paddingY: 200,
+        minScale: 0.55,
+        maxScale: 0.95,
       });
       animateCameraTo({ scale: cam.scale, x: cam.offset.x, y: cam.offset.y }, 440);
     },
-    [layout, animateCameraTo]
+    [layout.people, svgSize, animateCameraTo]
   );
 
-  // Initial camera placement on mount
+  // Initial camera placement on mount (wait until real SVG dimensions are measured)
   useEffect(() => {
-    if (didInitialFit.current || layout.people.length === 0) return;
+    if (didInitialFit.current || layout.people.length === 0 || svgSize.width < 100) return;
     didInitialFit.current = true;
     const rootPerson =
       (selectedId && layout.people.find(p => p.id === selectedId)) ||
       layout.people.find(p => p.name.trim() === "יצחק אילון") ||
       layout.people[0];
     if (rootPerson) {
-      focusNode(rootPerson.id, { instant: true, targetScale: isMobile ? 2.2 : 2.4 });
+      focusNode(rootPerson.id, { instant: true, targetScale: isMobile ? 0.85 : 0.95 });
     } else {
       fitTreeToScreen(true);
     }
-  }, [layout.people, selectedId, focusNode, fitTreeToScreen, isMobile]);
+  }, [layout.people, svgSize.width, selectedId, focusNode, fitTreeToScreen, isMobile]);
 
   // Respond to external focus requests (Search, Explorer, Directory, Relationship Finder, Filter)
   useEffect(() => {
@@ -684,53 +709,53 @@ export default function TreeMap({
     if (focusRequest.pathIds && focusRequest.pathIds.length > 0) {
       const pathNodes = layout.people.filter(p => focusRequest.pathIds!.includes(p.id));
       if (pathNodes.length > 0) {
-        const cam = computeBoundsCamera(pathNodes, layout, { paddingX: 180, paddingY: 200, minScale: 0.55, maxScale: 3.2 });
+        const cam = computeBoundsCamera(pathNodes, svgSize, {
+          paddingX: 160,
+          paddingY: 180,
+          minScale: 0.2,
+          maxScale: 1.05,
+        });
         animateCameraTo({ scale: cam.scale, x: cam.offset.x, y: cam.offset.y }, 460);
         setInspectorId(null);
       }
       return;
     }
     if (focusRequest.personId) {
-      // Ensure the target isn't hidden inside a collapsed branch
       if (!layout.people.some(p => p.id === focusRequest.personId) && collapsedIds.size > 0) {
         setCollapsedIds(new Set());
       }
       focusNode(focusRequest.personId, { openInspector: focusRequest.openInspector ?? false });
     }
-  }, [focusRequest, layout, collapsedIds.size, focusNode, fitTreeToScreen, animateCameraTo]);
+  }, [focusRequest, layout.people, svgSize, collapsedIds.size, focusNode, fitTreeToScreen, animateCameraTo]);
 
-  // Coordinate conversion helper
+  // Coordinate conversion helper (1:1 CSS pixels inside SVG viewport)
   const clientToSvgPoint = useCallback((clientX: number, clientY: number) => {
     const svg = svgRef.current;
-    const matrix = svg?.getScreenCTM()?.inverse();
-    if (!svg || !matrix) return { x: 0, y: 0 };
-    const pt = svg.createSVGPoint();
-    pt.x = clientX;
-    pt.y = clientY;
-    const transformed = pt.matrixTransform(matrix);
-    return { x: transformed.x, y: transformed.y };
+    if (!svg) return { x: 0, y: 0 };
+    const rect = svg.getBoundingClientRect();
+    return { x: clientX - rect.left, y: clientY - rect.top };
   }, []);
 
   const zoomAtClientPoint = useCallback(
     (clientX: number, clientY: number, nextScale: number) => {
       cancelAnimation();
       const viewPoint = clientToSvgPoint(clientX, clientY);
-      const clamped = clampScale(nextScale);
+      const clamped = clampScale(nextScale, dynamicMinScale);
       setCamera(curr => ({
         scale: clamped,
         x: viewPoint.x - ((viewPoint.x - curr.x) * clamped) / curr.scale,
         y: viewPoint.y - ((viewPoint.y - curr.y) * clamped) / curr.scale,
       }));
     },
-    [cancelAnimation, clientToSvgPoint]
+    [cancelAnimation, clientToSvgPoint, dynamicMinScale]
   );
 
   const zoomByFactor = useCallback(
     (factor: number) => {
       const curr = cameraRef.current;
-      const nextScale = clampScale(curr.scale * factor);
-      const cx = layout.width / 2;
-      const cy = layout.height / 2;
+      const nextScale = clampScale(curr.scale * factor, dynamicMinScale);
+      const cx = svgSize.width / 2;
+      const cy = svgSize.height / 2;
       animateCameraTo(
         {
           scale: nextScale,
@@ -740,7 +765,7 @@ export default function TreeMap({
         220
       );
     },
-    [layout.width, layout.height, animateCameraTo]
+    [svgSize.width, svgSize.height, dynamicMinScale, animateCameraTo]
   );
 
   // Exponential wheel zoom
@@ -817,7 +842,7 @@ export default function TreeMap({
 
     if (pts.length >= 2 && pinchStart.current) {
       const distance = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-      const nextScale = clampScale((pinchStart.current.scale * distance) / pinchStart.current.distance);
+      const nextScale = clampScale((pinchStart.current.scale * distance) / pinchStart.current.distance, dynamicMinScale);
       const midpoint = clientToSvgPoint((pts[0].x + pts[1].x) / 2, (pts[0].y + pts[1].y) / 2);
       const curr = cameraRef.current;
       const worldPoint = { x: (midpoint.x - curr.x) / curr.scale, y: (midpoint.y - curr.y) / curr.scale };
@@ -829,12 +854,10 @@ export default function TreeMap({
       return;
     }
 
-    if (pts.length === 1 && panStart.current && svgRef.current) {
-      const rect = svgRef.current.getBoundingClientRect();
-      const svgScale = Math.min(rect.width / layout.width, rect.height / layout.height) || 1;
-      const dx = (event.clientX - panStart.current.x) / svgScale;
-      const dy = (event.clientY - panStart.current.y) / svgScale;
-      if (Math.abs(event.clientX - panStart.current.x) > 4 || Math.abs(event.clientY - panStart.current.y) > 4) {
+    if (pts.length === 1 && panStart.current) {
+      const dx = event.clientX - panStart.current.x;
+      const dy = event.clientY - panStart.current.y;
+      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
         didDrag.current = true;
         if (!event.currentTarget.hasPointerCapture(event.pointerId)) {
           event.currentTarget.setPointerCapture(event.pointerId);
@@ -879,13 +902,13 @@ export default function TreeMap({
       const rect = mini.getBoundingClientRect();
       const normX = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
       const normY = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
-      const worldX = normX * layout.width;
-      const worldY = normY * layout.height;
+      const worldX = treeBounds.minX + normX * treeBounds.width;
+      const worldY = treeBounds.minY + normY * treeBounds.height;
       const curr = cameraRef.current;
       const target: CameraState = {
         scale: curr.scale,
-        x: layout.width / 2 - curr.scale * worldX,
-        y: layout.height / 2 - curr.scale * worldY,
+        x: svgSize.width / 2 - curr.scale * worldX,
+        y: svgSize.height / 2 - curr.scale * worldY,
       };
       if (animate) animateCameraTo(target, 280);
       else {
@@ -893,13 +916,13 @@ export default function TreeMap({
         setCamera(target);
       }
     },
-    [layout.width, layout.height, animateCameraTo, cancelAnimation]
+    [treeBounds, svgSize.width, svgSize.height, animateCameraTo, cancelAnimation]
   );
 
   // Compute active generation nearest to vertical viewport center
   const activeGenerationLevel = useMemo(() => {
     if (generations.length === 0) return null;
-    const centerWorldY = (layout.height / 2 - camera.y) / camera.scale;
+    const centerWorldY = (svgSize.height / 2 - camera.y) / camera.scale;
     let best = generations[0];
     let bestDist = Math.abs(best.y - centerWorldY);
     for (const gen of generations) {
@@ -910,7 +933,7 @@ export default function TreeMap({
       }
     }
     return best.level;
-  }, [generations, layout.height, camera.y, camera.scale]);
+  }, [generations, svgSize.height, camera.y, camera.scale]);
 
   // Accent color per person according to active Map Lens
   const accentColorForPerson = useCallback(
@@ -953,23 +976,23 @@ export default function TreeMap({
     setFocusedId(personId);
     setInspectorId(personId);
     onFocusChange?.(personId);
-    // Gentle camera glide if the node is near/outside the edges or zoomed far out
+    // Gentle camera glide if the node is near/outside the edges or zoomed too far out to read comfortably
     const positioned = layout.people.find(p => p.id === personId);
     if (positioned) {
       const screenX = positioned.x * cameraRef.current.scale + cameraRef.current.x;
       const screenY = positioned.y * cameraRef.current.scale + cameraRef.current.y;
       const outOfComfortZone =
-        screenX < layout.width * 0.18 ||
-        screenX > layout.width * 0.82 ||
-        screenY < layout.height * 0.18 ||
-        screenY > layout.height * 0.82 ||
-        cameraRef.current.scale < 1.1;
+        screenX < svgSize.width * 0.16 ||
+        screenX > svgSize.width * 0.84 ||
+        screenY < svgSize.height * 0.16 ||
+        screenY > svgSize.height * 0.84 ||
+        cameraRef.current.scale < 0.72;
       if (outOfComfortZone) {
-        const nextScale = Math.max(cameraRef.current.scale, isMobile ? 2.1 : 2.0);
+        const nextScale = Math.max(cameraRef.current.scale, isMobile ? 0.85 : 0.95);
         animateCameraTo({
           scale: nextScale,
-          x: layout.width / 2 - nextScale * positioned.x,
-          y: layout.height / 2 - nextScale * positioned.y,
+          x: svgSize.width / 2 - nextScale * positioned.x,
+          y: svgSize.height / 2 - nextScale * positioned.y,
         }, 380);
       }
     }
@@ -987,15 +1010,15 @@ export default function TreeMap({
   const minimapViewport = useMemo(() => {
     const vx = -camera.x / camera.scale;
     const vy = -camera.y / camera.scale;
-    const vw = layout.width / camera.scale;
-    const vh = layout.height / camera.scale;
+    const vw = svgSize.width / camera.scale;
+    const vh = svgSize.height / camera.scale;
     return {
-      x: Math.max(0, vx),
-      y: Math.max(0, vy),
-      w: Math.min(layout.width, vw),
-      h: Math.min(layout.height, vh),
+      x: Math.max(treeBounds.minX, vx),
+      y: Math.max(treeBounds.minY, vy),
+      w: Math.min(treeBounds.width, vw),
+      h: Math.min(treeBounds.height, vh),
     };
-  }, [camera, layout.width, layout.height]);
+  }, [camera, svgSize.width, svgSize.height, treeBounds]);
 
   const zoomPercent = Math.round(camera.scale * 100);
 
@@ -1176,7 +1199,7 @@ export default function TreeMap({
       <svg
         className="graph-svg studio-svg"
         ref={svgRef}
-        viewBox={`0 0 ${layout.width} ${layout.height}`}
+        viewBox={`0 0 ${svgSize.width} ${svgSize.height}`}
         onTouchMove={e => { if (e.touches.length > 1) e.preventDefault(); }}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
@@ -1197,17 +1220,17 @@ export default function TreeMap({
             <g key={`band-${gen.level}`} className="studio-gen-band" aria-hidden="true">
               {idx % 2 === 1 && (
                 <rect
-                  x={-2000}
+                  x={treeBounds.minX - 2000}
                   y={gen.y - 140}
-                  width={layout.width + 4000}
+                  width={treeBounds.width + 4000}
                   height={280}
                   className="studio-gen-band-rect"
                 />
               )}
               <line
-                x1={-2000}
+                x1={treeBounds.minX - 2000}
                 y1={gen.y - 140}
-                x2={layout.width + 2000}
+                x2={treeBounds.maxX + 2000}
                 y2={gen.y - 140}
                 className="studio-gen-band-line"
               />
@@ -1497,7 +1520,20 @@ export default function TreeMap({
         <button
           type="button"
           className="dock-btn studio-zoom-readout"
-          onClick={() => fitTreeToScreen()}
+          onClick={() => {
+            const curr = cameraRef.current;
+            const cx = svgSize.width / 2;
+            const cy = svgSize.height / 2;
+            const targetScale = 1;
+            animateCameraTo(
+              {
+                scale: targetScale,
+                x: cx - ((cx - curr.x) * targetScale) / curr.scale,
+                y: cy - ((cy - curr.y) * targetScale) / curr.scale,
+              },
+              320
+            );
+          }}
           title={t.canvas.resetZoomTitle}
         >
           {zoomPercent}%
@@ -1587,7 +1623,7 @@ export default function TreeMap({
               <svg
                 ref={minimapSvgRef}
                 className="studio-minimap-svg"
-                viewBox={`0 0 ${layout.width} ${layout.height}`}
+                viewBox={`${treeBounds.minX} ${treeBounds.minY} ${treeBounds.width} ${treeBounds.height}`}
                 preserveAspectRatio="xMidYMid meet"
                 onPointerDown={e => {
                   minimapDragging.current = true;
@@ -1603,14 +1639,15 @@ export default function TreeMap({
               >
                 {layout.people.map(p => {
                   const isSpot = p.id === focusedId || Boolean(highlightedPath?.personIds.has(p.id));
+                  const dotR = Math.max(24, Math.min(90, treeBounds.width / 110));
                   return (
                     <circle
                       key={`mm-${p.id}`}
                       cx={p.x}
                       cy={p.y}
-                      r={isSpot ? 38 : 22}
+                      r={isSpot ? dotR * 1.65 : dotR}
                       fill={isSpot ? "#f59e0b" : accentColorForPerson(p)}
-                      opacity={isSpot ? 1 : 0.78}
+                      opacity={isSpot ? 1 : 0.85}
                     />
                   );
                 })}

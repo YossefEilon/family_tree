@@ -6727,6 +6727,7 @@ img.mobile-avatar { object-fit: cover; }
 /* Theme-aware SVG Cards & Edges */
 .map-studio .edge {
   stroke: var(--studio-edge);
+  vector-effect: non-scaling-stroke;
   transition: stroke 0.2s ease, stroke-width 0.2s ease, opacity 0.25s ease;
 }
 
@@ -6803,17 +6804,19 @@ img.mobile-avatar { object-fit: cover; }
 
 /* Semantic Zoom: Bird's-Eye Overview Card */
 .map-studio .studio-overview-bg {
-  stroke-width: 3.5;
+  stroke-width: 6;
 }
 
-.map-studio .studio-overview-name {
-  font-size: 21px;
+.map-studio .studio-overview-name-solid {
+  fill: #ffffff;
+  font-size: 26px;
   font-weight: 800;
 }
 
-.map-studio .studio-overview-years {
-  font-size: 16px;
-  font-weight: 600;
+.map-studio .studio-overview-years-solid {
+  fill: rgba(255, 255, 255, 0.9);
+  font-size: 19px;
+  font-weight: 700;
 }
 
 /* Semantic Zoom: Close-Up Detail Extras */
@@ -7483,9 +7486,10 @@ img.mobile-avatar { object-fit: cover; }
 }
 
 .studio-minimap-viewport {
-  fill: rgba(79, 70, 229, 0.14);
+  fill: rgba(79, 70, 229, 0.16);
   stroke: var(--brand);
-  stroke-width: 18;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
   pointer-events: none;
 }
 
