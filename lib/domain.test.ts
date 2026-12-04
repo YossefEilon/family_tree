@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ageLabel, findPersonInGraph, type Person } from "./domain";
+import { ageLabel, findPersonInGraph, monthlyEvents, type Person } from "./domain";
 
 const person = (fields: Partial<Person> = {}): Person => ({
   id: "person", familyId: "default", name: "אדם", birthYear: 2021,
@@ -14,6 +14,29 @@ describe("ageLabel", () => {
 
   it("does not miscalculate the provided Hebrew date when a full date is available", () => {
     expect(ageLabel(person({ birthDate: "2021-03-08", hebrewBirthDate: "כ״ד באדר ב׳ תשפ״א" }), new Date("2026-08-14T12:00:00+03:00"))).toBe("5 שנים");
+  });
+});
+
+describe("monthlyEvents", () => {
+  // 8 March 2021 is 24 Adar 5781 (5781 is not a leap year — a single Adar).
+  const adarDate = new Date("2021-03-08T12:00:00+02:00");
+  const graph = {
+    people: [
+      person({ id: "alive", name: "חי", hebrewBirthDate: "כ״ד באדר תשפ״א" }),
+      person({ id: "dead", name: "נפטר", isAlive: false, deathYear: 2020, hebrewBirthDate: "כ״ד באדר תשפ״א", hebrewDeathDate: "י׳ באדר תשפ״א" }),
+    ],
+    relationships: [],
+  };
+
+  it("shows a birthday only for a living person", () => {
+    const events = monthlyEvents(graph, adarDate);
+    expect(events.some(event => event.id === "birthday-alive")).toBe(true);
+    expect(events.some(event => event.id === "birthday-dead")).toBe(false);
+  });
+
+  it("still shows the memorial day of a deceased person", () => {
+    const events = monthlyEvents(graph, adarDate);
+    expect(events.some(event => event.id === "memorial-dead" && event.type === "memorial")).toBe(true);
   });
 });
 
