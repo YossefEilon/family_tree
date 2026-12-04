@@ -15,6 +15,11 @@ describe("ageLabel", () => {
   it("does not miscalculate the provided Hebrew date when a full date is available", () => {
     expect(ageLabel(person({ birthDate: "2021-03-08", hebrewBirthDate: "כ״ד באדר ב׳ תשפ״א" }), new Date("2026-08-14T12:00:00+03:00"))).toBe("5 שנים");
   });
+
+  it("formats ages in English when locale is en", () => {
+    expect(ageLabel(person({ birthDate: "2021-03-08" }), new Date("2026-08-14T12:00:00+03:00"), "en")).toBe("5 years");
+    expect(ageLabel(person({ birthDate: "2025-03-08" }), new Date("2026-08-14T12:00:00+03:00"), "en")).toBe("1 year");
+  });
 });
 
 describe("monthlyEvents", () => {

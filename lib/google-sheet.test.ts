@@ -55,4 +55,34 @@ describe("parseGoogleSheetGraph", () => {
     });
     expect(graph.people.map(person => person.id)).toEqual(["y1", "y2", "y3", "y4"]);
   });
+
+  it("parses optional English person fields including lifeStoryEn", () => {
+    const graph = parseGoogleSheetGraph({
+      nodes: [
+        {
+          id: "bilingual-1",
+          name: "יצחק אילון",
+          nameEn: "Yitzhak Eilon",
+          previousLastName: "אמזלג",
+          previousLastNameEn: "Amzallag",
+          role: "אב",
+          roleEn: "Father",
+          birthCountry: "מרוקו",
+          birthCountryEn: "Morocco",
+          burialPlace: "",
+          burialPlaceEn: "",
+          lifeStory: "סיפור חיים בעברית",
+          lifeStoryEn: "Life story in English",
+        },
+      ],
+      links: [],
+    });
+    expect(graph.people).toHaveLength(1);
+    expect(graph.people[0].nameEn).toBe("Yitzhak Eilon");
+    expect(graph.people[0].previousLastNameEn).toBe("Amzallag");
+    expect(graph.people[0].roleEn).toBe("Father");
+    expect(graph.people[0].birthCountryEn).toBe("Morocco");
+    expect(graph.people[0].burialPlaceEn).toBeUndefined();
+    expect(graph.people[0].lifeStoryEn).toBe("Life story in English");
+  });
 });

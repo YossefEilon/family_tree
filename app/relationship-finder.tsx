@@ -2,16 +2,16 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { normalizeHebrewPersonName, type FamilyGraph, type Person } from "@/lib/domain";
+import { personName, personPreviousLastName, personSearchText } from "@/lib/i18n";
 import { findRelationship, type RelationshipResult } from "@/lib/relationship";
+import { useLanguage } from "./language-provider";
 import { Avatar, personMeta } from "./mobile-tree";
 
 function matchesPersonQuery(person: Person, rawQuery: string): boolean {
   const q = rawQuery.trim();
   if (!q) return true;
-  const hay = [person.name, person.previousLastName, person.role, person.birthCountry]
-    .filter(Boolean)
-    .join(" ");
-  if (hay.includes(q)) return true;
+  const hay = personSearchText(person);
+  if (hay.toLowerCase().includes(q.toLowerCase())) return true;
   const normQ = normalizeHebrewPersonName(q);
   if (!normQ) return false;
   return normalizeHebrewPersonName(hay).includes(normQ);
@@ -34,6 +34,7 @@ function PersonPickerField({
   autoFocus?: boolean;
   onSelect: (id: string | null) => void;
 }) {
+  const { locale, t } = useLanguage();
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [highlightIdx, setHighlightIdx] = useState(0);
@@ -50,10 +51,10 @@ function PersonPickerField({
       .sort((a, b) => {
         if (a.id === otherSelectedId) return 1;
         if (b.id === otherSelectedId) return -1;
-        return a.name.localeCompare(b.name, "he");
+        return personName(a, locale).localeCompare(personName(b, locale), locale);
       })
       .slice(0, 12);
-  }, [people, query, otherSelectedId]);
+  }, [people, query, otherSelectedId, locale]);
 
   useEffect(() => {
     const handleOutside = (event: PointerEvent) => {
@@ -80,8 +81,8 @@ function PersonPickerField({
         <div className={`rel-picker-selected ${selectedPerson.gender}`}>
           <Avatar person={selectedPerson} size="small" />
           <div className="rel-picker-selected-text">
-            <strong>{selectedPerson.name}</strong>
-            {personMeta(selectedPerson) && <small>{personMeta(selectedPerson)}</small>}
+            <strong>{personName(selectedPerson, locale)}</strong>
+            {personMeta(selectedPerson, locale) && <small>{personMeta(selectedPerson, locale)}</small>}
           </div>
           <button
             type="button"
@@ -91,8 +92,8 @@ function PersonPickerField({
               setQuery("");
               setOpen(true);
             }}
-            aria-label={`החלפת ${label}`}
-            title="החלפת אדם"
+            aria-label={t.relationshipFinder.changePersonAria(label)}
+            title={t.relationshipFinder.changePersonTitle}
           >
             ✕
           </button>
@@ -136,36 +137,40 @@ function PersonPickerField({
               type="button"
               className="search-clear"
               onClick={() => { setQuery(""); setHighlightIdx(0); }}
-              aria-label="ניקוי חיפוש"
+              aria-label={t.search.clearAriaLabel}
             >
               ✕
             </button>
           )}
 
           {open && (
-            <div className="rel-picker-dropdown" role="listbox" aria-label={`רשימת בחירה עבור ${label}`}>
+            <div className="rel-picker-dropdown" role="listbox" aria-label={t.relationshipFinder.listAria(label)}>
               {filtered.length === 0 ? (
-                <div className="rel-picker-empty">לא נמצא בן משפחה בשם &ldquo;{query.trim()}&rdquo;</div>
+                <div className="rel-picker-empty">{t.search.notFound(query.trim())}</div>
               ) : (
-                filtered.map((person, index) => (
-                  <button
-                    key={person.id}
-                    type="button"
-                    role="option"
-                    aria-selected={index === highlightIdx}
-                    className={`search-result-item ${index === highlightIdx ? "highlighted" : ""}`}
-                    onClick={() => choose(person.id)}
-                  >
-                    <Avatar person={person} size="small" />
-                    <div className="search-result-text">
-                      <strong>
-                        {person.name}
-                        {person.previousLastName ? ` (${person.previousLastName})` : ""}
-                      </strong>
-                      {personMeta(person) && <small>{personMeta(person)}</small>}
-                    </div>
-                  </button>
-                ))
+                filtered.map((person, index) => {
+                  const prevLast = personPreviousLastName(person, locale);
+                  const meta = personMeta(person, locale);
+                  return (
+                    <button
+                      key={person.id}
+                      type="button"
+                      role="option"
+                      aria-selected={index === highlightIdx}
+                      className={`search-result-item ${index === highlightIdx ? "highlighted" : ""}`}
+                      onClick={() => choose(person.id)}
+                    >
+                      <Avatar person={person} size="small" />
+                      <div className="search-result-text">
+                        <strong>
+                          {personName(person, locale)}
+                          {prevLast ? ` (${prevLast})` : ""}
+                        </strong>
+                        {meta && <small>{meta}</small>}
+                      </div>
+                    </button>
+                  );
+                })
               )}
             </div>
           )}
@@ -190,6 +195,7 @@ export default function RelationshipFinderModal({
   onSelectPerson: (id: string) => void;
   onShowPathOnMap: (result: RelationshipResult) => void;
 }) {
+  const { locale, t } = useLanguage();
   const [fromId, setFromId] = useState<string | null>(initialFromId ?? null);
   const [toId, setToId] = useState<string | null>(initialToId ?? null);
 
@@ -203,8 +209,8 @@ export default function RelationshipFinderModal({
 
   const result = useMemo(() => {
     if (!fromId || !toId) return null;
-    return findRelationship(graph, fromId, toId);
-  }, [graph, fromId, toId]);
+    return findRelationship(graph, fromId, toId, locale);
+  }, [graph, fromId, toId, locale]);
 
   const swapPeople = () => {
     setFromId(toId);
@@ -229,14 +235,14 @@ export default function RelationshipFinderModal({
           <div className="calendar-panel-title-wrap">
             <span className="calendar-title-badge" aria-hidden="true">🔗</span>
             <div>
-              <h2 id="relationship-finder-title">בדיקת קשר משפחתי</h2>
-              <p className="calendar-panel-subtitle">בחרו שני בני משפחה כדי לגלות את הקשר והמסלול ביניהם</p>
+              <h2 id="relationship-finder-title">{t.relationshipFinder.title}</h2>
+              <p className="calendar-panel-subtitle">{t.relationshipFinder.subtitle}</p>
             </div>
           </div>
           <button
             type="button"
             className="button ghost close-btn"
-            aria-label="סגירת חלון בדיקת קשר"
+            aria-label={t.relationshipFinder.closeAria}
             onClick={onClose}
           >
             ✕
@@ -245,8 +251,8 @@ export default function RelationshipFinderModal({
 
         <div className="rel-pickers-row">
           <PersonPickerField
-            label="אדם ראשון"
-            placeholder="חפשו אדם ראשון לפי שם…"
+            label={t.relationshipFinder.person1}
+            placeholder={t.relationshipFinder.person1Placeholder}
             people={graph.people}
             selectedId={fromId}
             otherSelectedId={toId}
@@ -259,15 +265,15 @@ export default function RelationshipFinderModal({
             className="rel-swap-btn"
             onClick={swapPeople}
             disabled={!fromId && !toId}
-            aria-label="החלפת כיוון בין שני האנשים"
-            title="החלפת כיוון (א׳ ⇄ ב׳)"
+            aria-label={t.relationshipFinder.swapAria}
+            title={t.relationshipFinder.swapTitle}
           >
             ⇄
           </button>
 
           <PersonPickerField
-            label="אדם שני"
-            placeholder="חפשו אדם שני לפי שם…"
+            label={t.relationshipFinder.person2}
+            placeholder={t.relationshipFinder.person2Placeholder}
             people={graph.people}
             selectedId={toId}
             otherSelectedId={fromId}
@@ -279,20 +285,24 @@ export default function RelationshipFinderModal({
         {!fromId || !toId ? (
           <div className="rel-placeholder">
             <span className="rel-placeholder-icon" aria-hidden="true">🧬</span>
-            <h3>בחרו שני אנשים מהעץ</h3>
-            <p>המערכת תמצא את הקשר הקצר ביותר ביניהם — בקרבת דם או בנישואין — ותציג את המסלול צעד אחר צעד.</p>
+            <h3>{t.relationshipFinder.emptyTitle}</h3>
+            <p>{t.relationshipFinder.emptyDesc}</p>
           </div>
         ) : result?.samePerson ? (
           <div className="rel-placeholder">
             <span className="rel-placeholder-icon" aria-hidden="true">🪞</span>
-            <h3>זהו אותו אדם</h3>
-            <p>בחרתם את <strong>{result.fromPerson.name}</strong> בשני השדות. בחרו אדם אחר כדי לבדוק את הקשר המשפחתי.</p>
+            <h3>{t.relationshipFinder.sameTitle}</h3>
+            <p>
+              {t.relationshipFinder.sameDescPrefix}
+              <strong>{personName(result.fromPerson, locale)}</strong>
+              {t.relationshipFinder.sameDescSuffix}
+            </p>
           </div>
         ) : result && !result.connected ? (
           <div className="rel-placeholder">
             <span className="rel-placeholder-icon" aria-hidden="true">🌿</span>
-            <h3>לא נמצא קשר מתועד</h3>
-            <p>{result.summary}. ייתכן שאחד מהם שייך לענף נפרד שטרם חובר לעץ.</p>
+            <h3>{t.relationshipFinder.notConnectedTitle}</h3>
+            <p>{result.summary}{t.relationshipFinder.notConnectedSuffix}</p>
           </div>
         ) : result ? (
           <div className="rel-result-area">
@@ -300,31 +310,33 @@ export default function RelationshipFinderModal({
               <span className="rel-result-badge">{result.relationLabel}</span>
               <h3 className="rel-result-summary">{result.summary}</h3>
               {result.reverseSummary && (
-                <p className="rel-result-reverse">ובכיוון ההפוך: {result.reverseSummary}</p>
+                <p className="rel-result-reverse">{t.relationshipFinder.reversePrefix}{result.reverseSummary}</p>
               )}
 
               <div className="rel-meta-chips">
                 <span className={`rel-meta-chip ${result.isBloodRelation ? "blood" : "marriage"}`}>
-                  {result.isBloodRelation ? "🩸 קרבת דם" : "💍 קרבת נישואין"}
+                  {result.isBloodRelation ? t.relationshipFinder.bloodChip : t.relationshipFinder.marriageChip}
                 </span>
                 <span className="rel-meta-chip">
-                  {result.steps.length === 1 ? "צעד אחד" : `${result.steps.length} צעדים`}
+                  {t.relationshipFinder.stepsCount(result.steps.length)}
                 </span>
                 {result.commonAncestors.length > 0 && (
                   <span className="rel-meta-chip ancestor">
-                    🌳 {result.commonAncestors.length === 1 ? "קדמון משותף" : "קדמונים משותפים"}:{" "}
-                    {result.commonAncestors.map(ancestor => ancestor.name).join(" ו-")}
+                    🌳 {t.relationshipFinder.commonAncestor(result.commonAncestors.length)}:{" "}
+                    {result.commonAncestors.map(ancestor => personName(ancestor, locale)).join(t.search.andJoiner)}
                   </span>
                 )}
               </div>
             </div>
 
             <div className="rel-chain-section">
-              <h4>מסלול הקשר צעד אחר צעד</h4>
+              <h4>{t.relationshipFinder.chainHeading}</h4>
               <ol className="rel-chain">
                 {result.path.map((person, index) => {
                   const step = result.steps[index];
                   const isEndpoint = index === 0 || index === result.path.length - 1;
+                  const pName = personName(person, locale);
+                  const meta = personMeta(person, locale);
                   return (
                     <li key={person.id} className="rel-chain-item">
                       <button
@@ -334,12 +346,12 @@ export default function RelationshipFinderModal({
                           onSelectPerson(person.id);
                           onClose();
                         }}
-                        title={`פתיחת כרטיס של ${person.name}`}
+                        title={t.calendar.openCardTitle(pName)}
                       >
                         <Avatar person={person} size="small" />
                         <div className="rel-chain-person-text">
-                          <strong>{person.name}</strong>
-                          {personMeta(person) && <small>{personMeta(person)}</small>}
+                          <strong>{pName}</strong>
+                          {meta && <small>{meta}</small>}
                         </div>
                       </button>
 
@@ -365,10 +377,10 @@ export default function RelationshipFinderModal({
                   onClose();
                 }}
               >
-                🌳 הצג מסלול על המפה
+                {t.relationshipFinder.showOnMap}
               </button>
               <button type="button" className="button" onClick={onClose}>
-                סגירה
+                {t.relationshipFinder.close}
               </button>
             </div>
           </div>

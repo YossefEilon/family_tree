@@ -1,4 +1,5 @@
 import type { FamilyGraph, Person } from "./domain";
+import { personName, type Locale } from "./i18n";
 
 export type RelationDirection = "up" | "down" | "spouse";
 
@@ -36,10 +37,121 @@ function copula(gender: Gender): string {
   return pickGender(gender, "הוא", "היא", "הוא/היא");
 }
 
-function stepLabel(person: Person, direction: RelationDirection): string {
+function stepLabel(person: Person, direction: RelationDirection, locale: Locale): string {
+  if (locale === "en") {
+    if (direction === "up") return pickGender(person.gender, "son of", "daughter of", "child of");
+    if (direction === "down") return pickGender(person.gender, "father of", "mother of", "parent of");
+    return "spouse of";
+  }
   if (direction === "up") return pickGender(person.gender, "בן של", "בת של", "ילד/ה של");
   if (direction === "down") return pickGender(person.gender, "אבא של", "אמא של", "הורה של");
   return pickGender(person.gender, "בן זוג של", "בת זוג של", "בן/בת זוג של");
+}
+
+function ordinalEn(n: number): string {
+  const mod100 = n % 100;
+  if (mod100 >= 11 && mod100 <= 13) return `${n}th`;
+  switch (n % 10) {
+    case 1: return `${n}st`;
+    case 2: return `${n}nd`;
+    case 3: return `${n}rd`;
+    default: return `${n}th`;
+  }
+}
+
+function removedEn(n: number): string {
+  if (n === 1) return "once removed";
+  if (n === 2) return "twice removed";
+  return `${n}x removed`;
+}
+
+function describeBloodRelationEn(gender: Gender, up: number, down: number): string {
+  if (up === 0 && down === 1) return pickGender(gender, "father", "mother", "parent");
+  if (up === 1 && down === 0) return pickGender(gender, "son", "daughter", "child");
+
+  if (up === 0 && down === 2) return pickGender(gender, "grandfather", "grandmother", "grandparent");
+  if (up === 2 && down === 0) return pickGender(gender, "grandson", "granddaughter", "grandchild");
+
+  if (up === 0 && down === 3) return pickGender(gender, "great-grandfather", "great-grandmother", "great-grandparent");
+  if (up === 3 && down === 0) return pickGender(gender, "great-grandson", "great-granddaughter", "great-grandchild");
+
+  if (up === 0 && down === 4) return pickGender(gender, "2x great-grandfather", "2x great-grandmother", "2x great-grandparent");
+  if (up === 4 && down === 0) return pickGender(gender, "2x great-grandson", "2x great-granddaughter", "2x great-grandchild");
+
+  if (up === 0 && down >= 5) return `ancestor (gen ${down})`;
+  if (up >= 5 && down === 0) return `descendant (gen ${up})`;
+
+  if (up === 1 && down === 1) return pickGender(gender, "brother", "sister", "sibling");
+
+  if (up === 1 && down === 2) return pickGender(gender, "uncle", "aunt", "aunt/uncle");
+  if (up === 2 && down === 1) return pickGender(gender, "nephew", "niece", "niece/nephew");
+
+  if (up === 1 && down === 3) return pickGender(gender, "great-uncle", "great-aunt", "great-aunt/uncle");
+  if (up === 3 && down === 1) return pickGender(gender, "grandnephew", "grandniece", "grandniece/nephew");
+
+  if (up === 1 && down >= 4) return pickGender(gender, `${down - 2}x great-uncle`, `${down - 2}x great-aunt`, `${down - 2}x great-aunt/uncle`);
+  if (up >= 4 && down === 1) return pickGender(gender, `${up - 2}x grandnephew`, `${up - 2}x grandniece`, `${up - 2}x grandniece/nephew`);
+
+  const degree = Math.min(up, down) - 1;
+  const removed = Math.abs(up - down);
+  const base = `${ordinalEn(degree)} cousin`;
+  return removed === 0 ? base : `${base} ${removedEn(removed)}`;
+}
+
+function describeRelationEn(path: Person[], directions: RelationDirection[]): string {
+  const subject = path[0];
+  const gender = subject.gender;
+
+  const blood = parsePureBlood(directions);
+  if (blood) return describeBloodRelationEn(gender, blood.up, blood.down);
+
+  const key = directions.join(",");
+  switch (key) {
+    case "spouse":
+      return pickGender(gender, "husband", "wife", "spouse");
+    case "spouse,up":
+      return pickGender(gender, "son-in-law", "daughter-in-law", "child-in-law");
+    case "down,spouse":
+      return pickGender(gender, "father-in-law", "mother-in-law", "parent-in-law");
+    case "spouse,up,down":
+    case "up,down,spouse":
+    case "spouse,up,down,spouse":
+      return pickGender(gender, "brother-in-law", "sister-in-law", "sibling-in-law");
+    case "down,spouse,up":
+      return "co-parent-in-law";
+    case "down,up":
+      return "co-parent";
+    case "spouse,down":
+      return pickGender(gender, "stepfather", "stepmother", "stepparent");
+    case "up,spouse":
+      return pickGender(gender, "stepson", "stepdaughter", "stepchild");
+    case "spouse,up,down,down":
+      return pickGender(gender, "uncle (by marriage)", "aunt (by marriage)", "aunt/uncle (by marriage)");
+    case "up,up,down,spouse":
+      return pickGender(gender, "nephew (by marriage)", "niece (by marriage)", "niece/nephew (by marriage)");
+    case "spouse,up,up":
+      return "grandchild's spouse";
+    case "down,down,spouse":
+      return pickGender(gender, "spouse's grandfather", "spouse's grandmother", "spouse's grandparent");
+  }
+
+  if (directions[0] === "spouse" && directions.length > 1) {
+    const restBlood = parsePureBlood(directions.slice(1));
+    if (restBlood) {
+      const inner = describeBloodRelationEn(path[1].gender, restBlood.up, restBlood.down);
+      return `spouse of ${inner}`;
+    }
+  }
+
+  if (directions[directions.length - 1] === "spouse" && directions.length > 1) {
+    const prefixBlood = parsePureBlood(directions.slice(0, -1));
+    if (prefixBlood) {
+      const inner = describeBloodRelationEn(gender, prefixBlood.up, prefixBlood.down);
+      return `${inner} of spouse`;
+    }
+  }
+
+  return `family relation (${directions.length} steps)`;
 }
 
 function flipDirection(direction: RelationDirection): RelationDirection {
@@ -200,12 +312,16 @@ function ancestorsAtDepth(
 export function findRelationship(
   graph: FamilyGraph,
   fromId: string,
-  toId: string
+  toId: string,
+  locale: Locale = "he"
 ): RelationshipResult | null {
   const peopleById = new Map(graph.people.map(person => [person.id, person]));
   const fromPerson = peopleById.get(fromId);
   const toPerson = peopleById.get(toId);
   if (!fromPerson || !toPerson) return null;
+
+  const fromName = personName(fromPerson, locale);
+  const toName = personName(toPerson, locale);
 
   if (fromId === toId) {
     return {
@@ -213,8 +329,8 @@ export function findRelationship(
       samePerson: true,
       fromPerson,
       toPerson,
-      relationLabel: "אותו אדם",
-      summary: `${fromPerson.name} — זהו אותו אדם`,
+      relationLabel: locale === "en" ? "Same person" : "אותו אדם",
+      summary: locale === "en" ? `${fromName} — same person` : `${fromName} — זהו אותו אדם`,
       isBloodRelation: true,
       commonAncestors: [],
       path: [fromPerson],
@@ -284,8 +400,10 @@ export function findRelationship(
       samePerson: false,
       fromPerson,
       toPerson,
-      relationLabel: "אין קשר מתועד",
-      summary: `לא נמצא קשר משפחתי מתועד בין ${fromPerson.name} לבין ${toPerson.name}`,
+      relationLabel: locale === "en" ? "No documented connection" : "אין קשר מתועד",
+      summary: locale === "en"
+        ? `No documented family connection found between ${fromName} and ${toName}`
+        : `לא נמצא קשר משפחתי מתועד בין ${fromName} לבין ${toName}`,
       isBloodRelation: false,
       commonAncestors: [],
       path: [],
@@ -311,7 +429,7 @@ export function findRelationship(
     fromId: path[index].id,
     toId: path[index + 1].id,
     direction,
-    edgeLabel: stepLabel(path[index], direction),
+    edgeLabel: stepLabel(path[index], direction, locale),
   }));
 
   const blood = parsePureBlood(directions);
@@ -327,13 +445,21 @@ export function findRelationship(
       .filter((person): person is Person => Boolean(person));
   }
 
-  const relationLabel = describeRelation(path, directions);
-  const summary = `${fromPerson.name} ${copula(fromPerson.gender)} ${relationLabel} של ${toPerson.name}`;
+  const relationLabel = locale === "en"
+    ? describeRelationEn(path, directions)
+    : describeRelation(path, directions);
+  const summary = locale === "en"
+    ? `${fromName} is the ${relationLabel} of ${toName}`
+    : `${fromName} ${copula(fromPerson.gender)} ${relationLabel} של ${toName}`;
 
   const reversedPath = [...path].reverse();
   const reversedDirections = [...directions].reverse().map(flipDirection);
-  const reverseRelationLabel = describeRelation(reversedPath, reversedDirections);
-  const reverseSummary = `${toPerson.name} ${copula(toPerson.gender)} ${reverseRelationLabel} של ${fromPerson.name}`;
+  const reverseRelationLabel = locale === "en"
+    ? describeRelationEn(reversedPath, reversedDirections)
+    : describeRelation(reversedPath, reversedDirections);
+  const reverseSummary = locale === "en"
+    ? `${toName} is the ${reverseRelationLabel} of ${fromName}`
+    : `${toName} ${copula(toPerson.gender)} ${reverseRelationLabel} של ${fromName}`;
 
   return {
     connected: true,

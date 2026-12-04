@@ -34,10 +34,15 @@ const significantDateSchema = z.object({ label: z.string().min(1), date: z.strin
 
 export const personSchema = z.object({
   id: z.string().min(1), familyId: z.string().default("default"), name: z.string().min(1),
-  previousLastName: z.string().optional(), role: z.string().optional(), birthDate: z.string().refine(isValidIsoDate, "תאריך לידה לועזי אינו תקין").optional(), birthYear: z.number().int().optional(),
+  nameEn: z.string().optional(),
+  previousLastName: z.string().optional(), previousLastNameEn: z.string().optional(),
+  role: z.string().optional(), roleEn: z.string().optional(),
+  birthDate: z.string().refine(isValidIsoDate, "תאריך לידה לועזי אינו תקין").optional(), birthYear: z.number().int().optional(),
   hebrewBirthDate: z.string().refine(isValidHebrewBirthDate, "תאריך לידה עברי אינו תקין").optional(), deathYear: z.number().int().optional(), hebrewDeathDate: z.string().optional(), significantDates: z.array(significantDateSchema).optional(),
   isAlive: z.boolean().default(true), gender: z.enum(["male", "female", "neutral"]).default("neutral"),
-  birthCountry: z.string().optional(), burialPlace: z.string().optional(), lifeStory: z.string().optional(),
+  birthCountry: z.string().optional(), birthCountryEn: z.string().optional(),
+  burialPlace: z.string().optional(), burialPlaceEn: z.string().optional(),
+  lifeStory: z.string().optional(), lifeStoryEn: z.string().optional(),
   profileImageUrl: z.string().refine(value => {
     if (value.startsWith("data:image/")) return /^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(value);
     try { return new URL(value).protocol === "https:" || new URL(value).protocol === "http:"; } catch { return false; }
@@ -69,7 +74,17 @@ export function ageOf(person: Person, year = new Date().getFullYear()): number |
   return Math.floor(Math.max(0, (person.deathYear ?? year) - person.birthYear));
 }
 
-function fullDateAgeLabel(person: Person, date: Date): string | undefined {
+function formatYears(years: number, locale: "he" | "en"): string {
+  if (locale === "en") return years === 1 ? "1 year" : `${years} years`;
+  return `${years} שנים`;
+}
+
+function formatMonths(months: number, locale: "he" | "en"): string {
+  if (locale === "en") return months === 1 ? "1 month" : `${months} months`;
+  return `${months} חודשים`;
+}
+
+function fullDateAgeLabel(person: Person, date: Date, locale: "he" | "en"): string | undefined {
   if (!person.birthDate) return undefined;
   const match = person.birthDate.match(/^(\d{4})-(\d{2})-(\d{2})$/);
   if (!match) return undefined;
@@ -84,19 +99,19 @@ function fullDateAgeLabel(person: Person, date: Date): string | undefined {
     || (endDate.getMonth() + 1 === birthMonth && endDate.getDate() < birthDay);
   if (birthdayNotReached) age -= 1;
   age = Math.max(0, age);
-  if (age > 0) return `${age} שנים`;
+  if (age > 0) return formatYears(age, locale);
   const months = Math.max(0, (endDate.getFullYear() - birthYear) * 12 + endDate.getMonth() + 1 - birthMonth - (endDate.getDate() < birthDay ? 1 : 0));
-  return `${months} חודשים`;
+  return formatMonths(months, locale);
 }
 
-function legacyAgeLabel(person: Person, date = new Date()): string | undefined {
+function legacyAgeLabel(person: Person, date = new Date(), locale: "he" | "en" = "he"): string | undefined {
   const age = ageOf(person, date.getFullYear());
   if (age === undefined) return undefined;
-  if (age > 0) return `${age} שנים`;
+  if (age > 0) return formatYears(age, locale);
 
   const endMonth = person.deathYear === undefined ? date.getMonth() : 11;
   const months = Math.max(0, (date.getFullYear() - person.birthYear!) * 12 + endMonth);
-  return `${months} חודשים`;
+  return formatMonths(months, locale);
 }
 
 const hebrewMonths = ["תשרי", "חשוון", "כסלו", "טבת", "שבט", "אדר ב׳", "אדר א׳", "אדר", "ניסן", "אייר", "סיוון", "תמוז", "אב", "אלול"];
@@ -142,8 +157,8 @@ function hebrewMonthIndex(month: string): number {
   return hebrewMonths.findIndex(candidate => normalizeHebrewDate(candidate) === normalized);
 }
 
-export function ageLabel(person: Person, date = new Date()): string | undefined {
-  const preciseAge = fullDateAgeLabel(person, date);
+export function ageLabel(person: Person, date = new Date(), locale: "he" | "en" = "he"): string | undefined {
+  const preciseAge = fullDateAgeLabel(person, date, locale);
   if (preciseAge !== undefined) return preciseAge;
 
   const birth = person.hebrewBirthDate ? hebrewDateParts(person.hebrewBirthDate) : undefined;
@@ -155,12 +170,12 @@ export function ageLabel(person: Person, date = new Date()): string | undefined 
     if (birthMonth >= 0 && currentMonth >= 0) {
       const birthdayPassed = currentMonth > birthMonth || (currentMonth === birthMonth && current.day >= birth.day);
       const years = Math.max(0, current.year - birth.year - (birthdayPassed ? 0 : 1));
-      if (years > 0) return `${years} שנים`;
+      if (years > 0) return formatYears(years, locale);
       const months = Math.max(0, (current.year - birth.year) * 12 + currentMonth - birthMonth - (current.day < birth.day ? 1 : 0));
-      return `${months} חודשים`;
+      return formatMonths(months, locale);
     }
   }
-  return legacyAgeLabel(person, date);
+  return legacyAgeLabel(person, date, locale);
 }
 
 export function formatBirthDate(birthDate?: string): string | undefined {
@@ -203,23 +218,36 @@ export function isBirthdayInCurrentHebrewMonth(person: Person, date = new Date()
   return Boolean(birthMonth && birthMonth === currentHebrewMonth(date));
 }
 
-export function monthlyEvents(graph: FamilyGraph, date = new Date()): MonthlyEvent[] {
+export function monthlyEvents(graph: FamilyGraph, date = new Date(), locale: "he" | "en" = "he"): MonthlyEvent[] {
   const month = currentHebrewMonth(date);
   const events: MonthlyEvent[] = [];
+  const displayName = (person: Person) => (locale === "en" && person.nameEn?.trim() ? person.nameEn.trim() : person.name);
+  const birthdayPrefix = locale === "en" ? "Birthday" : "יום הולדת";
+  const memorialPrefix = locale === "en" ? "Memorial Day" : "יום זיכרון";
+  const anniversaryPrefix = locale === "en" ? "Anniversary" : "יום נישואין";
+  const joiner = locale === "en" ? " & " : " ו-";
+
   for (const person of graph.people) {
     // A deceased person has no birthday in the events list — only their
     // memorial day. A recorded Hebrew death date alone marks them deceased.
     const isDeceased = !person.isAlive || person.deathYear !== undefined || person.hebrewDeathDate !== undefined;
-    if (!isDeceased && person.hebrewBirthDate && hebrewMonthOf(person.hebrewBirthDate) === month) events.push({ id: `birthday-${person.id}`, type: "birthday", label: `יום הולדת — ${person.name}`, date: person.hebrewBirthDate, personIds: [person.id] });
-    if (person.hebrewDeathDate && hebrewMonthOf(person.hebrewDeathDate) === month) events.push({ id: `memorial-${person.id}`, type: "memorial", label: `יום זיכרון — ${person.name}`, date: person.hebrewDeathDate, personIds: [person.id] });
-    for (const [index, event] of (person.significantDates ?? []).entries()) if (hebrewMonthOf(event.date) === month) events.push({ id: `significant-${person.id}-${index}`, type: "significant", label: `${event.label} — ${person.name}`, date: event.date, personIds: [person.id] });
+    const pName = displayName(person);
+    if (!isDeceased && person.hebrewBirthDate && hebrewMonthOf(person.hebrewBirthDate) === month) events.push({ id: `birthday-${person.id}`, type: "birthday", label: `${birthdayPrefix} — ${pName}`, date: person.hebrewBirthDate, personIds: [person.id] });
+    if (person.hebrewDeathDate && hebrewMonthOf(person.hebrewDeathDate) === month) events.push({ id: `memorial-${person.id}`, type: "memorial", label: `${memorialPrefix} — ${pName}`, date: person.hebrewDeathDate, personIds: [person.id] });
+    for (const [index, event] of (person.significantDates ?? []).entries()) if (hebrewMonthOf(event.date) === month) events.push({ id: `significant-${person.id}-${index}`, type: "significant", label: `${event.label} — ${pName}`, date: event.date, personIds: [person.id] });
   }
   for (const [index, relationship] of graph.relationships.entries()) {
     if (relationship.type !== "spouse" || !relationship.hebrewMarriageDate || hebrewMonthOf(relationship.hebrewMarriageDate) !== month) continue;
-    const names = [relationship.sourceId, relationship.targetId].map(id => graph.people.find(person => person.id === id)?.name).filter(Boolean).join(" ו-");
-    events.push({ id: `anniversary-${index}`, type: "anniversary", label: `יום נישואין — ${names}`, date: relationship.hebrewMarriageDate, personIds: [relationship.sourceId, relationship.targetId] });
+    const names = [relationship.sourceId, relationship.targetId]
+      .map(id => {
+        const p = graph.people.find(person => person.id === id);
+        return p ? displayName(p) : undefined;
+      })
+      .filter(Boolean)
+      .join(joiner);
+    events.push({ id: `anniversary-${index}`, type: "anniversary", label: `${anniversaryPrefix} — ${names}`, date: relationship.hebrewMarriageDate, personIds: [relationship.sourceId, relationship.targetId] });
   }
-  return events.sort((left, right) => left.date.localeCompare(right.date, "he"));
+  return events.sort((left, right) => left.date.localeCompare(right.date, locale));
 }
 
 export const STORY_KEY_TO_MATCHERS: Record<string, { exactIds?: string[]; nameKeywords: string[] }> = {
@@ -326,8 +354,15 @@ export function findPersonInGraph(graph: FamilyGraph, identifier: string | null 
     }
   }
 
-  const byExactName = graph.people.find(p => p.name.trim() === trimmed);
+  const byExactName = graph.people.find(p => p.name.trim() === trimmed || (p.nameEn && p.nameEn.trim().toLowerCase() === trimmed.toLowerCase()));
   if (byExactName) return byExactName;
+
+  const lowerTrimmed = trimmed.toLowerCase();
+  const byEnglishContainment = graph.people.find(p => {
+    const en = p.nameEn?.trim().toLowerCase();
+    return en && (en.includes(lowerTrimmed) || lowerTrimmed.includes(en));
+  });
+  if (byEnglishContainment) return byEnglishContainment;
 
   const normQ = normalizeHebrewPersonName(trimmed);
   if (!normQ) return undefined;
@@ -355,13 +390,13 @@ export function findPersonInGraph(graph: FamilyGraph, identifier: string | null 
 
 export const demoGraph: FamilyGraph = {
   people: [
-    { id: "1", familyId: "default", name: "אברהם כהן", role: "אב", birthYear: 1930, deathYear: 2010, isAlive: false, gender: "male", birthCountry: "מרוקו" },
-    { id: "10", familyId: "default", name: "שרה כהן", role: "אם", birthYear: 1932, deathYear: 2015, isAlive: false, gender: "female", birthCountry: "מרוקו", previousLastName: "לוי" },
-    { id: "2", familyId: "default", name: "דוד כהן", role: "בן", birthYear: 1955, isAlive: true, gender: "male", birthCountry: "ישראל" },
-    { id: "3", familyId: "default", name: "רחל ישראלי", role: "בת", birthYear: 1958, isAlive: true, gender: "female", birthCountry: "ישראל", previousLastName: "כהן" },
-    { id: "4", familyId: "default", name: "יוסף כהן", role: "נכד", birthYear: 1982, isAlive: true, gender: "male", birthCountry: "ישראל" },
-    { id: "5", familyId: "default", name: "שירה לוי", role: "נכדה", birthYear: 1985, isAlive: true, gender: "female", birthCountry: "ישראל", previousLastName: "כהן" },
-    { id: "6", familyId: "default", name: "רועי ישראלי", role: "בן זוג", birthYear: 1956, isAlive: true, gender: "male", birthCountry: "ישראל" },
+    { id: "1", familyId: "default", name: "אברהם כהן", nameEn: "Avraham Cohen", role: "אב", roleEn: "Father", birthYear: 1930, deathYear: 2010, isAlive: false, gender: "male", birthCountry: "מרוקו", birthCountryEn: "Morocco" },
+    { id: "10", familyId: "default", name: "שרה כהן", nameEn: "Sarah Cohen", role: "אם", roleEn: "Mother", birthYear: 1932, deathYear: 2015, isAlive: false, gender: "female", birthCountry: "מרוקו", birthCountryEn: "Morocco", previousLastName: "לוי", previousLastNameEn: "Levy" },
+    { id: "2", familyId: "default", name: "דוד כהן", nameEn: "David Cohen", role: "בן", roleEn: "Son", birthYear: 1955, isAlive: true, gender: "male", birthCountry: "ישראל", birthCountryEn: "Israel" },
+    { id: "3", familyId: "default", name: "רחל ישראלי", nameEn: "Rachel Israeli", role: "בת", roleEn: "Daughter", birthYear: 1958, isAlive: true, gender: "female", birthCountry: "ישראל", birthCountryEn: "Israel", previousLastName: "כהן", previousLastNameEn: "Cohen" },
+    { id: "4", familyId: "default", name: "יוסף כהן", nameEn: "Yosef Cohen", role: "נכד", roleEn: "Grandson", birthYear: 1982, isAlive: true, gender: "male", birthCountry: "ישראל", birthCountryEn: "Israel" },
+    { id: "5", familyId: "default", name: "שירה לוי", nameEn: "Shira Levy", role: "נכדה", roleEn: "Granddaughter", birthYear: 1985, isAlive: true, gender: "female", birthCountry: "ישראל", birthCountryEn: "Israel", previousLastName: "כהן", previousLastNameEn: "Cohen" },
+    { id: "6", familyId: "default", name: "רועי ישראלי", nameEn: "Roi Israeli", role: "בן זוג", roleEn: "Spouse", birthYear: 1956, isAlive: true, gender: "male", birthCountry: "ישראל", birthCountryEn: "Israel" },
   ],
   relationships: [
     { familyId: "default", sourceId: "1", targetId: "10", type: "spouse" }, { familyId: "default", sourceId: "1", targetId: "2", type: "parent" },

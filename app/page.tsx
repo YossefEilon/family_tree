@@ -5,8 +5,22 @@ import Link from "next/link";
 import { calculateFamilyLayout, edgePath, NODE_HEIGHT, NODE_WIDTH } from "@/lib/layout";
 import { ageLabel, currentHebrewMonth, descendants, findPersonInGraph, formatBirthDate, isBirthdayInCurrentHebrewMonth, monthlyEvents, spouses, type FamilyGraph, type Person } from "@/lib/domain";
 import { fetchGoogleSheetGraph, getCachedGoogleSheetGraph, GoogleSheetRequestError, saveGoogleSheetGraph } from "@/lib/google-sheet";
+import {
+  formatHebrewMonth,
+  personBirthCountry,
+  personBurialPlace,
+  personLifeStory,
+  personName,
+  personPreviousLastName,
+  personRole,
+  personSearchText,
+  translations,
+  type Locale,
+} from "@/lib/i18n";
 import { renderTextWithLinks } from "@/lib/linkify";
 import type { RelationshipResult } from "@/lib/relationship";
+import { useLanguage } from "./language-provider";
+import { LanguageToggle } from "./language-toggle";
 import MobileFamilyTree, { Avatar, personMeta, relativesOf } from "./mobile-tree";
 import MobileBottomNav from "./mobile-nav";
 import RelationshipFinderModal from "./relationship-finder";
@@ -37,16 +51,17 @@ function useIsMobile(): boolean {
   return isMobile;
 }
 
-function friendlyGraphLoadError(error: unknown): string {
+function friendlyGraphLoadError(error: unknown, locale: Locale): string {
+  const t = translations[locale].loading;
   if (error instanceof GoogleSheetRequestError) {
-    if (error.status === 404) return "מקור הנתונים לא נמצא כרגע. נסו לרענן את הדף בעוד כמה רגעים.";
-    if (error.status === 503) return "מקור הנתונים אינו מוגדר כרגע. נסו שוב מאוחר יותר.";
+    if (error.status === 404) return t.err404;
+    if (error.status === 503) return t.err503;
   }
-  return "לא הצלחנו לטעון את עץ המשפחה כרגע. נסו לרענן את הדף בעוד כמה רגעים.";
+  return t.errGeneric;
 }
 
-function hebrewMonthLabel(date: Date): string {
-  return currentHebrewMonth(date);
+function hebrewMonthLabel(date: Date, locale: Locale): string {
+  return formatHebrewMonth(currentHebrewMonth(date), locale);
 }
 
 function shiftHebrewMonth(date: Date, direction: -1 | 1): Date {
@@ -64,22 +79,24 @@ function eventIcon(type: "birthday" | "anniversary" | "memorial" | "significant"
   return { birthday: "🎂", anniversary: "💍", memorial: "🕯️", significant: "📌" }[type];
 }
 
-function eventTypeLabel(type: "birthday" | "anniversary" | "memorial" | "significant"): string {
-  return { birthday: "יום הולדת", anniversary: "יום נישואין", memorial: "אזכרה", significant: "אירוע" }[type];
+function eventTypeLabel(type: "birthday" | "anniversary" | "memorial" | "significant", locale: Locale): string {
+  return translations[locale].calendar.eventType[type];
 }
 
-function searchResultSubtitle(person: Person, graph: FamilyGraph): string | undefined {
+function searchResultSubtitle(person: Person, graph: FamilyGraph, locale: Locale): string | undefined {
+  const t = translations[locale].search;
   const parts: string[] = [];
-  if (person.role?.trim()) parts.push(person.role.trim());
-  const age = ageLabel(person);
+  const role = personRole(person, locale);
+  if (role) parts.push(role);
+  const age = ageLabel(person, new Date(), locale);
   if (person.deathYear !== undefined) {
-    parts.push(`נפטר/ה ב־${person.deathYear}${age ? ` (${age})` : ""}`);
+    parts.push(t.diedIn(person.deathYear, age));
   } else if (age) {
     parts.push(age);
   }
   const rels = relativesOf(graph, person.id);
   if (rels.parents.length > 0) {
-    parts.push(`הורים: ${rels.parents.map(p => p.name).join(" ו-")}`);
+    parts.push(`${t.parentsPrefix} ${rels.parents.map(p => personName(p, locale)).join(t.andJoiner)}`);
   }
   return parts.length > 0 ? parts.join(" · ") : undefined;
 }
@@ -93,6 +110,7 @@ function MobileSearchSheet({
   onClose: () => void;
   onSelectPerson: (id: string) => void;
 }) {
+  const { locale, t } = useLanguage();
   const [sheetQuery, setSheetQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -109,8 +127,9 @@ function MobileSearchSheet({
   const trimmed = sheetQuery.trim();
   const results = useMemo(() => {
     if (!trimmed) return [];
+    const lower = trimmed.toLowerCase();
     return graph.people
-      .filter(p => [p.name, p.previousLastName, p.role, p.birthCountry].filter(Boolean).join(" ").includes(trimmed))
+      .filter(p => personSearchText(p).toLowerCase().includes(lower))
       .slice(0, 20);
   }, [graph.people, trimmed]);
 
@@ -124,8 +143,8 @@ function MobileSearchSheet({
     <div className="overlay overlay-mobile-sheet" role="presentation" onPointerDown={e => { if (e.target === e.currentTarget) onClose(); }}>
       <section className="panel mobile-search-sheet" role="dialog" aria-modal="true" aria-labelledby="mobile-search-title">
         <div className="panel-header">
-          <h2 id="mobile-search-title">🔍 חיפוש בעץ המשפחה</h2>
-          <button type="button" className="button ghost close-btn" onClick={onClose} aria-label="סגירה">✕</button>
+          <h2 id="mobile-search-title">{t.search.mobileTitle}</h2>
+          <button type="button" className="button ghost close-btn" onClick={onClose} aria-label={t.profile.closeAria}>✕</button>
         </div>
 
         <div className="mobile-search-input-wrap">
@@ -135,13 +154,13 @@ function MobileSearchSheet({
             type="search"
             inputMode="search"
             className="search mobile-sheet-search-input"
-            placeholder="חיפוש לפי שם או ארץ לידה…"
+            placeholder={t.search.mobilePlaceholder}
             value={sheetQuery}
             onChange={e => setSheetQuery(e.target.value)}
-            aria-label="חיפוש בן משפחה"
+            aria-label={t.search.mobileAriaLabel}
           />
           {sheetQuery && (
-            <button type="button" className="search-clear" onClick={() => setSheetQuery("")} aria-label="ניקוי חיפוש">✕</button>
+            <button type="button" className="search-clear" onClick={() => setSheetQuery("")} aria-label={t.search.clearAriaLabel}>✕</button>
           )}
         </div>
 
@@ -149,7 +168,8 @@ function MobileSearchSheet({
           {trimmed ? (
             results.length > 0 ? (
               results.map(p => {
-                const subtitle = searchResultSubtitle(p, graph);
+                const subtitle = searchResultSubtitle(p, graph, locale);
+                const prevLast = personPreviousLastName(p, locale);
                 return (
                   <button
                     key={p.id}
@@ -162,7 +182,7 @@ function MobileSearchSheet({
                   >
                     <Avatar person={p} size="small" />
                     <div className="search-result-text">
-                      <strong>{p.name}{p.previousLastName ? ` (${p.previousLastName})` : ""}</strong>
+                      <strong>{personName(p, locale)}{prevLast ? ` (${prevLast})` : ""}</strong>
                       {subtitle && <small>{subtitle}</small>}
                     </div>
                   </button>
@@ -170,15 +190,15 @@ function MobileSearchSheet({
               })
             ) : (
               <div className="mobile-search-empty">
-                לא נמצא בן משפחה בשם &ldquo;{trimmed}&rdquo;
+                {t.search.notFound(trimmed)}
               </div>
             )
           ) : (
             <div className="mobile-search-suggestions">
-              <span className="mobile-search-section-label">גישה מהירה</span>
+              <span className="mobile-search-section-label">{t.search.quickAccess}</span>
               {quickSuggestions.map(p => {
                 const isBday = isBirthdayInCurrentHebrewMonth(p);
-                const subtitle = searchResultSubtitle(p, graph);
+                const subtitle = searchResultSubtitle(p, graph, locale);
                 return (
                   <button
                     key={p.id}
@@ -191,7 +211,7 @@ function MobileSearchSheet({
                   >
                     <Avatar person={p} size="small" />
                     <div className="search-result-text">
-                      <strong>{p.name}{isBday ? " 🎂" : ""}</strong>
+                      <strong>{personName(p, locale)}{isBday ? " 🎂" : ""}</strong>
                       {subtitle && <small>{subtitle}</small>}
                     </div>
                   </button>
@@ -220,6 +240,7 @@ function MobileMoreSheet({
   onToggleEdit: () => void;
   onOpenHelp: () => void;
 }) {
+  const { t, toggleLocale } = useLanguage();
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
     window.addEventListener("keydown", handleKey);
@@ -230,11 +251,26 @@ function MobileMoreSheet({
     <div className="overlay overlay-mobile-sheet" role="presentation" onPointerDown={e => { if (e.target === e.currentTarget) onClose(); }}>
       <section className="panel mobile-more-sheet" role="dialog" aria-modal="true" aria-labelledby="mobile-more-title">
         <div className="panel-header">
-          <h2 id="mobile-more-title">כלים ואפשרויות</h2>
-          <button type="button" className="button ghost close-btn" onClick={onClose} aria-label="סגירה">✕</button>
+          <h2 id="mobile-more-title">{t.mobileMore.title}</h2>
+          <button type="button" className="button ghost close-btn" onClick={onClose} aria-label={t.profile.closeAria}>✕</button>
         </div>
 
         <div className="mobile-more-list">
+          <button
+            type="button"
+            className="mobile-more-item"
+            onClick={() => {
+              toggleLocale();
+              onClose();
+            }}
+          >
+            <span className="mobile-more-icon" aria-hidden="true">🌐</span>
+            <div className="mobile-more-text">
+              <strong>{t.mobileMore.languageTitle}</strong>
+              <small>{t.mobileMore.languageDesc}</small>
+            </div>
+          </button>
+
           <button
             type="button"
             className="mobile-more-item"
@@ -245,8 +281,8 @@ function MobileMoreSheet({
           >
             <span className="mobile-more-icon" aria-hidden="true">🔗</span>
             <div className="mobile-more-text">
-              <strong>בדיקת קשר משפחתי</strong>
-              <small>גלו את הקשר והמסלול בין כל שני בני משפחה</small>
+              <strong>{t.mobileMore.relationTitle}</strong>
+              <small>{t.mobileMore.relationDesc}</small>
             </div>
           </button>
 
@@ -261,8 +297,8 @@ function MobileMoreSheet({
             >
               <span className="mobile-more-icon" aria-hidden="true">➕</span>
               <div className="mobile-more-text">
-                <strong>הוספת אדם חדש לעץ</strong>
-                <small>יצירת כרטיס חדש או ענף עצמאי</small>
+                <strong>{t.mobileMore.addNewTitle}</strong>
+                <small>{t.mobileMore.addNewDesc}</small>
               </div>
             </button>
           )}
@@ -277,8 +313,8 @@ function MobileMoreSheet({
           >
             <span className="mobile-more-icon" aria-hidden="true">{canEdit ? "🔓" : "✏️"}</span>
             <div className="mobile-more-text">
-              <strong>{canEdit ? "יציאה ממצב עריכה" : "כניסה למצב עריכה"}</strong>
-              <small>{canEdit ? "חזרה לצפייה בלבד" : "הוספה ועדכון של בני משפחה וקשרים"}</small>
+              <strong>{canEdit ? t.mobileMore.leaveEditTitle : t.mobileMore.enterEditTitle}</strong>
+              <small>{canEdit ? t.mobileMore.leaveEditDesc : t.mobileMore.enterEditDesc}</small>
             </div>
           </button>
 
@@ -292,8 +328,8 @@ function MobileMoreSheet({
           >
             <span className="mobile-more-icon" aria-hidden="true">❓</span>
             <div className="mobile-more-text">
-              <strong>איך מנווטים בעץ?</strong>
-              <small>מדריך קצר לתצוגות ולחיפוש</small>
+              <strong>{t.mobileMore.helpTitle}</strong>
+              <small>{t.mobileMore.helpDesc}</small>
             </div>
           </button>
         </div>
@@ -303,39 +339,40 @@ function MobileMoreSheet({
 }
 
 function QuickHelpPanel({ onClose, onSelectMode }: { onClose: () => void; onSelectMode: (mode: ViewMode) => void }) {
+  const { t } = useLanguage();
   return (
     <div className="overlay" role="presentation" onPointerDown={event => { if (event.target === event.currentTarget) onClose(); }}>
       <section className="panel help-panel" role="dialog" aria-modal="true" aria-labelledby="help-dialog-title">
         <div className="panel-header">
-          <h2 id="help-dialog-title">איך מנווטים בעץ המשפחה?</h2>
-          <button className="button ghost" aria-label="סגירת חלון עזרה" onClick={onClose}>✕</button>
+          <h2 id="help-dialog-title">{t.help.title}</h2>
+          <button className="button ghost" aria-label={t.help.closeAria} onClick={onClose}>✕</button>
         </div>
-        <p className="help-intro">בחרו את דרך הצפייה הנוחה לכם ביותר מתוך שלוש התצוגות בראש המסך:</p>
+        <p className="help-intro">{t.help.intro}</p>
         <div className="help-cards">
           <button type="button" className="help-card" onClick={() => { onSelectMode("canvas"); onClose(); }}>
             <span className="help-card-icon" aria-hidden="true">🌳</span>
             <div>
-              <strong>מפת העץ המלאה</strong>
-              <p>מבט-על על כל הדורות והענפים. ניתן לגרור את המפה לכל כיוון, להתקרב ולהתרחק עם הגלגלת או הכפתורים בפינה, וללחוץ על כל אדם לפתיחת הכרטיס שלו.</p>
+              <strong>{t.help.canvasTitle}</strong>
+              <p>{t.help.canvasDesc}</p>
             </div>
           </button>
           <button type="button" className="help-card" onClick={() => { onSelectMode("explorer"); onClose(); }}>
             <span className="help-card-icon" aria-hidden="true">🧭</span>
             <div>
-              <strong>סייר משפחה (מומלץ לניווט קל!)</strong>
-              <p>מציג אדם אחד במרכז ומסביבו את ההורים, בני הזוג, האחים והילדים שלו. לחיצה על כל קרוב משפחה מעבירה את המוקד אליו צעד-אחר-צעד.</p>
+              <strong>{t.help.explorerTitle}</strong>
+              <p>{t.help.explorerDesc}</p>
             </div>
           </button>
           <button type="button" className="help-card" onClick={() => { onSelectMode("directory"); onClose(); }}>
             <span className="help-card-icon" aria-hidden="true">📖</span>
             <div>
-              <strong>אלפון המשפחה</strong>
-              <p>רשימה מסודרת של כל בני המשפחה עם אפשרות סינון לפי חוגגי יום הולדת החודש, מיון לפי שם או גיל, וחיפוש מהיר.</p>
+              <strong>{t.help.directoryTitle}</strong>
+              <p>{t.help.directoryDesc}</p>
             </div>
           </button>
         </div>
         <div className="panel-actions">
-          <button className="button primary" onClick={onClose}>הבנתי, בואו נתחיל!</button>
+          <button className="button primary" onClick={onClose}>{t.help.cta}</button>
         </div>
       </section>
     </div>
@@ -359,11 +396,13 @@ function HebrewCalendarPanel({
   onClose: () => void;
   onSelectPerson: (id: string) => void;
 }) {
+  const { locale, t } = useLanguage();
   const [filterType, setFilterType] = useState<"all" | "birthday" | "memorial" | "anniversary">("all");
-  const monthName = hebrewMonthLabel(date);
+  const rawMonthName = currentHebrewMonth(date);
+  const monthName = hebrewMonthLabel(date, locale);
   const isCurrentHebrewMonth = useMemo(() => {
-    return currentHebrewMonth(new Date()) === monthName;
-  }, [monthName]);
+    return currentHebrewMonth(new Date()) === rawMonthName;
+  }, [rawMonthName]);
 
   const counts = useMemo(() => {
     const birthday = events.filter(e => e.type === "birthday").length;
@@ -395,13 +434,13 @@ function HebrewCalendarPanel({
           <div className="calendar-panel-title-wrap">
             <span className="calendar-title-badge">🗓️</span>
             <div>
-              <h2 id="hebrew-calendar-title">אירועים משפחתיים לפי לוח עברי</h2>
+              <h2 id="hebrew-calendar-title">{t.calendar.title}</h2>
               <p className="calendar-panel-subtitle">
-                ימי הולדת, אזכרות וימי נישואין בחודש {monthName}
+                {t.calendar.subtitle(monthName)}
               </p>
             </div>
           </div>
-          <button className="button ghost close-btn" aria-label="סגירת לוח השנה" onClick={onClose}>
+          <button className="button ghost close-btn" aria-label={t.calendar.closeAria} onClick={onClose}>
             ✕
           </button>
         </div>
@@ -411,23 +450,23 @@ function HebrewCalendarPanel({
             type="button"
             className="button calendar-nav-btn"
             onClick={() => onChangeMonth(-1)}
-            aria-label="החודש הקודם"
-            title="חודש קודם"
+            aria-label={t.calendar.prevMonthAria}
+            title={t.calendar.prevMonthAria}
           >
-            → החודש הקודם
+            {t.calendar.prevMonth}
           </button>
 
           <div className="calendar-current-month-display">
-            <span className="calendar-month-crown">חודש</span>
+            <span className="calendar-month-crown">{t.calendar.monthCrown}</span>
             <strong className="calendar-month-name">{monthName}</strong>
             {!isCurrentHebrewMonth && onResetToCurrentMonth && (
               <button
                 type="button"
                 className="calendar-today-btn"
                 onClick={onResetToCurrentMonth}
-                title="חזרה לחודש הנוכחי"
+                title={t.calendar.backToTodayTitle}
               >
-                חזרה להיום ↩
+                {t.calendar.backToToday}
               </button>
             )}
           </div>
@@ -436,15 +475,15 @@ function HebrewCalendarPanel({
             type="button"
             className="button calendar-nav-btn"
             onClick={() => onChangeMonth(1)}
-            aria-label="החודש הבא"
-            title="חודש הבא"
+            aria-label={t.calendar.nextMonthAria}
+            title={t.calendar.nextMonthAria}
           >
-            החודש הבא ←
+            {t.calendar.nextMonth}
           </button>
         </div>
 
         {events.length > 0 && (
-          <div className="calendar-filter-bar" role="tablist" aria-label="סינון אירועים לפי סוג">
+          <div className="calendar-filter-bar" role="tablist" aria-label={t.calendar.filterAria}>
             <button
               type="button"
               role="tab"
@@ -452,7 +491,7 @@ function HebrewCalendarPanel({
               className={`calendar-tab ${filterType === "all" ? "active" : ""}`}
               onClick={() => setFilterType("all")}
             >
-              הכל <span className="tab-count">{counts.all}</span>
+              {t.calendar.all} <span className="tab-count">{counts.all}</span>
             </button>
             {counts.birthday > 0 && (
               <button
@@ -462,7 +501,7 @@ function HebrewCalendarPanel({
                 className={`calendar-tab birthday ${filterType === "birthday" ? "active" : ""}`}
                 onClick={() => setFilterType("birthday")}
               >
-                🎂 ימי הולדת <span className="tab-count">{counts.birthday}</span>
+                {t.calendar.birthdays} <span className="tab-count">{counts.birthday}</span>
               </button>
             )}
             {counts.memorial > 0 && (
@@ -473,7 +512,7 @@ function HebrewCalendarPanel({
                 className={`calendar-tab memorial ${filterType === "memorial" ? "active" : ""}`}
                 onClick={() => setFilterType("memorial")}
               >
-                🕯️ אזכרות <span className="tab-count">{counts.memorial}</span>
+                {t.calendar.memorials} <span className="tab-count">{counts.memorial}</span>
               </button>
             )}
             {counts.anniversary > 0 && (
@@ -484,7 +523,7 @@ function HebrewCalendarPanel({
                 className={`calendar-tab anniversary ${filterType === "anniversary" ? "active" : ""}`}
                 onClick={() => setFilterType("anniversary")}
               >
-                💍 ימי נישואין <span className="tab-count">{counts.anniversary}</span>
+                {t.calendar.anniversaries} <span className="tab-count">{counts.anniversary}</span>
               </button>
             )}
           </div>
@@ -498,7 +537,7 @@ function HebrewCalendarPanel({
                 .filter((p): p is Person => Boolean(p));
 
               const mainPerson = persons[0];
-              const age = mainPerson ? ageLabel(mainPerson) : undefined;
+              const age = mainPerson ? ageLabel(mainPerson, new Date(), locale) : undefined;
 
               return (
                 <article
@@ -514,7 +553,7 @@ function HebrewCalendarPanel({
                       <div className="calendar-event-title-row">
                         <h4 className="calendar-event-label">{event.label}</h4>
                         <span className={`calendar-event-tag ${event.type}`}>
-                          {eventTypeLabel(event.type)}
+                          {eventTypeLabel(event.type, locale)}
                         </span>
                       </div>
 
@@ -524,12 +563,12 @@ function HebrewCalendarPanel({
                         </span>
                         {event.type === "birthday" && age && (
                           <span className="calendar-event-age-chip">
-                            גיל {age}
+                            {t.calendar.agePrefix(age)}
                           </span>
                         )}
                         {event.type === "memorial" && mainPerson?.deathYear && (
                           <span className="calendar-event-memorial-chip">
-                            נפטר/ה בשנת {mainPerson.deathYear}
+                            {t.calendar.passedInYear(mainPerson.deathYear)}
                           </span>
                         )}
                       </div>
@@ -538,26 +577,29 @@ function HebrewCalendarPanel({
 
                   {persons.length > 0 ? (
                     <div className="calendar-event-actions-bar">
-                      {persons.map(person => (
-                        <button
-                          key={person.id}
-                          type="button"
-                          className="calendar-card-action-btn"
-                          onClick={() => {
-                            onSelectPerson(person.id);
-                            onClose();
-                          }}
-                          title={`פתיחת כרטיס של ${person.name}`}
-                        >
-                          <div className="calendar-btn-person-info">
-                            <Avatar person={person} size="small" />
-                            <span className="calendar-btn-person-name">{person.name}</span>
-                          </div>
-                          <span className="calendar-btn-cta">
-                            לכרטיס המלא <span aria-hidden="true">↗</span>
-                          </span>
-                        </button>
-                      ))}
+                      {persons.map(person => {
+                        const pName = personName(person, locale);
+                        return (
+                          <button
+                            key={person.id}
+                            type="button"
+                            className="calendar-card-action-btn"
+                            onClick={() => {
+                              onSelectPerson(person.id);
+                              onClose();
+                            }}
+                            title={t.calendar.openCardTitle(pName)}
+                          >
+                            <div className="calendar-btn-person-info">
+                              <Avatar person={person} size="small" />
+                              <span className="calendar-btn-person-name">{pName}</span>
+                            </div>
+                            <span className="calendar-btn-cta">
+                              {t.calendar.toFullCard} <span aria-hidden="true">↗</span>
+                            </span>
+                          </button>
+                        );
+                      })}
                     </div>
                   ) : null}
                 </article>
@@ -571,10 +613,10 @@ function HebrewCalendarPanel({
             </span>
             <h3>
               {filterType === "all"
-                ? `אין אירועים רשומים בחודש ${monthName}`
-                : `אין אירועים מסוג זה בחודש ${monthName}`}
+                ? t.calendar.emptyAll(monthName)
+                : t.calendar.emptyFiltered(monthName)}
             </h3>
-            <p>נסו לעבור לחודש הקודם או הבא בלוח העברי</p>
+            <p>{t.calendar.emptyHint}</p>
           </div>
         )}
       </section>
@@ -605,7 +647,9 @@ function numeralValue(value: string, isYear = false): number | undefined {
   return total ? (isYear && total < 1000 ? total + 5000 : total) : undefined;
 }
 
-function HebrewDateFields({ value, onChange, label = "תאריך עברי" }: { value?: string; onChange: (value: string | undefined) => void; label?: string }) {
+function HebrewDateFields({ value, onChange, label }: { value?: string; onChange: (value: string | undefined) => void; label?: string }) {
+  const { t } = useLanguage();
+  const resolvedLabel = label ?? t.editor.hebrewDateDefault;
   const listId = useId().replace(/:/g, "");
   const parts = value?.match(/^(.+?) ב(.+?) (.+)$/);
   const day = numeralValue(parts?.[1] ?? "");
@@ -624,10 +668,11 @@ function HebrewDateFields({ value, onChange, label = "תאריך עברי" }: { 
     if (parsedDay && parsedDay >= 1 && parsedDay <= 30 && hebrewBirthMonths.includes(current.month) && parsedYear) onChange(`${hebrewNumeral(parsedDay)} ב${current.month} ${hebrewNumeral(parsedYear)}`);
     else if (!nextValue) onChange(undefined);
   };
-  return <div className="field"><span>{label}</span><div className="date-selects"><label className="date-part">יום<input list={`${listId}-days`} aria-label="יום עברי" value={dayInput} placeholder="י״ב" onChange={event => setPart("day", event.target.value)} /><datalist id={`${listId}-days`}>{Array.from({ length: 30 }, (_, index) => <option key={index + 1} value={hebrewNumeral(index + 1)} />)}</datalist></label><label className="date-part">חודש<input list={`${listId}-months`} aria-label="חודש עברי" value={monthInput} placeholder="אב" onChange={event => setPart("month", event.target.value)} /><datalist id={`${listId}-months`}>{hebrewBirthMonths.map(month => <option key={month} value={month} />)}</datalist></label><label className="date-part">שנה<input list={`${listId}-years`} aria-label="שנה עברית" value={yearInput} placeholder="תשפ״ו" onChange={event => setPart("year", event.target.value)} /><datalist id={`${listId}-years`}>{hebrewDateYears.map(optionYear => <option key={optionYear} value={hebrewNumeral(optionYear)} />)}</datalist></label></div><small className="date-hint">אפשר להקליד או לבחור מהרשימה</small></div>;
+  return <div className="field"><span>{resolvedLabel}</span><div className="date-selects"><label className="date-part">{t.editor.hebrewDay}<input list={`${listId}-days`} aria-label={t.editor.hebrewDayAria} value={dayInput} placeholder="י״ב" onChange={event => setPart("day", event.target.value)} /><datalist id={`${listId}-days`}>{Array.from({ length: 30 }, (_, index) => <option key={index + 1} value={hebrewNumeral(index + 1)} />)}</datalist></label><label className="date-part">{t.editor.hebrewMonth}<input list={`${listId}-months`} aria-label={t.editor.hebrewMonthAria} value={monthInput} placeholder="אב" onChange={event => setPart("month", event.target.value)} /><datalist id={`${listId}-months`}>{hebrewBirthMonths.map(month => <option key={month} value={month} />)}</datalist></label><label className="date-part">{t.editor.hebrewYear}<input list={`${listId}-years`} aria-label={t.editor.hebrewYearAria} value={yearInput} placeholder="תשפ״ו" onChange={event => setPart("year", event.target.value)} /><datalist id={`${listId}-years`}>{hebrewDateYears.map(optionYear => <option key={optionYear} value={hebrewNumeral(optionYear)} />)}</datalist></label></div><small className="date-hint">{t.editor.hebrewDateHint}</small></div>;
 }
 
 function BirthDateFields({ birthDate, hebrewBirthDate, onChange }: { birthDate?: string; hebrewBirthDate?: string; onChange: (key: "birthDate" | "birthYear" | "hebrewBirthDate", value: string | number | undefined) => void }) {
+  const { locale, t } = useLanguage();
   const datePickerRef = useRef<HTMLInputElement>(null);
   const [typedBirthDate, setTypedBirthDate] = useState("");
   const setBirthDate = (value: string) => onChange("birthDate", value || undefined);
@@ -648,26 +693,31 @@ function BirthDateFields({ birthDate, hebrewBirthDate, onChange }: { birthDate?:
     }
   };
   return <>
-    <label className="field">תאריך לידה לועזי<div className="date-picker"><input className="date-display" type="text" dir="ltr" inputMode="numeric" value={typedBirthDate} placeholder="יום/חודש/שנה" onChange={event => updateTypedBirthDate(event.target.value)} onBlur={() => setTypedBirthDate(formattedBirthDate)} aria-label="תאריך לידה בפורמט יום חודש שנה" /><input ref={datePickerRef} className="calendar-input" type="date" lang="he-IL" value={birthDate ?? ""} onChange={event => { setBirthDate(event.target.value); onChange("birthYear", event.target.value ? Number(event.target.value.slice(0, 4)) : undefined); }} aria-label="בחירת תאריך לידה בלוח שנה" /></div></label>
-    <HebrewDateFields value={hebrewBirthDate} label="תאריך לידה עברי" onChange={value => onChange("hebrewBirthDate", value)} />
+    <label className="field">{t.editor.gregorianBirth}<div className="date-picker"><input className="date-display" type="text" dir="ltr" inputMode="numeric" value={typedBirthDate} placeholder={t.editor.gregorianBirthPlaceholder} onChange={event => updateTypedBirthDate(event.target.value)} onBlur={() => setTypedBirthDate(formattedBirthDate)} aria-label={t.editor.gregorianBirthAria} /><input ref={datePickerRef} className="calendar-input" type="date" lang={locale === "en" ? "en-US" : "he-IL"} value={birthDate ?? ""} onChange={event => { setBirthDate(event.target.value); onChange("birthYear", event.target.value ? Number(event.target.value.slice(0, 4)) : undefined); }} aria-label={t.editor.gregorianPickerAria} /></div></label>
+    <HebrewDateFields value={hebrewBirthDate} label={t.editor.hebrewBirth} onChange={value => onChange("hebrewBirthDate", value)} />
   </>;
 }
 
 function PersonCard({ person, stats, selected, pathState, canEdit, onClick, onAddMember }: { person: Person & { x: number; y: number }; stats: PersonStats; selected: boolean; pathState?: "highlighted" | "dimmed"; canEdit?: boolean; onClick: () => void; onAddMember?: () => void }) {
+  const { locale, t } = useLanguage();
   const childrenCount = stats.children;
   const descendantsCount = stats.descendants;
   const requestAddMember = () => { if (onAddMember) onAddMember(); else if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent("family:add-member", { detail: person.id })); };
   const isDeceased = !person.isAlive || person.deathYear !== undefined;
-  const status = isDeceased ? `🕯️ נפטר/ה${person.deathYear !== undefined && ageLabel(person) ? ` (${ageLabel(person)})` : ""}` : (ageLabel(person) ?? "");
+  const personAge = ageLabel(person, new Date(), locale);
+  const status = isDeceased ? t.canvas.cardDeceased(person.deathYear !== undefined ? personAge : undefined) : (personAge ?? "");
   const yearsText = person.birthYear ? `${person.birthYear}${person.deathYear ? `–${person.deathYear}` : ""}` : "";
-  const statusLine = [status, yearsText].filter(Boolean).join(" · ") || "לחצו לצפייה בכרטיס";
-  const familyMeta = childrenCount > 0 ? `👶 ${childrenCount} ${childrenCount === 1 ? "ילד/ה" : "ילדים"}${descendantsCount > childrenCount ? ` · ${descendantsCount} צאצאים` : ""}` : "לחיצה לכרטיס מלא ←";
+  const statusLine = [status, yearsText].filter(Boolean).join(" · ") || t.canvas.cardClickPrompt;
+  const familyMeta = childrenCount > 0 ? t.canvas.cardChildren(childrenCount, descendantsCount) : t.canvas.cardClickFull;
   const hasBirthdayThisMonth = isBirthdayInCurrentHebrewMonth(person);
-  const displayName = person.name.length > 18 ? `${person.name.slice(0, 17)}…` : person.name;
-  const subTitle = person.role?.trim() ? person.role : person.previousLastName ? `לבית ${person.previousLastName}` : "";
+  const fullDisplayName = personName(person, locale);
+  const displayName = fullDisplayName.length > 18 ? `${fullDisplayName.slice(0, 17)}…` : fullDisplayName;
+  const roleText = personRole(person, locale);
+  const prevLast = personPreviousLastName(person, locale);
+  const subTitle = roleText ? roleText : prevLast ? t.canvas.maidenPrefix(prevLast) : "";
   const displaySubTitle = subTitle.length > 22 ? `${subTitle.slice(0, 21)}…` : subTitle;
   const showAddButton = Boolean(canEdit);
-  const initial = person.name.trim().charAt(0) || "?";
+  const initial = fullDisplayName.trim().charAt(0) || "?";
 
   return <g className={`person-card ${selected ? "selected" : ""} ${pathState ? `path-${pathState}` : ""} ${isDeceased ? "deceased" : ""}`} transform={`translate(${person.x - NODE_WIDTH / 2},${person.y - NODE_HEIGHT / 2})`} onClick={onClick} role="button" tabIndex={0} onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onClick(); } }}>
     <rect className="person-card-bg" width={NODE_WIDTH} height={NODE_HEIGHT} rx="18" />
@@ -687,15 +737,15 @@ function PersonCard({ person, stats, selected, pathState, canEdit, onClick, onAd
         <text className="avatar-initial" x="39" y="54" textAnchor="middle">{initial}</text>
       </g>
     )}
-    <text className="name" x="72" y="38" textAnchor="start" direction="ltr" unicodeBidi="plaintext"><title>{person.name}</title>{displayName}</text>
+    <text className="name" x="72" y="38" textAnchor="start" direction="ltr" unicodeBidi="plaintext"><title>{fullDisplayName}</title>{displayName}</text>
     {displaySubTitle ? (
-      <text className={`meta ${person.role?.trim() ? "role" : ""}`} x="72" y="56" textAnchor="start" direction="ltr" unicodeBidi="plaintext">{displaySubTitle}</text>
+      <text className={`meta ${roleText ? "role" : ""}`} x="72" y="56" textAnchor="start" direction="ltr" unicodeBidi="plaintext">{displaySubTitle}</text>
     ) : null}
     <text className="meta status-line" x="72" y={displaySubTitle ? "74" : "60"} textAnchor="start" direction="ltr" unicodeBidi="plaintext">{statusLine}</text>
     <line x1="12" y1="92" x2="238" y2="92" stroke="#e6ecf5" strokeWidth="1" />
-    {hasBirthdayThisMonth && <g className="birthday-badge"><title>יום הולדת בחודש העברי הנוכחי</title><rect x="158" y="99" width="78" height="24" rx="12" /><text x="197" y="115" textAnchor="middle">🎂 החודש</text></g>}
+    {hasBirthdayThisMonth && <g className="birthday-badge"><title>{t.canvas.cardBirthdayTitle}</title><rect x="150" y="99" width="88" height="24" rx="12" /><text x="194" y="115" textAnchor="middle">{t.canvas.cardBirthdayPill}</text></g>}
     {!showAddButton && <text className={`meta family-meta ${childrenCount > 0 ? "has-children" : ""}`} x="16" y="115" textAnchor="start" direction="ltr" unicodeBidi="plaintext">{familyMeta}</text>}
-    {showAddButton && <g className="add-member-button" role="button" tabIndex={0} onClick={event => { event.stopPropagation(); requestAddMember(); }} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.stopPropagation(); requestAddMember(); } }}><rect x="14" y="99" width="110" height="24" rx="12" /><text x="69" y="115" textAnchor="middle">+ הוספת קשר</text></g>}
+    {showAddButton && <g className="add-member-button" role="button" tabIndex={0} onClick={event => { event.stopPropagation(); requestAddMember(); }} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.stopPropagation(); requestAddMember(); } }}><rect x="14" y="99" width="110" height="24" rx="12" /><text x="69" y="115" textAnchor="middle">{t.canvas.cardAddRelation}</text></g>}
   </g>;
 }
 
@@ -786,6 +836,7 @@ async function compressImageToSafeSize(
 }
 
 function ProfileImageField({ value, onChange }: { value?: string; onChange: (value: string | undefined) => void }) {
+  const { t } = useLanguage();
   const [editor, setEditor] = useState<ImageEditorState | null>(null);
   const [imageError, setImageError] = useState<string | null>(null);
   const [mode, setMode] = useState<"file" | "url">("file");
@@ -810,7 +861,7 @@ function ProfileImageField({ value, onChange }: { value?: string; onChange: (val
 
   const selectFile = (file: File) => {
     if (!file.type.startsWith("image/")) {
-      setImageError("נא לבחור קובץ תמונה תקין (JPG, PNG, WebP).");
+      setImageError(t.photoField.errInvalidFile);
       return;
     }
     setImageError(null);
@@ -826,7 +877,7 @@ function ProfileImageField({ value, onChange }: { value?: string; onChange: (val
     });
     image.onerror = () => {
       URL.revokeObjectURL(src);
-      setImageError("לא ניתן לפתוח את התמונה. נסו קובץ אחר.");
+      setImageError(t.photoField.errOpenFile);
     };
     image.src = src;
   };
@@ -854,18 +905,18 @@ function ProfileImageField({ value, onChange }: { value?: string; onChange: (val
           onChange(compressed);
           closeEditor();
         } catch {
-          setImageError("שגיאה בעיבוד התמונה. נסו שוב.");
+          setImageError(t.photoField.errProcess);
         } finally {
           setIsProcessing(false);
         }
       };
       image.onerror = () => {
-        setImageError("לא ניתן לטעון את התמונה לעיבוד.");
+        setImageError(t.photoField.errLoadProcess);
         setIsProcessing(false);
       };
       image.src = editor.src;
     } catch {
-      setImageError("שגיאה בעיבוד התמונה.");
+      setImageError(t.photoField.errProcess);
       setIsProcessing(false);
     }
   };
@@ -901,7 +952,7 @@ function ProfileImageField({ value, onChange }: { value?: string; onChange: (val
     const trimmed = urlInput.trim();
     if (!trimmed) return;
     if (!/^https?:\/\//i.test(trimmed)) {
-      setImageError("נא להזין כתובת תקינה שמתחילה ב-http:// או https://");
+      setImageError(t.photoField.errInvalidUrl);
       return;
     }
     onChange(trimmed);
@@ -911,12 +962,12 @@ function ProfileImageField({ value, onChange }: { value?: string; onChange: (val
 
   return <div className="image-field full">
     <div className="image-field-heading">
-      <span>תמונת פרופיל</span>
-      <small>{value ? "יש תמונה מוגדרת · ניתן להחליף או להסיר" : "הוספת תמונה לפרופיל"}</small>
+      <span>{t.photoField.heading}</span>
+      <small>{value ? t.photoField.hasPhoto : t.photoField.noPhoto}</small>
     </div>
 
     {editor ? (
-      <div className="image-editor" role="group" aria-label="עריכה והתאמת תמונה">
+      <div className="image-editor" role="group" aria-label={t.photoField.editorAria}>
         <div
           className="image-crop-preview"
           onWheel={handleWheelZoom}
@@ -931,7 +982,7 @@ function ProfileImageField({ value, onChange }: { value?: string; onChange: (val
         >
           <img
             src={editor.src}
-            alt="תצוגה מקדימה לחיתוך"
+            alt={t.photoField.cropAlt}
             style={{
               transform: `translate(${editor.pan.x}px, ${editor.pan.y}px) rotate(${editor.rotation}deg) scale(${editor.zoom})`
             }}
@@ -948,7 +999,7 @@ function ProfileImageField({ value, onChange }: { value?: string; onChange: (val
                 const zoom = Math.max(1, editor.zoom - 0.2);
                 setEditor({ ...editor, zoom });
               }}
-              title="הקטנה"
+              title={t.photoField.zoomOut}
             >
               −
             </button>
@@ -976,7 +1027,7 @@ function ProfileImageField({ value, onChange }: { value?: string; onChange: (val
                 const zoom = Math.min(3, editor.zoom + 0.2);
                 setEditor({ ...editor, zoom });
               }}
-              title="הגדלה"
+              title={t.photoField.zoomIn}
             >
               ＋
             </button>
@@ -984,24 +1035,24 @@ function ProfileImageField({ value, onChange }: { value?: string; onChange: (val
           </div>
 
           <div className="image-editor-tools">
-            <button type="button" className="button small-btn" onClick={rotateImage} title="סיבוב התמונה ב-90 מעלות">
-              🔄 סיבוב 90°
+            <button type="button" className="button small-btn" onClick={rotateImage} title={t.photoField.rotateTitle}>
+              {t.photoField.rotate}
             </button>
-            <button type="button" className="button small-btn ghost" onClick={resetCrop} title="איפוס מיקום והגדלה">
-              🎯 איפוס
+            <button type="button" className="button small-btn ghost" onClick={resetCrop} title={t.photoField.resetTitle}>
+              {t.photoField.reset}
             </button>
           </div>
         </div>
 
-        <small className="image-editor-hint">💡 גררו עם העכבר/אצבע למיקום, גלגלו להגדלה, ולחצו על סיבוב במידת הצורך</small>
+        <small className="image-editor-hint">{t.photoField.hint}</small>
         {imageError && <p role="alert" className="field-error">{imageError}</p>}
 
         <div className="image-editor-actions">
           <button type="button" className="button" onClick={closeEditor} disabled={isProcessing}>
-            ביטול
+            {t.editor.cancel}
           </button>
           <button type="button" className="button primary" onClick={saveEditedImage} disabled={isProcessing}>
-            {isProcessing ? "מעבד ושומר…" : "✓ שימוש בתמונה זו"}
+            {isProcessing ? t.photoField.processing : t.photoField.usePhoto}
           </button>
         </div>
       </div>
@@ -1009,11 +1060,11 @@ function ProfileImageField({ value, onChange }: { value?: string; onChange: (val
       <div className="image-upload-wrapper">
         {value && (
           <div className="current-image-preview">
-            <img src={value} alt="תצוגה מקדימה של תמונת הפרופיל" className="image-field-preview" />
+            <img src={value} alt={t.photoField.currentAlt} className="image-field-preview" />
             <div className="current-image-actions">
-              <span className="current-image-badge">תמונה מוגדרת כעת</span>
+              <span className="current-image-badge">{t.photoField.currentBadge}</span>
               <button type="button" className="button ghost danger-text" onClick={() => onChange(undefined)}>
-                🗑️ הסרת תמונה
+                {t.photoField.removePhoto}
               </button>
             </div>
           </div>
@@ -1025,14 +1076,14 @@ function ProfileImageField({ value, onChange }: { value?: string; onChange: (val
             className={`source-tab ${mode === "file" ? "active" : ""}`}
             onClick={() => setMode("file")}
           >
-            📁 העלאה מהמכשיר או גרירה
+            {t.photoField.tabFile}
           </button>
           <button
             type="button"
             className={`source-tab ${mode === "url" ? "active" : ""}`}
             onClick={() => setMode("url")}
           >
-            🔗 קישור לתמונה ברשת
+            {t.photoField.tabUrl}
           </button>
         </div>
 
@@ -1053,10 +1104,10 @@ function ProfileImageField({ value, onChange }: { value?: string; onChange: (val
             }}
           >
             <span className="dropzone-icon" aria-hidden="true">📷</span>
-            <strong>גררו לכאן תמונה, הדביקו מהלוח (Ctrl+V) או לחצו לבחירה</strong>
-            <small>תומך בכל סוגי התמונות (JPG, PNG, WebP) — נחתך ומותאם אוטומטית</small>
+            <strong>{t.photoField.dropHeading}</strong>
+            <small>{t.photoField.dropSub}</small>
             <button type="button" className="button primary" onClick={() => inputRef.current?.click()}>
-              {value ? "בחירת תמונה אחרת מהמכשיר" : "בחירת תמונה מהמכשיר"}
+              {value ? t.photoField.chooseOther : t.photoField.chooseFile}
             </button>
             <input
               ref={inputRef}
@@ -1072,10 +1123,11 @@ function ProfileImageField({ value, onChange }: { value?: string; onChange: (val
         ) : (
           <div className="image-url-box">
             <label className="field full">
-              <span>כתובת URL ישירה לתמונה:</span>
+              <span>{t.photoField.urlLabel}</span>
               <div className="url-input-row">
                 <input
                   type="url"
+                  dir="ltr"
                   placeholder="https://example.com/photo.jpg"
                   value={urlInput}
                   onChange={e => {
@@ -1090,24 +1142,24 @@ function ProfileImageField({ value, onChange }: { value?: string; onChange: (val
                   disabled={!urlInput.trim()}
                   onClick={handleUrlApply}
                 >
-                  הגדר כתמונה
+                  {t.photoField.applyUrl}
                 </button>
               </div>
             </label>
             {urlInput.trim() && (
               <div className="url-preview-card">
-                <span>תצוגה מקדימה:</span>
+                <span>{t.photoField.previewLabel}</span>
                 <img
                   src={urlInput.trim()}
-                  alt="תצוגה מקדימה מהקישור"
+                  alt={t.photoField.urlPreviewAlt}
                   className="image-field-preview"
                   onLoad={() => setUrlPreviewValid(true)}
                   onError={() => {
                     setUrlPreviewValid(false);
-                    setImageError("לא ניתן לטעון תמונה מכתובת זו. ודאו שהקישור ישיר לקובץ תמונה.");
+                    setImageError(t.photoField.errLoadUrl);
                   }}
                 />
-                {urlPreviewValid === true && <span className="valid-url-tag">✓ התמונה נטענה בהצלחה</span>}
+                {urlPreviewValid === true && <span className="valid-url-tag">{t.photoField.urlLoaded}</span>}
               </div>
             )}
           </div>
@@ -1119,6 +1171,7 @@ function ProfileImageField({ value, onChange }: { value?: string; onChange: (val
 }
 
 function ImageViewerModal({ src, name, onClose }: { src: string; name: string; onClose: () => void }) {
+  const { t } = useLanguage();
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
     window.addEventListener("keydown", handleKey);
@@ -1129,11 +1182,11 @@ function ImageViewerModal({ src, name, onClose }: { src: string; name: string; o
     <div className="overlay lightbox-overlay" role="dialog" aria-modal="true" onPointerDown={e => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="lightbox-content">
         <div className="lightbox-header">
-          <strong>תמונת פרופיל — {name}</strong>
-          <button type="button" className="button ghost close-btn" onClick={onClose} aria-label="סגירה">✕</button>
+          <strong>{t.profile.lightboxTitle(name)}</strong>
+          <button type="button" className="button ghost close-btn" onClick={onClose} aria-label={t.profile.closeAria}>✕</button>
         </div>
         <div className="lightbox-body">
-          <img src={src} alt={`תמונה מלאה של ${name}`} className="lightbox-image" />
+          <img src={src} alt={t.profile.lightboxAlt(name)} className="lightbox-image" />
         </div>
       </div>
     </div>
@@ -1149,17 +1202,18 @@ function PhotoQuickChangeModal({
   onClose: () => void;
   onSave: (photoUrl: string | undefined) => void;
 }) {
+  const { locale, t } = useLanguage();
   const [photo, setPhoto] = useState<string | undefined>(person.profileImageUrl);
   return (
     <div className="overlay" role="dialog" aria-modal="true" onPointerDown={e => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="panel photo-quick-modal">
         <div className="panel-header">
-          <h2>📷 שינוי תמונת פרופיל — {person.name}</h2>
-          <button type="button" className="button ghost" onClick={onClose} aria-label="סגירה">✕</button>
+          <h2>{t.profile.quickPhotoTitle(personName(person, locale))}</h2>
+          <button type="button" className="button ghost" onClick={onClose} aria-label={t.profile.closeAria}>✕</button>
         </div>
         <ProfileImageField value={photo} onChange={setPhoto} />
         <div className="panel-actions">
-          <button type="button" className="button" onClick={onClose}>ביטול</button>
+          <button type="button" className="button" onClick={onClose}>{t.editor.cancel}</button>
           <button
             type="button"
             className="button primary"
@@ -1168,7 +1222,7 @@ function PhotoQuickChangeModal({
               onClose();
             }}
           >
-            שמירת תמונה
+            {t.profile.savePhoto}
           </button>
         </div>
       </div>
@@ -1209,6 +1263,7 @@ async function copyTextToClipboard(text: string): Promise<boolean> {
 }
 
 function SharePersonButton({ personId }: { personId: string }) {
+  const { t } = useLanguage();
   const [copied, setCopied] = useState(false);
   const timerRef = useRef<number | null>(null);
   useEffect(() => () => {
@@ -1223,7 +1278,7 @@ function SharePersonButton({ personId }: { personId: string }) {
   };
   return (
     <button type="button" className="button small-btn" onClick={share}>
-      {copied ? "✓ הקישור הועתק" : "🔗 שיתוף"}
+      {copied ? t.profile.copied : t.profile.share}
     </button>
   );
 }
@@ -1259,15 +1314,22 @@ function ProfileViewPanel({
   onAddRelative: () => void;
   onUpdatePhoto?: (url: string | undefined) => void;
 }) {
+  const { locale, t } = useLanguage();
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [photoEditOpen, setPhotoEditOpen] = useState(false);
   const childrenCount = stats.children;
   const descendantsCount = stats.descendants;
   const isDeceased = !person.isAlive || person.deathYear !== undefined;
-  const status = isDeceased ? "לזכרו/ה 🕯️" : "בחיים";
-  const age = isDeceased && person.deathYear === undefined ? undefined : ageLabel(person);
+  const status = isDeceased ? t.profile.deceasedStatus : t.profile.aliveStatus;
+  const age = isDeceased && person.deathYear === undefined ? undefined : ageLabel(person, new Date(), locale);
   const rels = useMemo(() => relativesOf(graph, person.id), [graph, person.id]);
   const hasBirthday = isBirthdayInCurrentHebrewMonth(person);
+  const displayName = personName(person, locale);
+  const prevLast = personPreviousLastName(person, locale);
+  const roleText = personRole(person, locale);
+  const birthCountry = personBirthCountry(person, locale);
+  const burialPlace = personBurialPlace(person, locale);
+  const story = personLifeStory(person, locale);
 
   return <div className="overlay" role="dialog" aria-modal="true" aria-labelledby="person-profile-title" onPointerDown={event => { if (event.target === event.currentTarget) onClose(); }}>
     {hasBirthday && <BirthdayBalloons />}
@@ -1276,17 +1338,17 @@ function ProfileViewPanel({
       <div className="profile-modal-topbar">
         <div className="profile-modal-badges">
           <span className={`status-badge ${isDeceased ? "deceased" : "alive"}`}>{status}</span>
-          {hasBirthday && <span className="status-badge birthday">🎂 יום הולדת החודש</span>}
+          {hasBirthday && <span className="status-badge birthday">{t.profile.birthdayBadge}</span>}
         </div>
         <div className="profile-modal-top-actions">
           {canEdit && (
             <>
-              <button className="button small-btn primary" onClick={onAddRelative}>+ הוספת קרוב</button>
-              <button className="button small-btn" onClick={onEdit}>✏️ עריכת פרטים</button>
+              <button className="button small-btn primary" onClick={onAddRelative}>{t.profile.addRelative}</button>
+              <button className="button small-btn" onClick={onEdit}>{t.profile.editDetails}</button>
             </>
           )}
           <SharePersonButton personId={person.id} />
-          <button className="button ghost close-btn" onClick={onClose} aria-label="סגירה">✕</button>
+          <button className="button ghost close-btn" onClick={onClose} aria-label={t.profile.closeAria}>✕</button>
         </div>
       </div>
 
@@ -1299,129 +1361,129 @@ function ProfileViewPanel({
                   type="button"
                   className="profile-img-btn"
                   onClick={() => setLightboxOpen(true)}
-                  title="לחיצה להגדלת התמונה"
+                  title={t.profile.zoomImageTitle}
                 >
-                  <img src={person.profileImageUrl} alt={`תמונה של ${person.name}`} />
-                  <span className="profile-img-zoom-hint" aria-hidden="true">🔍 הגדלה</span>
+                  <img src={person.profileImageUrl} alt={t.profile.imageAlt(displayName)} />
+                  <span className="profile-img-zoom-hint" aria-hidden="true">{t.profile.zoomHint}</span>
                 </button>
                 {canEdit && onUpdatePhoto && (
                   <button
                     type="button"
                     className="profile-img-edit-badge"
                     onClick={() => setPhotoEditOpen(true)}
-                    title="שינוי תמונת פרופיל"
+                    title={t.profile.changePhotoTitle}
                   >
-                    📷 החלפה
+                    {t.profile.changePhotoBtn}
                   </button>
                 )}
               </div>
             ) : (
               <div className="profile-placeholder-interactive-wrapper">
-                <span className={`profile-placeholder ${person.gender}`}>{person.name.charAt(0)}</span>
+                <span className={`profile-placeholder ${person.gender}`}>{displayName.charAt(0)}</span>
                 {canEdit && onUpdatePhoto && (
                   <button
                     type="button"
                     className="profile-img-add-badge"
                     onClick={() => setPhotoEditOpen(true)}
-                    title="הוספת תמונת פרופיל"
+                    title={t.profile.addPhotoTitle}
                   >
-                    📷 הוספת תמונה
+                    {t.profile.addPhotoBtn}
                   </button>
                 )}
               </div>
             )}
           </div>
           <div className="person-heading">
-            <h3 id="person-profile-title">{person.name}</h3>
-            {person.previousLastName && <p className="person-maiden">שם משפחה קודם: {person.previousLastName}</p>}
-            {person.role?.trim() && <p className="person-role-pill">{person.role}</p>}
+            <h3 id="person-profile-title">{displayName}</h3>
+            {prevLast && <p className="person-maiden">{t.profile.previousLastName(prevLast)}</p>}
+            {roleText && <p className="person-role-pill">{roleText}</p>}
           </div>
         </div>
 
-        <div className="person-stats" aria-label="נתונים מרכזיים">
+        <div className="person-stats" aria-label={t.profile.statsAria}>
           <div className="person-stat">
             <strong>{age ?? (person.birthYear ? `${person.birthYear}` : "—")}</strong>
-            <span>{age ? (isDeceased ? "גיל בפטירה" : "גיל") : "שנת לידה"}</span>
+            <span>{age ? (isDeceased ? t.profile.ageAtDeath : t.profile.age) : t.profile.birthYear}</span>
           </div>
           <div className="person-stat">
             <strong>{childrenCount}</strong>
-            <span>{childrenCount === 1 ? "ילד/ה" : "ילדים"}</span>
+            <span>{childrenCount === 1 ? t.profile.childSingular : t.profile.childPlural}</span>
           </div>
           <div className="person-stat">
             <strong>{descendantsCount}</strong>
-            <span>סה״כ צאצאים</span>
+            <span>{t.profile.totalDescendants}</span>
           </div>
         </div>
 
-        {(person.hebrewBirthDate || person.birthDate || person.birthYear || person.hebrewDeathDate || person.deathYear || marriageDate || person.birthCountry || person.burialPlace) && (
+        {(person.hebrewBirthDate || person.birthDate || person.birthYear || person.hebrewDeathDate || person.deathYear || marriageDate || birthCountry || burialPlace) && (
           <div className="detail-cards-grid">
             {person.hebrewBirthDate && (
               <div className="detail-card-item">
                 <span className="detail-card-icon" aria-hidden="true">✡️</span>
-                <div><span>תאריך לידה עברי</span><strong>{person.hebrewBirthDate}</strong></div>
+                <div><span>{t.profile.hebrewBirthDate}</span><strong>{person.hebrewBirthDate}</strong></div>
               </div>
             )}
             {person.birthDate && (
               <div className="detail-card-item">
                 <span className="detail-card-icon" aria-hidden="true">📅</span>
-                <div><span>תאריך לידה לועזי</span><strong dir="ltr">{formatBirthDate(person.birthDate)}</strong></div>
+                <div><span>{t.profile.gregorianBirthDate}</span><strong dir="ltr">{formatBirthDate(person.birthDate)}</strong></div>
               </div>
             )}
             {!person.birthDate && person.birthYear && (
               <div className="detail-card-item">
                 <span className="detail-card-icon" aria-hidden="true">📅</span>
-                <div><span>שנת לידה</span><strong>{person.birthYear}</strong></div>
+                <div><span>{t.profile.birthYear}</span><strong>{person.birthYear}</strong></div>
               </div>
             )}
             {marriageDate && (
               <div className="detail-card-item">
                 <span className="detail-card-icon" aria-hidden="true">💍</span>
-                <div><span>יום נישואין עברי</span><strong>{marriageDate}</strong></div>
+                <div><span>{t.profile.hebrewMarriageDate}</span><strong>{marriageDate}</strong></div>
               </div>
             )}
             {person.hebrewDeathDate && (
               <div className="detail-card-item">
                 <span className="detail-card-icon" aria-hidden="true">🕯️</span>
-                <div><span>תאריך פטירה עברי</span><strong>{person.hebrewDeathDate}</strong></div>
+                <div><span>{t.profile.hebrewDeathDate}</span><strong>{person.hebrewDeathDate}</strong></div>
               </div>
             )}
             {person.deathYear && (
               <div className="detail-card-item">
                 <span className="detail-card-icon" aria-hidden="true">🕯️</span>
-                <div><span>שנת פטירה</span><strong>{person.deathYear}</strong></div>
+                <div><span>{t.profile.deathYear}</span><strong>{person.deathYear}</strong></div>
               </div>
             )}
-            {person.birthCountry && (
+            {birthCountry && (
               <div className="detail-card-item">
                 <span className="detail-card-icon" aria-hidden="true">📍</span>
-                <div><span>מקום לידה</span><strong>{person.birthCountry}</strong></div>
+                <div><span>{t.profile.birthPlace}</span><strong>{birthCountry}</strong></div>
               </div>
             )}
-            {person.burialPlace && (
+            {burialPlace && (
               <div className="detail-card-item">
                 <span className="detail-card-icon" aria-hidden="true">🪦</span>
-                <div><span>מקום קבורה</span><strong>{person.burialPlace}</strong></div>
+                <div><span>{t.profile.burialPlace}</span><strong>{burialPlace}</strong></div>
               </div>
             )}
           </div>
         )}
 
         {(rels.parents.length > 0 || rels.partners.length > 0 || rels.children.length > 0 || rels.siblings.length > 0) && (
-          <section className="profile-relatives-section" aria-label="קשרים משפחתיים">
-            <h4>קשרים משפחתיים (לחצו למעבר מהיר)</h4>
+          <section className="profile-relatives-section" aria-label={t.profile.relativesAria}>
+            <h4>{t.profile.relativesHeading}</h4>
             <div className="profile-relatives-groups">
               {rels.parents.length > 0 && (
                 <div className="profile-rel-group">
-                  <span className="profile-rel-label">👪 הורים</span>
+                  <span className="profile-rel-label">{t.profile.parents}</span>
                   <div className="profile-rel-cards">
                     {rels.parents.map(rel => (
                       <button key={rel.id} type="button" className="profile-rel-card" onClick={() => onSelectRelative(rel.id)}>
                         <Avatar person={rel} size="small" />
                         <div className="profile-rel-card-text">
-                          <strong>{rel.name}</strong>
-                          {personMeta(rel) && <small>{personMeta(rel)}</small>}
+                          <strong>{personName(rel, locale)}</strong>
+                          {personMeta(rel, locale) && <small>{personMeta(rel, locale)}</small>}
                         </div>
-                        <span className="profile-rel-card-arrow" aria-hidden="true">←</span>
+                        <span className="profile-rel-card-arrow" aria-hidden="true">{t.profile.relArrow}</span>
                       </button>
                     ))}
                   </div>
@@ -1431,20 +1493,20 @@ function ProfileViewPanel({
                 <div className="profile-rel-group">
                   <span className="profile-rel-label">
                     💍 {rels.partners.length === 1
-                      ? (rels.partners[0].gender === "female" || (rels.partners[0].gender === "neutral" && person.gender === "male") ? "בת זוג" : "בן זוג")
+                      ? (rels.partners[0].gender === "female" || (rels.partners[0].gender === "neutral" && person.gender === "male") ? t.explorer.partnerFemale : t.explorer.partnerMale)
                       : rels.partners.every(p => p.gender === "female")
-                        ? "בנות זוג"
-                        : "בני זוג"}
+                        ? t.explorer.partnersFemale
+                        : t.explorer.partnersMale}
                   </span>
                   <div className="profile-rel-cards">
                     {rels.partners.map(rel => (
                       <button key={rel.id} type="button" className="profile-rel-card" onClick={() => onSelectRelative(rel.id)}>
                         <Avatar person={rel} size="small" />
                         <div className="profile-rel-card-text">
-                          <strong>{rel.name}</strong>
-                          {personMeta(rel) && <small>{personMeta(rel)}</small>}
+                          <strong>{personName(rel, locale)}</strong>
+                          {personMeta(rel, locale) && <small>{personMeta(rel, locale)}</small>}
                         </div>
-                        <span className="profile-rel-card-arrow" aria-hidden="true">←</span>
+                        <span className="profile-rel-card-arrow" aria-hidden="true">{t.profile.relArrow}</span>
                       </button>
                     ))}
                   </div>
@@ -1452,16 +1514,16 @@ function ProfileViewPanel({
               )}
               {rels.children.length > 0 && (
                 <div className="profile-rel-group">
-                  <span className="profile-rel-label">👶 ילדים ({rels.children.length})</span>
+                  <span className="profile-rel-label">{t.profile.childrenCount(rels.children.length)}</span>
                   <div className="profile-rel-cards">
                     {rels.children.map(rel => (
                       <button key={rel.id} type="button" className="profile-rel-card" onClick={() => onSelectRelative(rel.id)}>
                         <Avatar person={rel} size="small" />
                         <div className="profile-rel-card-text">
-                          <strong>{rel.name}</strong>
-                          {personMeta(rel) && <small>{personMeta(rel)}</small>}
+                          <strong>{personName(rel, locale)}</strong>
+                          {personMeta(rel, locale) && <small>{personMeta(rel, locale)}</small>}
                         </div>
-                        <span className="profile-rel-card-arrow" aria-hidden="true">←</span>
+                        <span className="profile-rel-card-arrow" aria-hidden="true">{t.profile.relArrow}</span>
                       </button>
                     ))}
                   </div>
@@ -1469,16 +1531,16 @@ function ProfileViewPanel({
               )}
               {rels.siblings.length > 0 && (
                 <div className="profile-rel-group">
-                  <span className="profile-rel-label">🤝 אחים ({rels.siblings.length})</span>
+                  <span className="profile-rel-label">{t.profile.siblingsCount(rels.siblings.length)}</span>
                   <div className="profile-rel-cards">
                     {rels.siblings.map(rel => (
                       <button key={rel.id} type="button" className="profile-rel-card" onClick={() => onSelectRelative(rel.id)}>
                         <Avatar person={rel} size="small" />
                         <div className="profile-rel-card-text">
-                          <strong>{rel.name}</strong>
-                          {personMeta(rel) && <small>{personMeta(rel)}</small>}
+                          <strong>{personName(rel, locale)}</strong>
+                          {personMeta(rel, locale) && <small>{personMeta(rel, locale)}</small>}
                         </div>
-                        <span className="profile-rel-card-arrow" aria-hidden="true">←</span>
+                        <span className="profile-rel-card-arrow" aria-hidden="true">{t.profile.relArrow}</span>
                       </button>
                     ))}
                   </div>
@@ -1488,29 +1550,32 @@ function ProfileViewPanel({
           </section>
         )}
 
-        {(isDeceased || person.lifeStory?.trim()) && (
+        {(isDeceased || story.text) && (
           <section className="story-section">
-            <h4>📖 סיפור חיים</h4>
-            <p>
-              {person.lifeStory
-                ? renderTextWithLinks(person.lifeStory)
-                : "עדיין לא נכתב סיפור חיים עבור אדם זה."}
+            <h4>{t.profile.lifeStoryHeading}</h4>
+            {story.isFallbackHebrew && t.profile.lifeStoryFallbackNote && (
+              <span className="story-fallback-note">{t.profile.lifeStoryFallbackNote}</span>
+            )}
+            <p dir={story.isFallbackHebrew ? "rtl" : undefined}>
+              {story.text
+                ? renderTextWithLinks(story.text)
+                : t.profile.lifeStoryEmpty}
             </p>
           </section>
         )}
 
         <div className="profile-action-grid">
-          <button className="button primary" onClick={onFocusOnMap}>🎯 מיקוד במפת העץ</button>
-          <button className="button" onClick={onOpenInExplorer}>🧭 פתיחה בסייר המשפחה</button>
-          <button className="button" onClick={onFindRelationship}>🔗 בדיקת קשר עם אדם אחר</button>
-          {childrenCount > 0 && <button className="button" onClick={onFilter}>🌿 הצג ענף צאצאים בלבד</button>}
+          <button className="button primary" onClick={onFocusOnMap}>{t.profile.focusOnMap}</button>
+          <button className="button" onClick={onOpenInExplorer}>{t.profile.openInExplorer}</button>
+          <button className="button" onClick={onFindRelationship}>{t.profile.findRelationship}</button>
+          {childrenCount > 0 && <button className="button" onClick={onFilter}>{t.profile.showDescendantsOnly}</button>}
         </div>
       </div>
     </div>
     {lightboxOpen && person.profileImageUrl && (
       <ImageViewerModal
         src={person.profileImageUrl}
-        name={person.name}
+        name={displayName}
         onClose={() => setLightboxOpen(false)}
       />
     )}
@@ -1529,8 +1594,11 @@ function ProfileViewPanel({
 
 type NewPersonDetails = Omit<Person, "id" | "familyId">;
 
-function PersonLivePreview({ person }: { person: { name?: string; gender?: string; isAlive?: boolean; profileImageUrl?: string; birthYear?: number; deathYear?: number; role?: string } }) {
-  const initial = person.name?.trim().charAt(0) || "?";
+function PersonLivePreview({ person }: { person: { name?: string; nameEn?: string; gender?: string; isAlive?: boolean; profileImageUrl?: string; birthYear?: number; deathYear?: number; role?: string; roleEn?: string } }) {
+  const { locale, t } = useLanguage();
+  const displayName = (locale === "en" && person.nameEn?.trim()) ? person.nameEn.trim() : person.name?.trim();
+  const displayRole = (locale === "en" && person.roleEn?.trim()) ? person.roleEn.trim() : person.role?.trim();
+  const initial = displayName?.charAt(0) || "?";
   const isDeceased = person.isAlive === false || person.deathYear !== undefined;
   const gender = person.gender ?? "neutral";
 
@@ -1546,14 +1614,14 @@ function PersonLivePreview({ person }: { person: { name?: string; gender?: strin
       <div className="live-preview-info">
         <div className="live-preview-badges">
           <span className={`live-badge gender ${gender}`}>
-            {gender === "male" ? "זכר" : gender === "female" ? "נקבה" : "לא צוין"}
+            {gender === "male" ? t.editor.genderMale : gender === "female" ? t.editor.genderFemale : t.editor.genderNeutral}
           </span>
           <span className={`live-badge status ${isDeceased ? "deceased" : "alive"}`}>
-            {isDeceased ? "🕯️ נפטר/ה" : "🌿 בחיים"}
+            {isDeceased ? t.editor.statusDeceased : t.editor.statusAlive}
           </span>
-          {person.role?.trim() && <span className="live-badge role">{person.role}</span>}
+          {displayRole && <span className="live-badge role">{displayRole}</span>}
         </div>
-        <strong className="live-preview-name">{person.name?.trim() || "שם מלא..."}</strong>
+        <strong className="live-preview-name">{displayName || t.editor.livePreviewPlaceholder}</strong>
         {(person.birthYear || person.deathYear) && (
           <span className="live-preview-years">
             📅 {person.birthYear ?? "???"}{person.deathYear ? `–${person.deathYear}` : isDeceased ? "–???" : ""}
@@ -1577,6 +1645,35 @@ function PersonFormFields<T extends NewPersonDetails>({
   hebrewMarriageDate?: string;
   onMarriageDateChange?: (value: string | undefined) => void;
 }) {
+  const { locale, t } = useLanguage();
+  const [editLang, setEditLang] = useState<Locale>(locale);
+  const hasEnIdentity = Boolean(draft.nameEn?.trim() || draft.previousLastNameEn?.trim() || draft.roleEn?.trim());
+  const hasEnStory = Boolean(draft.lifeStoryEn?.trim());
+
+  const langTabs = (hasEnDot: boolean) => (
+    <div className="bilingual-lang-tabs" role="tablist" aria-label="Language">
+      <button
+        type="button"
+        role="tab"
+        aria-selected={editLang === "he"}
+        className={`bilingual-lang-tab ${editLang === "he" ? "active" : ""}`}
+        onClick={() => setEditLang("he")}
+      >
+        {t.editor.langTabHe}
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected={editLang === "en"}
+        className={`bilingual-lang-tab ${editLang === "en" ? "active" : ""}`}
+        onClick={() => setEditLang("en")}
+      >
+        {t.editor.langTabEn}
+        {hasEnDot && <span className="lang-dot" aria-hidden="true" />}
+      </button>
+    </div>
+  );
+
   return (
     <div className="editor-form-sections">
       {/* 1. Identity & Role */}
@@ -1584,83 +1681,124 @@ function PersonFormFields<T extends NewPersonDetails>({
         <div className="editor-card-header">
           <span className="editor-card-icon">👤</span>
           <div>
-            <h4>פרטים אישיים בסיסיים</h4>
-            <small>שם מלא, כינוי ומגדר</small>
+            <h4>{t.editor.sec1Title}</h4>
+            <small>{t.editor.sec1Sub}</small>
           </div>
         </div>
 
+        {langTabs(hasEnIdentity)}
+
         <div className="form-grid">
-          <label className="field full">
-            <span className="field-label-required">שם מלא *</span>
-            <input
-              autoFocus
-              placeholder="לדוגמה: יצחק אילון"
-              value={draft.name}
-              onChange={e => update("name" as keyof T, e.target.value as any)}
-            />
-          </label>
+          {editLang === "he" ? (
+            <>
+              <label className="field full">
+                <span className="field-label-required">{t.editor.fullNameHe}</span>
+                <input
+                  autoFocus
+                  dir="rtl"
+                  placeholder={t.editor.fullNameHePlaceholder}
+                  value={draft.name}
+                  onChange={e => update("name" as keyof T, e.target.value as any)}
+                />
+              </label>
 
-          <label className="field">
-            <span>שם משפחה קודם (נעורים)</span>
-            <input
-              placeholder="לדוגמה: אלבז"
-              value={draft.previousLastName ?? ""}
-              onChange={e => update("previousLastName" as keyof T, (e.target.value || undefined) as any)}
-            />
-          </label>
+              <label className="field">
+                <span>{t.editor.prevLastHe}</span>
+                <input
+                  dir="rtl"
+                  placeholder={t.editor.prevLastHePlaceholder}
+                  value={draft.previousLastName ?? ""}
+                  onChange={e => update("previousLastName" as keyof T, (e.target.value || undefined) as any)}
+                />
+              </label>
 
-          <label className="field">
-            <span>כינוי או תפקיד במשפחה</span>
-            <input
-              placeholder="לדוגמה: סבא רבא, מורה הקהילה"
-              value={draft.role ?? ""}
-              onChange={e => update("role" as keyof T, (e.target.value || undefined) as any)}
-            />
-          </label>
+              <label className="field">
+                <span>{t.editor.roleHe}</span>
+                <input
+                  dir="rtl"
+                  placeholder={t.editor.roleHePlaceholder}
+                  value={draft.role ?? ""}
+                  onChange={e => update("role" as keyof T, (e.target.value || undefined) as any)}
+                />
+              </label>
+            </>
+          ) : (
+            <>
+              <label className="field full">
+                <span>{t.editor.fullNameEn}</span>
+                <input
+                  dir="ltr"
+                  placeholder={t.editor.fullNameEnPlaceholder}
+                  value={draft.nameEn ?? ""}
+                  onChange={e => update("nameEn" as keyof T, (e.target.value || undefined) as any)}
+                />
+              </label>
+
+              <label className="field">
+                <span>{t.editor.prevLastEn}</span>
+                <input
+                  dir="ltr"
+                  placeholder={t.editor.prevLastEnPlaceholder}
+                  value={draft.previousLastNameEn ?? ""}
+                  onChange={e => update("previousLastNameEn" as keyof T, (e.target.value || undefined) as any)}
+                />
+              </label>
+
+              <label className="field">
+                <span>{t.editor.roleEn}</span>
+                <input
+                  dir="ltr"
+                  placeholder={t.editor.roleEnPlaceholder}
+                  value={draft.roleEn ?? ""}
+                  onChange={e => update("roleEn" as keyof T, (e.target.value || undefined) as any)}
+                />
+              </label>
+            </>
+          )}
 
           <div className="field">
-            <span>מגדר</span>
-            <div className="segmented-control" role="radiogroup" aria-label="מגדר">
+            <span>{t.editor.gender}</span>
+            <div className="segmented-control" role="radiogroup" aria-label={t.editor.gender}>
               <button
                 type="button"
                 className={`segmented-item ${draft.gender === "male" ? "active male" : ""}`}
                 onClick={() => update("gender" as keyof T, "male" as any)}
               >
-                <span>👨</span> <strong>זכר</strong>
+                <span>👨</span> <strong>{t.editor.genderMale}</strong>
               </button>
               <button
                 type="button"
                 className={`segmented-item ${draft.gender === "female" ? "active female" : ""}`}
                 onClick={() => update("gender" as keyof T, "female" as any)}
               >
-                <span>👩</span> <strong>נקבה</strong>
+                <span>👩</span> <strong>{t.editor.genderFemale}</strong>
               </button>
               <button
                 type="button"
                 className={`segmented-item ${draft.gender === "neutral" ? "active neutral" : ""}`}
                 onClick={() => update("gender" as keyof T, "neutral" as any)}
               >
-                <span>👤</span> <strong>לא צוין</strong>
+                <span>👤</span> <strong>{t.editor.genderNeutral}</strong>
               </button>
             </div>
           </div>
 
           <div className="field">
-            <span>סטטוס חיים</span>
-            <div className="segmented-control" role="radiogroup" aria-label="סטטוס חיים">
+            <span>{t.editor.lifeStatus}</span>
+            <div className="segmented-control" role="radiogroup" aria-label={t.editor.lifeStatus}>
               <button
                 type="button"
                 className={`segmented-item ${draft.isAlive ? "active alive" : ""}`}
                 onClick={() => update("isAlive" as keyof T, true as any)}
               >
-                <span>🌿</span> <strong>בחיים</strong>
+                <strong>{t.editor.statusAlive}</strong>
               </button>
               <button
                 type="button"
                 className={`segmented-item ${!draft.isAlive ? "active deceased" : ""}`}
                 onClick={() => update("isAlive" as keyof T, false as any)}
               >
-                <span>🕯️</span> <strong>נפטר/ה</strong>
+                <strong>{t.editor.statusDeceased}</strong>
               </button>
             </div>
           </div>
@@ -1672,18 +1810,29 @@ function PersonFormFields<T extends NewPersonDetails>({
         <div className="editor-card-header">
           <span className="editor-card-icon">📅</span>
           <div>
-            <h4>לידה ותאריכים</h4>
-            <small>תאריכי לידה עבריים ולועזיים ומקום הלידה</small>
+            <h4>{t.editor.sec2Title}</h4>
+            <small>{t.editor.sec2Sub}</small>
           </div>
         </div>
 
         <div className="form-grid">
-          <label className="field full">
-            <span>מקום לידה (ארץ / עיר)</span>
+          <label className="field">
+            <span>{t.editor.birthPlaceHe}</span>
             <input
-              placeholder="לדוגמה: קזבלנקה, מרוקו או טבריה, ישראל"
+              dir="rtl"
+              placeholder={t.editor.birthPlaceHePlaceholder}
               value={draft.birthCountry ?? ""}
               onChange={e => update("birthCountry" as keyof T, (e.target.value || undefined) as any)}
+            />
+          </label>
+
+          <label className="field">
+            <span>{t.editor.birthPlaceEn}</span>
+            <input
+              dir="ltr"
+              placeholder={t.editor.birthPlaceEnPlaceholder}
+              value={draft.birthCountryEn ?? ""}
+              onChange={e => update("birthCountryEn" as keyof T, (e.target.value || undefined) as any)}
             />
           </label>
 
@@ -1695,7 +1844,7 @@ function PersonFormFields<T extends NewPersonDetails>({
 
           {marriageDate && (
             <div className="field full">
-              <span>יום נישואין</span>
+              <span>{t.editor.marriageDate}</span>
               <strong>{marriageDate}</strong>
             </div>
           )}
@@ -1704,7 +1853,7 @@ function PersonFormFields<T extends NewPersonDetails>({
             <div className="full">
               <HebrewDateFields
                 value={hebrewMarriageDate}
-                label="תאריך נישואין עברי (אופציונלי)"
+                label={t.editor.hebrewMarriageOptional}
                 onChange={onMarriageDateChange}
               />
             </div>
@@ -1718,17 +1867,17 @@ function PersonFormFields<T extends NewPersonDetails>({
           <div className="editor-card-header">
             <span className="editor-card-icon">🕯️</span>
             <div>
-              <h4>פרטי פטירה וזיכרון</h4>
-              <small>מוצג עבור בני משפחה שנפטרו לזכרון עולם</small>
+              <h4>{t.editor.sec3Title}</h4>
+              <small>{t.editor.sec3Sub}</small>
             </div>
           </div>
 
           <div className="form-grid">
             <label className="field">
-              <span>שנת פטירה לועזית</span>
+              <span>{t.editor.deathYearLabel}</span>
               <input
                 type="number"
-                placeholder="לדוגמה: 1995"
+                placeholder={t.editor.deathYearPlaceholder}
                 value={draft.deathYear ?? ""}
                 onChange={e => update("deathYear" as keyof T, (e.target.value ? Number(e.target.value) : undefined) as any)}
               />
@@ -1736,16 +1885,27 @@ function PersonFormFields<T extends NewPersonDetails>({
 
             <HebrewDateFields
               value={draft.hebrewDeathDate}
-              label="תאריך פטירה עברי"
+              label={t.editor.hebrewDeathLabel}
               onChange={val => update("hebrewDeathDate" as keyof T, val as any)}
             />
 
-            <label className="field full">
-              <span>מקום קבורה / בית עלמין</span>
+            <label className="field">
+              <span>{t.editor.burialPlaceHe}</span>
               <input
-                placeholder="לדוגמה: בית העלמין הישן בטבריה"
+                dir="rtl"
+                placeholder={t.editor.burialPlaceHePlaceholder}
                 value={draft.burialPlace ?? ""}
                 onChange={e => update("burialPlace" as keyof T, (e.target.value || undefined) as any)}
+              />
+            </label>
+
+            <label className="field">
+              <span>{t.editor.burialPlaceEn}</span>
+              <input
+                dir="ltr"
+                placeholder={t.editor.burialPlaceEnPlaceholder}
+                value={draft.burialPlaceEn ?? ""}
+                onChange={e => update("burialPlaceEn" as keyof T, (e.target.value || undefined) as any)}
               />
             </label>
           </div>
@@ -1757,8 +1917,8 @@ function PersonFormFields<T extends NewPersonDetails>({
         <div className="editor-card-header">
           <span className="editor-card-icon">📷</span>
           <div>
-            <h4>תמונת פרופיל</h4>
-            <small>העלאת תמונה ישירות מהמכשיר או קישור לתמונה ברשת</small>
+            <h4>{t.editor.sec4Title}</h4>
+            <small>{t.editor.sec4Sub}</small>
           </div>
         </div>
 
@@ -1768,24 +1928,41 @@ function PersonFormFields<T extends NewPersonDetails>({
         />
       </div>
 
-      {/* 5. Life Story */}
+      {/* 5. Life Story (Hebrew & English) */}
       <div className="editor-card">
         <div className="editor-card-header">
           <span className="editor-card-icon">📖</span>
           <div>
-            <h4>סיפור חיים, זיכרונות ומורשת</h4>
-            <small>קורות חיים, פועלם, אנקדוטות וסיפורים משפחתיים</small>
+            <h4>{t.editor.sec5Title}</h4>
+            <small>{t.editor.sec5Sub}</small>
           </div>
         </div>
 
-        <label className="field full">
-          <textarea
-            rows={4}
-            placeholder="כתבו כאן סיפור חיים, זיכרונות מהבית, פועלם ותפקידיהם, אנקדוטות מעניינות או כל פרט שמחבר את הדורות…"
-            value={draft.lifeStory ?? ""}
-            onChange={e => update("lifeStory" as keyof T, (e.target.value || undefined) as any)}
-          />
-        </label>
+        {langTabs(hasEnStory)}
+
+        {editLang === "he" ? (
+          <label className="field full">
+            <span>{t.editor.lifeStoryHeLabel}</span>
+            <textarea
+              dir="rtl"
+              rows={5}
+              placeholder={t.editor.lifeStoryHePlaceholder}
+              value={draft.lifeStory ?? ""}
+              onChange={e => update("lifeStory" as keyof T, (e.target.value || undefined) as any)}
+            />
+          </label>
+        ) : (
+          <label className="field full">
+            <span>{t.editor.lifeStoryEnLabel}</span>
+            <textarea
+              dir="ltr"
+              rows={5}
+              placeholder={t.editor.lifeStoryEnPlaceholder}
+              value={draft.lifeStoryEn ?? ""}
+              onChange={e => update("lifeStoryEn" as keyof T, (e.target.value || undefined) as any)}
+            />
+          </label>
+        )}
       </div>
     </div>
   );
@@ -1806,20 +1983,22 @@ function EditablePersonPanel({
   onSave: (p: Person) => void;
   onDelete: (personId: string) => void;
 }) {
+  const { locale, t } = useLanguage();
   const [draft, setDraft] = useState(person);
   const update = <K extends keyof Person>(key: K, value: Person[K]) => setDraft(current => ({ ...current, [key]: value }));
+  const displayName = personName(person, locale);
 
   return (
     <div className="overlay" role="dialog" aria-modal="true" onPointerDown={event => { if (event.target === event.currentTarget) onClose(); }}>
       <div className="panel editor-panel">
         <div className="panel-header">
           <div>
-            <h2>✏️ עריכת פרטי אדם</h2>
-            <p className="modal-subtitle">עדכון מידע, תאריכים ותמונת פרופיל עבור <strong>{person.name}</strong></p>
+            <h2>{t.editor.editTitle}</h2>
+            <p className="modal-subtitle">{t.editor.editSubtitle} <strong>{displayName}</strong></p>
           </div>
           <div className="panel-header-buttons">
-            <button type="button" className="button small-btn" onClick={onBackToView}>חזרה לכרטיס</button>
-            <button type="button" className="button ghost" onClick={onClose} aria-label="סגירה">✕</button>
+            <button type="button" className="button small-btn" onClick={onBackToView}>{t.editor.backToCard}</button>
+            <button type="button" className="button ghost" onClick={onClose} aria-label={t.profile.closeAria}>✕</button>
           </div>
         </div>
 
@@ -1836,22 +2015,22 @@ function EditablePersonPanel({
             type="button"
             className="button danger-outline"
             onClick={() => {
-              if (window.confirm(`האם למחוק את ${person.name}? פעולה זו תמחק גם את הקשרים שלו.`)) {
+              if (window.confirm(t.editor.deleteConfirm(displayName))) {
                 onDelete(person.id);
               }
             }}
           >
-            🗑️ מחיקת אדם
+            {t.editor.deletePerson}
           </button>
           <span className="panel-actions-spacer" />
-          <button type="button" className="button" onClick={onBackToView}>ביטול</button>
+          <button type="button" className="button" onClick={onBackToView}>{t.editor.cancel}</button>
           <button
             type="button"
             className="button primary"
-            disabled={!draft.name.trim()}
-            onClick={() => onSave({ ...draft, name: draft.name.trim() })}
+            disabled={!draft.name.trim() && !draft.nameEn?.trim()}
+            onClick={() => onSave({ ...draft, name: (draft.name.trim() || draft.nameEn?.trim() || "") })}
           >
-            ✓ שמירת שינויים
+            {t.editor.saveChanges}
           </button>
         </div>
       </div>
@@ -1927,6 +2106,7 @@ function PersonPanel({
 }
 
 function ManagePasswordPanel({ onClose, onSuccess }: { onClose: () => void; onSuccess: () => void }) {
+  const { t } = useLanguage();
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -1934,11 +2114,11 @@ function ManagePasswordPanel({ onClose, onSuccess }: { onClose: () => void; onSu
     event.preventDefault(); setSubmitting(true); setError(null);
     try {
       const response = await fetch("/api/manage", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password }) });
-      if (!response.ok) { setError("הסיסמה שגויה"); return; }
+      if (!response.ok) { setError(t.passwordModal.wrongPassword); return; }
       onSuccess();
-    } catch { setError("לא ניתן לאמת את הסיסמה כרגע"); } finally { setSubmitting(false); }
+    } catch { setError(t.passwordModal.verifyError); } finally { setSubmitting(false); }
   };
-  return <div className="overlay" role="dialog" aria-modal="true" aria-labelledby="manage-password-title" onPointerDown={event => { if (event.target === event.currentTarget) onClose(); }}><div className="panel password-panel"><div className="panel-header"><h2 id="manage-password-title">🔐 כניסה למצב עריכה וניהול</h2><button className="button ghost" onClick={onClose} aria-label="סגירה">✕</button></div><p className="modal-subtitle">הזינו את סיסמת הניהול של המשפחה כדי להוסיף או לערוך בני משפחה וקשרים.</p><form className="form-grid" onSubmit={submit}><label className="field full">סיסמת ניהול<input autoFocus type="password" placeholder="הקלידו סיסמה…" value={password} onChange={event => setPassword(event.target.value)} /></label>{error && <p role="alert" className="field-error full">{error}</p>}<div className="panel-actions full"><button type="button" className="button" onClick={onClose}>ביטול</button><button type="submit" className="button primary" disabled={submitting || !password}>{submitting ? "מאמת…" : "כניסה לעריכה"}</button></div></form></div></div>;
+  return <div className="overlay" role="dialog" aria-modal="true" aria-labelledby="manage-password-title" onPointerDown={event => { if (event.target === event.currentTarget) onClose(); }}><div className="panel password-panel"><div className="panel-header"><h2 id="manage-password-title">{t.passwordModal.title}</h2><button className="button ghost" onClick={onClose} aria-label={t.profile.closeAria}>✕</button></div><p className="modal-subtitle">{t.passwordModal.subtitle}</p><form className="form-grid" onSubmit={submit}><label className="field full">{t.passwordModal.label}<input autoFocus type="password" placeholder={t.passwordModal.placeholder} value={password} onChange={event => setPassword(event.target.value)} /></label>{error && <p role="alert" className="field-error full">{error}</p>}<div className="panel-actions full"><button type="button" className="button" onClick={onClose}>{t.editor.cancel}</button><button type="submit" className="button primary" disabled={submitting || !password}>{submitting ? t.passwordModal.verifying : t.passwordModal.submit}</button></div></form></div></div>;
 }
 
 function AddRelationshipPanel({
@@ -1957,6 +2137,7 @@ function AddRelationshipPanel({
     relationship?: RelationshipDetails
   ) => void;
 }) {
+  const { locale, t } = useLanguage();
   const [type, setType] = useState<"partner" | "child" | "parent">("child");
   const [mode, setMode] = useState<"new" | "existing">("new");
   const [targetId, setTargetId] = useState("");
@@ -1965,26 +2146,32 @@ function AddRelationshipPanel({
   const [hebrewMarriageDate, setHebrewMarriageDate] = useState("");
   const update = <K extends keyof NewPersonDetails>(key: K, value: NewPersonDetails[K]) => setDraft(current => ({ ...current, [key]: value }));
 
+  const sourceDisplayName = personName(source, locale);
+
   const existingPeople = useMemo(() => {
     const candidates = people.filter(person => person.id !== source.id);
     if (!existingFilter.trim()) return candidates;
     const q = existingFilter.trim().toLowerCase();
-    return candidates.filter(p => p.name.toLowerCase().includes(q) || (p.previousLastName && p.previousLastName.toLowerCase().includes(q)));
+    return candidates.filter(p => personSearchText(p).toLowerCase().includes(q));
   }, [people, source.id, existingFilter]);
 
   const selectedTargetPerson = useMemo(() => people.find(p => p.id === targetId), [people, targetId]);
 
-  const relationLabel = type === "child" ? "ילד/ה" : type === "partner" ? (source.gender === "male" ? "בת זוג" : "בן זוג") : "הורה";
+  const relationLabel = type === "child"
+    ? t.explorer.child
+    : type === "partner"
+      ? (source.gender === "male" ? t.explorer.partnerFemale : t.explorer.partnerMale)
+      : t.explorer.parent;
 
   return (
     <div className="overlay" role="dialog" aria-modal="true" onPointerDown={event => { if (event.target === event.currentTarget) onClose(); }}>
       <div className="panel editor-panel">
         <div className="panel-header">
           <div>
-            <h2>➕ הוספת קשר משפחתי</h2>
-            <p className="modal-subtitle">הוספת קשר עבור <strong>{source.name}</strong></p>
+            <h2>{t.addRelation.title}</h2>
+            <p className="modal-subtitle">{t.addRelation.subtitle} <strong>{sourceDisplayName}</strong></p>
           </div>
-          <button type="button" className="button ghost" onClick={onClose} aria-label="סגירה">✕</button>
+          <button type="button" className="button ghost" onClick={onClose} aria-label={t.profile.closeAria}>✕</button>
         </div>
 
         {/* Step 1: Relationship Type */}
@@ -1992,20 +2179,20 @@ function AddRelationshipPanel({
           <div className="editor-card-header">
             <span className="editor-card-icon">🔗</span>
             <div>
-              <h4>שלב 1: איזה קשר תרצו להוסיף ל{source.name}?</h4>
-              <small>בחרו את סוג הקשר המשפחתי</small>
+              <h4>{t.addRelation.step1Title(sourceDisplayName)}</h4>
+              <small>{t.addRelation.step1Sub}</small>
             </div>
           </div>
 
-          <div className="relation-type-cards" role="radiogroup" aria-label="סוג קשר משפחתי">
+          <div className="relation-type-cards" role="radiogroup" aria-label={t.addRelation.typeAria}>
             <button
               type="button"
               className={`relation-type-card ${type === "child" ? "active" : ""}`}
               onClick={() => setType("child")}
             >
               <span className="relation-type-icon">👶</span>
-              <strong>ילד או ילדה</strong>
-              <small>דור מתחת ל{source.name}</small>
+              <strong>{t.addRelation.childTitle}</strong>
+              <small>{t.addRelation.childSub(sourceDisplayName)}</small>
             </button>
             <button
               type="button"
@@ -2017,8 +2204,8 @@ function AddRelationshipPanel({
               }}
             >
               <span className="relation-type-icon">💍</span>
-              <strong>{source.gender === "male" ? "בת זוג" : "בן זוג"}</strong>
-              <small>לצד {source.name}</small>
+              <strong>{source.gender === "male" ? t.explorer.partnerFemale : t.explorer.partnerMale}</strong>
+              <small>{t.addRelation.partnerSub(sourceDisplayName)}</small>
             </button>
             <button
               type="button"
@@ -2026,8 +2213,8 @@ function AddRelationshipPanel({
               onClick={() => setType("parent")}
             >
               <span className="relation-type-icon">⬆️</span>
-              <strong>אב או אם (הורה)</strong>
-              <small>דור מעל {source.name}</small>
+              <strong>{t.addRelation.parentTitle}</strong>
+              <small>{t.addRelation.parentSub(sourceDisplayName)}</small>
             </button>
           </div>
         </div>
@@ -2037,8 +2224,8 @@ function AddRelationshipPanel({
           <div className="editor-card-header">
             <span className="editor-card-icon">👥</span>
             <div>
-              <h4>שלב 2: כיצד להוסיף את ה{relationLabel}?</h4>
-              <small>אדם חדש שאינו רשום בעץ, או חיבור לאדם שכבר קיים</small>
+              <h4>{t.addRelation.step2Title(relationLabel)}</h4>
+              <small>{t.addRelation.step2Sub}</small>
             </div>
           </div>
 
@@ -2048,14 +2235,14 @@ function AddRelationshipPanel({
               className={`mode-tab ${mode === "new" ? "active" : ""}`}
               onClick={() => setMode("new")}
             >
-              ✨ יצירת אדם חדש בעץ
+              {t.addRelation.modeNew}
             </button>
             <button
               type="button"
               className={`mode-tab ${mode === "existing" ? "active" : ""}`}
               onClick={() => setMode("existing")}
             >
-              🔗 חיבור לאדם שכבר קיים בעץ
+              {t.addRelation.modeExisting}
             </button>
           </div>
         </div>
@@ -2065,8 +2252,8 @@ function AddRelationshipPanel({
             <div className="editor-card-header">
               <span className="editor-card-icon">🔍</span>
               <div>
-                <h4>בחירת אדם קיים מתוך עץ המשפחה</h4>
-                <small>חפשו לפי שם ולחצו על האדם לחיבור</small>
+                <h4>{t.addRelation.existingTitle}</h4>
+                <small>{t.addRelation.existingSub}</small>
               </div>
             </div>
 
@@ -2074,7 +2261,7 @@ function AddRelationshipPanel({
               <div className="existing-people-search-bar">
                 <input
                   autoFocus
-                  placeholder="הקלידו שם לחיפוש מהיר בעץ…"
+                  placeholder={t.addRelation.existingPlaceholder}
                   value={existingFilter}
                   onChange={e => setExistingFilter(e.target.value)}
                 />
@@ -2084,18 +2271,19 @@ function AddRelationshipPanel({
                     className="button ghost small-btn"
                     onClick={() => setExistingFilter("")}
                   >
-                    ✕ נקה
+                    {t.addRelation.clear}
                   </button>
                 )}
               </div>
 
-              <div className="existing-people-list" role="listbox" aria-label="רשימת בני משפחה קיימים">
+              <div className="existing-people-list" role="listbox" aria-label={t.addRelation.existingListAria}>
                 {existingPeople.length === 0 ? (
-                  <p className="existing-people-empty">לא נמצאו בני משפחה התואמים לחיפוש זה.</p>
+                  <p className="existing-people-empty">{t.addRelation.existingEmpty}</p>
                 ) : (
                   existingPeople.map(person => {
                     const isSelected = person.id === targetId;
                     const isDeceased = !person.isAlive || person.deathYear !== undefined;
+                    const roleText = personRole(person, locale);
                     return (
                       <button
                         key={person.id}
@@ -2107,14 +2295,14 @@ function AddRelationshipPanel({
                       >
                         <Avatar person={person} size="small" />
                         <div className="existing-person-info">
-                          <strong className="existing-person-name">{person.name}</strong>
+                          <strong className="existing-person-name">{personName(person, locale)}</strong>
                           <span className="existing-person-meta">
                             {isDeceased ? "🕯️ " : ""}
-                            {person.birthYear ? `נולד/ה ${person.birthYear}` : ""}
-                            {person.role ? ` · ${person.role}` : ""}
+                            {person.birthYear ? t.addRelation.bornIn(person.birthYear) : ""}
+                            {roleText ? ` · ${roleText}` : ""}
                           </span>
                         </div>
-                        {isSelected && <span className="existing-person-check">✓ נבחר</span>}
+                        {isSelected && <span className="existing-person-check">{t.addRelation.selected}</span>}
                       </button>
                     );
                   })
@@ -2126,7 +2314,7 @@ function AddRelationshipPanel({
               <div style={{ marginTop: "0.85rem" }}>
                 <HebrewDateFields
                   value={hebrewMarriageDate}
-                  label="תאריך נישואין עברי (אופציונלי)"
+                  label={t.editor.hebrewMarriageOptional}
                   onChange={value => setHebrewMarriageDate(value ?? "")}
                 />
               </div>
@@ -2147,25 +2335,25 @@ function AddRelationshipPanel({
 
         <div className="panel-actions full sticky-actions">
           <button type="button" className="button" onClick={onClose}>
-            ביטול
+            {t.editor.cancel}
           </button>
           <button
             type="button"
             className="button primary"
-            disabled={mode === "existing" ? !targetId : !draft.name.trim()}
+            disabled={mode === "existing" ? !targetId : (!draft.name.trim() && !draft.nameEn?.trim())}
             onClick={() => {
-              if (mode === "existing" ? !targetId : !draft.name.trim()) return;
+              if (mode === "existing" ? !targetId : (!draft.name.trim() && !draft.nameEn?.trim())) return;
               onCreate(
                 type,
                 mode === "existing" ? targetId : null,
-                mode === "new" ? { ...draft, name: draft.name.trim() } : null,
+                mode === "new" ? { ...draft, name: (draft.name.trim() || draft.nameEn?.trim() || "") } : null,
                 type === "partner" ? { hebrewMarriageDate: hebrewMarriageDate.trim() || undefined } : undefined
               );
             }}
           >
             {mode === "existing" && selectedTargetPerson
-              ? `✓ חיבור ${selectedTargetPerson.name} כ${relationLabel}`
-              : `✓ שמירת ה${relationLabel}`}
+              ? t.addRelation.connectBtn(personName(selectedTargetPerson, locale), relationLabel)
+              : t.addRelation.saveBtn(relationLabel)}
           </button>
         </div>
       </div>
@@ -2180,6 +2368,7 @@ function NewEntityPanel({
   onClose: () => void;
   onCreate: (person: NewPersonDetails) => void;
 }) {
+  const { t } = useLanguage();
   const [draft, setDraft] = useState<NewPersonDetails>({ name: "", gender: "neutral", isAlive: true });
   const update = <K extends keyof NewPersonDetails>(key: K, value: NewPersonDetails[K]) => setDraft(current => ({ ...current, [key]: value }));
 
@@ -2188,10 +2377,10 @@ function NewEntityPanel({
       <div className="panel editor-panel">
         <div className="panel-header">
           <div>
-            <h2>✨ הוספת אדם חדש לעץ</h2>
-            <p className="modal-subtitle">יצירת אדם עצמאי או ענף חדש בעץ המשפחה</p>
+            <h2>{t.editor.newPersonTitle}</h2>
+            <p className="modal-subtitle">{t.editor.newPersonSubtitle}</p>
           </div>
-          <button type="button" className="button ghost" onClick={onClose} aria-label="סגירה">✕</button>
+          <button type="button" className="button ghost" onClick={onClose} aria-label={t.profile.closeAria}>✕</button>
         </div>
 
         <PersonLivePreview person={draft} />
@@ -2203,15 +2392,15 @@ function NewEntityPanel({
 
         <div className="panel-actions full sticky-actions">
           <button type="button" className="button" onClick={onClose}>
-            ביטול
+            {t.editor.cancel}
           </button>
           <button
             type="button"
             className="button primary"
-            disabled={!draft.name.trim()}
-            onClick={() => onCreate({ ...draft, name: draft.name.trim() })}
+            disabled={!draft.name.trim() && !draft.nameEn?.trim()}
+            onClick={() => onCreate({ ...draft, name: (draft.name.trim() || draft.nameEn?.trim() || "") })}
           >
-            ✓ שמירה והוספה לעץ
+            {t.editor.saveAndAdd}
           </button>
         </div>
       </div>
@@ -2232,6 +2421,7 @@ function FamilyDirectoryView({
   onOpenExplorer: (id: string) => void;
   onFocusOnMap: (id: string) => void;
 }) {
+  const { locale, t } = useLanguage();
   const [dirFilter, setDirFilter] = useState<"all" | "birthday" | "alive" | "deceased">("all");
   const [dirSort, setDirSort] = useState<"name" | "birthYear" | "descendants">("name");
   const [dirSearch, setDirSearch] = useState("");
@@ -2241,75 +2431,74 @@ function FamilyDirectoryView({
   const deceasedCount = graph.people.length - aliveCount;
 
   const filteredPeople = useMemo(() => {
-    const q = dirSearch.trim();
+    const q = dirSearch.trim().toLowerCase();
     return graph.people
       .filter(person => {
         if (dirFilter === "birthday" && !isBirthdayInCurrentHebrewMonth(person)) return false;
         if (dirFilter === "alive" && (!person.isAlive || person.deathYear !== undefined)) return false;
         if (dirFilter === "deceased" && person.isAlive && person.deathYear === undefined) return false;
         if (q) {
-          const hay = [person.name, person.previousLastName, person.role, person.birthCountry].filter(Boolean).join(" ");
-          if (!hay.includes(q)) return false;
+          if (!personSearchText(person).toLowerCase().includes(q)) return false;
         }
         return true;
       })
       .sort((a, b) => {
-        if (dirSort === "name") return a.name.localeCompare(b.name, "he");
+        if (dirSort === "name") return personName(a, locale).localeCompare(personName(b, locale), locale);
         if (dirSort === "birthYear") return (a.birthYear ?? 9999) - (b.birthYear ?? 9999);
         const descA = personStats.get(a.id)?.descendants ?? 0;
         const descB = personStats.get(b.id)?.descendants ?? 0;
-        return descB - descA || a.name.localeCompare(b.name, "he");
+        return descB - descA || personName(a, locale).localeCompare(personName(b, locale), locale);
       });
-  }, [graph.people, dirFilter, dirSort, dirSearch, personStats]);
+  }, [graph.people, dirFilter, dirSort, dirSearch, personStats, locale]);
 
   return (
-    <section className="directory-view" aria-label="אלפון המשפחה">
+    <section className="directory-view" aria-label={t.directory.ariaLabel}>
       <div className="directory-container">
         <div className="directory-header">
           <div>
-            <h2>📖 אלפון בני המשפחה</h2>
-            <p>כל בני המשפחה במקום אחד — לחצו על כרטיס לצפייה בפרטים, בקשרים ובסיפור החיים</p>
+            <h2>{t.directory.title}</h2>
+            <p>{t.directory.subtitle}</p>
           </div>
           <div className="directory-search-wrap">
             <input
               className="directory-search"
-              placeholder="סינון לפי שם, תפקיד או ארץ לידה…"
+              placeholder={t.directory.searchPlaceholder}
               value={dirSearch}
               onChange={e => setDirSearch(e.target.value)}
             />
-            {dirSearch && <button className="search-clear" onClick={() => setDirSearch("")} aria-label="ניקוי סינון">✕</button>}
+            {dirSearch && <button className="search-clear" onClick={() => setDirSearch("")} aria-label={t.directory.clearAria}>✕</button>}
           </div>
         </div>
 
         <div className="directory-controls">
-          <div className="directory-pills" role="tablist" aria-label="סינון אלפון">
+          <div className="directory-pills" role="tablist" aria-label={t.directory.filterAria}>
             <button type="button" className={`dir-pill ${dirFilter === "all" ? "active" : ""}`} onClick={() => setDirFilter("all")}>
-              הכול ({graph.people.length})
+              {t.directory.all(graph.people.length)}
             </button>
             <button type="button" className={`dir-pill ${dirFilter === "birthday" ? "active" : ""}`} onClick={() => setDirFilter("birthday")}>
-              🎂 חוגגים החודש ({birthdayCount})
+              {t.directory.birthday(birthdayCount)}
             </button>
             <button type="button" className={`dir-pill ${dirFilter === "alive" ? "active" : ""}`} onClick={() => setDirFilter("alive")}>
-              בחיים ({aliveCount})
+              {t.directory.alive(aliveCount)}
             </button>
             <button type="button" className={`dir-pill ${dirFilter === "deceased" ? "active" : ""}`} onClick={() => setDirFilter("deceased")}>
-              🕯️ לזכרם ({deceasedCount})
+              {t.directory.deceased(deceasedCount)}
             </button>
           </div>
           <label className="directory-sort">
-            <span>מיון:</span>
+            <span>{t.directory.sortLabel}</span>
             <select value={dirSort} onChange={e => setDirSort(e.target.value as typeof dirSort)}>
-              <option value="name">לפי שם (א׳–ת׳)</option>
-              <option value="birthYear">לפי שנת לידה / דור</option>
-              <option value="descendants">לפי מספר צאצאים</option>
+              <option value="name">{t.directory.sortName}</option>
+              <option value="birthYear">{t.directory.sortBirthYear}</option>
+              <option value="descendants">{t.directory.sortDescendants}</option>
             </select>
           </label>
         </div>
 
         {filteredPeople.length === 0 ? (
           <div className="mobile-empty">
-            <p>לא נמצאו בני משפחה התואמים לסינון שנבחר.</p>
-            <button className="button" onClick={() => { setDirFilter("all"); setDirSearch(""); }}>איפוס סינון</button>
+            <p>{t.directory.empty}</p>
+            <button className="button" onClick={() => { setDirFilter("all"); setDirSearch(""); }}>{t.directory.resetFilter}</button>
           </div>
         ) : (
           <div className="directory-grid">
@@ -2318,8 +2507,12 @@ function FamilyDirectoryView({
               const hasBday = isBirthdayInCurrentHebrewMonth(person);
               const isDeceased = !person.isAlive || person.deathYear !== undefined;
               const rels = relativesOf(graph, person.id);
-              const partnerNames = rels.partners.map(p => p.name).join(", ");
-              const parentNames = rels.parents.map(p => p.name).join(" ו-");
+              const partnerNames = rels.partners.map(p => personName(p, locale)).join(", ");
+              const parentNames = rels.parents.map(p => personName(p, locale)).join(t.search.andJoiner);
+              const prevLast = personPreviousLastName(person, locale);
+              const roleText = personRole(person, locale);
+              const birthCountry = personBirthCountry(person, locale);
+              const meta = personMeta(person, locale);
               return (
                 <article key={person.id} className={`directory-card ${isDeceased ? "deceased" : ""}`}>
                   <span className={`directory-card-accent ${person.gender}`} aria-hidden="true" />
@@ -2327,32 +2520,32 @@ function FamilyDirectoryView({
                     <Avatar person={person} size="small" />
                     <div className="directory-card-info">
                       <div className="directory-card-title-row">
-                        <strong>{person.name}</strong>
+                        <strong>{personName(person, locale)}</strong>
                         <div className="directory-card-badges">
-                          {hasBday && <span className="dir-bday-badge" title="יום הולדת החודש">🎂</span>}
-                          {isDeceased && <span className="dir-deceased-badge" title="נפטר/ה">🕯️</span>}
+                          {hasBday && <span className="dir-bday-badge" title={t.explorer.birthdayTitle}>🎂</span>}
+                          {isDeceased && <span className="dir-deceased-badge" title={t.explorer.deceasedTitle}>🕯️</span>}
                         </div>
                       </div>
-                      {person.previousLastName && <small className="directory-card-maiden">לבית {person.previousLastName}</small>}
-                      {person.role?.trim() && <span className="directory-card-role">{person.role}</span>}
+                      {prevLast && <small className="directory-card-maiden">{t.canvas.maidenPrefix(prevLast)}</small>}
+                      {roleText && <span className="directory-card-role">{roleText}</span>}
                       <div className="directory-card-chips">
-                        {personMeta(person) && <span className="directory-chip">{personMeta(person)}</span>}
-                        {person.birthCountry && <span className="directory-chip">📍 {person.birthCountry}</span>}
-                        {stats.children > 0 && <span className="directory-chip branch">👶 {stats.children} ילדים{stats.descendants > stats.children ? ` · ${stats.descendants} צאצאים` : ""}</span>}
+                        {meta && <span className="directory-chip">{meta}</span>}
+                        {birthCountry && <span className="directory-chip">📍 {birthCountry}</span>}
+                        {stats.children > 0 && <span className="directory-chip branch">{t.directory.childrenChip(stats.children, stats.descendants)}</span>}
                       </div>
                       {(partnerNames || parentNames) && (
                         <small className="directory-card-relatives">
                           {partnerNames
-                            ? `💍 ${rels.partners[0]?.gender === "female" || (rels.partners[0]?.gender === "neutral" && person.gender === "male") ? "בת זוג" : "בן זוג"}: ${partnerNames}`
-                            : `👪 ${person.gender === "female" ? "בת של" : "בן של"} ${parentNames}`}
+                            ? `💍 ${rels.partners[0]?.gender === "female" || (rels.partners[0]?.gender === "neutral" && person.gender === "male") ? t.explorer.partnerFemale : t.explorer.partnerMale}: ${partnerNames}`
+                            : `👪 ${person.gender === "female" ? t.directory.childOfFemale : t.directory.childOfMale} ${parentNames}`}
                         </small>
                       )}
                     </div>
                   </button>
                   <div className="directory-card-actions">
-                    <button type="button" className="button ghost small-btn" onClick={() => onSelectPerson(person.id)}>📋 כרטיס מלא</button>
-                    <button type="button" className="button ghost small-btn" onClick={() => onOpenExplorer(person.id)}>🧭 בסייר</button>
-                    <button type="button" className="button ghost small-btn" onClick={() => onFocusOnMap(person.id)}>🌳 בעץ</button>
+                    <button type="button" className="button ghost small-btn" onClick={() => onSelectPerson(person.id)}>{t.directory.btnFullCard}</button>
+                    <button type="button" className="button ghost small-btn" onClick={() => onOpenExplorer(person.id)}>{t.directory.btnExplorer}</button>
+                    <button type="button" className="button ghost small-btn" onClick={() => onFocusOnMap(person.id)}>{t.directory.btnMap}</button>
                   </div>
                 </article>
               );
@@ -2365,13 +2558,14 @@ function FamilyDirectoryView({
 }
 
 function LoadingScreen({ error, onRetry }: { error: string | null; onRetry: () => void }) {
+  const { t } = useLanguage();
   return <main className="loading-shell" aria-busy={!error}>
     <div className={`loading-card${error ? " loading-card-error" : ""}`} role={error ? "alert" : "status"}>
       <div className="loading-brand" aria-hidden="true"><span className="loading-mark"><span /><span /><span /></span><span className="loading-brand-line" /></div>
-      <p className="loading-eyebrow">משפחת אילון · הסיפור שלנו</p>
-      <h1>{error ? "לא הצלחנו לפתוח את עץ אילון" : "טוענים את העץ המשפחתי שלנו"}</h1>
-      {error ? <><p className="loading-message">{error}</p><button className="button primary loading-retry" onClick={onRetry}>לנסות שוב</button></> : <>
-        <p className="loading-message">רגע קטן, אנחנו מחברים את הדורות, השמות והסיפורים של משפחת אילון.</p>
+      <p className="loading-eyebrow">{t.loading.eyebrow}</p>
+      <h1>{error ? t.loading.errorHeading : t.loading.loadingHeading}</h1>
+      {error ? <><p className="loading-message">{error}</p><button className="button primary loading-retry" onClick={onRetry}>{t.loading.retry}</button></> : <>
+        <p className="loading-message">{t.loading.loadingMessage}</p>
         <div className="loading-graph" aria-hidden="true"><span className="loading-line loading-line-one" /><span className="loading-line loading-line-two" /><span className="loading-node loading-node-one" /><span className="loading-node loading-node-two" /><span className="loading-node loading-node-three" /></div>
         <div className="loading-dots" aria-hidden="true"><span /><span /><span /></div>
       </>}
@@ -2380,6 +2574,7 @@ function LoadingScreen({ error, onRetry }: { error: string | null; onRetry: () =
 }
 
 export default function HomePage() {
+  const { locale, t } = useLanguage();
   const [, refreshDate] = useState(() => Date.now());
   const [helpOpen, setHelpOpen] = useState(false);
   const [calendarOpen, setCalendarOpen] = useState(false);
@@ -2465,7 +2660,7 @@ export default function HomePage() {
         } catch {
           // Report original save failure below if verification is unavailable.
         }
-        if (saveId === latestSave.current) setSaveError("השמירה נכשלה. השינויים לא נשמרו — נסו שוב בעוד רגע.");
+        if (saveId === latestSave.current) setSaveError(t.loading.saveFailed);
       });
     await saveQueue.current;
   };
@@ -2489,7 +2684,7 @@ export default function HomePage() {
       .then(setGraph)
       .catch(error => {
         setGraph(current => {
-          if (!current) setLoadError(friendlyGraphLoadError(error));
+          if (!current) setLoadError(friendlyGraphLoadError(error, locale));
           return current;
         });
       });
@@ -2618,7 +2813,7 @@ export default function HomePage() {
     return dates;
   }, [activeGraph]);
 
-  const currentMonthEvents = useMemo(() => monthlyEvents(activeGraph, new Date()), [activeGraph]);
+  const currentMonthEvents = useMemo(() => monthlyEvents(activeGraph, new Date(), locale), [activeGraph, locale]);
 
   const graphForFilter = (rootId: string): FamilyGraph => {
     const ids = descendants(activeGraph, rootId);
@@ -2633,9 +2828,10 @@ export default function HomePage() {
   const selected = graph.people.find(p => p.id === selectedId);
   const filterPerson = filter ? graph.people.find(p => p.id === filter) : null;
   const trimmedQuery = query.trim();
+  const lowerQuery = trimmedQuery.toLowerCase();
   const matches = trimmedQuery.length >= 1
     ? graph.people
-        .filter(p => [p.name, p.previousLastName, p.role, p.birthCountry].filter(Boolean).join(" ").includes(trimmedQuery))
+        .filter(p => personSearchText(p).toLowerCase().includes(lowerQuery))
         .slice(0, 8)
     : [];
   const highlightedPersonId = spouseFocusId;
@@ -2879,18 +3075,19 @@ export default function HomePage() {
           <div className="brand">
             <span className="brand-mark" aria-hidden="true">🌳</span>
             <div className="brand-text">
-              <span className="brand-title">משפחת אילון</span>
-              <small className="brand-subtitle">{graph.people.length} בני משפחה בעץ</small>
+              <span className="brand-title">{t.brand.title}</span>
+              <small className="brand-subtitle">{t.brand.subtitleCount(graph.people.length)}</small>
             </div>
-            {canEdit && <span className="status">עריכה</span>}
+            {canEdit && <span className="status">{t.brand.editing}</span>}
           </div>
 
           <div className="mobile-header-actions">
+            <LanguageToggle />
             <button
               type="button"
               className="mobile-icon-btn"
               onClick={() => setMobileSearchOpen(true)}
-              aria-label="חיפוש בעץ המשפחה"
+              aria-label={t.topbar.mobileSearchAria}
             >
               🔍
             </button>
@@ -2898,7 +3095,7 @@ export default function HomePage() {
               type="button"
               className="mobile-icon-btn mobile-events-btn"
               onClick={() => setCalendarOpen(true)}
-              aria-label="אירועים וימי הולדת החודש"
+              aria-label={t.topbar.mobileEventsAria}
             >
               🎂
               {currentMonthEvents.length > 0 && <span className="mobile-icon-badge">{currentMonthEvents.length}</span>}
@@ -2907,7 +3104,7 @@ export default function HomePage() {
               type="button"
               className="mobile-icon-btn"
               onClick={() => setMobileMoreOpen(true)}
-              aria-label="כלים ואפשרויות נוספות"
+              aria-label={t.topbar.mobileMoreAria}
             >
               ⋯
             </button>
@@ -2916,7 +3113,7 @@ export default function HomePage() {
 
         <nav
           className="view-switcher"
-          aria-label="בחירת תצוגה"
+          aria-label={t.nav.ariaLabel}
           onWheel={e => {
             if (e.deltaY !== 0 && e.currentTarget.scrollWidth > e.currentTarget.clientWidth) {
               e.currentTarget.scrollBy({ left: -e.deltaY, behavior: "auto" });
@@ -2928,30 +3125,30 @@ export default function HomePage() {
             className={`view-tab ${viewMode === "canvas" ? "active" : ""}`}
             onClick={() => setViewMode("canvas")}
           >
-            🌳 <span>מפת העץ</span>
+            🌳 <span>{t.nav.canvas}</span>
           </button>
           <button
             type="button"
             className={`view-tab ${viewMode === "explorer" ? "active" : ""}`}
             onClick={() => setViewMode("explorer")}
           >
-            🧭 <span>סייר משפחה</span>
+            🧭 <span>{t.nav.explorer}</span>
           </button>
           <button
             type="button"
             className={`view-tab ${viewMode === "directory" ? "active" : ""}`}
             onClick={() => setViewMode("directory")}
           >
-            📖 <span>אלפון</span>
+            📖 <span>{t.nav.directory}</span>
           </button>
           <Link
             href="/stories"
             prefetch
             className="view-tab"
-            title="מסע השורשים — שושלות אלבז ואמזלג"
+            title={t.nav.storiesTooltip}
             style={{ textDecoration: "none" }}
           >
-            📜 <span>סיפורי המשפחות</span>
+            📜 <span>{t.nav.stories}</span>
           </Link>
         </nav>
       </div>
@@ -2961,8 +3158,8 @@ export default function HomePage() {
           <span className="search-icon" aria-hidden="true">🔍</span>
           <input
             className="search"
-            aria-label="חיפוש בני משפחה"
-            placeholder="חיפוש בן משפחה לפי שם…"
+            aria-label={t.search.ariaLabel}
+            placeholder={t.search.placeholder}
             value={query}
             onChange={e => { setQuery(e.target.value); setSearchHighlightIdx(0); }}
             onKeyDown={e => {
@@ -2972,11 +3169,12 @@ export default function HomePage() {
               else if (e.key === "Enter" && matches[searchHighlightIdx]) { e.preventDefault(); selectSearchMatch(matches[searchHighlightIdx].id); }
             }}
           />
-          {query && <button type="button" className="search-clear" onClick={() => setQuery("")} aria-label="ניקוי חיפוש">✕</button>}
+          {query && <button type="button" className="search-clear" onClick={() => setQuery("")} aria-label={t.search.clearAriaLabel}>✕</button>}
           {matches.length > 0 && (
             <div className="search-dropdown" role="listbox">
               {matches.map((p, index) => {
-                const subtitle = searchResultSubtitle(p, graph);
+                const subtitle = searchResultSubtitle(p, graph, locale);
+                const prevLast = personPreviousLastName(p, locale);
                 return (
                   <button
                     key={p.id}
@@ -2988,7 +3186,7 @@ export default function HomePage() {
                   >
                     <Avatar person={p} size="small" />
                     <div className="search-result-text">
-                      <strong>{p.name}{p.previousLastName ? ` (${p.previousLastName})` : ""}</strong>
+                      <strong>{personName(p, locale)}{prevLast ? ` (${prevLast})` : ""}</strong>
                       {subtitle && <small>{subtitle}</small>}
                     </div>
                   </button>
@@ -2998,15 +3196,17 @@ export default function HomePage() {
           )}
           {trimmedQuery.length >= 1 && matches.length === 0 && (
             <div className="search-dropdown search-empty" role="status">
-              לא נמצא בן משפחה בשם &ldquo;{trimmedQuery}&rdquo;
+              {t.search.notFound(trimmedQuery)}
             </div>
           )}
         </div>
 
         <div className="topbar-actions">
+          <LanguageToggle />
+
           {canEdit && (
             <button type="button" className="button primary" onClick={() => setNewEntityOpen(true)}>
-              + <span className="btn-label">אדם חדש</span>
+              + <span className="btn-label">{t.topbar.newPerson}</span>
             </button>
           )}
 
@@ -3014,17 +3214,17 @@ export default function HomePage() {
             type="button"
             className={`button ${canEdit ? "danger" : "ghost"}`}
             onClick={() => (canEdit ? leaveManageMode() : setManagePasswordOpen(true))}
-            title={canEdit ? "יציאה ממצב עריכה" : "כניסה לניהול ועריכת העץ"}
+            title={canEdit ? t.topbar.leaveEditTitle : t.topbar.enterEditTitle}
           >
-            {canEdit ? "יציאה מעריכה" : "✏️ עריכה"}
+            {canEdit ? t.topbar.leaveEdit : t.topbar.enterEdit}
           </button>
 
           <button
             type="button"
             className="button ghost help-trigger"
             onClick={() => setHelpOpen(true)}
-            aria-label="עזרה והסבר על השימוש באתר"
-            title="איך מנווטים בעץ?"
+            aria-label={t.topbar.helpAriaLabel}
+            title={t.topbar.helpTitle}
           >
             ❓
           </button>
@@ -3033,18 +3233,18 @@ export default function HomePage() {
             type="button"
             className="button relation-trigger"
             onClick={() => openRelationshipFinder()}
-            title="בדיקת קשר משפחתי בין שני אנשים"
+            title={t.topbar.relationTitle}
           >
-            🔗 <span className="btn-label">בדיקת קשר</span>
+            🔗 <span className="btn-label">{t.topbar.relationBtn}</span>
           </button>
 
           <button
             type="button"
             className="button events-trigger"
             onClick={() => setCalendarOpen(true)}
-            title="אירועים וימי הולדת החודש"
+            title={t.topbar.eventsTitle}
           >
-            🎂 <span className="btn-label">אירועי החודש</span>
+            🎂 <span className="btn-label">{t.topbar.eventsBtn}</span>
             {currentMonthEvents.length > 0 && <span className="events-badge">{currentMonthEvents.length}</span>}
           </button>
         </div>
@@ -3079,9 +3279,9 @@ export default function HomePage() {
       <section className="canvas-shell">
         {filterPerson && (
           <div className="filter-banner" role="status">
-            <span>🌿 מציג כעת רק את ענף המשפחה והצאצאים של <strong>{filterPerson.name}</strong></span>
+            <span>{t.canvas.filterBanner(personName(filterPerson, locale))}<strong>{personName(filterPerson, locale)}</strong></span>
             <button type="button" className="button small-btn primary" onClick={() => { setFilter(null); fitTreeToScreen(); }}>
-              הצג את כל העץ ✕
+              {t.canvas.showAllTree}
             </button>
           </div>
         )}
@@ -3095,14 +3295,14 @@ export default function HomePage() {
                 className="button small-btn"
                 onClick={() => openRelationshipFinder(highlightedPath.fromId, highlightedPath.toId)}
               >
-                פרטי הקשר
+                {t.canvas.pathDetails}
               </button>
               <button
                 type="button"
                 className="button small-btn primary"
                 onClick={() => setHighlightedPath(null)}
               >
-                ניקוי הדגשה ✕
+                {t.canvas.clearHighlight}
               </button>
             </div>
           </div>
@@ -3117,7 +3317,7 @@ export default function HomePage() {
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
-          aria-label="עץ המשפחה"
+          aria-label={t.canvas.svgAria}
         >
           <g transform={`translate(${offset.x} ${offset.y}) scale(${scale})`}>
             {layout.relationships.map((r, i) => {
@@ -3153,35 +3353,35 @@ export default function HomePage() {
           </g>
         </svg>
 
-        <div className="canvas-controls-dock" role="toolbar" aria-label="כלי שליטה במפה">
-          <button type="button" className="dock-btn" onClick={() => setScale(s => s * 1.3)} title="התקרבות (+)">
+        <div className="canvas-controls-dock" role="toolbar" aria-label={t.canvas.dockAria}>
+          <button type="button" className="dock-btn" onClick={() => setScale(s => s * 1.3)} title={t.canvas.zoomIn}>
             ＋
           </button>
-          <button type="button" className="dock-btn" onClick={() => setScale(s => s / 1.3)} title="התרחקות (-)">
+          <button type="button" className="dock-btn" onClick={() => setScale(s => s / 1.3)} title={t.canvas.zoomOut}>
             −
           </button>
           <span className="dock-divider" aria-hidden="true" />
-          <button type="button" className="dock-btn dock-text-btn" onClick={fitTreeToScreen} title="הצגת כל העץ במסך">
-            ⛶ כל העץ
+          <button type="button" className="dock-btn dock-text-btn" onClick={fitTreeToScreen} title={t.canvas.fitTreeTitle}>
+            {t.canvas.fitTree}
           </button>
-          <button type="button" className="dock-btn dock-text-btn" onClick={focusOnIsaacAylon} title="התמקדות בשורש המשפחה">
-            🎯 שורש העץ
+          <button type="button" className="dock-btn dock-text-btn" onClick={focusOnIsaacAylon} title={t.canvas.focusRootTitle}>
+            {t.canvas.focusRoot}
           </button>
         </div>
 
         {!filterPerson && !highlightedPath && (
           <div className="legend">
-            <span className="legend-dot male">●</span><span>זכר</span>
-            <span className="legend-dot female">●</span><span>נקבה</span>
+            <span className="legend-dot male">●</span><span>{t.canvas.male}</span>
+            <span className="legend-dot female">●</span><span>{t.canvas.female}</span>
             <span className="legend-sep">|</span>
-            <span className="legend-hint">💡 לחצו על אדם לפתיחת כרטיס מלא</span>
+            <span className="legend-hint">{t.canvas.legendHint}</span>
           </div>
         )}
 
         {saveError && (
           <div className="save-error" role="alert">
             <span>{saveError}</span>
-            <button className="button" onClick={() => setSaveError(null)} aria-label="סגירת הודעת השגיאה">✕</button>
+            <button className="button" onClick={() => setSaveError(null)} aria-label={t.canvas.closeErrorAria}>✕</button>
           </div>
         )}
       </section>
@@ -3230,7 +3430,7 @@ export default function HomePage() {
     {calendarOpen && (
       <HebrewCalendarPanel
         date={calendarDate}
-        events={monthlyEvents(graph, calendarDate)}
+        events={monthlyEvents(graph, calendarDate, locale)}
         graph={graph}
         onChangeMonth={direction => setCalendarDate(current => shiftHebrewMonth(current, direction))}
         onResetToCurrentMonth={() => {

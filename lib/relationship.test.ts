@@ -157,4 +157,16 @@ describe("findRelationship", () => {
     expect(res.path.map(person => person.id)).toEqual(["son", "dad", "gp-m", "aunt"]);
     expect(res.steps.map(step => step.edgeLabel)).toEqual(["בן של", "בן של", "אבא של"]);
   });
+
+  it("describes relationships and step labels in English when locale is en", () => {
+    const res = findRelationship(sampleGraph, "son", "aunt", "en")!;
+    expect(res.connected).toBe(true);
+    expect(res.relationLabel).toBe("nephew");
+    expect(res.reverseRelationLabel).toBe("aunt");
+    expect(res.steps.map(step => step.edgeLabel)).toEqual(["son of", "son of", "father of"]);
+
+    const inLaw = findRelationship(sampleGraph, "son-wife", "dad", "en")!;
+    expect(inLaw.relationLabel).toBe("daughter-in-law");
+    expect(inLaw.reverseRelationLabel).toBe("father-in-law");
+  });
 });

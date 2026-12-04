@@ -10,10 +10,15 @@ import {
   type NameChain,
   type RosterPerson,
 } from "@/lib/stories-data";
+import { initialStoriesDataEn } from "@/lib/stories-data-en";
 import { storyPortraits } from "@/lib/stories-portraits";
+import { useLanguage } from "../language-provider";
+import { LanguageToggle } from "../language-toggle";
 import MobileBottomNav from "../mobile-nav";
 
-const LOCAL_STORAGE_KEY = "family_stories_custom_data";
+function localStorageKey(locale: "he" | "en"): string {
+  return locale === "en" ? "family_stories_custom_data_en" : "family_stories_custom_data";
+}
 
 function renderWithLinks(text: string): React.ReactNode {
   if (!text || typeof text !== "string") return text;
@@ -52,7 +57,10 @@ function renderWithLinks(text: string): React.ReactNode {
 }
 
 export default function StoriesPage() {
-  const [data, setData] = useState<StoriesData>(initialStoriesData);
+  const { locale, dir, t } = useLanguage();
+  const isEn = locale === "en";
+  const defaultStories = isEn ? initialStoriesDataEn : initialStoriesData;
+  const [data, setData] = useState<StoriesData>(defaultStories);
   const [activeTab, setActiveTab] = useState<"overview" | "elbaz" | "amzalag" | "atlas" | "generations">("overview");
 
   // Flow navigation index state
@@ -84,33 +92,41 @@ export default function StoriesPage() {
   const [editingStation, setEditingStation] = useState<{ index: number; draft: GeoStation } | null>(null);
   const [editingPerson, setEditingPerson] = useState<{ index: number; draft: RosterPerson } | null>(null);
   const [editingStats, setEditingStats] = useState(false);
-  const [statsDraft, setStatsDraft] = useState(initialStoriesData.stats);
+  const [statsDraft, setStatsDraft] = useState(defaultStories.stats);
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
     setTimeout(() => setToastMessage(null), 3000);
   };
 
-  // Check manage authorization on mount & load custom data if available
+  // Check manage authorization on mount
   useEffect(() => {
-    // Check if user is already manager
     fetch("/api/manage")
       .then((res) => (res.ok ? res.json() : { authorized: false }))
       .then((json: { authorized?: boolean }) => {
         if (json.authorized) setCanEdit(true);
       })
       .catch(() => {});
+  }, []);
 
-    // Load stories data from server or localStorage
-    fetch("/api/stories")
+  // Load locale-appropriate stories data when locale changes
+  useEffect(() => {
+    const fallback = locale === "en" ? initialStoriesDataEn : initialStoriesData;
+    const storageKey = localStorageKey(locale);
+    let cancelled = false;
+    setData(fallback);
+    setStatsDraft(fallback.stats);
+    setHasUnsavedChanges(false);
+
+    fetch(`/api/stories?lang=${locale}`)
       .then((res) => (res.ok ? res.json() : null))
       .then((serverData: StoriesData | null) => {
+        if (cancelled) return;
         if (serverData && serverData.elbazChapters) {
           setData(serverData);
           setStatsDraft(serverData.stats);
         } else {
-          // fallback to localStorage
-          const local = localStorage.getItem(LOCAL_STORAGE_KEY);
+          const local = localStorage.getItem(storageKey);
           if (local) {
             try {
               const parsed = JSON.parse(local) as StoriesData;
@@ -123,7 +139,11 @@ export default function StoriesPage() {
         }
       })
       .catch(() => {});
-  }, []);
+
+    return () => {
+      cancelled = true;
+    };
+  }, [locale]);
 
   // Manager password submit handler
   const handlePasswordSubmit = async (e: React.FormEvent) => {
@@ -140,13 +160,13 @@ export default function StoriesPage() {
         setCanEdit(true);
         setManagePasswordOpen(false);
         setPasswordInput("");
-        showToast("מצב עריכה הופעל בהצלחה!");
+        showToast(t.stories.toastEditOn);
       } else {
-        const json = await res.json().catch(() => ({ error: "הסיסמה שגויה" })) as { error?: string };
-        setPasswordError(json.error || "הסיסמה שגויה");
+        const json = await res.json().catch(() => ({ error: t.stories.passwordWrong })) as { error?: string };
+        setPasswordError(isEn ? t.stories.passwordWrong : (json.error || t.stories.passwordWrong));
       }
     } catch {
-      setPasswordError("שגיאה בהתחברות");
+      setPasswordError(t.stories.passwordErr);
     } finally {
       setPasswordSubmitting(false);
     }
@@ -156,27 +176,27 @@ export default function StoriesPage() {
   const handleLeaveEdit = async () => {
     await fetch("/api/manage", { method: "DELETE" }).catch(() => {});
     setCanEdit(false);
-    showToast("יציאה ממצב עריכה");
+    showToast(t.stories.toastEditOff);
   };
 
   // Save all changes to server and local storage
   const handleSaveChanges = async () => {
     setIsSaving(true);
     try {
-      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(data));
-      const res = await fetch("/api/stories", {
+      localStorage.setItem(localStorageKey(locale), JSON.stringify(data));
+      const res = await fetch(`/api/stories?lang=${locale}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
       if (res.ok) {
         setHasUnsavedChanges(false);
-        showToast("כל השינויים נשמרו בהצלחה!");
+        showToast(t.stories.toastSaved);
       } else {
-        showToast("השינויים נשמרו מקומית בדפדפן.");
+        showToast(t.stories.toastSavedLocal);
       }
     } catch {
-      showToast("שגיאה בשמירה לשרת, השינויים נשמרו מקומית.");
+      showToast(t.stories.toastSaveErr);
     } finally {
       setIsSaving(false);
     }
@@ -184,16 +204,16 @@ export default function StoriesPage() {
 
   // Reset to initial stories data
   const handleResetData = async () => {
-    if (!window.confirm("האם ברצונך לאפס את כל הסיפורים והפרקים לגרסת המקור?")) return;
+    if (!window.confirm(t.stories.resetConfirm)) return;
     try {
-      await fetch("/api/stories", { method: "DELETE" }).catch(() => {});
-      localStorage.removeItem(LOCAL_STORAGE_KEY);
-      setData(initialStoriesData);
-      setStatsDraft(initialStoriesData.stats);
+      await fetch(`/api/stories?lang=${locale}`, { method: "DELETE" }).catch(() => {});
+      localStorage.removeItem(localStorageKey(locale));
+      setData(defaultStories);
+      setStatsDraft(defaultStories.stats);
       setHasUnsavedChanges(false);
-      showToast("הנתונים אופסו לברירת המחדל.");
+      showToast(t.stories.toastReset);
     } catch {
-      showToast("שגיאה באיפוס הנתונים");
+      showToast(t.stories.toastResetErr);
     }
   };
 
@@ -234,7 +254,7 @@ export default function StoriesPage() {
   const currentStation = data.geoStations[geoIdx] || data.geoStations[0];
 
   return (
-    <div className="stories-shell" dir="rtl" lang="he">
+    <div className="stories-shell" dir={dir} lang={locale}>
       {/* Top Header Navigation */}
       <header className="stories-topbar">
         <div className="stories-topbar-nav">
@@ -242,15 +262,16 @@ export default function StoriesPage() {
             <Link href="/" className="stories-brand">
               <span style={{ fontSize: "1.5rem" }}>🌳</span>
               <div>
-                <strong style={{ fontSize: "1.05rem", display: "block", color: "var(--ink)", lineHeight: 1.2 }}>משפחת אילון</strong>
-                <small style={{ fontSize: "0.75rem", color: "var(--muted)" }}>מסע השורשים</small>
+                <strong style={{ fontSize: "1.05rem", display: "block", color: "var(--ink)", lineHeight: 1.2 }}>{t.brand.title}</strong>
+                <small style={{ fontSize: "0.75rem", color: "var(--muted)" }}>{t.brand.storiesSubtitle}</small>
               </div>
             </Link>
 
             <div className="stories-topbar-actions">
+              <LanguageToggle />
               {canEdit && (
                 <>
-                  <span className="edit-badge">עריכה</span>
+                  <span className="edit-badge">{t.stories.editBadge}</span>
                   {hasUnsavedChanges && (
                     <button
                       type="button"
@@ -258,9 +279,9 @@ export default function StoriesPage() {
                       style={{ padding: "0.35rem 0.65rem", fontSize: "0.8rem", minHeight: "32px" }}
                       onClick={handleSaveChanges}
                       disabled={isSaving}
-                      title="שמירת כל השינויים שבוצעו"
+                      title={t.stories.saveTitle}
                     >
-                      💾 {isSaving ? "שומר..." : "שמור"}
+                      💾 {isSaving ? t.stories.saving : t.stories.save}
                     </button>
                   )}
                   <button
@@ -268,7 +289,7 @@ export default function StoriesPage() {
                     className="button ghost"
                     style={{ padding: "0.35rem 0.55rem", fontSize: "0.78rem", minHeight: "32px" }}
                     onClick={handleResetData}
-                    title="איפוס לגרסת המקור"
+                    title={t.stories.resetTitle}
                   >
                     🔄
                   </button>
@@ -280,34 +301,34 @@ export default function StoriesPage() {
                 className={`button ${canEdit ? "danger" : "ghost"}`}
                 style={{ padding: "0.35rem 0.65rem", fontSize: "0.82rem", minHeight: "32px" }}
                 onClick={() => (canEdit ? handleLeaveEdit() : setManagePasswordOpen(true))}
-                title={canEdit ? "יציאה ממצב עריכה" : "עריכת סיפורי המשפחה באמצעות סיסמת מנהל"}
+                title={canEdit ? t.stories.exitEditTitle : t.stories.enterEditTitle}
               >
-                {canEdit ? "יציאה" : "✏️ עריכה"}
+                {canEdit ? t.stories.exitEdit : t.stories.enterEdit}
               </button>
 
               <button
                 type="button"
                 className="embed-trigger stories-header-export"
                 onClick={() => setEmbedModalOpen(true)}
-                title="הטמעה וייצוא JSON של הסיפורים"
+                title={t.stories.exportTitle}
               >
-                ייצוא JSON
+                {t.stories.exportJson}
               </button>
             </div>
           </div>
 
-          <nav className="view-switcher stories-view-switcher" aria-label="ניווט באפליקציה">
+          <nav className="view-switcher stories-view-switcher" aria-label={t.nav.ariaLabel}>
             <Link href="/" prefetch className="view-tab">
-              🌳 <span>מפת העץ</span>
+              🌳 <span>{t.nav.canvas}</span>
             </Link>
             <Link href="/?view=explorer" prefetch className="view-tab">
-              🧭 <span>סייר משפחה</span>
+              🧭 <span>{t.nav.explorer}</span>
             </Link>
             <Link href="/?view=directory" prefetch className="view-tab">
-              📖 <span>אלפון</span>
+              📖 <span>{t.nav.directory}</span>
             </Link>
             <span className="view-tab active" aria-current="page">
-              📜 <span>סיפורי המשפחות</span>
+              📜 <span>{t.nav.stories}</span>
             </span>
           </nav>
         </div>
@@ -323,7 +344,7 @@ export default function StoriesPage() {
               <h1>{data.title}</h1>
               <p>{data.subtitle}</p>
             </div>
-            <div className="hero-stats" aria-label="נתוני שושלות אלבז ואמזלג">
+            <div className="hero-stats" aria-label={data.title}>
               <div className="story-stat-box">
                 <b>{data.stats.generations}</b>
                 <span>{data.stats.generationsDesc}</span>
@@ -341,7 +362,7 @@ export default function StoriesPage() {
                 <span>{data.stats.figuresCountDesc}</span>
               </div>
               {canEdit && (
-                <div style={{ gridColumn: "1 / -1", textAlign: "left" }}>
+                <div style={{ gridColumn: "1 / -1", textAlign: isEn ? "right" : "left" }}>
                   <button
                     type="button"
                     className="edit-action-btn"
@@ -350,7 +371,7 @@ export default function StoriesPage() {
                       setEditingStats(true);
                     }}
                   >
-                    ✏️ ערוך נתונים וכותרות
+                    {t.stories.editStatsBtn}
                   </button>
                 </div>
               )}
@@ -359,7 +380,7 @@ export default function StoriesPage() {
         </section>
 
         {/* STICKY TAB NAVIGATION */}
-        <nav className="flow-nav" aria-label="פרקי הסיפור המשפחתי">
+        <nav className="flow-nav" aria-label={t.stories.tabsAria}>
           <div className="flow-tabs" role="tablist">
             <button
               type="button"
@@ -369,8 +390,8 @@ export default function StoriesPage() {
               aria-selected={activeTab === "overview"}
             >
               <span className="flow-step-num">1</span>
-              <span className="flow-tab-full">מפגש השושלות</span>
-              <span className="flow-tab-short">מפגש</span>
+              <span className="flow-tab-full">{t.stories.tabOverviewFull}</span>
+              <span className="flow-tab-short">{t.stories.tabOverviewShort}</span>
             </button>
             <button
               type="button"
@@ -380,8 +401,8 @@ export default function StoriesPage() {
               aria-selected={activeTab === "elbaz"}
             >
               <span className="flow-step-num">2</span>
-              <span className="flow-tab-full">סיפור משפחת אלבז וזנו</span>
-              <span className="flow-tab-short">אלבז וזנו</span>
+              <span className="flow-tab-full">{t.stories.tabElbazFull}</span>
+              <span className="flow-tab-short">{t.stories.tabElbazShort}</span>
             </button>
             <button
               type="button"
@@ -391,8 +412,8 @@ export default function StoriesPage() {
               aria-selected={activeTab === "amzalag"}
             >
               <span className="flow-step-num">3</span>
-              <span className="flow-tab-full">סיפור משפחת אמזלג ושריקי</span>
-              <span className="flow-tab-short">אמזלג ושריקי</span>
+              <span className="flow-tab-full">{t.stories.tabAmzalagFull}</span>
+              <span className="flow-tab-short">{t.stories.tabAmzalagShort}</span>
             </button>
             <button
               type="button"
@@ -402,8 +423,8 @@ export default function StoriesPage() {
               aria-selected={activeTab === "atlas"}
             >
               <span className="flow-step-num">4</span>
-              <span className="flow-tab-full">אטלס הקהילות והקברים</span>
-              <span className="flow-tab-short">אטלס קהילות</span>
+              <span className="flow-tab-full">{t.stories.tabAtlasFull}</span>
+              <span className="flow-tab-short">{t.stories.tabAtlasShort}</span>
             </button>
             <button
               type="button"
@@ -413,8 +434,8 @@ export default function StoriesPage() {
               aria-selected={activeTab === "generations"}
             >
               <span className="flow-step-num">5</span>
-              <span className="flow-tab-full">גשר הדורות והשמות</span>
-              <span className="flow-tab-short">דורות ושמות</span>
+              <span className="flow-tab-full">{t.stories.tabGenerationsFull}</span>
+              <span className="flow-tab-short">{t.stories.tabGenerationsShort}</span>
             </button>
           </div>
         </nav>
@@ -426,31 +447,43 @@ export default function StoriesPage() {
               {/* Elbaz Wing */}
               <article className="wing-card elbaz-wing">
                 <div>
-                  <span className="wing-tag">הענף המזרחי · דמנאת, גרדאיה ואפלו</span>
-                  <h2>בית אלבז ובית זנו</h2>
-                  <p>
-                    משושלת המקובלים של <strong>דמנאת</strong> בהרי האטלס (<strong>רבי משה אלבז</strong> ובנו{" "}
-                    <strong>המקובל רבי יוסף אלבז</strong> שעלה לירושלים ב־1924 ונטמן בהר הזיתים), דרך נווה המדבר{" "}
-                    <strong>גַרְדָאיָה</strong> וברית החיתון עם <strong>משפחת זנו-ביהי</strong>, ועד הנהגת קהילת{" "}
-                    <strong>אַפְלוּ</strong> על ידי <strong>הרב בן ציון אלבז</strong> (ה״אל-קאייד״), מסירות הנפש של בנו{" "}
-                    <strong>אליהו אלבז הי״ד</strong> (הרוג מלכות, 1956), ואיחוד בני הדודים{" "}
-                    <strong>יעקב ומרים אלבז</strong> בקריית אתא.
-                  </p>
+                  <span className="wing-tag">{isEn ? "Eastern Branch · Demnate, Ghardaïa & Aflou" : "הענף המזרחי · דמנאת, גרדאיה ואפלו"}</span>
+                  <h2>{isEn ? "House of Elbaz & Zenou" : "בית אלבז ובית זנו"}</h2>
+                  {isEn ? (
+                    <p>
+                      From the kabbalistic dynasty of <strong>Demnate</strong> in the High Atlas (<strong>Rabbi Moshe Elbaz</strong> and his son{" "}
+                      <strong>Kabbalist Rabbi Yosef Elbaz</strong>, who made Aliyah to Jerusalem in 1924 and rests on the Mount of Olives), through the oasis of{" "}
+                      <strong>Ghardaïa</strong> and the union with the <strong>Zenou-Bihi family</strong>, to the community leadership of{" "}
+                      <strong>Aflou</strong> under <strong>Rabbi Ben-Zion Elbaz</strong> (&ldquo;Al-Qaïd&rdquo;), the sacrifice of his son{" "}
+                      <strong>Eliyahu Elbaz hy&quot;d</strong> (Martyr, 1956), and the union of cousins{" "}
+                      <strong>Yaakov &amp; Miriam Elbaz</strong> in Kiryat Ata.
+                    </p>
+                  ) : (
+                    <p>
+                      משושלת המקובלים של <strong>דמנאת</strong> בהרי האטלס (<strong>רבי משה אלבז</strong> ובנו{" "}
+                      <strong>המקובל רבי יוסף אלבז</strong> שעלה לירושלים ב־1924 ונטמן בהר הזיתים), דרך נווה המדבר{" "}
+                      <strong>גַרְדָאיָה</strong> וברית החיתון עם <strong>משפחת זנו-ביהי</strong>, ועד הנהגת קהילת{" "}
+                      <strong>אַפְלוּ</strong> על ידי <strong>הרב בן ציון אלבז</strong> (ה״אל-קאייד״), מסירות הנפש של בנו{" "}
+                      <strong>אליהו אלבז הי״ד</strong> (הרוג מלכות, 1956), ואיחוד בני הדודים{" "}
+                      <strong>יעקב ומרים אלבז</strong> בקריית אתא.
+                    </p>
+                  )}
                 </div>
                 <button className="wing-cta" type="button" onClick={() => setActiveTab("elbaz")}>
-                  לסיפור המלא של אלבז וזנו ←
+                  {isEn ? "Read the full Elbaz & Zenou story →" : "לסיפור המלא של אלבז וזנו ←"}
                 </button>
               </article>
 
               {/* Union Bridge */}
               <div className="union-bridge">
                 <div>
-                  <span className="wing-tag">נקודת האיחוד ההיסטורית</span>
-                  <h2>יצחק אילון (אמזלג) &amp; לבנת אלבז</h2>
-                  <span className="union-date">נישאו בכ״ג באלול תשמ״א (1981)</span>
+                  <span className="wing-tag">{isEn ? "Historic Point of Union" : "נקודת האיחוד ההיסטורית"}</span>
+                  <h2>{isEn ? "Yitzhak Eilon (Amzallag) & Livnat Elbaz" : "יצחק אילון (אמזלג) & לבנת אלבז"}</h2>
+                  <span className="union-date">{isEn ? "Married 23 Elul 5741 (1981)" : "נישאו בכ״ג באלול תשמ״א (1981)"}</span>
                   <p>
-                    איחוד שני הנתיבים מצפון אפריקה לשושלת משפחת אילון בישראל — 9 ילדים ועשרות נכדים הנושאים את שמות האבות
-                    והאמהות מדמנאת, אפלו וקזבלנקה.
+                    {isEn
+                      ? "Uniting two North African journeys into the Eilon family dynasty in Israel — 9 children and dozens of grandchildren carrying the names of ancestors from Demnate, Aflou, and Casablanca."
+                      : "איחוד שני הנתיבים מצפון אפריקה לשושלת משפחת אילון בישראל — 9 ילדים ועשרות נכדים הנושאים את שמות האבות והאמהות מדמנאת, אפלו וקזבלנקה."}
                   </p>
                 </div>
                 <Link
@@ -459,112 +492,65 @@ export default function StoriesPage() {
                   className="wing-cta"
                   style={{ textDecoration: "none" }}
                 >
-                  צפה בעץ המשפחה 🌳
+                  {t.stories.openInTree}
                 </Link>
               </div>
 
               {/* Amzalag Wing */}
               <article className="wing-card amzalag-wing">
                 <div>
-                  <span className="wing-tag">הענף המערבי · מרוקו וספרד</span>
-                  <h2>בית אמזלג ובית שריקי</h2>
-                  <p>
-                    משורשי הצורפים וחרשי הכסף של מרוקו (<em>Amzallag</em>) וצאצאי מגורשי ולנסיה ומבצר שֶׁרִיקָה (
-                    <em>Chriqui</em>). שתי משפחות שהתבססו בעיר הנמל קזבלנקה, צלחו את תקופת שלטון וישי במלחמת העולם
-                    השנייה, התאחדו בנישואי <strong>משה (מוריס) אמזלג</strong> ו<strong>פרלה שריקי</strong> ב־1952, ועלו
-                    לישראל ב״מבצע יכין״ בשנת 1964.
-                  </p>
+                  <span className="wing-tag">{isEn ? "Western Branch · Morocco & Spain" : "הענף המערבי · מרוקו וספרד"}</span>
+                  <h2>{isEn ? "House of Amzallag & Chriqui" : "בית אמזלג ובית שריקי"}</h2>
+                  {isEn ? (
+                    <p>
+                      From the silversmiths of Morocco (<em>Amzallag</em>) and descendants of the Spanish exiles of Valencia and Jérica (<em>Chriqui</em>).
+                      Both families settled in the port city of Casablanca, endured Vichy rule during World War II, united through the marriage of{" "}
+                      <strong>Moshe (Maurice) Amzallag</strong> and <strong>Perla Chriqui</strong> in 1952, and made Aliyah to Israel in Operation Yachin in 1964.
+                    </p>
+                  ) : (
+                    <p>
+                      משורשי הצורפים וחרשי הכסף של מרוקו (<em>Amzallag</em>) וצאצאי מגורשי ולנסיה ומבצר שֶׁרִיקָה (
+                      <em>Chriqui</em>). שתי משפחות שהתבססו בעיר הנמל קזבלנקה, צלחו את תקופת שלטון וישי במלחמת העולם
+                      השנייה, התאחדו בנישואי <strong>משה (מוריס) אמזלג</strong> ו<strong>פרלה שריקי</strong> ב־1952, ועלו
+                      לישראל ב״מבצע יכין״ בשנת 1964.
+                    </p>
+                  )}
                 </div>
                 <button className="wing-cta" type="button" onClick={() => setActiveTab("amzalag")}>
-                  לסיפור המלא של אמזלג ושריקי ←
+                  {isEn ? "Read the full Amzallag & Chriqui story →" : "לסיפור המלא של אמזלג ושריקי ←"}
                 </button>
               </article>
             </div>
 
             {/* Founding Portraits Strip */}
             <h3 style={{ margin: "0 0 16px", fontSize: "1.35rem" }}>
-              דיוקנאות הדורות המייסדים (מתוך אלבום עץ המשפחה)
+              {isEn ? "Portraits of the Founding Generations (from the Family Tree Album)" : "דיוקנאות הדורות המייסדים (מתוך אלבום עץ המשפחה)"}
             </h3>
             <div className="portraits-strip">
-              <button
-                type="button"
-                className="portrait-pill"
-                onClick={() => {
-                  const p = data.peopleRoster.find((r) => r.key === "bentzion");
-                  if (p) setSelectedPerson(p);
-                }}
-              >
-                {storyPortraits.bentzion && <img src={storyPortraits.bentzion} alt="הרב בן ציון אלבז" />}
-                <div>
-                  <strong>הרב בן ציון אלבז זצ״ל</strong>
-                  <span>יליד גרדאיה (1892) · ״אל-קאייד״ באפלו</span>
-                  <em>לתעודת דמות</em>
-                </div>
-              </button>
-
-              <button
-                type="button"
-                className="portrait-pill"
-                onClick={() => {
-                  const p = data.peopleRoster.find((r) => r.key === "nedjma");
-                  if (p) setSelectedPerson(p);
-                }}
-              >
-                {storyPortraits.nedjma && <img src={storyPortraits.nedjma} alt="נג׳מה אלבז לבית זנו" />}
-                <div>
-                  <strong>נג׳מה אלבז לבית זנו</strong>
-                  <span>בת אברהם זנו · נפטרה כ״א באב תשמ״ב</span>
-                  <em>לתעודת דמות</em>
-                </div>
-              </button>
-
-              <button
-                type="button"
-                className="portrait-pill"
-                onClick={() => {
-                  const p = data.peopleRoster.find((r) => r.key === "yaakov");
-                  if (p) setSelectedPerson(p);
-                }}
-              >
-                {storyPortraits.yaakov && <img src={storyPortraits.yaakov} alt="יעקב אלבז ז״ל" />}
-                <div>
-                  <strong>יעקב אלבז ז״ל</strong>
-                  <span>בן מרדכי ולבנה · 1946–1985</span>
-                  <em>לתעודת דמות</em>
-                </div>
-              </button>
-
-              <button
-                type="button"
-                className="portrait-pill"
-                onClick={() => {
-                  const p = data.peopleRoster.find((r) => r.key === "moshe_m");
-                  if (p) setSelectedPerson(p);
-                }}
-              >
-                {storyPortraits.moshe_m && <img src={storyPortraits.moshe_m} alt="משה (מוריס) אמזלג" />}
-                <div>
-                  <strong>משה (מוריס) אמזלג ז״ל</strong>
-                  <span>בן יוסף ורחל · 1925–2016</span>
-                  <em>לתעודת דמות</em>
-                </div>
-              </button>
-
-              <button
-                type="button"
-                className="portrait-pill"
-                onClick={() => {
-                  const p = data.peopleRoster.find((r) => r.key === "perla");
-                  if (p) setSelectedPerson(p);
-                }}
-              >
-                {storyPortraits.perla && <img src={storyPortraits.perla} alt="פרלה אמזלג לבית שריקי" />}
-                <div>
-                  <strong>פרלה אמזלג לבית שריקי ז״ל</strong>
-                  <span>בת שלום וסולטנה · 1930–2026</span>
-                  <em>לתעודת דמות</em>
-                </div>
-              </button>
+              {[
+                { key: "bentzion", heName: "הרב בן ציון אלבז זצ״ל", enName: "Rabbi Ben-Zion Elbaz zt\"l", heSub: "יליד גרדאיה (1892) · ״אל-קאייד״ באפלו", enSub: "Born Ghardaïa (1892) · Al-Qaïd of Aflou" },
+                { key: "nedjma", heName: "נג׳מה אלבז לבית זנו", enName: "Nedjma Elbaz née Zenou", heSub: "בת אברהם זנו · נפטרה כ״א באב תשמ״ב", enSub: "Daughter of Avraham Zenou · d. 1982" },
+                { key: "yaakov", heName: "יעקב אלבז ז״ל", enName: "Yaakov Elbaz z\"l", heSub: "בן מרדכי ולבנה · 1946–1985", enSub: "Son of Mordechai & Levana · 1946–1985" },
+                { key: "moshe_m", heName: "משה (מוריס) אמזלג ז״ל", enName: "Moshe (Maurice) Amzallag z\"l", heSub: "בן יוסף ורחל · 1925–2016", enSub: "Son of Yosef & Rachel · 1925–2016" },
+                { key: "perla", heName: "פרלה אמזלג לבית שריקי ז״ל", enName: "Perla Amzallag née Chriqui z\"l", heSub: "בת שלום וסולטנה · 1930–2026", enSub: "Daughter of Shalom & Sultana · 1930–2026" },
+              ].map((item) => (
+                <button
+                  key={item.key}
+                  type="button"
+                  className="portrait-pill"
+                  onClick={() => {
+                    const p = data.peopleRoster.find((r) => r.key === item.key);
+                    if (p) setSelectedPerson(p);
+                  }}
+                >
+                  {storyPortraits[item.key] && <img src={storyPortraits[item.key]} alt={isEn ? item.enName : item.heName} />}
+                  <div>
+                    <strong>{isEn ? item.enName : item.heName}</strong>
+                    <span>{isEn ? item.enSub : item.heSub}</span>
+                    <em>{isEn ? "View profile" : "לתעודת דמות"}</em>
+                  </div>
+                </button>
+              ))}
             </div>
 
             {/* Etymology Heritage Cards */}
@@ -588,19 +574,19 @@ export default function StoriesPage() {
               {/* Chapters list */}
               <div className="chapter-list">
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "4px 8px" }}>
-                  <strong style={{ fontSize: "0.95rem" }}>פרקי שושלת אלבז וזנו</strong>
+                  <strong style={{ fontSize: "0.95rem" }}>{isEn ? "Elbaz & Zenou Chapters" : "פרקי שושלת אלבז וזנו"}</strong>
                   {canEdit && (
                     <button
                       type="button"
                       className="edit-action-btn"
                       onClick={() => {
                         const newCh: StoryChapter = {
-                          era: "תקופה חדשה",
-                          loc: "מיקום",
-                          title: "כותרת פרק חדש",
-                          body: ["תוכן הפרק..."],
-                          quote: "ציטוט מרכזי",
-                          cite: "מקור הציטוט",
+                          era: isEn ? "New Era" : "תקופה חדשה",
+                          loc: isEn ? "Location" : "מיקום",
+                          title: isEn ? "New Chapter Title" : "כותרת פרק חדש",
+                          body: [isEn ? "Chapter content..." : "תוכן הפרק..."],
+                          quote: isEn ? "Featured quote" : "ציטוט מרכזי",
+                          cite: isEn ? "Quote source" : "מקור הציטוט",
                           highlights: [],
                         };
                         const next = { ...data, elbazChapters: [...data.elbazChapters, newCh] };
@@ -609,7 +595,7 @@ export default function StoriesPage() {
                         setElbazIdx(data.elbazChapters.length);
                       }}
                     >
-                      + הוסף פרק
+                      {t.stories.addChapterBtn}
                     </button>
                   )}
                 </div>
@@ -644,7 +630,7 @@ export default function StoriesPage() {
                             setEditingChapter({ branch: "elbaz", index: elbazIdx, draft: { ...currentElbazChapter } })
                           }
                         >
-                          ✏️ ערוך פרק
+                          {t.stories.editChapterBtn}
                         </button>
                         {data.elbazChapters.length > 1 && (
                           <button
@@ -697,10 +683,10 @@ export default function StoriesPage() {
                       disabled={elbazIdx === 0}
                       onClick={() => setElbazIdx(elbazIdx - 1)}
                     >
-                      → הפרק הקודם
+                      {t.stories.prevChapter}
                     </button>
                     <span style={{ fontSize: "0.85rem", color: "var(--muted)" }}>
-                      פרק {elbazIdx + 1} מתוך {data.elbazChapters.length}
+                      {t.stories.chapterOf(elbazIdx + 1, data.elbazChapters.length)}
                     </span>
                     <button
                       type="button"
@@ -708,7 +694,7 @@ export default function StoriesPage() {
                       disabled={elbazIdx === data.elbazChapters.length - 1}
                       onClick={() => setElbazIdx(elbazIdx + 1)}
                     >
-                      הפרק הבא ←
+                      {t.stories.nextChapter}
                     </button>
                   </div>
                 </div>
@@ -724,19 +710,19 @@ export default function StoriesPage() {
               {/* Chapters list */}
               <div className="chapter-list">
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "4px 8px" }}>
-                  <strong style={{ fontSize: "0.95rem" }}>פרקי שושלת אמזלג ושריקי</strong>
+                  <strong style={{ fontSize: "0.95rem" }}>{isEn ? "Amzallag & Chriqui Chapters" : "פרקי שושלת אמזלג ושריקי"}</strong>
                   {canEdit && (
                     <button
                       type="button"
                       className="edit-action-btn"
                       onClick={() => {
                         const newCh: StoryChapter = {
-                          era: "תקופה חדשה",
-                          loc: "קזבלנקה, מרוקו",
-                          title: "כותרת פרק חדש",
-                          body: ["תוכן הפרק..."],
-                          quote: "ציטוט מרכזי",
-                          cite: "מקור",
+                          era: isEn ? "New Era" : "תקופה חדשה",
+                          loc: isEn ? "Casablanca, Morocco" : "קזבלנקה, מרוקו",
+                          title: isEn ? "New Chapter Title" : "כותרת פרק חדש",
+                          body: [isEn ? "Chapter content..." : "תוכן הפרק..."],
+                          quote: isEn ? "Featured quote" : "ציטוט מרכזי",
+                          cite: isEn ? "Source" : "מקור",
                           highlights: [],
                         };
                         const next = { ...data, amzalagChapters: [...data.amzalagChapters, newCh] };
@@ -745,7 +731,7 @@ export default function StoriesPage() {
                         setAmzalagIdx(data.amzalagChapters.length);
                       }}
                     >
-                      + הוסף פרק
+                      {t.stories.addChapterBtn}
                     </button>
                   )}
                 </div>
@@ -780,7 +766,7 @@ export default function StoriesPage() {
                             setEditingChapter({ branch: "amzalag", index: amzalagIdx, draft: { ...currentAmzalagChapter } })
                           }
                         >
-                          ✏️ ערוך פרק
+                          {t.stories.editChapterBtn}
                         </button>
                         {data.amzalagChapters.length > 1 && (
                           <button
@@ -833,10 +819,10 @@ export default function StoriesPage() {
                       disabled={amzalagIdx === 0}
                       onClick={() => setAmzalagIdx(amzalagIdx - 1)}
                     >
-                      → הפרק הקודם
+                      {t.stories.prevChapter}
                     </button>
                     <span style={{ fontSize: "0.85rem", color: "var(--muted)" }}>
-                      פרק {amzalagIdx + 1} מתוך {data.amzalagChapters.length}
+                      {t.stories.chapterOf(amzalagIdx + 1, data.amzalagChapters.length)}
                     </span>
                     <button
                       type="button"
@@ -844,7 +830,7 @@ export default function StoriesPage() {
                       disabled={amzalagIdx === data.amzalagChapters.length - 1}
                       onClick={() => setAmzalagIdx(amzalagIdx + 1)}
                     >
-                      הפרק הבא ←
+                      {t.stories.nextChapter}
                     </button>
                   </div>
                 </div>
@@ -860,7 +846,7 @@ export default function StoriesPage() {
               {/* Stations List */}
               <div className="geo-stations">
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "4px 8px" }}>
-                  <strong style={{ fontSize: "0.95rem" }}>תחנות גיאוגרפיות</strong>
+                  <strong style={{ fontSize: "0.95rem" }}>{isEn ? "Geographic Stations" : "תחנות גיאוגרפיות"}</strong>
                   {canEdit && (
                     <button
                       type="button"
@@ -868,12 +854,12 @@ export default function StoriesPage() {
                       onClick={() => {
                         const newSt: GeoStation = {
                           id: `station_${Date.now()}`,
-                          name: "שם תחנה חדשה",
-                          region: "אזור / ארץ",
-                          branch: "ענף",
-                          desc: "תיאור היסטורי של התחנה...",
-                          figures: ["דמויות שחיו כאן"],
-                          memorial: "בתי עלמין וציוני זיכרון",
+                          name: isEn ? "New Station" : "שם תחנה חדשה",
+                          region: isEn ? "Region / Country" : "אזור / ארץ",
+                          branch: isEn ? "Branch" : "ענף",
+                          desc: isEn ? "Historical description..." : "תיאור היסטורי של התחנה...",
+                          figures: [isEn ? "Key figures" : "דמויות שחיו כאן"],
+                          memorial: isEn ? "Memorial sites & cemeteries" : "בתי עלמין וציוני זיכרון",
                         };
                         const next = { ...data, geoStations: [...data.geoStations, newSt] };
                         setData(next);
@@ -881,7 +867,7 @@ export default function StoriesPage() {
                         setGeoIdx(data.geoStations.length);
                       }}
                     >
-                      + הוסף תחנה
+                      {isEn ? "+ Add Station" : "+ הוסף תחנה"}
                     </button>
                   )}
                 </div>
@@ -897,7 +883,7 @@ export default function StoriesPage() {
                       <strong>{g.name}</strong>
                       <span>{g.region}</span>
                     </div>
-                    <span>←</span>
+                    <span>{isEn ? "→" : "←"}</span>
                   </button>
                 ))}
               </div>
@@ -914,7 +900,7 @@ export default function StoriesPage() {
                           className="edit-action-btn"
                           onClick={() => setEditingStation({ index: geoIdx, draft: { ...currentStation } })}
                         >
-                          ✏️ ערוך תחנה
+                          {t.stories.editStationBtn}
                         </button>
                         {data.geoStations.length > 1 && (
                           <button
@@ -922,7 +908,7 @@ export default function StoriesPage() {
                             className="edit-action-btn"
                             style={{ color: "#b91c1c" }}
                             onClick={() => {
-                              if (!window.confirm("למחוק תחנה זו?")) return;
+                              if (!window.confirm(isEn ? "Delete this station?" : "למחוק תחנה זו?")) return;
                               const nextSt = data.geoStations.filter((_, idx) => idx !== geoIdx);
                               setData({ ...data, geoStations: nextSt });
                               setHasUnsavedChanges(true);
@@ -943,8 +929,8 @@ export default function StoriesPage() {
                   <p style={{ margin: "0 0 18px" }}>{renderWithLinks(currentStation.desc)}</p>
 
                   <div style={{ background: "var(--bg-alt, #f2ebe0)", padding: "16px 20px", borderRadius: "14px", marginBottom: "16px" }}>
-                    <strong style={{ display: "block", marginBottom: "8px" }}>דמויות המשפחה בתחנה זו:</strong>
-                    <ul style={{ margin: 0, paddingRight: "20px", color: "var(--muted)" }}>
+                    <strong style={{ display: "block", marginBottom: "8px" }}>{t.stories.figuresInStation}</strong>
+                    <ul style={{ margin: 0, paddingInlineStart: "20px", color: "var(--muted)" }}>
                       {currentStation.figures.map((fig, fIdx) => (
                         <li key={fIdx}>{renderWithLinks(fig)}</li>
                       ))}
@@ -952,7 +938,7 @@ export default function StoriesPage() {
                   </div>
 
                   <div style={{ borderTop: "1px solid #e2d9c8", paddingTop: "14px", fontSize: "0.92rem" }}>
-                    <strong>ציוני זיכרון ובתי עלמין:</strong> {renderWithLinks(currentStation.memorial)}
+                    <strong>{t.stories.memorialLabel}</strong> {renderWithLinks(currentStation.memorial)}
                   </div>
                 </div>
               )}
@@ -966,11 +952,10 @@ export default function StoriesPage() {
             {/* Names Lab */}
             <div className="names-lab">
               <h3 style={{ margin: "0 0 6px", fontSize: "1.5rem" }}>
-                מעבדת השמות: רצף ההנצחה הבין-דורי (1785–2025)
+                {t.stories.nameChainsHeading}
               </h3>
               <p style={{ margin: 0, color: "var(--muted)", fontSize: "0.94rem" }}>
-                הצלבת רשומות העץ חושפת כיצד שמות האבות והאמהות מדמנאת, אפלו וקזבלנקה נישאים כיום על ידי הנינים בישראל,
-                ומאפשרת לשחזר לפי המסורת המרוקאית את שמות האבות בדורות שלפני המאה ה־20. בחרו שם לבדיקת השרשרת:
+                {t.stories.nameChainsSub}
               </p>
 
               <div className="name-selectors">
@@ -1005,17 +990,17 @@ export default function StoriesPage() {
 
             {/* Roster of Family Figures */}
             <h3 style={{ margin: "0 0 12px", fontSize: "1.45rem" }}>
-              מאגר הדמויות המוצלב: שושלות אלבז, זנו, אמזלג, שריקי ואילון
+              {t.stories.rosterHeading}
             </h3>
 
             <div className="story-filter-bar">
               <input
                 type="search"
                 className="story-search-input"
-                placeholder="חיפוש דמות לפי שם, עיר, שנה או בית עלמין..."
+                placeholder={t.stories.rosterSearchPlaceholder}
                 value={rosterSearch}
                 onChange={(e) => setRosterSearch(e.target.value)}
-                aria-label="חיפוש דמות"
+                aria-label={t.stories.rosterSearchPlaceholder}
               />
               <div className="branch-chips-scroll">
                 <button
@@ -1024,7 +1009,7 @@ export default function StoriesPage() {
                   onClick={() => setBranchFilter("all")}
                   aria-pressed={branchFilter === "all"}
                 >
-                  כל הענפים ({data.peopleRoster.length})
+                  {t.stories.branchAll} ({data.peopleRoster.length})
                 </button>
                 <button
                   type="button"
@@ -1032,7 +1017,7 @@ export default function StoriesPage() {
                   onClick={() => setBranchFilter("elbaz")}
                   aria-pressed={branchFilter === "elbaz"}
                 >
-                  אלבז וזנו
+                  {t.stories.branchElbaz}
                 </button>
                 <button
                   type="button"
@@ -1040,7 +1025,7 @@ export default function StoriesPage() {
                   onClick={() => setBranchFilter("amzalag")}
                   aria-pressed={branchFilter === "amzalag"}
                 >
-                  אמזלג ושריקי
+                  {t.stories.branchAmzalag}
                 </button>
                 <button
                   type="button"
@@ -1048,7 +1033,7 @@ export default function StoriesPage() {
                   onClick={() => setBranchFilter("eilon")}
                   aria-pressed={branchFilter === "eilon"}
                 >
-                  דור האיחוד (אילון)
+                  {t.stories.branchEilon}
                 </button>
               </div>
 
@@ -1060,13 +1045,13 @@ export default function StoriesPage() {
                   onClick={() => {
                     const newP: RosterPerson = {
                       key: `person_${Date.now()}`,
-                      name: "שם הדמות",
+                      name: isEn ? "Figure Name" : "שם הדמות",
                       branch: "elbaz",
-                      branchLabel: "שושלת אלבז",
-                      dates: "שנים / עיר",
-                      burial: "מקום קבורה",
-                      bio: "ביוגרפיה ותיאור...",
-                      rel: "קשרי משפחה",
+                      branchLabel: isEn ? "Elbaz Dynasty" : "שושלת אלבז",
+                      dates: isEn ? "Years / City" : "שנים / עיר",
+                      burial: isEn ? "Burial place" : "מקום קבורה",
+                      bio: isEn ? "Biography..." : "ביוגרפיה ותיאור...",
+                      rel: isEn ? "Family relations" : "קשרי משפחה",
                     };
                     const next = { ...data, peopleRoster: [newP, ...data.peopleRoster] };
                     setData(next);
@@ -1074,7 +1059,7 @@ export default function StoriesPage() {
                     setEditingPerson({ index: 0, draft: newP });
                   }}
                 >
-                  + הוסף דמות חדשה
+                  {isEn ? "+ Add New Figure" : "+ הוסף דמות חדשה"}
                 </button>
               )}
             </div>
@@ -1103,7 +1088,7 @@ export default function StoriesPage() {
                   </div>
                   <div className="member-foot">
                     <span>📍 {renderWithLinks(p.burial)}</span>
-                    <strong style={{ color: "#b86b28" }}>לכרטיס המלא ←</strong>
+                    <strong style={{ color: "#b86b28" }}>{isEn ? "Full Profile →" : "לכרטיס המלא ←"}</strong>
                   </div>
                 </article>
               ))}
@@ -1127,7 +1112,7 @@ export default function StoriesPage() {
                 type="button"
                 className="stories-modal-close"
                 onClick={() => setSelectedPerson(null)}
-                aria-label="סגור חלון"
+                aria-label={t.stories.close}
               >
                 ✕
               </button>
@@ -1154,13 +1139,13 @@ export default function StoriesPage() {
             <p style={{ margin: "0 0 16px", fontSize: "1rem", lineHeight: 1.6 }}>{renderWithLinks(selectedPerson.bio)}</p>
 
             <div style={{ background: "#f2ebe0", padding: "14px 16px", borderRadius: "12px", marginBottom: "12px" }}>
-              <strong>קשרי משפחה בעץ:</strong>
+              <strong>{t.stories.relationLabel}</strong>
               <br />
               <span style={{ fontSize: "0.92rem", color: "var(--muted)" }}>{renderWithLinks(selectedPerson.rel)}</span>
             </div>
 
             <div style={{ background: "#f2ebe0", padding: "14px 16px", borderRadius: "12px", marginBottom: "18px" }}>
-              <strong>מקום קבורה / מושב:</strong>
+              <strong>{t.stories.burialLabel}</strong>
               <br />
               <span style={{ fontSize: "0.92rem", color: "var(--muted)" }}>{renderWithLinks(selectedPerson.burial)}</span>
             </div>
@@ -1172,7 +1157,7 @@ export default function StoriesPage() {
                 className="wing-cta"
                 style={{ textDecoration: "none", background: "#163a47", color: "#fff" }}
               >
-                🌳 צפה בעץ המשפחה
+                {t.stories.openInTree}
               </Link>
 
               {canEdit && (
@@ -1187,7 +1172,7 @@ export default function StoriesPage() {
                     }
                   }}
                 >
-                  ✏️ ערוך דמות זו
+                  {t.stories.editFigureBtn}
                 </button>
               )}
             </div>
@@ -1202,22 +1187,22 @@ export default function StoriesPage() {
             <div className="stories-modal-header">
               <div>
                 <span className="wing-tag" style={{ background: "#dce8ec", color: "#163a47" }}>
-                  שילוב בעץ המשפחתי
+                  {isEn ? "Family Tree Export" : "שילוב בעץ המשפחתי"}
                 </span>
-                <h3 style={{ margin: "4px 0 0", fontSize: "1.4rem" }}>הטמעה וייצוא JSON</h3>
+                <h3 style={{ margin: "4px 0 0", fontSize: "1.4rem" }}>{t.stories.embedTitle}</h3>
               </div>
               <button
                 type="button"
                 className="stories-modal-close"
                 onClick={() => setEmbedModalOpen(false)}
-                aria-label="סגור חלון"
+                aria-label={t.stories.close}
               >
                 ✕
               </button>
             </div>
 
             <p style={{ margin: "0 0 16px", color: "var(--muted)", fontSize: "0.92rem" }}>
-              הסיפורים, הדמויות והתחנות ההיסטוריות זמינים לייצוא מלא במבנה JSON או כקישור ישיר לעמוד זה:
+              {t.stories.embedDesc}
             </p>
 
             <div style={{ display: "grid", gap: "12px" }}>
@@ -1226,10 +1211,10 @@ export default function StoriesPage() {
                 className="wing-cta"
                 style={{ width: "100%", textAlign: "center", background: "#163a47", color: "#fff" }}
                 onClick={() => {
-                  copyToClipboard(JSON.stringify(data, null, 2), "נתוני הסיפורים הועתקו ללוח בפורמט JSON!");
+                  copyToClipboard(JSON.stringify(data, null, 2), t.stories.toastCopied);
                 }}
               >
-                📋 העתק JSON מלא של שושלות אלבז ואמזלג
+                {t.stories.copyJson}
               </button>
 
               <button
@@ -1238,10 +1223,10 @@ export default function StoriesPage() {
                 style={{ width: "100%", textAlign: "center", background: "#b86b28", color: "#fff" }}
                 onClick={() => {
                   const url = typeof window !== "undefined" ? window.location.href : "https://family-tree-kappa-wine.vercel.app/stories";
-                  copyToClipboard(url, "קישור ישיר לעמוד הסיפורים הועתק ללוח!");
+                  copyToClipboard(url, t.stories.toastCopied);
                 }}
               >
-                🔗 העתק קישור ישיר לעמוד זה
+                {isEn ? "🔗 Copy direct link to this page" : "🔗 העתק קישור ישיר לעמוד זה"}
               </button>
             </div>
           </div>
@@ -1259,16 +1244,16 @@ export default function StoriesPage() {
           <div className="stories-modal-card" style={{ maxWidth: "440px" }} onClick={(e) => e.stopPropagation()}>
             <div className="stories-modal-header">
               <div>
-                <h3 style={{ margin: 0, fontSize: "1.3rem" }}>כניסה לעריכת הסיפורים</h3>
+                <h3 style={{ margin: 0, fontSize: "1.3rem" }}>{t.stories.passwordTitle}</h3>
                 <small style={{ color: "var(--muted)", fontSize: "0.82rem" }}>
-                  הזן את סיסמת המנהל של האתר כדי לערוך את הסיפורים, התחנות והדמויות.
+                  {t.stories.passwordSubtitle}
                 </small>
               </div>
               <button
                 type="button"
                 className="stories-modal-close"
                 onClick={() => setManagePasswordOpen(false)}
-                aria-label="סגור חלון"
+                aria-label={t.stories.close}
               >
                 ✕
               </button>
@@ -1276,12 +1261,12 @@ export default function StoriesPage() {
 
             <form onSubmit={handlePasswordSubmit}>
               <div className="edit-form-field">
-                <label htmlFor="stories-passcode">סיסמת מנהל</label>
+                <label htmlFor="stories-passcode">{t.passwordModal.label}</label>
                 <input
                   id="stories-passcode"
                   type="password"
                   autoFocus
-                  placeholder="הזן סיסמת מנהל..."
+                  placeholder={t.stories.passwordPlaceholder}
                   value={passwordInput}
                   onChange={(e) => setPasswordInput(e.target.value)}
                 />
@@ -1293,14 +1278,14 @@ export default function StoriesPage() {
 
               <div style={{ display: "flex", justifyContent: "flex-end", gap: "8px" }}>
                 <button type="button" className="button ghost" onClick={() => setManagePasswordOpen(false)}>
-                  ביטול
+                  {t.stories.cancel}
                 </button>
                 <button
                   type="submit"
                   className="button primary"
                   disabled={passwordSubmitting || !passwordInput.trim()}
                 >
-                  {passwordSubmitting ? "מאמת..." : "אישור וכניסה"}
+                  {passwordSubmitting ? t.passwordModal.verifying : t.stories.passwordSubmit}
                 </button>
               </div>
             </form>
@@ -1318,14 +1303,14 @@ export default function StoriesPage() {
         >
           <div className="stories-modal-card" onClick={(e) => e.stopPropagation()}>
             <div className="stories-modal-header">
-              <h3 style={{ margin: 0 }}>עריכת פרק</h3>
+              <h3 style={{ margin: 0 }}>{t.stories.editChapterTitle}</h3>
               <button type="button" className="stories-modal-close" onClick={() => setEditingChapter(null)}>
                 ✕
               </button>
             </div>
 
             <div className="edit-form-field">
-              <label>תקופה (למשל: פרק א׳ · 1785–1850)</label>
+              <label>{t.stories.fieldEra}</label>
               <input
                 type="text"
                 value={editingChapter.draft.era}
@@ -1339,7 +1324,7 @@ export default function StoriesPage() {
             </div>
 
             <div className="edit-form-field">
-              <label>מיקום (למשל: דמנאת, מרוקו)</label>
+              <label>{t.stories.fieldLoc}</label>
               <input
                 type="text"
                 value={editingChapter.draft.loc}
@@ -1353,7 +1338,7 @@ export default function StoriesPage() {
             </div>
 
             <div className="edit-form-field">
-              <label>כותרת הפרק</label>
+              <label>{t.stories.fieldTitle}</label>
               <input
                 type="text"
                 value={editingChapter.draft.title}
@@ -1367,7 +1352,7 @@ export default function StoriesPage() {
             </div>
 
             <div className="edit-form-field">
-              <label>תוכן הפרק (כל פסקה בשורה נפרדת)</label>
+              <label>{t.stories.fieldBody}</label>
               <textarea
                 rows={6}
                 value={editingChapter.draft.body.join("\n\n")}
@@ -1384,7 +1369,7 @@ export default function StoriesPage() {
             </div>
 
             <div className="edit-form-field">
-              <label>ציטוט מרכזי (אופציונלי)</label>
+              <label>{t.stories.fieldQuote}</label>
               <input
                 type="text"
                 value={editingChapter.draft.quote}
@@ -1398,7 +1383,7 @@ export default function StoriesPage() {
             </div>
 
             <div className="edit-form-field">
-              <label>מקור הציטוט (אופציונלי)</label>
+              <label>{t.stories.fieldCite}</label>
               <input
                 type="text"
                 value={editingChapter.draft.cite}
@@ -1413,7 +1398,7 @@ export default function StoriesPage() {
 
             <div style={{ display: "flex", justifyContent: "flex-end", gap: "8px", marginTop: "16px" }}>
               <button type="button" className="button ghost" onClick={() => setEditingChapter(null)}>
-                ביטול
+                {t.stories.cancel}
               </button>
               <button
                 type="button"
@@ -1425,10 +1410,10 @@ export default function StoriesPage() {
                   setData({ ...data, [branchKey]: nextChapters });
                   setHasUnsavedChanges(true);
                   setEditingChapter(null);
-                  showToast("הפרק עודכן! זכור ללחוץ על 'שמור שינויים'.");
+                  showToast(isEn ? "Chapter updated! Remember to click Save." : "הפרק עודכן! זכור ללחוץ על 'שמור שינויים'.");
                 }}
               >
-                שמור פרק
+                {t.stories.applyEdit}
               </button>
             </div>
           </div>
@@ -1445,14 +1430,14 @@ export default function StoriesPage() {
         >
           <div className="stories-modal-card" onClick={(e) => e.stopPropagation()}>
             <div className="stories-modal-header">
-              <h3 style={{ margin: 0 }}>עריכת תחנה גיאוגרפית</h3>
+              <h3 style={{ margin: 0 }}>{t.stories.editStationTitle}</h3>
               <button type="button" className="stories-modal-close" onClick={() => setEditingStation(null)}>
                 ✕
               </button>
             </div>
 
             <div className="edit-form-field">
-              <label>שם התחנה</label>
+              <label>{t.stories.fieldStationName}</label>
               <input
                 type="text"
                 value={editingStation.draft.name}
@@ -1466,7 +1451,7 @@ export default function StoriesPage() {
             </div>
 
             <div className="edit-form-field">
-              <label>אזור / ארץ</label>
+              <label>{t.stories.fieldRegion}</label>
               <input
                 type="text"
                 value={editingStation.draft.region}
@@ -1480,7 +1465,7 @@ export default function StoriesPage() {
             </div>
 
             <div className="edit-form-field">
-              <label>ענף / הקשר</label>
+              <label>{t.stories.fieldBranch}</label>
               <input
                 type="text"
                 value={editingStation.draft.branch}
@@ -1494,7 +1479,7 @@ export default function StoriesPage() {
             </div>
 
             <div className="edit-form-field">
-              <label>תיאור היסטורי</label>
+              <label>{t.stories.fieldDesc}</label>
               <textarea
                 rows={5}
                 value={editingStation.draft.desc}
@@ -1508,7 +1493,7 @@ export default function StoriesPage() {
             </div>
 
             <div className="edit-form-field">
-              <label>דמויות בתחנה זו (מופרדות בפסיקים או שורות חדשות)</label>
+              <label>{isEn ? "Key figures (one per line or comma-separated)" : "דמויות בתחנה זו (מופרדות בפסיקים או שורות חדשות)"}</label>
               <textarea
                 rows={3}
                 value={editingStation.draft.figures.join("\n")}
@@ -1525,7 +1510,7 @@ export default function StoriesPage() {
             </div>
 
             <div className="edit-form-field">
-              <label>ציוני זיכרון ובתי עלמין</label>
+              <label>{t.stories.fieldMemorial}</label>
               <input
                 type="text"
                 value={editingStation.draft.memorial}
@@ -1540,7 +1525,7 @@ export default function StoriesPage() {
 
             <div style={{ display: "flex", justifyContent: "flex-end", gap: "8px", marginTop: "16px" }}>
               <button type="button" className="button ghost" onClick={() => setEditingStation(null)}>
-                ביטול
+                {t.stories.cancel}
               </button>
               <button
                 type="button"
@@ -1551,10 +1536,10 @@ export default function StoriesPage() {
                   setData({ ...data, geoStations: nextStations });
                   setHasUnsavedChanges(true);
                   setEditingStation(null);
-                  showToast("התחנה עודכנה! זכור ללחוץ על 'שמור שינויים'.");
+                  showToast(isEn ? "Station updated! Remember to click Save." : "התחנה עודכנה! זכור ללחוץ על 'שמור שינויים'.");
                 }}
               >
-                שמור תחנה
+                {t.stories.applyEdit}
               </button>
             </div>
           </div>
@@ -1571,14 +1556,14 @@ export default function StoriesPage() {
         >
           <div className="stories-modal-card" onClick={(e) => e.stopPropagation()}>
             <div className="stories-modal-header">
-              <h3 style={{ margin: 0 }}>עריכת דמות</h3>
+              <h3 style={{ margin: 0 }}>{t.stories.editPersonTitle}</h3>
               <button type="button" className="stories-modal-close" onClick={() => setEditingPerson(null)}>
                 ✕
               </button>
             </div>
 
             <div className="edit-form-field">
-              <label>שם מלא ותואר</label>
+              <label>{t.stories.fieldName}</label>
               <input
                 type="text"
                 value={editingPerson.draft.name}
@@ -1592,27 +1577,27 @@ export default function StoriesPage() {
             </div>
 
             <div className="edit-form-field">
-              <label>ענף</label>
+              <label>{t.stories.fieldBranch}</label>
               <select
                 value={editingPerson.draft.branch}
                 onChange={(e) => {
                   const b = e.target.value as "elbaz" | "amzalag" | "eilon";
                   const bLabel =
-                    b === "elbaz" ? "שושלת אלבז" : b === "amzalag" ? "שושלת אמזלג" : "דור האיחוד";
+                    b === "elbaz" ? t.stories.branchElbaz : b === "amzalag" ? t.stories.branchAmzalag : t.stories.branchEilon;
                   setEditingPerson({
                     ...editingPerson,
                     draft: { ...editingPerson.draft, branch: b, branchLabel: bLabel },
                   });
                 }}
               >
-                <option value="elbaz">אלבז וזנו</option>
-                <option value="amzalag">אמזלג ושריקי</option>
-                <option value="eilon">דור האיחוד (אילון)</option>
+                <option value="elbaz">{t.stories.branchElbaz}</option>
+                <option value="amzalag">{t.stories.branchAmzalag}</option>
+                <option value="eilon">{t.stories.branchEilon}</option>
               </select>
             </div>
 
             <div className="edit-form-field">
-              <label>תאריכים ושנים</label>
+              <label>{t.stories.fieldDates}</label>
               <input
                 type="text"
                 value={editingPerson.draft.dates}
@@ -1626,7 +1611,7 @@ export default function StoriesPage() {
             </div>
 
             <div className="edit-form-field">
-              <label>מקום קבורה / מושב</label>
+              <label>{t.stories.fieldBurial}</label>
               <input
                 type="text"
                 value={editingPerson.draft.burial}
@@ -1640,7 +1625,7 @@ export default function StoriesPage() {
             </div>
 
             <div className="edit-form-field">
-              <label>ביוגרפיה ותיאור</label>
+              <label>{t.stories.fieldBio}</label>
               <textarea
                 rows={5}
                 value={editingPerson.draft.bio}
@@ -1654,7 +1639,7 @@ export default function StoriesPage() {
             </div>
 
             <div className="edit-form-field">
-              <label>קשרי משפחה בעץ</label>
+              <label>{t.stories.fieldRel}</label>
               <input
                 type="text"
                 value={editingPerson.draft.rel}
@@ -1669,7 +1654,7 @@ export default function StoriesPage() {
 
             <div style={{ display: "flex", justifyContent: "flex-end", gap: "8px", marginTop: "16px" }}>
               <button type="button" className="button ghost" onClick={() => setEditingPerson(null)}>
-                ביטול
+                {t.stories.cancel}
               </button>
               <button
                 type="button"
@@ -1680,10 +1665,10 @@ export default function StoriesPage() {
                   setData({ ...data, peopleRoster: nextRoster });
                   setHasUnsavedChanges(true);
                   setEditingPerson(null);
-                  showToast("הדמות עודכנה! זכור ללחוץ על 'שמור שינויים'.");
+                  showToast(isEn ? "Figure updated! Remember to click Save." : "הדמות עודכנה! זכור ללחוץ על 'שמור שינויים'.");
                 }}
               >
-                שמור דמות
+                {t.stories.applyEdit}
               </button>
             </div>
           </div>
@@ -1695,14 +1680,14 @@ export default function StoriesPage() {
         <div className="stories-modal-backdrop" role="dialog" aria-modal="true" onClick={() => setEditingStats(false)}>
           <div className="stories-modal-card" onClick={(e) => e.stopPropagation()}>
             <div className="stories-modal-header">
-              <h3 style={{ margin: 0 }}>עריכת נתוני פתיחה וכותרות</h3>
+              <h3 style={{ margin: 0 }}>{t.stories.editStatsTitle}</h3>
               <button type="button" className="stories-modal-close" onClick={() => setEditingStats(false)}>
                 ✕
               </button>
             </div>
 
             <div className="edit-form-field">
-              <label>כותרת ראשית</label>
+              <label>{t.stories.fieldHeroTitle}</label>
               <input
                 type="text"
                 value={data.title}
@@ -1711,7 +1696,7 @@ export default function StoriesPage() {
             </div>
 
             <div className="edit-form-field">
-              <label>תת-כותרת / תיאור</label>
+              <label>{t.stories.fieldHeroSubtitle}</label>
               <textarea
                 rows={3}
                 value={data.subtitle}
@@ -1720,7 +1705,7 @@ export default function StoriesPage() {
             </div>
 
             <div className="edit-form-field">
-              <label>תגית כותרת</label>
+              <label>{t.stories.fieldHeroBadge}</label>
               <input
                 type="text"
                 value={data.heroBadge}
@@ -1730,7 +1715,7 @@ export default function StoriesPage() {
 
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
               <div className="edit-form-field">
-                <label>דורות</label>
+                <label>{t.stories.fieldGenerations}</label>
                 <input
                   type="text"
                   value={statsDraft.generations}
@@ -1738,7 +1723,7 @@ export default function StoriesPage() {
                 />
               </div>
               <div className="edit-form-field">
-                <label>תיאור דורות</label>
+                <label>{t.stories.fieldGenerationsDesc}</label>
                 <input
                   type="text"
                   value={statsDraft.generationsDesc}
@@ -1746,7 +1731,7 @@ export default function StoriesPage() {
                 />
               </div>
               <div className="edit-form-field">
-                <label>ענפים</label>
+                <label>{t.stories.fieldBranches}</label>
                 <input
                   type="text"
                   value={statsDraft.branches}
@@ -1754,7 +1739,7 @@ export default function StoriesPage() {
                 />
               </div>
               <div className="edit-form-field">
-                <label>תיאור ענפים</label>
+                <label>{t.stories.fieldBranchesDesc}</label>
                 <input
                   type="text"
                   value={statsDraft.branchesDesc}
@@ -1762,7 +1747,7 @@ export default function StoriesPage() {
                 />
               </div>
               <div className="edit-form-field">
-                <label>שנות עלייה</label>
+                <label>{t.stories.fieldAliyah}</label>
                 <input
                   type="text"
                   value={statsDraft.aliyahWaves}
@@ -1770,7 +1755,7 @@ export default function StoriesPage() {
                 />
               </div>
               <div className="edit-form-field">
-                <label>תיאור גלי עלייה</label>
+                <label>{t.stories.fieldAliyahDesc}</label>
                 <input
                   type="text"
                   value={statsDraft.aliyahWavesDesc}
@@ -1778,7 +1763,7 @@ export default function StoriesPage() {
                 />
               </div>
               <div className="edit-form-field">
-                <label>מספר דמויות</label>
+                <label>{t.stories.fieldFigures}</label>
                 <input
                   type="text"
                   value={statsDraft.figuresCount}
@@ -1786,7 +1771,7 @@ export default function StoriesPage() {
                 />
               </div>
               <div className="edit-form-field">
-                <label>תיאור דמויות</label>
+                <label>{t.stories.fieldFiguresDesc}</label>
                 <input
                   type="text"
                   value={statsDraft.figuresCountDesc}
@@ -1797,7 +1782,7 @@ export default function StoriesPage() {
 
             <div style={{ display: "flex", justifyContent: "flex-end", gap: "8px", marginTop: "16px" }}>
               <button type="button" className="button ghost" onClick={() => setEditingStats(false)}>
-                ביטול
+                {t.stories.cancel}
               </button>
               <button
                 type="button"
@@ -1806,10 +1791,10 @@ export default function StoriesPage() {
                   setData({ ...data, stats: statsDraft });
                   setHasUnsavedChanges(true);
                   setEditingStats(false);
-                  showToast("הנתונים עודכנו! זכור ללחוץ על 'שמור שינויים'.");
+                  showToast(isEn ? "Stats updated! Remember to click Save." : "הנתונים עודכנו! זכור ללחוץ על 'שמור שינויים'.");
                 }}
               >
-                שמור נתונים
+                {t.stories.applyEdit}
               </button>
             </div>
           </div>

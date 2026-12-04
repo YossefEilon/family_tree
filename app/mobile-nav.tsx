@@ -2,21 +2,22 @@
 
 import type { ComponentProps } from "react";
 import Link from "next/link";
+import { useLanguage } from "./language-provider";
 
 export type MobileNavTab = "explorer" | "canvas" | "directory" | "stories";
 
 type TabConfig = {
   id: MobileNavTab;
   icon: string;
-  label: string;
+  labelKey: "mobileExplorer" | "mobileCanvas" | "mobileDirectory" | "mobileStories";
   href: ComponentProps<typeof Link>["href"];
 };
 
 const TABS: TabConfig[] = [
-  { id: "explorer", icon: "🧭", label: "סייר", href: { pathname: "/", query: { view: "explorer" } } },
-  { id: "canvas", icon: "🌳", label: "מפה", href: { pathname: "/", query: { view: "canvas" } } },
-  { id: "directory", icon: "📖", label: "אלפון", href: { pathname: "/", query: { view: "directory" } } },
-  { id: "stories", icon: "📜", label: "סיפורים", href: "/stories" },
+  { id: "explorer", icon: "🧭", labelKey: "mobileExplorer", href: { pathname: "/", query: { view: "explorer" } } },
+  { id: "canvas", icon: "🌳", labelKey: "mobileCanvas", href: { pathname: "/", query: { view: "canvas" } } },
+  { id: "directory", icon: "📖", labelKey: "mobileDirectory", href: { pathname: "/", query: { view: "directory" } } },
+  { id: "stories", icon: "📜", labelKey: "mobileStories", href: "/stories" },
 ];
 
 /**
@@ -30,14 +31,16 @@ export default function MobileBottomNav({
   active: MobileNavTab;
   onSelectView?: (view: "explorer" | "canvas" | "directory") => void;
 }) {
+  const { t } = useLanguage();
+
   return (
-    <nav className="mobile-bottom-nav" aria-label="ניווט ראשי">
+    <nav className="mobile-bottom-nav" aria-label={t.nav.mainAriaLabel}>
       {TABS.map(tab => {
         const isActive = active === tab.id;
         const content = (
           <>
             <span className="mobile-bottom-nav-icon" aria-hidden="true">{tab.icon}</span>
-            <span className="mobile-bottom-nav-label">{tab.label}</span>
+            <span className="mobile-bottom-nav-label">{t.nav[tab.labelKey]}</span>
           </>
         );
 

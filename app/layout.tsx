@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { LanguageProvider } from "./language-provider";
 import { PwaProvider } from "./pwa-provider";
 import { PWA_THEME_COLOR } from "@/lib/pwa";
 
@@ -24,5 +25,14 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="he" dir="rtl"><body>{children}<PwaProvider /></body></html>;
+  return (
+    <html lang="he" dir="rtl" suppressHydrationWarning>
+      <body>
+        <LanguageProvider>
+          {children}
+          <PwaProvider />
+        </LanguageProvider>
+      </body>
+    </html>
+  );
 }
