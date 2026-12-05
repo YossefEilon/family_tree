@@ -14,6 +14,7 @@ import {
   personRole,
   personSearchText,
   translations,
+  withLocaleParam,
   type Locale,
 } from "@/lib/i18n";
 import { renderTextWithLinks } from "@/lib/linkify";
@@ -1173,12 +1174,16 @@ function PhotoQuickChangeModal({
   );
 }
 
-// A person's shareable link: the current page URL with ?person=<id>.
+// A person's shareable link: the current page URL with ?person=<id>, plus
+// the current language (?lang=en when in English), so the link opens in
+// the same language it was copied in — the provider does not mirror the
+// language into the URL, so the address bar alone cannot be trusted here.
 // The id is the stable person id (UUID / sheet id); opening the link
 // focuses the graph on that person and opens their card.
-function personShareUrl(personId: string): string {
+function personShareUrl(personId: string, locale: Locale): string {
   const url = new URL(window.location.href);
   url.searchParams.set("person", personId);
+  withLocaleParam(url.searchParams, locale);
   return url.toString();
 }
 
@@ -1206,14 +1211,14 @@ async function copyTextToClipboard(text: string): Promise<boolean> {
 }
 
 function SharePersonButton({ personId }: { personId: string }) {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
   const [copied, setCopied] = useState(false);
   const timerRef = useRef<number | null>(null);
   useEffect(() => () => {
     if (timerRef.current !== null) window.clearTimeout(timerRef.current);
   }, []);
   const share = async () => {
-    const ok = await copyTextToClipboard(personShareUrl(personId));
+    const ok = await copyTextToClipboard(personShareUrl(personId, locale));
     if (!ok) return;
     setCopied(true);
     if (timerRef.current !== null) window.clearTimeout(timerRef.current);

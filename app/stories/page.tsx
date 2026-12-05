@@ -14,6 +14,7 @@ import { initialStoriesDataEn } from "@/lib/stories-data-en";
 import { storyPortraits } from "@/lib/stories-portraits";
 import { useLanguage } from "../language-provider";
 import { LanguageToggle } from "../language-toggle";
+import { withLocaleParam } from "@/lib/i18n";
 import MobileBottomNav from "../mobile-nav";
 
 function localStorageKey(locale: "he" | "en"): string {
@@ -58,6 +59,16 @@ function renderWithLinks(text: string): React.ReactNode {
 
 export default function StoriesPage() {
   const { locale, dir, t } = useLanguage();
+
+  // Tree links keep the current language: this page's provider does not
+  // mirror the language into the URL, so without this the tree would open
+  // (and share) without ?lang= even in English mode. Returned as a
+  // UrlObject so Next's typed routes accept it.
+  const treeHref = (personId: string) => {
+    const params = new URLSearchParams({ person: personId });
+    withLocaleParam(params, locale);
+    return { pathname: "/", search: `?${params.toString()}` };
+  };
   const isEn = locale === "en";
   const defaultStories = isEn ? initialStoriesDataEn : initialStoriesData;
   const [data, setData] = useState<StoriesData>(defaultStories);
@@ -487,7 +498,7 @@ export default function StoriesPage() {
                   </p>
                 </div>
                 <Link
-                  href="/?person=yitzhak_livnat"
+                  href={treeHref("yitzhak_livnat")}
                   prefetch
                   className="wing-cta"
                   style={{ textDecoration: "none" }}
@@ -1152,7 +1163,7 @@ export default function StoriesPage() {
 
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
               <Link
-                href={`/?person=${encodeURIComponent(selectedPerson.key || selectedPerson.name)}`}
+                href={treeHref(selectedPerson.key || selectedPerson.name)}
                 prefetch
                 className="wing-cta"
                 style={{ textDecoration: "none", background: "#163a47", color: "#fff" }}
