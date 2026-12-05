@@ -4,6 +4,7 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useS
 import {
   DEFAULT_LOCALE,
   isRtlLocale,
+  LOCALE_PARAM,
   LOCALE_STORAGE_KEY,
   localeDir,
   parseLocale,
@@ -34,7 +35,7 @@ function readInitialClientLocale(): Locale {
   if (typeof window === "undefined") return DEFAULT_LOCALE;
   try {
     const params = new URLSearchParams(window.location.search);
-    const fromUrl = parseLocale(params.get("lang"));
+    const fromUrl = parseLocale(params.get(LOCALE_PARAM));
     if (fromUrl) return fromUrl;
     const fromStorage = parseLocale(window.localStorage.getItem(LOCALE_STORAGE_KEY));
     if (fromStorage) return fromStorage;

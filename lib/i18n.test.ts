@@ -9,6 +9,7 @@ import {
   personPreviousLastName,
   personRole,
   translations,
+  withLocaleParam,
 } from "./i18n";
 import type { Person } from "./domain";
 
@@ -77,5 +78,17 @@ describe("i18n helpers", () => {
 
   it("keeps top-level translation namespaces in parity between he and en", () => {
     expect(Object.keys(translations.en).sort()).toEqual(Object.keys(translations.he).sort());
+  });
+
+  it("writes ?lang=en for English and removes it for Hebrew", () => {
+    const en = new URLSearchParams("person=x");
+    withLocaleParam(en, "en");
+    expect(en.get("lang")).toBe("en");
+    expect(en.get("person")).toBe("x");
+
+    const he = new URLSearchParams("person=x&lang=en");
+    withLocaleParam(he, "he");
+    expect(he.has("lang")).toBe(false);
+    expect(he.get("person")).toBe("x");
   });
 });

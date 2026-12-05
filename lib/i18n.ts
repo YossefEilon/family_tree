@@ -21,6 +21,18 @@ export function parseLocale(value: string | null | undefined): Locale | null {
   return null;
 }
 
+/** The URL parameter that carries the language (?lang=en). */
+export const LOCALE_PARAM = "lang";
+
+/** Mirror the locale in a URL's search params: English is explicit
+ *  (?lang=en), Hebrew (the default) leaves no ?lang= behind. Used for
+ *  share links and in-app links so a copied link opens in the language
+ *  it was copied in. */
+export function withLocaleParam(params: URLSearchParams, locale: Locale): void {
+  if (locale === DEFAULT_LOCALE) params.delete(LOCALE_PARAM);
+  else params.set(LOCALE_PARAM, locale);
+}
+
 export function personName(person: Pick<Person, "name" | "nameEn">, locale: Locale): string {
   if (locale === "en" && person.nameEn?.trim()) return person.nameEn.trim();
   return person.name;
