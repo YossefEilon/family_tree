@@ -13,6 +13,7 @@ import {
 import { storyPortraits } from "@/lib/stories-portraits";
 import MobileBottomNav from "../mobile-nav";
 import { useLocale } from "@/lib/locale-context";
+import { withLocaleParam } from "@/lib/i18n";
 
 const LOCAL_STORAGE_KEY = "family_stories_custom_data";
 
@@ -55,7 +56,17 @@ function renderWithLinks(text: string): React.ReactNode {
 export default function StoriesPage() {
   const [data, setData] = useState<StoriesData>(initialStoriesData);
   const [activeTab, setActiveTab] = useState<"overview" | "elbaz" | "amzalag" | "atlas" | "generations">("overview");
-  const { toggleLocale, t } = useLocale();
+  const { locale, toggleLocale, t } = useLocale();
+
+  // Tree links keep the current language: client-side navigation from
+  // Stories does not re-run the locale URL sync, so without this the
+  // tree would open (and share) without ?lang= even in English mode.
+  // Returned as a UrlObject so Next's typed routes accept it.
+  const treeHref = (personId: string) => {
+    const params = new URLSearchParams({ person: personId });
+    withLocaleParam(params, locale);
+    return { pathname: "/", search: `?${params.toString()}` };
+  };
 
   // Flow navigation index state
   const [elbazIdx, setElbazIdx] = useState(0);
@@ -467,7 +478,7 @@ export default function StoriesPage() {
                   </p>
                 </div>
                 <Link
-                  href="/?person=yitzhak_livnat"
+                  href={treeHref("yitzhak_livnat")}
                   prefetch
                   className="wing-cta"
                   style={{ textDecoration: "none" }}
@@ -1180,7 +1191,7 @@ export default function StoriesPage() {
 
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
               <Link
-                href={`/?person=${encodeURIComponent(selectedPerson.key || selectedPerson.name)}`}
+                href={treeHref(selectedPerson.key || selectedPerson.name)}
                 prefetch
                 className="wing-cta"
                 style={{ textDecoration: "none", background: "#163a47", color: "#fff" }}

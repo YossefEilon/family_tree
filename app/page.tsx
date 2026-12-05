@@ -6,6 +6,7 @@ import { calculateFamilyLayout, edgePath, NODE_HEIGHT, NODE_WIDTH } from "@/lib/
 import { ageLabel, currentHebrewMonth, descendants, findPersonInGraph, formatBirthDate, isBirthdayInCurrentHebrewMonth, monthlyEvents, spouses, type FamilyGraph, type Person } from "@/lib/domain";
 import { fetchGoogleSheetGraph, getCachedGoogleSheetGraph, GoogleSheetRequestError, saveGoogleSheetGraph } from "@/lib/google-sheet";
 import { renderTextWithLinks } from "@/lib/linkify";
+import { withLocaleParam, type Locale } from "@/lib/i18n";
 import { useLocale } from "@/lib/locale-context";
 import type { RelationshipResult } from "@/lib/relationship";
 import MobileFamilyTree, { Avatar, personMeta, relativesOf } from "./mobile-tree";
@@ -1177,12 +1178,16 @@ function PhotoQuickChangeModal({
   );
 }
 
-// A person's shareable link: the current page URL with ?person=<id>.
+// A person's shareable link: the current page URL with ?person=<id>, plus
+// the current language (?lang=en when in English), so the link opens in
+// the same language it was copied in — even when the address bar itself
+// has no ?lang= (e.g. after arriving from the Stories page).
 // The id is the stable person id (UUID / sheet id); opening the link
 // focuses the graph on that person and opens their card.
-function personShareUrl(personId: string): string {
+function personShareUrl(personId: string, locale: Locale): string {
   const url = new URL(window.location.href);
   url.searchParams.set("person", personId);
+  withLocaleParam(url.searchParams, locale);
   return url.toString();
 }
 
@@ -1210,13 +1215,14 @@ async function copyTextToClipboard(text: string): Promise<boolean> {
 }
 
 function SharePersonButton({ personId }: { personId: string }) {
+  const { locale } = useLocale();
   const [copied, setCopied] = useState(false);
   const timerRef = useRef<number | null>(null);
   useEffect(() => () => {
     if (timerRef.current !== null) window.clearTimeout(timerRef.current);
   }, []);
   const share = async () => {
-    const ok = await copyTextToClipboard(personShareUrl(personId));
+    const ok = await copyTextToClipboard(personShareUrl(personId, locale));
     if (!ok) return;
     setCopied(true);
     if (timerRef.current !== null) window.clearTimeout(timerRef.current);

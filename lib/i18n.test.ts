@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { enStrings, heStrings, localeDir, resolveLocale, translate } from "./i18n";
+import {
+  enStrings,
+  heStrings,
+  localeDir,
+  resolveLocale,
+  translate,
+  withLocaleParam,
+} from "./i18n";
 
 describe("i18n dictionaries", () => {
   it("have exactly the same keys in Hebrew and English", () => {
@@ -41,5 +48,19 @@ describe("localeDir", () => {
   it("maps Hebrew to RTL and English to LTR", () => {
     expect(localeDir("he")).toBe("rtl");
     expect(localeDir("en")).toBe("ltr");
+  });
+});
+
+describe("withLocaleParam", () => {
+  it("writes ?lang=en for English and removes it for Hebrew", () => {
+    const en = new URLSearchParams("person=x");
+    withLocaleParam(en, "en");
+    expect(en.get("lang")).toBe("en");
+    expect(en.get("person")).toBe("x");
+
+    const he = new URLSearchParams("person=x&lang=en");
+    withLocaleParam(he, "he");
+    expect(he.has("lang")).toBe(false);
+    expect(he.get("person")).toBe("x");
   });
 });

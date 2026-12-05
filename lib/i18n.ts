@@ -97,6 +97,15 @@ export function resolveLocale(
   return DEFAULT_LOCALE;
 }
 
+/** Mirror the locale in a URL's search params: English is explicit
+ *  (?lang=en), Hebrew (the default) leaves no ?lang= behind. Used for
+ *  share links and in-app links so a copied link opens in the language
+ *  it was copied in. */
+export function withLocaleParam(params: URLSearchParams, locale: Locale): void {
+  if (locale === DEFAULT_LOCALE) params.delete(LOCALE_PARAM);
+  else params.set(LOCALE_PARAM, locale);
+}
+
 /** Translate a key, replacing {placeholders} from vars when given. */
 export function translate(
   locale: Locale,

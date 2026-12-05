@@ -6,6 +6,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -17,6 +18,7 @@ import {
   localeDir,
   resolveLocale,
   translate,
+  withLocaleParam,
   type Locale,
   type StringKey,
 } from "./i18n";
@@ -48,13 +50,13 @@ function readStored(): string | null {
 function syncUrl(locale: Locale): void {
   if (typeof window === "undefined") return;
   const url = new URL(window.location.href);
-  if (locale === DEFAULT_LOCALE) url.searchParams.delete(LOCALE_PARAM);
-  else url.searchParams.set(LOCALE_PARAM, locale);
+  withLocaleParam(url.searchParams, locale);
   window.history.replaceState(null, "", url.toString());
 }
 
 export function LocaleProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>(DEFAULT_LOCALE);
+  const didSyncRef = useRef(false);
 
   // Resolve once on mount: ?lang= wins over the stored preference.
   // Runs in an effect so the server render stays Hebrew and hydration matches.
@@ -71,6 +73,13 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
       window.localStorage.setItem(LOCALE_STORAGE_KEY, locale);
     } catch {
       // Private mode: the toggle still works for this visit.
+    }
+    // First run happens before the mount-resolution effect's setState lands,
+    // so syncing the default locale here would strip a ?lang=en that was
+    // just opened. The run after resolution syncs the real locale.
+    if (!didSyncRef.current) {
+      didSyncRef.current = true;
+      return;
     }
     syncUrl(locale);
   }, [locale]);
