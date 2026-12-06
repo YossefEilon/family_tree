@@ -113,7 +113,22 @@ export default function WorldBirthMapView({
   const [selectedPlaceFilter, setSelectedPlaceFilter] = useState<string | null>(null);
   const [showMissingList, setShowMissingList] = useState<boolean>(false);
 
+  const svgRef = useRef<SVGSVGElement | null>(null);
   const animFrameRef = useRef<number | null>(null);
+  const zoomRef = useRef<number>(zoom);
+  const projectionModeRef = useRef<ProjectionMode>(projectionMode);
+  const activePointersRef = useRef<Map<number, { x: number; y: number }>>(new Map());
+  const pinchStateRef = useRef<{
+    active: boolean;
+    lastDist: number;
+    lastMidX: number;
+    lastMidY: number;
+  }>({
+    active: false,
+    lastDist: 0,
+    lastMidX: 0,
+    lastMidY: 0,
+  });
   const dragStateRef = useRef<{
     active: boolean;
     pointerId: number | null;
@@ -131,6 +146,14 @@ export default function WorldBirthMapView({
     lastY: 0,
     moved: false,
   });
+
+  useEffect(() => {
+    zoomRef.current = zoom;
+  }, [zoom]);
+
+  useEffect(() => {
+    projectionModeRef.current = projectionMode;
+  }, [projectionMode]);
 
   // Extract GeoJSON countries once from bundled world-atlas TopoJSON
   const worldFeatures = useMemo<WorldFeature[]>(() => {
@@ -284,27 +307,128 @@ export default function WorldBirthMapView({
 
   const maxCountryCount = data.countries[0]?.count ?? 1;
 
-  // Pointer drag handlers for rotating globe or panning flat map
+  // Mouse wheel zoom (non-passive so scrolling the map never scrolls the page)
+  useEffect(() => {
+    const svgEl = svgRef.current;
+    if (!svgEl) return;
+
+    const handleWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      if (animFrameRef.current !== null) {
+        cancelAnimationFrame(animFrameRef.current);
+        animFrameRef.current = null;
+      }
+
+      const prevZoom = zoomRef.current;
+      const factor = Math.exp(-e.deltaY * 0.0018);
+      const nextZoom = clamp(Number((prevZoom * factor).toFixed(3)), 0.75, 4);
+      if (nextZoom === prevZoom) return;
+
+      zoomRef.current = nextZoom;
+      setZoom(nextZoom);
+
+      if (projectionModeRef.current === "flat") {
+        const rect = svgEl.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          const svgX = ((e.clientX - rect.left) / rect.width) * SVG_WIDTH;
+          const svgY = ((e.clientY - rect.top) / rect.height) * SVG_HEIGHT;
+          const relX = svgX - SVG_WIDTH / 2;
+          const relY = svgY - (SVG_HEIGHT / 2 + 18);
+          const ratio = nextZoom / prevZoom;
+          setFlatPan(prev => ({
+            x: clamp(relX - (relX - prev.x) * ratio, -420 * nextZoom, 420 * nextZoom),
+            y: clamp(relY - (relY - prev.y) * ratio, -260 * nextZoom, 260 * nextZoom),
+          }));
+        }
+      }
+    };
+
+    svgEl.addEventListener("wheel", handleWheel, { passive: false });
+    return () => svgEl.removeEventListener("wheel", handleWheel);
+  }, []);
+
+  // Pointer drag + 2-finger pinch-to-zoom handlers
   const handlePointerDown = (e: React.PointerEvent<SVGSVGElement>) => {
-    if (e.button !== 0) return;
+    if (e.pointerType === "mouse" && e.button !== 0) return;
     if (animFrameRef.current !== null) {
       cancelAnimationFrame(animFrameRef.current);
       animFrameRef.current = null;
     }
-    dragStateRef.current = {
-      active: true,
-      pointerId: e.pointerId,
-      startX: e.clientX,
-      startY: e.clientY,
-      lastX: e.clientX,
-      lastY: e.clientY,
-      moved: false,
-    };
+
+    activePointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    // Start 2-finger pinch when a second touch pointer lands
+    if (activePointersRef.current.size === 2) {
+      const [p1, p2] = [...activePointersRef.current.values()];
+      pinchStateRef.current = {
+        active: true,
+        lastDist: Math.hypot(p2.x - p1.x, p2.y - p1.y),
+        lastMidX: (p1.x + p2.x) / 2,
+        lastMidY: (p1.y + p2.y) / 2,
+      };
+      dragStateRef.current.active = false;
+      dragStateRef.current.moved = true;
+      return;
+    }
+
+    if (activePointersRef.current.size === 1) {
+      dragStateRef.current = {
+        active: true,
+        pointerId: e.pointerId,
+        startX: e.clientX,
+        startY: e.clientY,
+        lastX: e.clientX,
+        lastY: e.clientY,
+        moved: false,
+      };
+    }
   };
 
   const handlePointerMove = (e: React.PointerEvent<SVGSVGElement>) => {
+    if (activePointersRef.current.has(e.pointerId)) {
+      activePointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    }
+
+    // 2-finger pinch-to-zoom (and pan in flat mode)
+    if (pinchStateRef.current.active && activePointersRef.current.size >= 2) {
+      const [p1, p2] = [...activePointersRef.current.values()];
+      const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+      const midX = (p1.x + p2.x) / 2;
+      const midY = (p1.y + p2.y) / 2;
+      const prevDist = pinchStateRef.current.lastDist;
+      const dx = midX - pinchStateRef.current.lastMidX;
+      const dy = midY - pinchStateRef.current.lastMidY;
+
+      pinchStateRef.current.lastDist = dist;
+      pinchStateRef.current.lastMidX = midX;
+      pinchStateRef.current.lastMidY = midY;
+
+      if (prevDist > 8 && dist > 8) {
+        const prevZoom = zoomRef.current;
+        const nextZoom = clamp(Number((prevZoom * (dist / prevDist)).toFixed(3)), 0.75, 4);
+        zoomRef.current = nextZoom;
+        setZoom(nextZoom);
+
+        if (projectionModeRef.current === "flat") {
+          const rect = e.currentTarget.getBoundingClientRect();
+          const scaleX = rect.width > 0 ? SVG_WIDTH / rect.width : 1;
+          const scaleY = rect.height > 0 ? SVG_HEIGHT / rect.height : 1;
+          const svgX = rect.width > 0 ? ((midX - rect.left) / rect.width) * SVG_WIDTH : SVG_WIDTH / 2;
+          const svgY = rect.height > 0 ? ((midY - rect.top) / rect.height) * SVG_HEIGHT : SVG_HEIGHT / 2;
+          const relX = svgX - SVG_WIDTH / 2;
+          const relY = svgY - (SVG_HEIGHT / 2 + 18);
+          const ratio = nextZoom / prevZoom;
+          setFlatPan(prev => ({
+            x: clamp(relX - (relX - prev.x) * ratio + dx * scaleX, -420 * nextZoom, 420 * nextZoom),
+            y: clamp(relY - (relY - prev.y) * ratio + dy * scaleY, -260 * nextZoom, 260 * nextZoom),
+          }));
+        }
+      }
+      return;
+    }
+
     const drag = dragStateRef.current;
-    if (!drag.active) return;
+    if (!drag.active || drag.pointerId !== e.pointerId) return;
     if (!drag.moved) {
       if (Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY) <= 4) return;
       drag.moved = true;
@@ -331,19 +455,46 @@ export default function WorldBirthMapView({
         roll,
       ]);
     } else {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const scaleX = rect.width > 0 ? SVG_WIDTH / rect.width : 1;
+      const scaleY = rect.height > 0 ? SVG_HEIGHT / rect.height : 1;
       setFlatPan(prev => ({
-        x: clamp(prev.x + dx, -420 * zoom, 420 * zoom),
-        y: clamp(prev.y + dy, -260 * zoom, 260 * zoom),
+        x: clamp(prev.x + dx * scaleX, -420 * zoom, 420 * zoom),
+        y: clamp(prev.y + dy * scaleY, -260 * zoom, 260 * zoom),
       }));
     }
   };
 
   const handlePointerUp = (e: React.PointerEvent<SVGSVGElement>) => {
+    activePointersRef.current.delete(e.pointerId);
+
+    if (pinchStateRef.current.active && activePointersRef.current.size < 2) {
+      pinchStateRef.current.active = false;
+      // If one finger remains down, seamlessly resume single-finger drag
+      if (activePointersRef.current.size === 1) {
+        const [remainingId, pos] = [...activePointersRef.current.entries()][0];
+        dragStateRef.current = {
+          active: true,
+          pointerId: remainingId,
+          startX: pos.x,
+          startY: pos.y,
+          lastX: pos.x,
+          lastY: pos.y,
+          moved: true,
+        };
+      }
+    }
+
     const drag = dragStateRef.current;
-    if (!drag.active) return;
-    drag.active = false;
-    if (drag.pointerId !== null && e.currentTarget.hasPointerCapture(drag.pointerId)) {
-      e.currentTarget.releasePointerCapture(drag.pointerId);
+    if (drag.active && drag.pointerId === e.pointerId) {
+      drag.active = false;
+    }
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      try {
+        e.currentTarget.releasePointerCapture(e.pointerId);
+      } catch {
+        // Ignore
+      }
     }
   };
 
@@ -494,6 +645,7 @@ export default function WorldBirthMapView({
         {/* SVG Globe / Flat Map */}
         <div className="world-canvas-wrap">
           <svg
+            ref={svgRef}
             className="world-svg"
             viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
             onPointerDown={handlePointerDown}
@@ -684,7 +836,7 @@ export default function WorldBirthMapView({
             <button
               type="button"
               className="world-ctrl-btn"
-              onClick={() => setZoom(z => clamp(Number((z + 0.25).toFixed(2)), 0.75, 3.2))}
+              onClick={() => setZoom(z => clamp(Number((z + 0.25).toFixed(2)), 0.75, 4))}
               aria-label={t.world.zoomIn}
               title={t.world.zoomIn}
             >
@@ -693,7 +845,7 @@ export default function WorldBirthMapView({
             <button
               type="button"
               className="world-ctrl-btn"
-              onClick={() => setZoom(z => clamp(Number((z - 0.25).toFixed(2)), 0.75, 3.2))}
+              onClick={() => setZoom(z => clamp(Number((z - 0.25).toFixed(2)), 0.75, 4))}
               aria-label={t.world.zoomOut}
               title={t.world.zoomOut}
             >
