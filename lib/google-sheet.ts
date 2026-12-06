@@ -1,4 +1,10 @@
 import { personSchema, relationshipSchema, type FamilyGraph, type Person, type Relationship } from "./domain";
+import {
+  changeRequestSchema,
+  type ChangeRequest,
+  type DirectAdminChangeInput,
+  type SubmitChangeRequestInput,
+} from "./changes";
 
 const API_URL = "/api/google-sheet";
 const MAX_RETRIES = 3;
@@ -76,7 +82,13 @@ function toPerson(raw: SheetPerson): Person {
   };
 }
 
+export type GoogleSheetBundle = {
+  graph: FamilyGraph;
+  changeRequests: ChangeRequest[];
+};
+
 let memoryCachedGraph: FamilyGraph | null = null;
+let memoryCachedChangeRequests: ChangeRequest[] | null = null;
 
 export function getCachedGoogleSheetGraph(): FamilyGraph | null {
   if (memoryCachedGraph) return memoryCachedGraph;
@@ -94,6 +106,22 @@ export function getCachedGoogleSheetGraph(): FamilyGraph | null {
   return null;
 }
 
+export function getCachedChangeRequests(): ChangeRequest[] {
+  if (memoryCachedChangeRequests) return memoryCachedChangeRequests;
+  if (typeof window !== "undefined") {
+    try {
+      const stored = sessionStorage.getItem("family_tree_cached_changes");
+      if (stored) {
+        memoryCachedChangeRequests = JSON.parse(stored) as ChangeRequest[];
+        return memoryCachedChangeRequests;
+      }
+    } catch {
+      // sessionStorage unavailable
+    }
+  }
+  return [];
+}
+
 export function setCachedGoogleSheetGraph(graph: FamilyGraph): void {
   memoryCachedGraph = graph;
   if (typeof window !== "undefined") {
@@ -105,16 +133,93 @@ export function setCachedGoogleSheetGraph(graph: FamilyGraph): void {
   }
 }
 
-export async function fetchGoogleSheetGraph(): Promise<FamilyGraph> {
+export function setCachedChangeRequests(changeRequests: ChangeRequest[]): void {
+  memoryCachedChangeRequests = changeRequests;
+  if (typeof window !== "undefined") {
+    try {
+      sessionStorage.setItem("family_tree_cached_changes", JSON.stringify(changeRequests));
+    } catch {
+      // sessionStorage unavailable
+    }
+  }
+}
+
+function parseJsonColumn(value: unknown): unknown {
+  if (value === undefined || value === null || value === "") return undefined;
+  if (typeof value === "object") return value;
+  if (typeof value !== "string") return undefined;
+  try {
+    return JSON.parse(value);
+  } catch {
+    return undefined;
+  }
+}
+
+export function parseGoogleSheetChangeRequests(rawList: unknown): ChangeRequest[] {
+  if (!Array.isArray(rawList)) return [];
+  const parsed: ChangeRequest[] = [];
+  const seenIds = new Set<string>();
+  for (const raw of rawList) {
+    if (!raw || typeof raw !== "object") continue;
+    const row = raw as Record<string, unknown>;
+    const id = String(row.id ?? "").trim();
+    if (!id || seenIds.has(id)) continue;
+    const payload = parseJsonColumn(row.payload ?? row.payloadJson) ?? {};
+    const before = parseJsonColumn(row.before ?? row.beforeJson);
+    const candidate = {
+      id,
+      status: String(row.status ?? "").trim(),
+      action: String(row.action ?? "").trim(),
+      targetId: String(row.targetId ?? "").trim() || undefined,
+      submittedBy: String(row.submittedBy ?? "").trim(),
+      note: String(row.note ?? "").trim() || undefined,
+      payload,
+      before,
+      createdAt: String(row.createdAt ?? "").trim(),
+      reviewedAt: String(row.reviewedAt ?? "").trim() || undefined,
+      reviewedBy: String(row.reviewedBy ?? "").trim() || undefined,
+    };
+    const result = changeRequestSchema.safeParse(candidate);
+    if (result.success) {
+      seenIds.add(result.data.id);
+      parsed.push(result.data);
+    }
+  }
+  return parsed;
+}
+
+export function serializeChangeRequestForSheet(request: ChangeRequest): Record<string, string> {
+  return {
+    id: request.id,
+    status: request.status,
+    action: request.action,
+    targetId: request.targetId ?? "",
+    submittedBy: request.submittedBy,
+    note: request.note ?? "",
+    payloadJson: JSON.stringify(request.payload),
+    beforeJson: request.before ? JSON.stringify(request.before) : "",
+    createdAt: request.createdAt,
+    reviewedAt: request.reviewedAt ?? "",
+    reviewedBy: request.reviewedBy ?? "",
+  };
+}
+
+export async function fetchGoogleSheetBundle(): Promise<GoogleSheetBundle> {
   let lastError: unknown;
   for (let attempt = 0; attempt <= MAX_RETRIES; attempt += 1) {
     try {
       const response = await fetch(API_URL, { cache: "no-store" });
       if (response.ok) {
-        const data = await response.json() as { nodes?: SheetPerson[]; links?: Record<string, unknown>[] };
-        const parsed = parseGoogleSheetGraph(data);
-        setCachedGoogleSheetGraph(parsed);
-        return parsed;
+        const data = await response.json() as {
+          nodes?: SheetPerson[];
+          links?: Record<string, unknown>[];
+          changeRequests?: unknown[];
+        };
+        const graph = parseGoogleSheetGraph(data);
+        const changeRequests = parseGoogleSheetChangeRequests(data.changeRequests);
+        setCachedGoogleSheetGraph(graph);
+        setCachedChangeRequests(changeRequests);
+        return { graph, changeRequests };
       }
       lastError = new GoogleSheetRequestError(response.status);
     } catch (error) {
@@ -123,6 +228,11 @@ export async function fetchGoogleSheetGraph(): Promise<FamilyGraph> {
     if (attempt < MAX_RETRIES) await new Promise(resolve => window.setTimeout(resolve, RETRY_DELAY_MS * 2 ** attempt));
   }
   throw lastError instanceof Error ? lastError : new GoogleSheetRequestError();
+}
+
+export async function fetchGoogleSheetGraph(): Promise<FamilyGraph> {
+  const bundle = await fetchGoogleSheetBundle();
+  return bundle.graph;
 }
 
 function toRelationship(link: Record<string, unknown>): Relationship {
@@ -182,8 +292,10 @@ export function parseGoogleSheetGraph(data: { nodes?: SheetPerson[]; links?: Rec
   return { people, relationships: uniqueRelationships(allRelationships) };
 }
 
-export async function saveGoogleSheetGraph(graph: FamilyGraph): Promise<void> {
-  setCachedGoogleSheetGraph(graph);
+export function serializeGraphForSheet(graph: FamilyGraph): {
+  nodes: Record<string, unknown>[];
+  links: Record<string, unknown>[];
+} {
   const nodes = graph.people.map(person => ({
     id: person.id, name: person.name, nameEn: person.nameEn ?? "",
     previousLastName: person.previousLastName ?? "", previousLastNameEn: person.previousLastNameEn ?? "",
@@ -195,7 +307,75 @@ export async function saveGoogleSheetGraph(graph: FamilyGraph): Promise<void> {
     lifeStory: person.lifeStory ?? "", lifeStoryEn: person.lifeStoryEn ?? "",
     profilePic: person.profileImageUrl ?? "", profileImageUrl: person.profileImageUrl ?? "", level: 0,
   }));
-  const links = uniqueRelationships(graph.relationships).map(link => ({ source: link.sourceId, target: link.targetId, type: link.type, hebrewMarriageDate: link.hebrewMarriageDate ?? "" }));
+  const links = uniqueRelationships(graph.relationships).map(link => ({
+    source: link.sourceId,
+    target: link.targetId,
+    type: link.type,
+    hebrewMarriageDate: link.hebrewMarriageDate ?? "",
+  }));
+  return { nodes, links };
+}
+
+export async function saveGoogleSheetGraph(graph: FamilyGraph): Promise<void> {
+  setCachedGoogleSheetGraph(graph);
+  const { nodes, links } = serializeGraphForSheet(graph);
   const response = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ nodes, links }) });
   if (!response.ok) throw new Error(`Google Sheets save failed (${response.status})`);
+}
+
+export async function submitChangeRequest(input: SubmitChangeRequestInput): Promise<ChangeRequest> {
+  const response = await fetch("/api/changes", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(input),
+  });
+  const body = await response.json().catch(() => ({})) as { request?: ChangeRequest; error?: string };
+  if (!response.ok || !body.request) {
+    throw new Error(body.error || `Failed to submit change (${response.status})`);
+  }
+  return body.request;
+}
+
+export async function applyDirectAdminChange(
+  input: DirectAdminChangeInput,
+): Promise<{ graph: FamilyGraph; changeRequests: ChangeRequest[]; request: ChangeRequest }> {
+  const response = await fetch("/api/changes/admin", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(input),
+  });
+  const body = await response.json().catch(() => ({})) as {
+    graph?: FamilyGraph;
+    changeRequests?: ChangeRequest[];
+    request?: ChangeRequest;
+    error?: string;
+  };
+  if (!response.ok || !body.graph || !body.changeRequests || !body.request) {
+    throw new Error(body.error || `Failed to save admin change (${response.status})`);
+  }
+  setCachedGoogleSheetGraph(body.graph);
+  setCachedChangeRequests(body.changeRequests);
+  return { graph: body.graph, changeRequests: body.changeRequests, request: body.request };
+}
+
+export async function reviewChangeRequest(
+  id: string,
+  decision: "approve" | "reject" | "revert",
+): Promise<{ graph: FamilyGraph; changeRequests: ChangeRequest[] }> {
+  const response = await fetch(`/api/changes/${encodeURIComponent(id)}/review`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ decision }),
+  });
+  const body = await response.json().catch(() => ({})) as {
+    graph?: FamilyGraph;
+    changeRequests?: ChangeRequest[];
+    error?: string;
+  };
+  if (!response.ok || !body.graph || !body.changeRequests) {
+    throw new Error(body.error || `Failed to ${decision} change (${response.status})`);
+  }
+  setCachedGoogleSheetGraph(body.graph);
+  setCachedChangeRequests(body.changeRequests);
+  return { graph: body.graph, changeRequests: body.changeRequests };
 }

@@ -73,12 +73,14 @@ function PersonTile({
   person,
   relationHint,
   childCount,
+  isPending,
   onFocus,
   onDetails,
 }: {
   person: Person;
   relationHint?: string;
   childCount: number;
+  isPending?: boolean;
   onFocus: () => void;
   onDetails: () => void;
 }) {
@@ -90,7 +92,7 @@ function PersonTile({
   const meta = personMeta(person, locale);
 
   return (
-    <article className={`mobile-tile ${person.gender} ${isDeceased ? "deceased" : ""}`}>
+    <article className={`mobile-tile ${person.gender} ${isDeceased ? "deceased" : ""} ${isPending ? "pending-tile" : ""}`}>
       <div className={`mobile-tile-top-bar ${person.gender}`} aria-hidden="true" />
       <button className="mobile-tile-main" onClick={onFocus} aria-label={t.explorer.goToAria(displayName)}>
         <div className="mobile-tile-avatar-wrap">
@@ -100,6 +102,7 @@ function PersonTile({
         <div className="mobile-tile-text">
           <div className="mobile-tile-badges">
             {relationHint && <span className={`mobile-tile-relation ${person.gender}`}>{relationHint}</span>}
+            {isPending && <span className="pending-pill" title={t.changes.pendingBadgeFull}>{t.changes.pendingBadgeShort}</span>}
             {isDeceased && <span className="mobile-tile-Memorial" title={t.explorer.deceasedTitle}>🕯️</span>}
             {childCount > 0 && <span className="mobile-tile-branch-pill">🌿 {t.explorer.childrenCount(childCount)}</span>}
           </div>
@@ -126,6 +129,7 @@ function RelativesSection({
   relationHint,
   people,
   childCounts,
+  pendingPersonIds,
   onFocus,
   onDetails,
 }: {
@@ -134,6 +138,7 @@ function RelativesSection({
   relationHint?: (person: Person) => string;
   people: Person[];
   childCounts: Map<string, number>;
+  pendingPersonIds?: Set<string>;
   onFocus: (id: string) => void;
   onDetails: (id: string) => void;
 }) {
@@ -156,6 +161,7 @@ function RelativesSection({
             person={person}
             relationHint={relationHint?.(person)}
             childCount={childCounts.get(person.id) ?? 0}
+            isPending={pendingPersonIds?.has(person.id)}
             onFocus={() => onFocus(person.id)}
             onDetails={() => onDetails(person.id)}
           />
@@ -181,10 +187,11 @@ function GenerationConnector() {
  * Interactive step-by-step family explorer: one person in focus, relatives grouped around them.
  * Works seamlessly on both mobile and desktop.
  */
-export default function MobileFamilyTree({ graph, initialId, canEdit, onSelectPerson, onAddMember, onShowCanvas }: {
+export default function MobileFamilyTree({ graph, initialId, canEdit, pendingPersonIds, onSelectPerson, onAddMember, onShowCanvas }: {
   graph: FamilyGraph;
   initialId?: string;
   canEdit: boolean;
+  pendingPersonIds?: Set<string>;
   onSelectPerson: (id: string) => void;
   onAddMember: (id: string) => void;
   onShowCanvas: (focusId?: string) => void;
@@ -330,6 +337,7 @@ export default function MobileFamilyTree({ graph, initialId, canEdit, onSelectPe
             relationHint={p => p.gender === "female" ? t.explorer.mother : p.gender === "male" ? t.explorer.father : t.explorer.parent}
             people={relatives.parents}
             childCounts={childCounts}
+            pendingPersonIds={pendingPersonIds}
             onFocus={goTo}
             onDetails={onSelectPerson}
           />
@@ -355,6 +363,9 @@ export default function MobileFamilyTree({ graph, initialId, canEdit, onSelectPe
         <div className="mobile-focus-content">
           <div className="mobile-focus-badge-row">
             <span className="focus-pill">{t.explorer.inFocusBadge}</span>
+            {pendingPersonIds?.has(focus.id) && (
+              <span className="pending-pill">{t.changes.pendingBadgeFull}</span>
+            )}
             {hasBirthday && <span className="focus-birthday-pill">{t.explorer.birthdayBadge}</span>}
             {isDeceased && <span className="focus-deceased-pill">{t.explorer.deceasedBadge}</span>}
             <span className="focus-interactive-hint" aria-hidden="true">
@@ -400,15 +411,13 @@ export default function MobileFamilyTree({ graph, initialId, canEdit, onSelectPe
             >
               {t.explorer.openFullCard}
             </button>
-            {canEdit && (
-              <button
-                type="button"
-                className="button accent-outline"
-                onClick={() => onAddMember(focus.id)}
-              >
-                {t.explorer.addRelation}
-              </button>
-            )}
+            <button
+              type="button"
+              className="button accent-outline"
+              onClick={() => onAddMember(focus.id)}
+            >
+              {canEdit ? t.explorer.addRelation : t.changes.suggestRelativeBtn}
+            </button>
           </div>
         </div>
       </section>
@@ -426,6 +435,7 @@ export default function MobileFamilyTree({ graph, initialId, canEdit, onSelectPe
           relationHint={p => p.gender === "female" || (p.gender === "neutral" && focus.gender === "male") ? t.explorer.partnerFemale : t.explorer.partnerMale}
           people={relatives.partners}
           childCounts={childCounts}
+          pendingPersonIds={pendingPersonIds}
           onFocus={goTo}
           onDetails={onSelectPerson}
         />
@@ -440,6 +450,7 @@ export default function MobileFamilyTree({ graph, initialId, canEdit, onSelectPe
             relationHint={p => p.gender === "female" ? t.explorer.daughter : p.gender === "male" ? t.explorer.son : t.explorer.child}
             people={relatives.children}
             childCounts={childCounts}
+            pendingPersonIds={pendingPersonIds}
             onFocus={goTo}
             onDetails={onSelectPerson}
           />
@@ -453,6 +464,7 @@ export default function MobileFamilyTree({ graph, initialId, canEdit, onSelectPe
           relationHint={p => p.gender === "female" ? t.explorer.sister : p.gender === "male" ? t.explorer.brother : t.explorer.sibling}
           people={relatives.siblings}
           childCounts={childCounts}
+          pendingPersonIds={pendingPersonIds}
           onFocus={goTo}
           onDetails={onSelectPerson}
         />

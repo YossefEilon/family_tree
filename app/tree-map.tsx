@@ -84,6 +84,9 @@ type TreeMapProps = {
   onAddMember: (personId: string) => void;
   onFocusChange?: (personId: string | null) => void;
   canEdit: boolean;
+  pendingNewPersonIds?: Set<string>;
+  pendingPersonIds?: Set<string>;
+  pendingRelationshipKeys?: Set<string>;
   viewportWidth: number;
   isMobile: boolean;
   saveError: string | null;
@@ -114,6 +117,7 @@ type MapNodeProps = {
   hiddenCount: number;
   isCollapsed: boolean;
   canEdit: boolean;
+  pendingKind?: "new" | "edit";
   onSelect: () => void;
   onDoubleClick: () => void;
   onHoverStart: () => void;
@@ -138,6 +142,7 @@ function MapPersonNode({
   hiddenCount,
   isCollapsed,
   canEdit,
+  pendingKind,
   onSelect,
   onDoubleClick,
   onHoverStart,
@@ -186,6 +191,8 @@ function MapPersonNode({
     pathState ? `path-${pathState}` : "",
     effectiveDeceased ? "deceased" : "",
     isTimelineUnborn ? "timeline-unborn" : "",
+    pendingKind === "new" ? "pending-node" : "",
+    pendingKind === "edit" ? "pending-edit" : "",
     lens !== "default" ? `lens-${lens}` : "",
   ]
     .filter(Boolean)
@@ -355,6 +362,14 @@ function MapPersonNode({
 
       <line className="studio-card-divider" x1="12" y1="92" x2="238" y2="92" strokeWidth="1" />
 
+      {pendingKind && (
+        <g className={`pending-svg-badge ${pendingKind === "new" ? "is-new" : "is-edit"}`}>
+          <title>{t.changes.pendingBadgeFull}</title>
+          <rect x="150" y="-11" width="92" height="22" rx="11" />
+          <text x="196" y="4" textAnchor="middle">{t.changes.pendingBadgeShort}</text>
+        </g>
+      )}
+
       {hasBirthdayThisMonth && (
         <g className="birthday-badge">
           <title>{t.canvas.cardBirthdayTitle}</title>
@@ -430,6 +445,9 @@ export default function TreeMap({
   onAddMember,
   onFocusChange,
   canEdit,
+  pendingNewPersonIds,
+  pendingPersonIds,
+  pendingRelationshipKeys,
   viewportWidth,
   isMobile,
   saveError,
@@ -1276,6 +1294,7 @@ export default function TreeMap({
                     lineageDimmed ? "lineage-dimmed" : "",
                     onPath ? "path-highlighted" : "",
                     pathDimmed ? "path-dimmed" : "",
+                    pendingRelationshipKeys?.has(edgeKey) ? "pending-edge" : "",
                   ]
                     .filter(Boolean)
                     .join(" ")}
@@ -1333,6 +1352,13 @@ export default function TreeMap({
                 hiddenCount={hiddenCountByPersonId.get(person.id) ?? 0}
                 isCollapsed={collapsedIds.has(person.id)}
                 canEdit={canEdit}
+                pendingKind={
+                  pendingNewPersonIds?.has(person.id)
+                    ? "new"
+                    : pendingPersonIds?.has(person.id)
+                      ? "edit"
+                      : undefined
+                }
                 onSelect={() => handleNodeSelect(person.id)}
                 onDoubleClick={() => onOpenFullProfile(person.id)}
                 onHoverStart={() => { if (!isMobile) setHoveredId(person.id); }}

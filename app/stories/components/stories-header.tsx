@@ -1,0 +1,185 @@
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import { withLocaleParam } from "@/lib/i18n";
+import { useLanguage } from "../../language-provider";
+import { LanguageToggle } from "../../language-toggle";
+
+interface StoriesHeaderProps {
+  canEdit: boolean;
+  isCurrentStoryEditable: boolean;
+  hasUnsavedChanges: boolean;
+  isSaving: boolean;
+  onSaveChanges: () => void;
+  onResetData: () => void;
+  onToggleEdit: () => void;
+}
+
+export function StoriesHeader({
+  canEdit,
+  isCurrentStoryEditable,
+  hasUnsavedChanges,
+  isSaving,
+  onSaveChanges,
+  onResetData,
+  onToggleEdit,
+}: StoriesHeaderProps) {
+  const { locale, t } = useLanguage();
+
+  const homeHref = (extra: Record<string, string> = {}) => {
+    const params = new URLSearchParams(extra);
+    withLocaleParam(params, locale);
+    const search = params.toString();
+    return { pathname: "/", search: search ? `?${search}` : "" };
+  };
+
+  return (
+    <header className="topbar">
+      <div className="topbar-right">
+        <div className="brand-row">
+          <Link href={homeHref()} className="brand" style={{ textDecoration: "none" }}>
+            <span className="brand-mark" aria-hidden="true">🌳</span>
+            <div className="brand-text">
+              <span className="brand-title">{t.brand.title}</span>
+              <small className="brand-subtitle">{t.brand.storiesSubtitle}</small>
+            </div>
+            {canEdit && <span className="status">{t.brand.editing}</span>}
+          </Link>
+
+          <div className="mobile-header-actions">
+            <LanguageToggle />
+            <Link
+              href={homeHref({ modal: "search" })}
+              prefetch
+              className="mobile-icon-btn"
+              aria-label={t.topbar.mobileSearchAria}
+              style={{ textDecoration: "none" }}
+            >
+              🔍
+            </Link>
+            <Link
+              href={homeHref({ modal: "events" })}
+              prefetch
+              className="mobile-icon-btn mobile-events-btn"
+              aria-label={t.topbar.mobileEventsAria}
+              style={{ textDecoration: "none" }}
+            >
+              🎂
+            </Link>
+            {isCurrentStoryEditable && (
+              <button
+                type="button"
+                className="mobile-icon-btn"
+                onClick={onToggleEdit}
+                aria-label={canEdit ? t.stories.exitEditTitle : t.stories.enterEditTitle}
+                title={canEdit ? t.stories.exitEditTitle : t.stories.enterEditTitle}
+              >
+                {canEdit ? "✓" : "✏️"}
+              </button>
+            )}
+          </div>
+        </div>
+
+        <nav
+          className="view-switcher"
+          aria-label={t.nav.ariaLabel}
+          onWheel={(e) => {
+            if (e.deltaY !== 0 && e.currentTarget.scrollWidth > e.currentTarget.clientWidth) {
+              e.currentTarget.scrollBy({ left: -e.deltaY, behavior: "auto" });
+            }
+          }}
+        >
+          <Link href={homeHref()} prefetch className="view-tab" style={{ textDecoration: "none" }}>
+            🌳 <span>{t.nav.canvas}</span>
+          </Link>
+          <Link href={homeHref({ view: "explorer" })} prefetch className="view-tab" style={{ textDecoration: "none" }}>
+            🧭 <span>{t.nav.explorer}</span>
+          </Link>
+          <Link href={homeHref({ view: "directory" })} prefetch className="view-tab" style={{ textDecoration: "none" }}>
+            📖 <span>{t.nav.directory}</span>
+          </Link>
+          <Link href={homeHref({ view: "world" })} prefetch className="view-tab" style={{ textDecoration: "none" }}>
+            🌍 <span>{t.nav.world}</span>
+          </Link>
+          <span className="view-tab active" aria-current="page">
+            📜 <span>{t.nav.stories}</span>
+          </span>
+        </nav>
+      </div>
+
+      <div className="toolbar">
+        <div className="topbar-actions">
+          <LanguageToggle />
+
+          {canEdit && isCurrentStoryEditable && (
+            <>
+              {hasUnsavedChanges && (
+                <button
+                  type="button"
+                  className="button primary"
+                  onClick={onSaveChanges}
+                  disabled={isSaving}
+                  title={t.stories.saveTitle}
+                >
+                  💾 <span className="btn-label">{isSaving ? t.stories.saving : t.stories.save}</span>
+                </button>
+              )}
+              <button
+                type="button"
+                className="button ghost"
+                onClick={onResetData}
+                title={t.stories.resetTitle}
+                aria-label={t.stories.resetTitle}
+              >
+                🔄
+              </button>
+            </>
+          )}
+
+          {isCurrentStoryEditable && (
+            <button
+              type="button"
+              className={`button ${canEdit ? "danger" : "ghost"}`}
+              onClick={onToggleEdit}
+              title={canEdit ? t.stories.exitEditTitle : t.stories.enterEditTitle}
+            >
+              {canEdit ? t.stories.exitEdit : t.stories.enterEdit}
+            </button>
+          )}
+
+          <Link
+            href={homeHref({ modal: "help" })}
+            prefetch
+            className="button ghost help-trigger"
+            aria-label={t.topbar.helpAriaLabel}
+            title={t.topbar.helpTitle}
+            style={{ textDecoration: "none" }}
+          >
+            ❓
+          </Link>
+
+          <Link
+            href={homeHref({ modal: "relation" })}
+            prefetch
+            className="button relation-trigger"
+            title={t.topbar.relationTitle}
+            style={{ textDecoration: "none" }}
+          >
+            🔗 <span className="btn-label">{t.topbar.relationBtn}</span>
+          </Link>
+
+          <Link
+            href={homeHref({ modal: "events" })}
+            prefetch
+            className="button events-trigger"
+            title={t.topbar.eventsTitle}
+            style={{ textDecoration: "none" }}
+          >
+            🎂 <span className="btn-label">{t.topbar.eventsBtn}</span>
+          </Link>
+        </div>
+      </div>
+    </header>
+  );
+}
