@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { initialStoriesData, storiesDataSchema } from "./stories-data";
 import { initialStoriesDataEn } from "./stories-data-en";
+import { podlowskiStoryHe, podlowskiStorySchema } from "./podlowski-story-data";
+import { podlowskiStoryEn } from "./podlowski-story-data-en";
 import { storyPortraits } from "./stories-portraits";
+import { STORIES_CATALOG, getStoryCatalogEntry, parseStoryId } from "./stories-catalog";
 
 describe("Family Stories Data", () => {
   it("validates initialStoriesData against storiesDataSchema", () => {
@@ -55,5 +58,50 @@ describe("Family Stories Data", () => {
     expect(initialStoriesDataEn.geoStations.map((s) => s.id)).toEqual(initialStoriesData.geoStations.map((s) => s.id));
     expect(Object.keys(initialStoriesDataEn.nameChains)).toEqual(Object.keys(initialStoriesData.nameChains));
     expect(initialStoriesDataEn.peopleRoster.map((p) => p.key)).toEqual(initialStoriesData.peopleRoster.map((p) => p.key));
+  });
+});
+
+describe("Podlowski Family Story Data", () => {
+  it("validates Hebrew and English Podlowski story data against podlowskiStorySchema", () => {
+    expect(podlowskiStorySchema.safeParse(podlowskiStoryHe).success).toBe(true);
+    expect(podlowskiStorySchema.safeParse(podlowskiStoryEn).success).toBe(true);
+  });
+
+  it("contains all 6 chapters, 9 named victims, 4 survival routes, 21 figures, and 32 sources", () => {
+    expect(podlowskiStoryHe.chapters).toHaveLength(6);
+    expect(podlowskiStoryHe.victims).toHaveLength(9);
+    expect(podlowskiStoryHe.survivalRoutes).toHaveLength(4);
+    expect(podlowskiStoryHe.figures).toHaveLength(21);
+    expect(podlowskiStoryHe.sources).toHaveLength(32);
+    expect(podlowskiStoryHe.chapters[4].emphasis?.numeral).toBe("#1981");
+  });
+
+  it("maintains structural parity between Hebrew and English Podlowski story data", () => {
+    expect(podlowskiStoryEn.chapters.map((c) => c.id)).toEqual(podlowskiStoryHe.chapters.map((c) => c.id));
+    expect(podlowskiStoryEn.victims.map((v) => v.id)).toEqual(podlowskiStoryHe.victims.map((v) => v.id));
+    expect(podlowskiStoryEn.survivalRoutes.map((r) => r.id)).toEqual(podlowskiStoryHe.survivalRoutes.map((r) => r.id));
+    expect(podlowskiStoryEn.geoStations.map((s) => s.id)).toEqual(podlowskiStoryHe.geoStations.map((s) => s.id));
+    expect(podlowskiStoryEn.figures.map((f) => f.key)).toEqual(podlowskiStoryHe.figures.map((f) => f.key));
+    expect(podlowskiStoryEn.sources.map((s) => s.id)).toEqual(podlowskiStoryHe.sources.map((s) => s.id));
+  });
+});
+
+describe("Stories Catalog", () => {
+  it("registers both chronicles with Hebrew and English metadata", () => {
+    expect(STORIES_CATALOG.map((s) => s.id)).toEqual(["elbaz_amzalag", "podlowski"]);
+    for (const entry of STORIES_CATALOG) {
+      expect(entry.title.he.length).toBeGreaterThan(0);
+      expect(entry.title.en.length).toBeGreaterThan(0);
+      expect(entry.metaChips.he.length).toBe(entry.metaChips.en.length);
+    }
+  });
+
+  it("parses story ids safely with fallback", () => {
+    expect(parseStoryId("podlowski")).toBe("podlowski");
+    expect(parseStoryId("elbaz_amzalag")).toBe("elbaz_amzalag");
+    expect(parseStoryId("unknown")).toBe("elbaz_amzalag");
+    expect(parseStoryId(null)).toBe("elbaz_amzalag");
+    expect(getStoryCatalogEntry("podlowski").editable).toBe(false);
+    expect(getStoryCatalogEntry("elbaz_amzalag").editable).toBe(true);
   });
 });
