@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseGoogleSheetGraph } from "./google-sheet";
+import { parseGoogleSheetChangeRequests, parseGoogleSheetGraph, serializeChangeRequestForSheet } from "./google-sheet";
 
 describe("parseGoogleSheetGraph", () => {
   it("accepts numeric years, free-text roles and free-text ids", () => {
@@ -84,5 +84,46 @@ describe("parseGoogleSheetGraph", () => {
     expect(graph.people[0].birthCountryEn).toBe("Morocco");
     expect(graph.people[0].burialPlaceEn).toBeUndefined();
     expect(graph.people[0].lifeStoryEn).toBe("Life story in English");
+  });
+});
+
+describe("parseGoogleSheetChangeRequests", () => {
+  it("parses valid sheet rows with JSON strings and skips malformed rows", () => {
+    const parsed = parseGoogleSheetChangeRequests([
+      {
+        id: "cr-1",
+        status: "pending",
+        action: "update_person",
+        targetId: "p1",
+        submittedBy: "יוסי",
+        note: "תיקון ארץ לידה",
+        payloadJson: JSON.stringify({ patch: { birthCountry: "ישראל" } }),
+        beforeJson: "",
+        createdAt: "2026-01-01T10:00:00.000Z",
+        reviewedAt: "",
+        reviewedBy: "",
+      },
+      {
+        id: "",
+        status: "pending",
+        action: "update_person",
+        submittedBy: "חסר מזהה",
+      },
+      {
+        id: "cr-bad",
+        status: "invalid_status",
+        action: "update_person",
+        submittedBy: "שגוי",
+        createdAt: "2026-01-01T10:00:00.000Z",
+      },
+    ]);
+
+    expect(parsed).toHaveLength(1);
+    expect(parsed[0].id).toBe("cr-1");
+    expect(parsed[0].payload.patch?.birthCountry).toBe("ישראל");
+
+    const serialized = serializeChangeRequestForSheet(parsed[0]);
+    expect(serialized.id).toBe("cr-1");
+    expect(JSON.parse(serialized.payloadJson)).toEqual({ patch: { birthCountry: "ישראל" } });
   });
 });
