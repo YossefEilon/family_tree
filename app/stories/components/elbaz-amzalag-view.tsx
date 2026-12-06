@@ -15,6 +15,7 @@ import { ChapterReader, type ReadingScale } from "./chapter-reader";
 import { GeoAtlas } from "./geo-atlas";
 import { StoryModal } from "./story-modal";
 import { renderWithLinks } from "./render-links";
+import { StoryTabBar, StorySectionFooter, type StoryTabItem } from "./story-tab-bar";
 
 export type ElbazTab = "overview" | "elbaz" | "amzalag" | "atlas" | "generations";
 
@@ -125,12 +126,12 @@ export function ElbazAmzalagView({
 
   const activeChain = data.nameChains[activeNameChainKey] ?? data.nameChains.moshe;
 
-  const tabs: { id: ElbazTab; num: string; full: string; short: string }[] = [
-    { id: "overview", num: "1", full: t.stories.tabOverviewFull, short: t.stories.tabOverviewShort },
-    { id: "elbaz", num: "2", full: t.stories.tabElbazFull, short: t.stories.tabElbazShort },
-    { id: "amzalag", num: "3", full: t.stories.tabAmzalagFull, short: t.stories.tabAmzalagShort },
-    { id: "atlas", num: "4", full: t.stories.tabAtlasFull, short: t.stories.tabAtlasShort },
-    { id: "generations", num: "5", full: t.stories.tabGenerationsFull, short: t.stories.tabGenerationsShort },
+  const tabs: StoryTabItem<ElbazTab>[] = [
+    { id: "overview", icon: "🏛️", full: t.stories.tabOverviewFull, short: t.stories.tabOverviewShort },
+    { id: "elbaz", icon: "📜", full: t.stories.tabElbazFull, short: t.stories.tabElbazShort, badge: data.elbazChapters.length },
+    { id: "amzalag", icon: "✨", full: t.stories.tabAmzalagFull, short: t.stories.tabAmzalagShort, badge: data.amzalagChapters.length },
+    { id: "atlas", icon: "🗺️", full: t.stories.tabAtlasFull, short: t.stories.tabAtlasShort, badge: data.geoStations.length },
+    { id: "generations", icon: "👥", full: t.stories.tabGenerationsFull, short: t.stories.tabGenerationsShort, badge: data.peopleRoster.length },
   ];
 
   return (
@@ -172,24 +173,13 @@ export function ElbazAmzalagView({
       </section>
 
       {/* STICKY TAB NAVIGATION */}
-      <nav className="flow-nav" aria-label={t.stories.tabsAria}>
-        <div className="flow-tabs" role="tablist">
-          {tabs.map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              className={`flow-tab ${activeTab === tab.id ? "active" : ""}`}
-              onClick={() => onChangeTab(tab.id)}
-              role="tab"
-              aria-selected={activeTab === tab.id}
-            >
-              <span className="flow-step-num">{tab.num}</span>
-              <span className="flow-tab-full">{tab.full}</span>
-              <span className="flow-tab-short">{tab.short}</span>
-            </button>
-          ))}
-        </div>
-      </nav>
+      <StoryTabBar
+        ariaLabel={t.stories.tabsAria}
+        tabs={tabs}
+        activeTab={activeTab}
+        onSelectTab={onChangeTab}
+        theme="warm"
+      />
 
       {/* TAB 1: OVERVIEW & CONVERGENCE */}
       {activeTab === "overview" && (
@@ -634,6 +624,14 @@ export function ElbazAmzalagView({
           )}
         </section>
       )}
+
+      <StorySectionFooter
+        locale={locale}
+        tabs={tabs}
+        activeTab={activeTab}
+        onSelectTab={onChangeTab}
+        theme="warm"
+      />
 
       {/* PERSON DETAILS MODAL */}
       <StoryModal

@@ -9,8 +9,6 @@ import {
   type RosterPerson,
 } from "@/lib/stories-data";
 import { initialStoriesDataEn } from "@/lib/stories-data-en";
-import { podlowskiStoryHe } from "@/lib/podlowski-story-data";
-import { podlowskiStoryEn } from "@/lib/podlowski-story-data-en";
 import { getStoryCatalogEntry, parseStoryId, type StoryId } from "@/lib/stories-catalog";
 import { useLanguage } from "../language-provider";
 import MobileBottomNav from "../mobile-nav";
@@ -20,7 +18,6 @@ import { StoriesHeader } from "./components/stories-header";
 import { StorySwitcher } from "./components/story-switcher";
 import type { ReadingScale } from "./components/chapter-reader";
 import {
-  ExportStoryModal,
   ManagePasswordModal,
   EditChapterModal,
   EditStationModal,
@@ -60,7 +57,6 @@ export default function StoriesPage() {
   const [data, setData] = useState<StoriesData>(defaultStories);
 
   // Modals & manager state
-  const [embedModalOpen, setEmbedModalOpen] = useState(false);
   const [managePasswordOpen, setManagePasswordOpen] = useState(false);
   const [passwordInput, setPasswordInput] = useState("");
   const [passwordError, setPasswordError] = useState("");
@@ -254,22 +250,6 @@ export default function StoriesPage() {
     }
   };
 
-  const copyToClipboard = (text: string, msg: string) => {
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(text);
-    } else {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      ta.remove();
-    }
-    showToast(msg);
-  };
-
   const currentStoryEntry = getStoryCatalogEntry(activeStory);
 
   return (
@@ -282,7 +262,6 @@ export default function StoriesPage() {
         onSaveChanges={handleSaveChanges}
         onResetData={handleResetData}
         onToggleEdit={() => (canEdit ? handleLeaveEdit() : setManagePasswordOpen(true))}
-        onOpenExport={() => setEmbedModalOpen(true)}
       />
 
       <main className="stories-content-wrap">
@@ -352,23 +331,6 @@ export default function StoriesPage() {
           />
         )}
       </main>
-
-      <ExportStoryModal
-        open={embedModalOpen}
-        onClose={() => setEmbedModalOpen(false)}
-        onCopyJson={() => {
-          const exportPayload =
-            activeStory === "podlowski" ? (isEn ? podlowskiStoryEn : podlowskiStoryHe) : data;
-          copyToClipboard(JSON.stringify(exportPayload, null, 2), t.stories.toastCopied);
-        }}
-        onCopyLink={() => {
-          const url =
-            typeof window !== "undefined"
-              ? window.location.href
-              : "https://family-tree-kappa-wine.vercel.app/stories";
-          copyToClipboard(url, t.stories.toastCopied);
-        }}
-      />
 
       <ManagePasswordModal
         open={managePasswordOpen}

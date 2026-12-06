@@ -13,6 +13,7 @@ import { ChapterReader, type ReadingScale } from "./components/chapter-reader";
 import { GeoAtlas } from "./components/geo-atlas";
 import { StoryModal } from "./components/story-modal";
 import { renderWithLinks } from "./components/render-links";
+import { StoryTabBar, StorySectionFooter, type StoryTabItem } from "./components/story-tab-bar";
 
 export type PodlowskiTab = "overview" | "chapters" | "memorial" | "atlas" | "directory";
 
@@ -67,12 +68,12 @@ export default function PodlowskiStoryView({
       ? story.survivalRoutes
       : story.survivalRoutes.filter((r) => r.id === activeRouteId);
 
-  const tabs: { id: PodlowskiTab; num: string; full: string; short: string }[] = [
-    { id: "overview", num: "1", full: isEn ? "Overview & Lineage" : "מבט-על ושושלת", short: isEn ? "Lineage" : "שושלת" },
-    { id: "chapters", num: "2", full: isEn ? "6 Story Chapters" : "6 פרקי הסיפור", short: isEn ? "Chapters" : "פרקים" },
-    { id: "memorial", num: "3", full: isEn ? "Memorial & Visa #1981" : "קיר הזיכרון ואשרה #1981", short: isEn ? "Memorial" : "זיכרון" },
-    { id: "atlas", num: "4", full: isEn ? "Geographic Atlas" : "אטלס תחנות", short: isEn ? "Atlas" : "אטלס" },
-    { id: "directory", num: "5", full: isEn ? "21 Figures & 32 Sources" : "21 דמויות ו־32 מקורות", short: isEn ? "Index" : "אלפון" },
+  const tabs: StoryTabItem<PodlowskiTab>[] = [
+    { id: "overview", icon: "🏛️", full: isEn ? "Overview & Lineage" : "מבט-על ושושלת", short: isEn ? "Lineage" : "שושלת" },
+    { id: "chapters", icon: "📖", full: isEn ? "Story Chapters" : "פרקי הסיפור", short: isEn ? "Chapters" : "פרקים", badge: story.chapters.length },
+    { id: "memorial", icon: "🕯️", full: isEn ? "Memorial & Visa #1981" : "קיר הזיכרון ואשרה #1981", short: isEn ? "Memorial" : "זיכרון", badge: story.victims.length },
+    { id: "atlas", icon: "🗺️", full: isEn ? "Geographic Atlas" : "אטלס תחנות", short: isEn ? "Atlas" : "אטלס", badge: story.geoStations.length },
+    { id: "directory", icon: "📚", full: isEn ? "Figures & Sources" : "דמויות ומקורות", short: isEn ? "Index" : "אלפון", badge: story.figures.length },
   ];
 
   return (
@@ -107,24 +108,13 @@ export default function PodlowskiStoryView({
       </section>
 
       {/* STICKY TAB NAVIGATION */}
-      <nav className="flow-nav flow-nav-slate" aria-label={isEn ? "Podlowski story sections" : "פרקי סיפור משפחת פודלובסקי"}>
-        <div className="flow-tabs" role="tablist">
-          {tabs.map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              className={`flow-tab ${activeTab === tab.id ? "active" : ""}`}
-              onClick={() => onChangeTab(tab.id)}
-              role="tab"
-              aria-selected={activeTab === tab.id}
-            >
-              <span className="flow-step-num">{tab.num}</span>
-              <span className="flow-tab-full">{tab.full}</span>
-              <span className="flow-tab-short">{tab.short}</span>
-            </button>
-          ))}
-        </div>
-      </nav>
+      <StoryTabBar
+        ariaLabel={isEn ? "Podlowski story sections" : "פרקי סיפור משפחת פודלובסקי"}
+        tabs={tabs}
+        activeTab={activeTab}
+        onSelectTab={onChangeTab}
+        theme="slate"
+      />
 
       {/* TAB 1: OVERVIEW & LINEAGE */}
       {activeTab === "overview" && (
@@ -811,6 +801,14 @@ export default function PodlowskiStoryView({
           </div>
         </section>
       )}
+
+      <StorySectionFooter
+        locale={locale}
+        tabs={tabs}
+        activeTab={activeTab}
+        onSelectTab={onChangeTab}
+        theme="slate"
+      />
 
       {/* FIGURE DETAILS MODAL */}
       <StoryModal

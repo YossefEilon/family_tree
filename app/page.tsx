@@ -37,9 +37,10 @@ import RelationshipFinderModal from "./relationship-finder";
 import TreeMap, { type HighlightedPathState, type MapFocusRequest, type PersonStats } from "./tree-map";
 import ChangeReviewPanel from "./change-review-panel";
 import { SuggestEditModal, SuggestNewPersonModal, SuggestRelativeModal } from "./suggest-change-modals";
+import WorldBirthMapView from "./world-map";
 
 type RelationshipDetails = { hebrewMarriageDate?: string };
-type ViewMode = "canvas" | "explorer" | "directory";
+type ViewMode = "canvas" | "explorer" | "directory" | "world";
 
 function newPersonId(): string {
   if (typeof crypto !== "undefined" && "randomUUID" in crypto) return crypto.randomUUID();
@@ -347,20 +348,22 @@ function MobileMoreSheet({
             </button>
           )}
 
-          <button
-            type="button"
-            className={`mobile-more-item ${canEdit ? "danger" : ""}`}
-            onClick={() => {
-              onClose();
-              onToggleEdit();
-            }}
-          >
-            <span className="mobile-more-icon" aria-hidden="true">{canEdit ? "🔓" : "✏️"}</span>
-            <div className="mobile-more-text">
-              <strong>{canEdit ? t.mobileMore.leaveEditTitle : t.mobileMore.enterEditTitle}</strong>
-              <small>{canEdit ? t.mobileMore.leaveEditDesc : t.mobileMore.enterEditDesc}</small>
-            </div>
-          </button>
+          {canEdit && (
+            <button
+              type="button"
+              className="mobile-more-item danger"
+              onClick={() => {
+                onClose();
+                onToggleEdit();
+              }}
+            >
+              <span className="mobile-more-icon" aria-hidden="true">🔓</span>
+              <div className="mobile-more-text">
+                <strong>{t.mobileMore.leaveEditTitle}</strong>
+                <small>{t.mobileMore.leaveEditDesc}</small>
+              </div>
+            </button>
+          )}
 
           <button
             type="button"
@@ -382,7 +385,17 @@ function MobileMoreSheet({
   );
 }
 
-function QuickHelpPanel({ onClose, onSelectMode }: { onClose: () => void; onSelectMode: (mode: ViewMode) => void }) {
+function QuickHelpPanel({
+  canEdit,
+  onClose,
+  onSelectMode,
+  onToggleEdit,
+}: {
+  canEdit: boolean;
+  onClose: () => void;
+  onSelectMode: (mode: ViewMode) => void;
+  onToggleEdit: () => void;
+}) {
   const { t } = useLanguage();
   return (
     <div className="overlay" role="presentation" onPointerDown={event => { if (event.target === event.currentTarget) onClose(); }}>
@@ -414,9 +427,28 @@ function QuickHelpPanel({ onClose, onSelectMode }: { onClose: () => void; onSele
               <p>{t.help.directoryDesc}</p>
             </div>
           </button>
+          <button type="button" className="help-card" onClick={() => { onSelectMode("world"); onClose(); }}>
+            <span className="help-card-icon" aria-hidden="true">🌍</span>
+            <div>
+              <strong>{t.help.worldTitle}</strong>
+              <p>{t.help.worldDesc}</p>
+            </div>
+          </button>
         </div>
         <div className="panel-actions">
-          <button className="button primary" onClick={onClose}>{t.help.cta}</button>
+          <button
+            type="button"
+            className={`button ${canEdit ? "danger" : "ghost"}`}
+            onClick={() => {
+              onClose();
+              onToggleEdit();
+            }}
+            title={canEdit ? t.topbar.leaveEditTitle : t.topbar.enterEditTitle}
+          >
+            {canEdit ? t.topbar.leaveEdit : t.topbar.enterEdit}
+          </button>
+          <span className="panel-actions-spacer" />
+          <button type="button" className="button primary" onClick={onClose}>{t.help.cta}</button>
         </div>
       </section>
     </div>
@@ -2784,18 +2816,30 @@ export default function HomePage() {
   };
   useEffect(() => {
     loadGraph();
+    const params = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
+    const wantsManage = Boolean(params?.has("manage") || params?.has("admin"));
     fetch("/api/manage")
       .then(res => (res.ok ? res.json() : { authorized: false }))
       .then((json: { authorized?: boolean }) => {
-        if (json.authorized) setCanEdit(true);
+        if (json.authorized) {
+          setCanEdit(true);
+        } else if (wantsManage) {
+          setManagePasswordOpen(true);
+        }
       })
-      .catch(() => {});
-    if (typeof window !== "undefined") {
-      const params = new URLSearchParams(window.location.search);
+      .catch(() => {
+        if (wantsManage) setManagePasswordOpen(true);
+      });
+    if (params) {
       const v = params.get("view");
-      if (v === "explorer" || v === "directory" || v === "canvas") {
+      if (v === "explorer" || v === "directory" || v === "canvas" || v === "world") {
         setViewMode(v);
       }
+      const modal = params.get("modal");
+      if (modal === "relation") setRelationshipFinderOpen(true);
+      else if (modal === "events") setCalendarOpen(true);
+      else if (modal === "help") setHelpOpen(true);
+      else if (modal === "search") setMobileSearchOpen(true);
     }
   }, []);
 
@@ -3128,6 +3172,13 @@ export default function HomePage() {
           >
             📖 <span>{t.nav.directory}</span>
           </button>
+          <button
+            type="button"
+            className={`view-tab ${viewMode === "world" ? "active" : ""}`}
+            onClick={() => setViewMode("world")}
+          >
+            🌍 <span>{t.nav.world}</span>
+          </button>
           <Link
             href="/stories"
             prefetch
@@ -3212,14 +3263,16 @@ export default function HomePage() {
             </button>
           )}
 
-          <button
-            type="button"
-            className={`button ${canEdit ? "danger" : "ghost"}`}
-            onClick={() => (canEdit ? leaveManageMode() : setManagePasswordOpen(true))}
-            title={canEdit ? t.topbar.leaveEditTitle : t.topbar.enterEditTitle}
-          >
-            {canEdit ? t.topbar.leaveEdit : t.topbar.enterEdit}
-          </button>
+          {canEdit && (
+            <button
+              type="button"
+              className="button danger"
+              onClick={leaveManageMode}
+              title={t.topbar.leaveEditTitle}
+            >
+              {t.topbar.leaveEdit}
+            </button>
+          )}
 
           <button
             type="button"
@@ -3280,6 +3333,15 @@ export default function HomePage() {
         graph={graph}
         personStats={personStats}
         pendingPersonIds={pendingPersonIds}
+        onSelectPerson={id => { setSelectedId(id); setExplorerPersonId(id); }}
+        onOpenExplorer={id => { setExplorerPersonId(id); setViewMode("explorer"); }}
+        onFocusOnMap={id => focusOnPerson(id, true)}
+      />
+    )}
+
+    {viewMode === "world" && (
+      <WorldBirthMapView
+        graph={graph}
         onSelectPerson={id => { setSelectedId(id); setExplorerPersonId(id); }}
         onOpenExplorer={id => { setExplorerPersonId(id); setViewMode("explorer"); }}
         onFocusOnMap={id => focusOnPerson(id, true)}
@@ -3391,7 +3453,14 @@ export default function HomePage() {
       />
     )}
 
-    {helpOpen && <QuickHelpPanel onClose={() => setHelpOpen(false)} onSelectMode={mode => setViewMode(mode)} />}
+    {helpOpen && (
+      <QuickHelpPanel
+        canEdit={canEdit}
+        onClose={() => setHelpOpen(false)}
+        onSelectMode={mode => setViewMode(mode)}
+        onToggleEdit={() => (canEdit ? leaveManageMode() : setManagePasswordOpen(true))}
+      />
+    )}
 
     {relationshipFinderOpen && (
       <RelationshipFinderModal

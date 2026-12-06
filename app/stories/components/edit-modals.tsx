@@ -26,39 +26,6 @@ export interface EditingPersonState {
   draft: RosterPerson;
 }
 
-interface ExportStoryModalProps {
-  open: boolean;
-  onClose: () => void;
-  onCopyJson: () => void;
-  onCopyLink: () => void;
-}
-
-export function ExportStoryModal({ open, onClose, onCopyJson, onCopyLink }: ExportStoryModalProps) {
-  const { locale, t } = useLanguage();
-  const isEn = locale === "en";
-
-  return (
-    <StoryModal
-      open={open}
-      onClose={onClose}
-      badge={isEn ? "Family Tree Export" : "שילוב בעץ המשפחתי"}
-      badgeClassName="story-modal-badge-slate"
-      title={t.stories.embedTitle}
-      closeLabel={t.stories.close}
-    >
-      <p className="story-modal-muted">{t.stories.embedDesc}</p>
-      <div className="story-export-actions">
-        <button type="button" className="wing-cta story-cta-dark story-cta-full" onClick={onCopyJson}>
-          {t.stories.copyJson}
-        </button>
-        <button type="button" className="wing-cta story-cta-amber story-cta-full" onClick={onCopyLink}>
-          {isEn ? "🔗 Copy direct link to this page" : "🔗 העתק קישור ישיר לעמוד זה"}
-        </button>
-      </div>
-    </StoryModal>
-  );
-}
-
 interface ManagePasswordModalProps {
   open: boolean;
   onClose: () => void;
