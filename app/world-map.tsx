@@ -68,6 +68,53 @@ function clamp(value: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, value));
 }
 
+type FlatCamera = { z: number; tx: number; ty: number };
+
+const DEFAULT_FLAT_CAM: FlatCamera = { z: 1, tx: 0, ty: 0 };
+
+function clampFlatCam(z: number, tx: number, ty: number): FlatCamera {
+  const clampedZ = clamp(z, 0.85, 5);
+  const padX = 140;
+  const padY = 100;
+  const minTx = Math.min(SVG_WIDTH * (1 - clampedZ) - padX, SVG_WIDTH * (1 - clampedZ) / 2 - padX);
+  const maxTx = Math.max(padX, SVG_WIDTH * (1 - clampedZ) / 2 + padX);
+  const minTy = Math.min(SVG_HEIGHT * (1 - clampedZ) - padY, SVG_HEIGHT * (1 - clampedZ) / 2 - padY);
+  const maxTy = Math.max(padY, SVG_HEIGHT * (1 - clampedZ) / 2 + padY);
+  return {
+    z: clampedZ,
+    tx: clamp(tx, minTx, maxTx),
+    ty: clamp(ty, minTy, maxTy),
+  };
+}
+
+function clientToSvgCoords(
+  svgEl: SVGSVGElement,
+  clientX: number,
+  clientY: number
+): { x: number; y: number; scale: number } {
+  const rect = svgEl.getBoundingClientRect();
+  if (rect.width <= 0 || rect.height <= 0) {
+    return { x: SVG_WIDTH / 2, y: SVG_HEIGHT / 2, scale: 1 };
+  }
+  const scale = Math.min(rect.width / SVG_WIDTH, rect.height / SVG_HEIGHT);
+  const renderW = SVG_WIDTH * scale;
+  const renderH = SVG_HEIGHT * scale;
+  const offsetX = rect.left + (rect.width - renderW) / 2;
+  const offsetY = rect.top + (rect.height - renderH) / 2;
+  return {
+    x: (clientX - offsetX) / scale,
+    y: (clientY - offsetY) / scale,
+    scale,
+  };
+}
+
+function normalizeWheelDelta(e: WheelEvent): number {
+  let dy = e.deltaY;
+  if (e.deltaMode === 1) dy *= 16;
+  else if (e.deltaMode === 2) dy *= 320;
+  return clamp(dy, -75, 75);
+}
+
 function normalizeLonDelta(fromLon: number, toLon: number): number {
   let delta = toLon - fromLon;
   while (delta > 180) delta -= 360;
@@ -97,8 +144,8 @@ export default function WorldBirthMapView({
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
 
   const [rotation, setRotation] = useState<[number, number, number]>(DEFAULT_ROTATION);
-  const [zoom, setZoom] = useState<number>(1);
-  const [flatPan, setFlatPan] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
+  const [zoom, setZoom] = useState<number>(1.08);
+  const [flatCam, setFlatCam] = useState<FlatCamera>(DEFAULT_FLAT_CAM);
 
   const [selectedIso, setSelectedIso] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<SideTab>("insights");
@@ -115,7 +162,11 @@ export default function WorldBirthMapView({
 
   const svgRef = useRef<SVGSVGElement | null>(null);
   const animFrameRef = useRef<number | null>(null);
+  const wheelAnimRef = useRef<number | null>(null);
   const zoomRef = useRef<number>(zoom);
+  const flatCamRef = useRef<FlatCamera>(flatCam);
+  const targetFlatCamRef = useRef<FlatCamera>(flatCam);
+  const targetGlobeZoomRef = useRef<number>(zoom);
   const projectionModeRef = useRef<ProjectionMode>(projectionMode);
   const activePointersRef = useRef<Map<number, { x: number; y: number }>>(new Map());
   const pinchStateRef = useRef<{
@@ -150,6 +201,10 @@ export default function WorldBirthMapView({
   useEffect(() => {
     zoomRef.current = zoom;
   }, [zoom]);
+
+  useEffect(() => {
+    flatCamRef.current = flatCam;
+  }, [flatCam]);
 
   useEffect(() => {
     projectionModeRef.current = projectionMode;
@@ -198,12 +253,67 @@ export default function WorldBirthMapView({
     return () => window.clearInterval(timer);
   }, [isPlaying, timelineEnabled, data.yearBounds.minYear, data.yearBounds.maxYear]);
 
-  // Cancel rotation animation on unmount
+  // Cancel rotation/zoom animations on unmount
   useEffect(() => {
     return () => {
       if (animFrameRef.current !== null) cancelAnimationFrame(animFrameRef.current);
+      if (wheelAnimRef.current !== null) cancelAnimationFrame(wheelAnimRef.current);
     };
   }, []);
+
+  const setFlatCamImmediate = (next: FlatCamera) => {
+    if (wheelAnimRef.current !== null) {
+      cancelAnimationFrame(wheelAnimRef.current);
+      wheelAnimRef.current = null;
+    }
+    flatCamRef.current = next;
+    targetFlatCamRef.current = next;
+    setFlatCam(next);
+  };
+
+  const zoomFlatAroundPoint = (svgX: number, svgY: number, factor: number, smooth = true) => {
+    const base = smooth ? targetFlatCamRef.current : flatCamRef.current;
+    const nextZ = clamp(base.z * factor, 0.85, 5);
+    const ratio = nextZ / base.z;
+    const nextCam = clampFlatCam(
+      nextZ,
+      svgX - (svgX - base.tx) * ratio,
+      svgY - (svgY - base.ty) * ratio
+    );
+
+    if (!smooth) {
+      setFlatCamImmediate(nextCam);
+      return;
+    }
+
+    targetFlatCamRef.current = nextCam;
+    if (wheelAnimRef.current !== null) return;
+
+    const step = () => {
+      const cur = flatCamRef.current;
+      const tgt = targetFlatCamRef.current;
+      const dz = tgt.z - cur.z;
+      const dx = tgt.tx - cur.tx;
+      const dy = tgt.ty - cur.ty;
+      if (Math.abs(dz) < 0.002 && Math.abs(dx) < 0.25 && Math.abs(dy) < 0.25) {
+        flatCamRef.current = tgt;
+        setFlatCam(tgt);
+        wheelAnimRef.current = null;
+        return;
+      }
+      const lerp = 0.26;
+      const next: FlatCamera = {
+        z: cur.z + dz * lerp,
+        tx: cur.tx + dx * lerp,
+        ty: cur.ty + dy * lerp,
+      };
+      flatCamRef.current = next;
+      setFlatCam(next);
+      wheelAnimRef.current = requestAnimationFrame(step);
+    };
+
+    wheelAnimRef.current = requestAnimationFrame(step);
+  };
 
   const animateGlobeTo = (targetLon: number, targetLat: number, nextZoom?: number) => {
     if (animFrameRef.current !== null) cancelAnimationFrame(animFrameRef.current);
@@ -236,7 +346,7 @@ export default function WorldBirthMapView({
   const focusOnFamilyCentroid = () => {
     if (data.countries.length === 0) {
       if (projectionMode === "globe") animateGlobeTo(-DEFAULT_ROTATION[0], -DEFAULT_ROTATION[1], 1.08);
-      else { setZoom(1); setFlatPan({ x: 0, y: 0 }); }
+      else setFlatCamImmediate(DEFAULT_FLAT_CAM);
       return;
     }
     let totalWeight = 0;
@@ -252,8 +362,7 @@ export default function WorldBirthMapView({
     if (projectionMode === "globe") {
       animateGlobeTo(avgLon, avgLat, 1.15);
     } else {
-      setZoom(1);
-      setFlatPan({ x: 0, y: 0 });
+      setFlatCamImmediate(DEFAULT_FLAT_CAM);
     }
   };
 
@@ -289,21 +398,41 @@ export default function WorldBirthMapView({
     if (timelineEnabled) setTimelineYear(null);
   };
 
-  // Projection & path generator
-  const { projection, pathGen } = useMemo(() => {
-    if (projectionMode === "globe") {
-      const proj = geoOrthographic()
-        .scale(230 * zoom)
-        .translate([SVG_WIDTH / 2, SVG_HEIGHT / 2])
-        .rotate(rotation)
-        .clipAngle(90);
-      return { projection: proj, pathGen: geoPath(proj) };
-    }
+  // Precompute 2D flat map geometry ONCE so zoom/pan runs via GPU transform with zero re-projection
+  const flatBase = useMemo(() => {
     const proj = geoNaturalEarth1()
-      .scale(152 * zoom)
-      .translate([SVG_WIDTH / 2 + flatPan.x, SVG_HEIGHT / 2 + 18 + flatPan.y]);
+      .scale(152)
+      .translate([SVG_WIDTH / 2, SVG_HEIGHT / 2 + 18]);
+    const path = geoPath(proj);
+    const countries = worldFeatures
+      .map((feat, idx) => ({
+        iso: padIso(feat.id),
+        idx,
+        d: path(feat as unknown as GeoPermissibleObjects) ?? "",
+      }))
+      .filter(item => Boolean(item.d));
+    const graticuleD = path(graticule) ?? "";
+    return { projection: proj, pathGen: path, countries, graticuleD };
+  }, [worldFeatures, graticule]);
+
+  const flatFlowPaths = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const flow of data.flows.slice(0, 14)) {
+      const d = flatBase.pathGen(buildArcGeoJson(flow.from.coords, flow.to.coords));
+      if (d) map.set(flow.id, d);
+    }
+    return map;
+  }, [data.flows, flatBase]);
+
+  // Globe projection & path generator (only used when projectionMode === "globe")
+  const globeProj = useMemo(() => {
+    const proj = geoOrthographic()
+      .scale(230 * zoom)
+      .translate([SVG_WIDTH / 2, SVG_HEIGHT / 2])
+      .rotate(rotation)
+      .clipAngle(90);
     return { projection: proj, pathGen: geoPath(proj) };
-  }, [projectionMode, rotation, zoom, flatPan]);
+  }, [rotation, zoom]);
 
   const maxCountryCount = data.countries[0]?.count ?? 1;
 
@@ -319,28 +448,36 @@ export default function WorldBirthMapView({
         animFrameRef.current = null;
       }
 
-      const prevZoom = zoomRef.current;
-      const factor = Math.exp(-e.deltaY * 0.0018);
-      const nextZoom = clamp(Number((prevZoom * factor).toFixed(3)), 0.75, 4);
-      if (nextZoom === prevZoom) return;
-
-      zoomRef.current = nextZoom;
-      setZoom(nextZoom);
+      const normDelta = normalizeWheelDelta(e);
+      const factor = Math.exp(-normDelta * 0.0022);
 
       if (projectionModeRef.current === "flat") {
-        const rect = svgEl.getBoundingClientRect();
-        if (rect.width > 0 && rect.height > 0) {
-          const svgX = ((e.clientX - rect.left) / rect.width) * SVG_WIDTH;
-          const svgY = ((e.clientY - rect.top) / rect.height) * SVG_HEIGHT;
-          const relX = svgX - SVG_WIDTH / 2;
-          const relY = svgY - (SVG_HEIGHT / 2 + 18);
-          const ratio = nextZoom / prevZoom;
-          setFlatPan(prev => ({
-            x: clamp(relX - (relX - prev.x) * ratio, -420 * nextZoom, 420 * nextZoom),
-            y: clamp(relY - (relY - prev.y) * ratio, -260 * nextZoom, 260 * nextZoom),
-          }));
-        }
+        const pt = clientToSvgCoords(svgEl, e.clientX, e.clientY);
+        zoomFlatAroundPoint(pt.x, pt.y, factor, true);
+        return;
       }
+
+      // Smooth wheel zoom for 3D Globe
+      const nextTarget = clamp(targetGlobeZoomRef.current * factor, 0.75, 4);
+      targetGlobeZoomRef.current = nextTarget;
+      if (wheelAnimRef.current !== null) return;
+
+      const stepGlobe = () => {
+        const cur = zoomRef.current;
+        const tgt = targetGlobeZoomRef.current;
+        const diff = tgt - cur;
+        if (Math.abs(diff) < 0.002) {
+          zoomRef.current = tgt;
+          setZoom(tgt);
+          wheelAnimRef.current = null;
+          return;
+        }
+        const next = cur + diff * 0.26;
+        zoomRef.current = next;
+        setZoom(next);
+        wheelAnimRef.current = requestAnimationFrame(stepGlobe);
+      };
+      wheelAnimRef.current = requestAnimationFrame(stepGlobe);
     };
 
     svgEl.addEventListener("wheel", handleWheel, { passive: false });
@@ -353,6 +490,12 @@ export default function WorldBirthMapView({
     if (animFrameRef.current !== null) {
       cancelAnimationFrame(animFrameRef.current);
       animFrameRef.current = null;
+    }
+    if (wheelAnimRef.current !== null) {
+      cancelAnimationFrame(wheelAnimRef.current);
+      wheelAnimRef.current = null;
+      targetFlatCamRef.current = flatCamRef.current;
+      targetGlobeZoomRef.current = zoomRef.current;
     }
 
     activePointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -396,32 +539,32 @@ export default function WorldBirthMapView({
       const midX = (p1.x + p2.x) / 2;
       const midY = (p1.y + p2.y) / 2;
       const prevDist = pinchStateRef.current.lastDist;
-      const dx = midX - pinchStateRef.current.lastMidX;
-      const dy = midY - pinchStateRef.current.lastMidY;
+      const prevMidX = pinchStateRef.current.lastMidX;
+      const prevMidY = pinchStateRef.current.lastMidY;
 
       pinchStateRef.current.lastDist = dist;
       pinchStateRef.current.lastMidX = midX;
       pinchStateRef.current.lastMidY = midY;
 
       if (prevDist > 8 && dist > 8) {
-        const prevZoom = zoomRef.current;
-        const nextZoom = clamp(Number((prevZoom * (dist / prevDist)).toFixed(3)), 0.75, 4);
-        zoomRef.current = nextZoom;
-        setZoom(nextZoom);
-
+        const factor = clamp(dist / prevDist, 0.8, 1.25);
         if (projectionModeRef.current === "flat") {
-          const rect = e.currentTarget.getBoundingClientRect();
-          const scaleX = rect.width > 0 ? SVG_WIDTH / rect.width : 1;
-          const scaleY = rect.height > 0 ? SVG_HEIGHT / rect.height : 1;
-          const svgX = rect.width > 0 ? ((midX - rect.left) / rect.width) * SVG_WIDTH : SVG_WIDTH / 2;
-          const svgY = rect.height > 0 ? ((midY - rect.top) / rect.height) * SVG_HEIGHT : SVG_HEIGHT / 2;
-          const relX = svgX - SVG_WIDTH / 2;
-          const relY = svgY - (SVG_HEIGHT / 2 + 18);
-          const ratio = nextZoom / prevZoom;
-          setFlatPan(prev => ({
-            x: clamp(relX - (relX - prev.x) * ratio + dx * scaleX, -420 * nextZoom, 420 * nextZoom),
-            y: clamp(relY - (relY - prev.y) * ratio + dy * scaleY, -260 * nextZoom, 260 * nextZoom),
-          }));
+          const cur = flatCamRef.current;
+          const prevPt = clientToSvgCoords(e.currentTarget, prevMidX, prevMidY);
+          const nextPt = clientToSvgCoords(e.currentTarget, midX, midY);
+          const nextZ = clamp(cur.z * factor, 0.85, 5);
+          const ratio = nextZ / cur.z;
+          const nextCam = clampFlatCam(
+            nextZ,
+            nextPt.x - (prevPt.x - cur.tx) * ratio,
+            nextPt.y - (prevPt.y - cur.ty) * ratio
+          );
+          setFlatCamImmediate(nextCam);
+        } else {
+          const nextZoom = clamp(zoomRef.current * factor, 0.75, 4);
+          zoomRef.current = nextZoom;
+          targetGlobeZoomRef.current = nextZoom;
+          setZoom(nextZoom);
         }
       }
       return;
@@ -455,13 +598,10 @@ export default function WorldBirthMapView({
         roll,
       ]);
     } else {
-      const rect = e.currentTarget.getBoundingClientRect();
-      const scaleX = rect.width > 0 ? SVG_WIDTH / rect.width : 1;
-      const scaleY = rect.height > 0 ? SVG_HEIGHT / rect.height : 1;
-      setFlatPan(prev => ({
-        x: clamp(prev.x + dx * scaleX, -420 * zoom, 420 * zoom),
-        y: clamp(prev.y + dy * scaleY, -260 * zoom, 260 * zoom),
-      }));
+      const { scale } = clientToSvgCoords(e.currentTarget, e.clientX, e.clientY);
+      const cur = flatCamRef.current;
+      const nextCam = clampFlatCam(cur.z, cur.tx + dx / scale, cur.ty + dy / scale);
+      setFlatCamImmediate(nextCam);
     }
   };
 
@@ -604,14 +744,14 @@ export default function WorldBirthMapView({
               <button
                 type="button"
                 className={`world-seg-btn ${projectionMode === "flat" ? "active" : ""}`}
-                onClick={() => { setProjectionMode("flat"); setZoom(1); setFlatPan({ x: 0, y: 0 }); }}
+                onClick={() => { setProjectionMode("flat"); setFlatCamImmediate(DEFAULT_FLAT_CAM); }}
               >
                 🗺️ <span>{t.world.projectionFlat}</span>
               </button>
               <button
                 type="button"
                 className={`world-seg-btn ${projectionMode === "globe" ? "active" : ""}`}
-                onClick={() => { setProjectionMode("globe"); setZoom(1.08); }}
+                onClick={() => { setProjectionMode("globe"); setZoom(1.08); targetGlobeZoomRef.current = 1.08; }}
               >
                 🌐 <span>{t.world.projectionGlobe}</span>
               </button>
@@ -672,7 +812,7 @@ export default function WorldBirthMapView({
             {/* Sphere Ocean Background */}
             {projectionMode === "globe" ? (
               <path
-                d={pathGen({ type: "Sphere" }) ?? ""}
+                d={globeProj.pathGen({ type: "Sphere" }) ?? ""}
                 fill={locationMode === "burial" ? "url(#world-ocean-burial)" : "url(#world-ocean-birth)"}
                 stroke={locationMode === "burial" ? "#5eead4" : "#93c5fd"}
                 strokeWidth={1.5}
@@ -689,130 +829,155 @@ export default function WorldBirthMapView({
               />
             )}
 
-            {/* Graticule Grid */}
-            <path
-              d={pathGen(graticule) ?? ""}
-              fill="none"
-              stroke={locationMode === "burial" ? "rgba(15, 118, 110, 0.1)" : "rgba(79, 70, 229, 0.1)"}
-              strokeWidth={0.7}
-            />
+            {/* Map Layers (GPU-transformed <g> in Flat mode, direct orthographic in Globe mode) */}
+            <g
+              transform={
+                projectionMode === "flat"
+                  ? `translate(${flatCam.tx}, ${flatCam.ty}) scale(${flatCam.z})`
+                  : undefined
+              }
+            >
+              {/* Graticule Grid */}
+              <path
+                d={projectionMode === "flat" ? flatBase.graticuleD : (globeProj.pathGen(graticule) ?? "")}
+                fill="none"
+                stroke={locationMode === "burial" ? "rgba(15, 118, 110, 0.1)" : "rgba(79, 70, 229, 0.1)"}
+                strokeWidth={0.7}
+                vectorEffect="non-scaling-stroke"
+              />
 
-            {/* World Countries */}
-            <g className="world-countries-layer">
-              {worldFeatures.map((feat, idx) => {
-                const iso = padIso(feat.id);
-                const stat = data.countryByIso.get(iso);
-                const isSelected = selectedIso === iso;
-                const isHovered = hoveredIso === iso;
-                const d = pathGen(feat as unknown as GeoPermissibleObjects);
-                if (!d) return null;
-                return (
-                  <path
-                    key={`${iso}-${idx}`}
-                    d={d}
-                    className={`world-country-path ${stat ? "has-data" : ""} ${isSelected ? "selected" : ""}`}
-                    fill={countryFill(stat, isSelected, isHovered)}
-                    stroke={isSelected ? "#ffffff" : stat ? "#ffffff" : "#cbd5e1"}
-                    strokeWidth={isSelected ? 1.6 : stat ? 0.9 : 0.55}
-                    onMouseEnter={() => { if (stat) setHoveredIso(iso); }}
-                    onMouseLeave={() => { if (hoveredIso === iso) setHoveredIso(null); }}
-                    onClick={() => {
-                      if (dragStateRef.current.moved) return;
-                      if (stat) handleSelectCountry(iso);
-                    }}
-                  />
-                );
-              })}
-            </g>
-
-            {/* Migration / Life-Journey Great-Circle Arcs */}
-            {showFlows && data.flows.length > 0 && (
-              <g className="world-flows-layer">
-                {data.flows.slice(0, 14).map(flow => {
-                  const arcPath = pathGen(buildArcGeoJson(flow.from.coords, flow.to.coords));
-                  if (!arcPath) return null;
-                  const isHighlighted = activeFlowId === flow.id || hoveredFlowId === flow.id;
-                  const dimmed = Boolean(activeFlowId && activeFlowId !== flow.id);
-                  const strokeWidth = clamp(1.6 + Math.sqrt(flow.count) * 0.9, 1.8, 5.2);
+              {/* World Countries */}
+              <g className="world-countries-layer">
+                {(projectionMode === "flat"
+                  ? flatBase.countries
+                  : worldFeatures.map((feat, idx) => ({
+                      iso: padIso(feat.id),
+                      idx,
+                      d: globeProj.pathGen(feat as unknown as GeoPermissibleObjects) ?? "",
+                    }))
+                ).map(({ iso, idx, d }) => {
+                  if (!d) return null;
+                  const stat = data.countryByIso.get(iso);
+                  const isSelected = selectedIso === iso;
+                  const isHovered = hoveredIso === iso;
                   return (
                     <path
-                      key={flow.id}
-                      d={arcPath}
-                      fill="none"
-                      stroke={
-                        isHighlighted
-                          ? "#f59e0b"
-                          : locationMode === "burial"
-                            ? "#d97706"
-                            : "#ec4899"
-                      }
-                      strokeWidth={isHighlighted ? strokeWidth + 1.2 : strokeWidth}
-                      strokeLinecap="round"
-                      strokeDasharray={isHighlighted ? "none" : "6 4"}
-                      opacity={dimmed ? 0.18 : isHighlighted ? 1 : 0.78}
-                      className="world-flow-arc"
-                      onMouseEnter={() => setHoveredFlowId(flow.id)}
-                      onMouseLeave={() => setHoveredFlowId(null)}
-                      onClick={e => {
-                        e.stopPropagation();
-                        if (!dragStateRef.current.moved) handleFocusFlow(flow);
+                      key={`${iso}-${idx}`}
+                      d={d}
+                      className={`world-country-path ${stat ? "has-data" : ""} ${isSelected ? "selected" : ""}`}
+                      fill={countryFill(stat, isSelected, isHovered)}
+                      stroke={isSelected ? "#ffffff" : stat ? "#ffffff" : "#cbd5e1"}
+                      strokeWidth={isSelected ? 1.6 : stat ? 0.9 : 0.55}
+                      vectorEffect="non-scaling-stroke"
+                      onMouseEnter={() => { if (stat) setHoveredIso(iso); }}
+                      onMouseLeave={() => { if (hoveredIso === iso) setHoveredIso(null); }}
+                      onClick={() => {
+                        if (dragStateRef.current.moved) return;
+                        if (stat) handleSelectCountry(iso);
                       }}
                     />
                   );
                 })}
               </g>
-            )}
 
-            {/* Proportional Country Markers */}
-            <g className="world-markers-layer">
-              {data.countries.map(stat => {
-                if (!markerIsVisible(stat.country.coords)) return null;
-                const pt = projection(stat.country.coords);
-                if (!pt) return null;
-                const [cx, cy] = pt;
-                const isSelected = selectedIso === stat.country.iso;
-                const isHovered = hoveredIso === stat.country.iso;
-                const radius = clamp(9 + Math.sqrt(stat.count) * 2.6, 10, 22);
-                return (
-                  <g
-                    key={stat.country.iso}
-                    transform={`translate(${cx}, ${cy})`}
-                    className={`world-marker ${isSelected ? "selected" : ""}`}
-                    onMouseEnter={() => setHoveredIso(stat.country.iso)}
-                    onMouseLeave={() => { if (hoveredIso === stat.country.iso) setHoveredIso(null); }}
-                    onClick={e => {
-                      e.stopPropagation();
-                      if (!dragStateRef.current.moved) handleSelectCountry(stat.country.iso);
-                    }}
-                  >
-                    {isSelected && (
-                      <circle
-                        r={radius + 6}
+              {/* Migration / Life-Journey Great-Circle Arcs */}
+              {showFlows && data.flows.length > 0 && (
+                <g className="world-flows-layer">
+                  {data.flows.slice(0, 14).map(flow => {
+                    const arcPath =
+                      projectionMode === "flat"
+                        ? flatFlowPaths.get(flow.id)
+                        : globeProj.pathGen(buildArcGeoJson(flow.from.coords, flow.to.coords));
+                    if (!arcPath) return null;
+                    const isHighlighted = activeFlowId === flow.id || hoveredFlowId === flow.id;
+                    const dimmed = Boolean(activeFlowId && activeFlowId !== flow.id);
+                    const strokeWidth = clamp(1.6 + Math.sqrt(flow.count) * 0.9, 1.8, 5.2);
+                    return (
+                      <path
+                        key={flow.id}
+                        d={arcPath}
                         fill="none"
-                        stroke={locationMode === "burial" ? "#0f766e" : "#4f46e5"}
-                        strokeWidth={2}
-                        opacity={0.55}
+                        stroke={
+                          isHighlighted
+                            ? "#f59e0b"
+                            : locationMode === "burial"
+                              ? "#d97706"
+                              : "#ec4899"
+                        }
+                        strokeWidth={isHighlighted ? strokeWidth + 1.2 : strokeWidth}
+                        strokeLinecap="round"
+                        strokeDasharray={isHighlighted ? "none" : "6 4"}
+                        vectorEffect="non-scaling-stroke"
+                        opacity={dimmed ? 0.18 : isHighlighted ? 1 : 0.78}
+                        className="world-flow-arc"
+                        onMouseEnter={() => setHoveredFlowId(flow.id)}
+                        onMouseLeave={() => setHoveredFlowId(null)}
+                        onClick={e => {
+                          e.stopPropagation();
+                          if (!dragStateRef.current.moved) handleFocusFlow(flow);
+                        }}
                       />
-                    )}
-                    <circle
-                      r={isHovered || isSelected ? radius + 2 : radius}
-                      fill={isSelected ? (locationMode === "burial" ? "#0f766e" : "#3730a3") : stat.color}
-                      stroke="#ffffff"
-                      strokeWidth={2.2}
-                    />
-                    <text
-                      textAnchor="middle"
-                      dominantBaseline="central"
-                      fill="#ffffff"
-                      fontSize={radius >= 16 ? 12 : 10.5}
-                      fontWeight={800}
-                      style={{ pointerEvents: "none" }}
+                    );
+                  })}
+                </g>
+              )}
+
+              {/* Proportional Country Markers */}
+              <g className="world-markers-layer">
+                {data.countries.map(stat => {
+                  if (!markerIsVisible(stat.country.coords)) return null;
+                  const pt =
+                    projectionMode === "flat"
+                      ? flatBase.projection(stat.country.coords)
+                      : globeProj.projection(stat.country.coords);
+                  if (!pt) return null;
+                  const [cx, cy] = pt;
+                  const isSelected = selectedIso === stat.country.iso;
+                  const isHovered = hoveredIso === stat.country.iso;
+                  const radius = clamp(9 + Math.sqrt(stat.count) * 2.6, 10, 22);
+                  const markerInvScale = projectionMode === "flat" ? 1 / Math.pow(flatCam.z, 0.78) : 1;
+                  return (
+                    <g
+                      key={stat.country.iso}
+                      transform={`translate(${cx}, ${cy}) scale(${markerInvScale})`}
+                      className={`world-marker ${isSelected ? "selected" : ""}`}
+                      style={{ transition: "none" }}
+                      onMouseEnter={() => setHoveredIso(stat.country.iso)}
+                      onMouseLeave={() => { if (hoveredIso === stat.country.iso) setHoveredIso(null); }}
+                      onClick={e => {
+                        e.stopPropagation();
+                        if (!dragStateRef.current.moved) handleSelectCountry(stat.country.iso);
+                      }}
                     >
-                      {stat.count}
-                    </text>
-                  </g>
-                );
-              })}
+                      {isSelected && (
+                        <circle
+                          r={radius + 6}
+                          fill="none"
+                          stroke={locationMode === "burial" ? "#0f766e" : "#4f46e5"}
+                          strokeWidth={2}
+                          opacity={0.55}
+                        />
+                      )}
+                      <circle
+                        r={isHovered || isSelected ? radius + 2 : radius}
+                        fill={isSelected ? (locationMode === "burial" ? "#0f766e" : "#3730a3") : stat.color}
+                        stroke="#ffffff"
+                        strokeWidth={2.2}
+                      />
+                      <text
+                        textAnchor="middle"
+                        dominantBaseline="central"
+                        fill="#ffffff"
+                        fontSize={radius >= 16 ? 12 : 10.5}
+                        fontWeight={800}
+                        style={{ pointerEvents: "none" }}
+                      >
+                        {stat.count}
+                      </text>
+                    </g>
+                  );
+                })}
+              </g>
             </g>
           </svg>
 
@@ -836,7 +1001,17 @@ export default function WorldBirthMapView({
             <button
               type="button"
               className="world-ctrl-btn"
-              onClick={() => setZoom(z => clamp(Number((z + 0.25).toFixed(2)), 0.75, 4))}
+              onClick={() => {
+                if (projectionMode === "flat") {
+                  zoomFlatAroundPoint(SVG_WIDTH / 2, SVG_HEIGHT / 2, 1.32, true);
+                } else {
+                  setZoom(z => {
+                    const next = clamp(Number((z + 0.25).toFixed(2)), 0.75, 4);
+                    targetGlobeZoomRef.current = next;
+                    return next;
+                  });
+                }
+              }}
               aria-label={t.world.zoomIn}
               title={t.world.zoomIn}
             >
@@ -845,7 +1020,17 @@ export default function WorldBirthMapView({
             <button
               type="button"
               className="world-ctrl-btn"
-              onClick={() => setZoom(z => clamp(Number((z - 0.25).toFixed(2)), 0.75, 4))}
+              onClick={() => {
+                if (projectionMode === "flat") {
+                  zoomFlatAroundPoint(SVG_WIDTH / 2, SVG_HEIGHT / 2, 1 / 1.32, true);
+                } else {
+                  setZoom(z => {
+                    const next = clamp(Number((z - 0.25).toFixed(2)), 0.75, 4);
+                    targetGlobeZoomRef.current = next;
+                    return next;
+                  });
+                }
+              }}
               aria-label={t.world.zoomOut}
               title={t.world.zoomOut}
             >
@@ -868,9 +1053,9 @@ export default function WorldBirthMapView({
                 setActiveFlowId(null);
                 if (projectionMode === "globe") {
                   animateGlobeTo(-DEFAULT_ROTATION[0], -DEFAULT_ROTATION[1], 1.08);
+                  targetGlobeZoomRef.current = 1.08;
                 } else {
-                  setZoom(1);
-                  setFlatPan({ x: 0, y: 0 });
+                  setFlatCamImmediate(DEFAULT_FLAT_CAM);
                 }
               }}
               aria-label={t.world.resetView}
