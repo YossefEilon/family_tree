@@ -3,6 +3,8 @@ import { initialStoriesData, storiesDataSchema } from "./stories-data";
 import { initialStoriesDataEn } from "./stories-data-en";
 import { podlowskiStoryHe, podlowskiStorySchema } from "./podlowski-story-data";
 import { podlowskiStoryEn } from "./podlowski-story-data-en";
+import { eissenstatStoryHe, eissenstatStorySchema } from "./eissenstat-story-data";
+import { eissenstatStoryEn } from "./eissenstat-story-data-en";
 import { storyPortraits } from "./stories-portraits";
 import { STORIES_CATALOG, getStoryCatalogEntry, parseStoryId } from "./stories-catalog";
 
@@ -86,9 +88,38 @@ describe("Podlowski Family Story Data", () => {
   });
 });
 
+describe("Eissenstat Family Story Data", () => {
+  it("validates Hebrew and English Eissenstat story data against eissenstatStorySchema", () => {
+    expect(eissenstatStorySchema.safeParse(eissenstatStoryHe).success).toBe(true);
+    expect(eissenstatStorySchema.safeParse(eissenstatStoryEn).success).toBe(true);
+  });
+
+  it("contains all 5 chapters, 3 shtetls, 7 addresses, 7 yahrzeits, 50 figures, 8 discrepancies, and 64 sources", () => {
+    expect(eissenstatStoryHe.chapters).toHaveLength(5);
+    expect(eissenstatStoryHe.shtetls).toHaveLength(3);
+    expect(eissenstatStoryHe.addresses).toHaveLength(7);
+    expect(eissenstatStoryHe.yahrzeits).toHaveLength(7);
+    expect(eissenstatStoryHe.geoStations).toHaveLength(7);
+    expect(eissenstatStoryHe.figures).toHaveLength(50);
+    expect(eissenstatStoryHe.discrepancies).toHaveLength(8);
+    expect(eissenstatStoryHe.sources).toHaveLength(64);
+    expect(eissenstatStoryHe.chapters[2].emphasis?.numeral).toBe("70");
+  });
+
+  it("maintains structural parity between Hebrew and English Eissenstat story data", () => {
+    expect(eissenstatStoryEn.chapters.map((c) => c.id)).toEqual(eissenstatStoryHe.chapters.map((c) => c.id));
+    expect(eissenstatStoryEn.shtetls.map((s) => s.id)).toEqual(eissenstatStoryHe.shtetls.map((s) => s.id));
+    expect(eissenstatStoryEn.addresses.map((a) => a.id)).toEqual(eissenstatStoryHe.addresses.map((a) => a.id));
+    expect(eissenstatStoryEn.yahrzeits.map((y) => y.id)).toEqual(eissenstatStoryHe.yahrzeits.map((y) => y.id));
+    expect(eissenstatStoryEn.geoStations.map((s) => s.id)).toEqual(eissenstatStoryHe.geoStations.map((s) => s.id));
+    expect(eissenstatStoryEn.figures.map((f) => f.key)).toEqual(eissenstatStoryHe.figures.map((f) => f.key));
+    expect(eissenstatStoryEn.sources.map((s) => s.id)).toEqual(eissenstatStoryHe.sources.map((s) => s.id));
+  });
+});
+
 describe("Stories Catalog", () => {
-  it("registers both chronicles with Hebrew and English metadata", () => {
-    expect(STORIES_CATALOG.map((s) => s.id)).toEqual(["elbaz_amzalag", "podlowski"]);
+  it("registers all three chronicles with Hebrew and English metadata", () => {
+    expect(STORIES_CATALOG.map((s) => s.id)).toEqual(["elbaz_amzalag", "podlowski", "eissenstat"]);
     for (const entry of STORIES_CATALOG) {
       expect(entry.title.he.length).toBeGreaterThan(0);
       expect(entry.title.en.length).toBeGreaterThan(0);
@@ -98,10 +129,12 @@ describe("Stories Catalog", () => {
 
   it("parses story ids safely with fallback", () => {
     expect(parseStoryId("podlowski")).toBe("podlowski");
+    expect(parseStoryId("eissenstat")).toBe("eissenstat");
     expect(parseStoryId("elbaz_amzalag")).toBe("elbaz_amzalag");
     expect(parseStoryId("unknown")).toBe("elbaz_amzalag");
     expect(parseStoryId(null)).toBe("elbaz_amzalag");
     expect(getStoryCatalogEntry("podlowski").editable).toBe(false);
+    expect(getStoryCatalogEntry("eissenstat").editable).toBe(false);
     expect(getStoryCatalogEntry("elbaz_amzalag").editable).toBe(true);
   });
 });

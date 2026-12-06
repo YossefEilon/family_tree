@@ -1,10 +1,10 @@
 import type { Locale } from "./i18n";
 
-export type StoryId = "elbaz_amzalag" | "podlowski";
+export type StoryId = "elbaz_amzalag" | "podlowski" | "eissenstat";
 
 export interface StoryCatalogEntry {
   id: StoryId;
-  theme: "warm" | "slate";
+  theme: "warm" | "slate" | "emerald";
   eyebrow: Record<Locale, string>;
   title: Record<Locale, string>;
   subtitle: Record<Locale, string>;
@@ -55,10 +55,33 @@ export const STORIES_CATALOG: readonly StoryCatalogEntry[] = [
     },
     editable: false,
   },
+  {
+    id: "eissenstat",
+    theme: "emerald",
+    eyebrow: {
+      he: "6 דורות · בלארוס · ליטא · רוצ׳סטר · ירושלים",
+      en: "6 Generations · Belarus · Lithuania · Rochester · Jerusalem",
+    },
+    title: {
+      he: "משפחת אייזנשטט מרוצ׳סטר",
+      en: "The Eissenstat Family of Rochester",
+    },
+    subtitle: {
+      he: "מפאריץ׳ ורדושקוביצ׳י ועד 70 שנות נישואין",
+      en: "From Paryčy & Radoshkovichi to 70 Years of Marriage",
+    },
+    metaChips: {
+      he: ["5 פרקים", "50 דמויות", "64 מקורות"],
+      en: ["5 Chapters", "50 Figures", "64 Sources"],
+    },
+    editable: false,
+  },
 ] as const;
 
 export function parseStoryId(value: string | null | undefined): StoryId {
-  return value === "podlowski" ? "podlowski" : "elbaz_amzalag";
+  if (value === "podlowski") return "podlowski";
+  if (value === "eissenstat") return "eissenstat";
+  return "elbaz_amzalag";
 }
 
 export function getStoryCatalogEntry(id: StoryId): StoryCatalogEntry {

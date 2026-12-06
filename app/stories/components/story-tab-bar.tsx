@@ -16,7 +16,7 @@ interface StoryTabBarProps<T extends string> {
   tabs: StoryTabItem<T>[];
   activeTab: T;
   onSelectTab: (tab: T) => void;
-  theme?: "warm" | "slate";
+  theme?: "warm" | "slate" | "emerald";
 }
 
 export function StoryTabBar<T extends string>({
@@ -41,10 +41,13 @@ export function StoryTabBar<T extends string>({
     }
   };
 
+  const navThemeClass =
+    theme === "slate" ? "flow-nav-slate" : theme === "emerald" ? "flow-nav-emerald" : "";
+
   return (
     <nav
       ref={navRef}
-      className={`flow-nav ${theme === "slate" ? "flow-nav-slate" : ""}`}
+      className={`flow-nav ${navThemeClass}`}
       aria-label={ariaLabel}
     >
       <div className="flow-tabs" role="tablist">
@@ -80,7 +83,7 @@ interface StorySectionFooterProps<T extends string> {
   tabs: StoryTabItem<T>[];
   activeTab: T;
   onSelectTab: (tab: T) => void;
-  theme?: "warm" | "slate";
+  theme?: "warm" | "slate" | "emerald";
 }
 
 export function StorySectionFooter<T extends string>({
@@ -107,9 +110,16 @@ export function StorySectionFooter<T extends string>({
     }
   };
 
+  const footerThemeClass =
+    theme === "slate"
+      ? "story-section-footer-slate"
+      : theme === "emerald"
+        ? "story-section-footer-emerald"
+        : "";
+
   return (
     <nav
-      className={`story-section-footer ${theme === "slate" ? "story-section-footer-slate" : ""}`}
+      className={`story-section-footer ${footerThemeClass}`}
       aria-label={isEn ? "Section navigation" : "מעבר בין מדורי הסיפור"}
     >
       {prevTab ? (

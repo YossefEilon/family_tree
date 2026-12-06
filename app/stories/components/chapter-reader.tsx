@@ -39,7 +39,7 @@ interface ChapterReaderProps {
   chapterOfLabel: (curr: number, total: number) => string;
   prevLabel: string;
   nextLabel: string;
-  theme?: "warm" | "slate";
+  theme?: "warm" | "slate" | "emerald";
   memorialCta?: {
     label: string;
     onClick: () => void;

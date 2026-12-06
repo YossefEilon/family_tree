@@ -13,6 +13,7 @@ import { getStoryCatalogEntry, parseStoryId, type StoryId } from "@/lib/stories-
 import { useLanguage } from "../language-provider";
 import MobileBottomNav from "../mobile-nav";
 import PodlowskiStoryView, { type PodlowskiTab } from "./podlowski-story-view";
+import EissenstatStoryView, { type EissenstatTab } from "./eissenstat-story-view";
 import { ElbazAmzalagView, type ElbazTab } from "./components/elbaz-amzalag-view";
 import { StoriesHeader } from "./components/stories-header";
 import { StorySwitcher } from "./components/story-switcher";
@@ -32,6 +33,7 @@ const READING_SCALE_KEY = "family_stories_reading_scale";
 
 const ELBAZ_TABS: readonly ElbazTab[] = ["overview", "elbaz", "amzalag", "atlas", "generations"];
 const PODLOWSKI_TABS: readonly PodlowskiTab[] = ["overview", "chapters", "memorial", "atlas", "directory"];
+const EISSENSTAT_TABS: readonly EissenstatTab[] = ["overview", "chapters", "memorial", "atlas", "directory"];
 
 function localStorageKey(locale: "he" | "en"): string {
   return locale === "en" ? "family_stories_custom_data_en" : "family_stories_custom_data";
@@ -45,6 +47,10 @@ function parsePodlowskiTab(value: string | null): PodlowskiTab {
   return value && (PODLOWSKI_TABS as readonly string[]).includes(value) ? (value as PodlowskiTab) : "overview";
 }
 
+function parseEissenstatTab(value: string | null): EissenstatTab {
+  return value && (EISSENSTAT_TABS as readonly string[]).includes(value) ? (value as EissenstatTab) : "overview";
+}
+
 export default function StoriesPage() {
   const { locale, dir, t } = useLanguage();
   const isEn = locale === "en";
@@ -53,6 +59,7 @@ export default function StoriesPage() {
   const [activeStory, setActiveStory] = useState<StoryId>("elbaz_amzalag");
   const [elbazTab, setElbazTab] = useState<ElbazTab>("overview");
   const [podlowskiTab, setPodlowskiTab] = useState<PodlowskiTab>("overview");
+  const [eissenstatTab, setEissenstatTab] = useState<EissenstatTab>("overview");
   const [readingScale, setReadingScale] = useState<ReadingScale>("md");
   const [data, setData] = useState<StoriesData>(defaultStories);
 
@@ -87,6 +94,8 @@ export default function StoriesPage() {
     const tabParam = params.get("tab");
     if (story === "podlowski") {
       setPodlowskiTab(parsePodlowskiTab(tabParam));
+    } else if (story === "eissenstat") {
+      setEissenstatTab(parseEissenstatTab(tabParam));
     } else {
       setElbazTab(parseElbazTab(tabParam));
     }
@@ -100,8 +109,8 @@ export default function StoriesPage() {
   const syncUrlParams = (storyId: StoryId, tab: string) => {
     if (typeof window === "undefined") return;
     const url = new URL(window.location.href);
-    if (storyId === "podlowski") {
-      url.searchParams.set("story", "podlowski");
+    if (storyId === "podlowski" || storyId === "eissenstat") {
+      url.searchParams.set("story", storyId);
     } else {
       url.searchParams.delete("story");
     }
@@ -115,7 +124,12 @@ export default function StoriesPage() {
 
   const handleSelectStory = (storyId: StoryId) => {
     setActiveStory(storyId);
-    const nextTab = storyId === "podlowski" ? podlowskiTab : elbazTab;
+    const nextTab =
+      storyId === "podlowski"
+        ? podlowskiTab
+        : storyId === "eissenstat"
+          ? eissenstatTab
+          : elbazTab;
     syncUrlParams(storyId, nextTab);
   };
 
@@ -127,6 +141,11 @@ export default function StoriesPage() {
   const handleChangePodlowskiTab = (tab: PodlowskiTab) => {
     setPodlowskiTab(tab);
     syncUrlParams("podlowski", tab);
+  };
+
+  const handleChangeEissenstatTab = (tab: EissenstatTab) => {
+    setEissenstatTab(tab);
+    syncUrlParams("eissenstat", tab);
   };
 
   const handleChangeReadingScale = (scale: ReadingScale) => {
@@ -276,6 +295,14 @@ export default function StoriesPage() {
             locale={locale}
             activeTab={podlowskiTab}
             onChangeTab={handleChangePodlowskiTab}
+            readingScale={readingScale}
+            onChangeReadingScale={handleChangeReadingScale}
+          />
+        ) : activeStory === "eissenstat" ? (
+          <EissenstatStoryView
+            locale={locale}
+            activeTab={eissenstatTab}
+            onChangeTab={handleChangeEissenstatTab}
             readingScale={readingScale}
             onChangeReadingScale={handleChangeReadingScale}
           />
