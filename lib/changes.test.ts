@@ -175,4 +175,34 @@ describe("computePersonPatch & diffPersonFields", () => {
       { field: "birthCountry", before: undefined, after: "ישראל" },
     ]);
   });
+
+  it("includes the English fields in the patch", () => {
+    const original = basePeople[2];
+    const updated: Person = {
+      ...original,
+      nameEn: "David Eilon",
+      previousLastNameEn: "Cohen",
+      roleEn: "Engineer",
+      birthCountryEn: "Israel",
+      burialPlaceEn: "Jerusalem",
+      lifeStoryEn: "Life story in English",
+    };
+    const patch = computePersonPatch(original, updated);
+    expect(patch).toEqual({
+      nameEn: "David Eilon",
+      previousLastNameEn: "Cohen",
+      roleEn: "Engineer",
+      birthCountryEn: "Israel",
+      burialPlaceEn: "Jerusalem",
+      lifeStoryEn: "Life story in English",
+    });
+    expect(diffPersonFields(original, patch).map(entry => entry.field)).toEqual([
+      "nameEn",
+      "previousLastNameEn",
+      "roleEn",
+      "birthCountryEn",
+      "burialPlaceEn",
+      "lifeStoryEn",
+    ]);
+  });
 });
