@@ -40,10 +40,11 @@ import TreeMap, { type HighlightedPathState, type MapFocusRequest, type PersonSt
 import ChangeReviewPanel from "./change-review-panel";
 import { SuggestEditModal, SuggestNewPersonModal, SuggestRelativeModal } from "./suggest-change-modals";
 import WorldBirthMapView from "./world-map";
-import { CloseIcon, getDefaultAvatarSrc, UiIcon } from "./ui-icon";
+import ResearchWorkbench from "./research/research-workbench";
+import { CloseIcon, getDefaultAvatarSrc, ResearchIcon, UiIcon } from "./ui-icon";
 
 type RelationshipDetails = { hebrewMarriageDate?: string };
-type ViewMode = "canvas" | "explorer" | "directory" | "world";
+type ViewMode = "canvas" | "explorer" | "directory" | "world" | "research";
 
 function newPersonId(): string {
   if (typeof crypto !== "undefined" && "randomUUID" in crypto) return crypto.randomUUID();
@@ -2907,7 +2908,7 @@ export default function HomePage() {
       });
     if (params) {
       const v = params.get("view");
-      if (v === "explorer" || v === "directory" || v === "canvas" || v === "world") {
+      if (v === "explorer" || v === "directory" || v === "canvas" || v === "world" || v === "research") {
         setViewMode(v);
       }
       const modal = params.get("modal");
@@ -3254,6 +3255,13 @@ export default function HomePage() {
           >
             <UiIcon name="world" size="sm" eager /> <span>{t.nav.world}</span>
           </button>
+          <button
+            type="button"
+            className={`view-tab ${viewMode === "research" ? "active" : ""}`}
+            onClick={() => setViewMode("research")}
+          >
+            <ResearchIcon /> <span>{t.nav.research}</span>
+          </button>
           <Link
             href="/stories"
             prefetch
@@ -3421,6 +3429,16 @@ export default function HomePage() {
         onSelectPerson={id => { setSelectedId(id); setExplorerPersonId(id); }}
         onOpenExplorer={id => { setExplorerPersonId(id); setViewMode("explorer"); }}
         onFocusOnMap={id => focusOnPerson(id, true)}
+      />
+    )}
+
+    {viewMode === "research" && (
+      <ResearchWorkbench
+        graph={graph}
+        onSelectPerson={id => { setSelectedId(id); setExplorerPersonId(id); }}
+        onFocusOnMap={id => focusOnPerson(id, true)}
+        onSuggestEdit={person => setSuggestEditPerson(person)}
+        onShowPathOnMap={showRelationshipPathOnMap}
       />
     )}
 

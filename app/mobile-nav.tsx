@@ -3,14 +3,14 @@
 import type { ComponentProps } from "react";
 import Link from "next/link";
 import { useLanguage } from "./language-provider";
-import { UiIcon, type UiIconName } from "./ui-icon";
+import { ResearchIcon, UiIcon, type UiIconName } from "./ui-icon";
 
-export type MobileNavTab = "explorer" | "canvas" | "directory" | "world" | "stories";
+export type MobileNavTab = "explorer" | "canvas" | "directory" | "world" | "research" | "stories";
 
 type TabConfig = {
   id: MobileNavTab;
-  icon: UiIconName;
-  labelKey: "mobileExplorer" | "mobileCanvas" | "mobileDirectory" | "mobileWorld" | "mobileStories";
+  icon: UiIconName | "research";
+  labelKey: "mobileExplorer" | "mobileCanvas" | "mobileDirectory" | "mobileWorld" | "mobileResearch" | "mobileStories";
   href: ComponentProps<typeof Link>["href"];
 };
 
@@ -19,6 +19,7 @@ const TABS: TabConfig[] = [
   { id: "canvas", icon: "tree", labelKey: "mobileCanvas", href: { pathname: "/", query: { view: "canvas" } } },
   { id: "directory", icon: "directory", labelKey: "mobileDirectory", href: { pathname: "/", query: { view: "directory" } } },
   { id: "world", icon: "world", labelKey: "mobileWorld", href: { pathname: "/", query: { view: "world" } } },
+  { id: "research", icon: "research", labelKey: "mobileResearch", href: { pathname: "/", query: { view: "research" } } },
   { id: "stories", icon: "stories", labelKey: "mobileStories", href: "/stories" },
 ];
 
@@ -31,7 +32,7 @@ export default function MobileBottomNav({
   onSelectView,
 }: {
   active: MobileNavTab;
-  onSelectView?: (view: "explorer" | "canvas" | "directory" | "world") => void;
+  onSelectView?: (view: "explorer" | "canvas" | "directory" | "world" | "research") => void;
 }) {
   const { t } = useLanguage();
 
@@ -42,7 +43,7 @@ export default function MobileBottomNav({
         const content = (
           <>
             <span className="mobile-bottom-nav-icon" aria-hidden="true">
-              <UiIcon name={tab.icon} size="md" eager />
+              {tab.icon === "research" ? <ResearchIcon /> : <UiIcon name={tab.icon} size="md" eager />}
             </span>
             <span className="mobile-bottom-nav-label">{t.nav[tab.labelKey]}</span>
           </>
@@ -55,7 +56,7 @@ export default function MobileBottomNav({
               type="button"
               className={`mobile-bottom-nav-item ${isActive ? "active" : ""}`}
               aria-current={isActive ? "page" : undefined}
-              onClick={() => onSelectView(tab.id as "explorer" | "canvas" | "directory" | "world")}
+              onClick={() => onSelectView(tab.id as "explorer" | "canvas" | "directory" | "world" | "research")}
             >
               {content}
             </button>

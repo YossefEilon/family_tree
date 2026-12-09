@@ -5,7 +5,7 @@ import Link from "next/link";
 import { withLocaleParam } from "@/lib/i18n";
 import { useLanguage } from "../../language-provider";
 import { LanguageToggle } from "../../language-toggle";
-import { UiIcon } from "../../ui-icon";
+import { ResearchIcon, UiIcon } from "../../ui-icon";
 
 interface StoriesHeaderProps {
   canEdit: boolean;
@@ -104,6 +104,9 @@ export function StoriesHeader({
           </Link>
           <Link href={homeHref({ view: "world" })} prefetch className="view-tab" style={{ textDecoration: "none" }}>
             <UiIcon name="world" size="sm" eager /> <span>{t.nav.world}</span>
+          </Link>
+          <Link href={homeHref({ view: "research" })} prefetch className="view-tab" style={{ textDecoration: "none" }}>
+            <ResearchIcon /> <span>{t.nav.research}</span>
           </Link>
           <span className="view-tab active" aria-current="page">
             <UiIcon name="stories" size="sm" eager /> <span>{t.nav.stories}</span>
