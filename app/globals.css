@@ -11703,7 +11703,13 @@ img.mobile-avatar { object-fit: cover; object-position: top; }
   background-repeat: no-repeat;
   opacity: 0.24;
 }
-.stories-shell > :not(.stories-heritage-backdrop) {
+/* Lift only the in-flow content above the fixed backdrop. This used to lift
+ * every child, which also overrode position: fixed on the bottom nav, the
+ * toast and the modal backdrops (and position: sticky on the header), so on
+ * phones the bottom bar sank to the end of the page instead of staying
+ * fixed. The header, modals, toast and nav are positioned chrome with their
+ * own z-index and already paint above the backdrop. */
+.stories-shell > .stories-content-wrap {
   position: relative;
   z-index: 1;
 }
