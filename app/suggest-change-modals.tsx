@@ -101,7 +101,6 @@ function SimplePersonFields({
   onChange: <K extends keyof DraftFields>(key: K, value: DraftFields[K]) => void;
 }) {
   const { locale, t } = useLanguage();
-  const [showMore, setShowMore] = useState(false);
   const isEn = locale === "en";
 
   return (
@@ -263,16 +262,7 @@ function SimplePersonFields({
         )}
       </div>
 
-      <button
-        type="button"
-        className="button ghost small-btn suggest-more-toggle"
-        onClick={() => setShowMore(v => !v)}
-      >
-        {showMore ? `▾ ${t.changes.hideMoreFieldsToggle}` : `▸ ${t.changes.moreFieldsToggle}`}
-      </button>
-
-      {showMore && (
-        <div className="form-grid suggest-more-grid">
+      <div className="form-grid suggest-more-grid">
           <label className="field">
             <span>{isEn ? t.changes.fieldLabels.previousLastNameEn : t.changes.fieldLabels.previousLastName}</span>
             <input
@@ -313,7 +303,6 @@ function SimplePersonFields({
             />
           </label>
         </div>
-      )}
     </div>
   );
 }
