@@ -11,7 +11,9 @@ import {
   type Locale,
 } from "@/lib/i18n";
 import { renderTextWithLinks } from "@/lib/linkify";
+import { getPortraitCandidates } from "@/lib/portraits";
 import { useLanguage } from "./language-provider";
+import { getDefaultAvatarSrc, UiIcon } from "./ui-icon";
 
 export type Relatives = { parents: Person[]; siblings: Person[]; partners: Person[]; children: Person[] };
 
@@ -59,14 +61,42 @@ export function Avatar({ person, size }: { person: Person; size: "large" | "smal
   const { locale } = useLanguage();
   const displayName = personName(person, locale);
   const initial = displayName.trim().charAt(0) || "?";
-  if (person.profileImageUrl) {
+  const candidates = useMemo(
+    () => getPortraitCandidates(person),
+    [person.id, person.profileImageUrl, person.gender]
+  );
+  const [candidateIndex, setCandidateIndex] = useState(0);
+
+  useEffect(() => {
+    setCandidateIndex(0);
+  }, [person.id, person.profileImageUrl, person.gender]);
+
+  const activeSrc = candidates[candidateIndex];
+  if (activeSrc) {
     return (
-      <span className={`mobile-avatar-ring ${size} ${person.gender}`}>
-        <img className={`mobile-avatar ${size}`} src={person.profileImageUrl} alt="" aria-hidden="true" />
+      <span className={`mobile-avatar-ring heritage-avatar-ring ${size} ${person.gender}`}>
+        <img
+          className={`mobile-avatar ${size}`}
+          src={activeSrc}
+          alt=""
+          aria-hidden="true"
+          onError={() => setCandidateIndex(idx => idx + 1)}
+        />
       </span>
     );
   }
-  return <span className={`mobile-avatar ${size} ${person.gender}`} aria-hidden="true">{initial}</span>;
+  const cameoSrc = getDefaultAvatarSrc(person.gender);
+  return (
+    <span className={`mobile-avatar-ring heritage-avatar-ring ${size} ${person.gender}`}>
+      <img
+        className={`mobile-avatar ${size} cameo`}
+        src={cameoSrc}
+        alt=""
+        aria-hidden="true"
+        draggable={false}
+      />
+    </span>
+  );
 }
 
 function PersonTile({
@@ -97,13 +127,21 @@ function PersonTile({
       <button className="mobile-tile-main" onClick={onFocus} aria-label={t.explorer.goToAria(displayName)}>
         <div className="mobile-tile-avatar-wrap">
           <Avatar person={person} size="small" />
-          {hasBirthday && <span className="mobile-tile-birthday" title={t.explorer.birthdayTitle}>🎂</span>}
+          {hasBirthday && (
+            <span className="mobile-tile-birthday" title={t.explorer.birthdayTitle}>
+              <UiIcon name="birthday" size="xs" />
+            </span>
+          )}
         </div>
         <div className="mobile-tile-text">
           <div className="mobile-tile-badges">
             {relationHint && <span className={`mobile-tile-relation ${person.gender}`}>{relationHint}</span>}
             {isPending && <span className="pending-pill" title={t.changes.pendingBadgeFull}>{t.changes.pendingBadgeShort}</span>}
-            {isDeceased && <span className="mobile-tile-Memorial" title={t.explorer.deceasedTitle}>🕯️</span>}
+            {isDeceased && (
+              <span className="mobile-tile-Memorial" title={t.explorer.deceasedTitle}>
+                <UiIcon name="memorial" size="xs" />
+              </span>
+            )}
             {childCount > 0 && <span className="mobile-tile-branch-pill">🌿 {t.explorer.childrenCount(childCount)}</span>}
           </div>
           <span className="mobile-tile-name">{displayName}</span>

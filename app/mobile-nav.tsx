@@ -3,22 +3,23 @@
 import type { ComponentProps } from "react";
 import Link from "next/link";
 import { useLanguage } from "./language-provider";
+import { UiIcon, type UiIconName } from "./ui-icon";
 
 export type MobileNavTab = "explorer" | "canvas" | "directory" | "world" | "stories";
 
 type TabConfig = {
   id: MobileNavTab;
-  icon: string;
+  icon: UiIconName;
   labelKey: "mobileExplorer" | "mobileCanvas" | "mobileDirectory" | "mobileWorld" | "mobileStories";
   href: ComponentProps<typeof Link>["href"];
 };
 
 const TABS: TabConfig[] = [
-  { id: "explorer", icon: "🧭", labelKey: "mobileExplorer", href: { pathname: "/", query: { view: "explorer" } } },
-  { id: "canvas", icon: "🌳", labelKey: "mobileCanvas", href: { pathname: "/", query: { view: "canvas" } } },
-  { id: "directory", icon: "📖", labelKey: "mobileDirectory", href: { pathname: "/", query: { view: "directory" } } },
-  { id: "world", icon: "🌍", labelKey: "mobileWorld", href: { pathname: "/", query: { view: "world" } } },
-  { id: "stories", icon: "📜", labelKey: "mobileStories", href: "/stories" },
+  { id: "explorer", icon: "explorer", labelKey: "mobileExplorer", href: { pathname: "/", query: { view: "explorer" } } },
+  { id: "canvas", icon: "tree", labelKey: "mobileCanvas", href: { pathname: "/", query: { view: "canvas" } } },
+  { id: "directory", icon: "directory", labelKey: "mobileDirectory", href: { pathname: "/", query: { view: "directory" } } },
+  { id: "world", icon: "world", labelKey: "mobileWorld", href: { pathname: "/", query: { view: "world" } } },
+  { id: "stories", icon: "stories", labelKey: "mobileStories", href: "/stories" },
 ];
 
 /**
@@ -40,7 +41,9 @@ export default function MobileBottomNav({
         const isActive = active === tab.id;
         const content = (
           <>
-            <span className="mobile-bottom-nav-icon" aria-hidden="true">{tab.icon}</span>
+            <span className="mobile-bottom-nav-icon" aria-hidden="true">
+              <UiIcon name={tab.icon} size="md" eager />
+            </span>
             <span className="mobile-bottom-nav-label">{t.nav[tab.labelKey]}</span>
           </>
         );

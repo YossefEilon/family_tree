@@ -40,8 +40,11 @@ import {
   type SemanticLod,
   type TimelineStatus,
 } from "@/lib/map-utils";
+import { getPortraitCandidates } from "@/lib/portraits";
 import { useLanguage } from "./language-provider";
 import { Avatar, relativesOf } from "./mobile-tree";
+import { CloseIcon, getDefaultAvatarSrc, UiIcon } from "./ui-icon";
+import { EraParallaxBackdrop } from "./era-parallax-backdrop";
 
 // With a 1:1 screen-pixel SVG viewBox, scale = 1.0 renders each 250x132 card
 // at its exact 250x132 CSS pixel size regardless of total tree width.
@@ -154,6 +157,15 @@ function MapPersonNode({
   const isDeceased = !person.isAlive || person.deathYear !== undefined;
   const fullDisplayName = personName(person, locale);
   const initial = fullDisplayName.trim().charAt(0) || "?";
+  const portraitCandidates = useMemo(
+    () => getPortraitCandidates(person),
+    [person.id, person.profileImageUrl, person.gender]
+  );
+  const [portraitIdx, setPortraitIdx] = useState(0);
+  useEffect(() => {
+    setPortraitIdx(0);
+  }, [person.id, person.profileImageUrl, person.gender]);
+  const portraitSrc = portraitCandidates[portraitIdx];
   const hasBirthdayThisMonth = !isDeceased && isBirthdayInCurrentHebrewMonth(person);
   const hasStory = Boolean(person.lifeStory?.trim() || person.lifeStoryEn?.trim());
   const birthCountry = personBirthCountry(person, locale);
@@ -302,26 +314,44 @@ function MapPersonNode({
 
       <circle
         className={`person-card-ring ${person.gender}`}
-        style={lens !== "default" ? { stroke: accentColor } : undefined}
+        style={
+          portraitSrc
+            ? { stroke: "rgba(199, 210, 254, 0.85)", strokeWidth: 2 }
+            : lens !== "default"
+              ? { stroke: accentColor }
+              : undefined
+        }
         cx="39"
         cy="48"
         r="24"
       />
-      {person.profileImageUrl ? (
+      {portraitSrc ? (
         <image
           className="profile-image"
-          href={person.profileImageUrl}
+          href={portraitSrc}
           x="17"
           y="26"
           width="44"
           height="44"
+          preserveAspectRatio="xMidYMin slice"
+          onError={() => setPortraitIdx(idx => idx + 1)}
+        />
+      ) : lens === "default" ? (
+        <image
+          className="profile-image cameo-avatar"
+          href={getDefaultAvatarSrc(person.gender)}
+          x="17"
+          y="26"
+          width="44"
+          height="44"
+          clipPath="url(#studio-avatar-clip)"
           preserveAspectRatio="xMidYMid slice"
         />
       ) : (
         <g>
           <circle
             className={`dot ${person.gender}`}
-            style={lens !== "default" ? { fill: accentColor } : undefined}
+            style={{ fill: accentColor }}
             cx="39"
             cy="48"
             r="21"
@@ -962,6 +992,11 @@ export default function TreeMap({
     return best.level;
   }, [generations, svgSize.height, camera.y, camera.scale]);
 
+  const activeGenerationNumber = useMemo(() => {
+    if (activeGenerationLevel === null) return null;
+    return generations.find(g => g.level === activeGenerationLevel)?.index ?? null;
+  }, [generations, activeGenerationLevel]);
+
   // Accent color per person according to active Map Lens
   const accentColorForPerson = useCallback(
     (person: PositionedPerson): string => {
@@ -1053,17 +1088,22 @@ export default function TreeMap({
     <section
       className={`canvas-shell map-studio ${mapTheme === "dark" ? "map-theme-dark" : "map-theme-light"} ${zenMode ? "zen-mode" : ""}`}
     >
+      <EraParallaxBackdrop
+        activeGeneration={activeGenerationNumber}
+        activeYear={timelineActive ? timelineYear : null}
+        intensity={timelineActive ? "vivid" : "subtle"}
+      />
       {/* Top-Center Floating HUD: Lenses + Time-Travel + Status Banners */}
       {!zenMode && (
         <div className="studio-top-hud">
           <div className="studio-lens-bar" role="toolbar" aria-label={t.canvas.lensesAria}>
             {(
               [
-                { id: "default", label: t.canvas.lensDefault, icon: "🌳" },
-                { id: "living", label: t.canvas.lensLiving, icon: "🌿" },
-                { id: "countries", label: t.canvas.lensCountries, icon: "🌍" },
+                { id: "default", label: t.canvas.lensDefault, icon: <UiIcon name="tree" size="xs" eager /> },
+                { id: "living", label: t.canvas.lensLiving, icon: <UiIcon name="memorial" size="xs" eager /> },
+                { id: "countries", label: t.canvas.lensCountries, icon: <UiIcon name="world" size="xs" eager /> },
                 { id: "generations", label: t.canvas.lensGenerations, icon: "🧬" },
-                { id: "stories", label: t.canvas.lensStories, icon: "📖" },
+                { id: "stories", label: t.canvas.lensStories, icon: <UiIcon name="directory" size="xs" eager /> },
               ] as const
             ).map(item => (
               <button
@@ -1075,7 +1115,7 @@ export default function TreeMap({
                   if (item.id !== "countries") setSelectedCountry(null);
                 }}
               >
-                <span aria-hidden="true">{item.icon}</span>
+                <span className="studio-lens-icon" aria-hidden="true">{item.icon}</span>
                 <span>{item.label}</span>
               </button>
             ))}
@@ -1241,6 +1281,11 @@ export default function TreeMap({
         }}
         aria-label={t.canvas.svgAria}
       >
+        <defs>
+          <clipPath id="studio-avatar-clip">
+            <circle cx="39" cy="48" r="22" />
+          </clipPath>
+        </defs>
         <g transform={`translate(${camera.x} ${camera.y}) scale(${camera.scale})`}>
           {/* Subtle Generation Swimlane Bands */}
           {generations.map((gen, idx) => (
@@ -1399,7 +1444,7 @@ export default function TreeMap({
               onClick={() => setInspectorId(null)}
               aria-label={t.canvas.quickInspectClose}
             >
-              ✕
+              <CloseIcon />
             </button>
           </div>
 

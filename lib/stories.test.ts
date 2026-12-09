@@ -94,15 +94,16 @@ describe("Eissenstat Family Story Data", () => {
     expect(eissenstatStorySchema.safeParse(eissenstatStoryEn).success).toBe(true);
   });
 
-  it("contains all 5 chapters, 3 shtetls, 7 addresses, 7 yahrzeits, 50 figures, 8 discrepancies, and 64 sources", () => {
+  it("contains all 5 chapters, 3 shtetls, 7 addresses, 7 yahrzeits, 11 sub-branches, 70 figures, 6 discrepancies, and 81 sources", () => {
     expect(eissenstatStoryHe.chapters).toHaveLength(5);
     expect(eissenstatStoryHe.shtetls).toHaveLength(3);
     expect(eissenstatStoryHe.addresses).toHaveLength(7);
     expect(eissenstatStoryHe.yahrzeits).toHaveLength(7);
     expect(eissenstatStoryHe.geoStations).toHaveLength(7);
-    expect(eissenstatStoryHe.figures).toHaveLength(50);
-    expect(eissenstatStoryHe.discrepancies).toHaveLength(8);
-    expect(eissenstatStoryHe.sources).toHaveLength(64);
+    expect(eissenstatStoryHe.subBranches).toHaveLength(11);
+    expect(eissenstatStoryHe.figures).toHaveLength(70);
+    expect(eissenstatStoryHe.discrepancies).toHaveLength(6);
+    expect(eissenstatStoryHe.sources).toHaveLength(81);
     expect(eissenstatStoryHe.chapters[2].emphasis?.numeral).toBe("70");
   });
 
@@ -112,6 +113,7 @@ describe("Eissenstat Family Story Data", () => {
     expect(eissenstatStoryEn.addresses.map((a) => a.id)).toEqual(eissenstatStoryHe.addresses.map((a) => a.id));
     expect(eissenstatStoryEn.yahrzeits.map((y) => y.id)).toEqual(eissenstatStoryHe.yahrzeits.map((y) => y.id));
     expect(eissenstatStoryEn.geoStations.map((s) => s.id)).toEqual(eissenstatStoryHe.geoStations.map((s) => s.id));
+    expect(eissenstatStoryEn.subBranches.map((b) => b.id)).toEqual(eissenstatStoryHe.subBranches.map((b) => b.id));
     expect(eissenstatStoryEn.figures.map((f) => f.key)).toEqual(eissenstatStoryHe.figures.map((f) => f.key));
     expect(eissenstatStoryEn.sources.map((s) => s.id)).toEqual(eissenstatStoryHe.sources.map((s) => s.id));
   });

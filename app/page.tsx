@@ -32,12 +32,14 @@ import type { RelationshipResult } from "@/lib/relationship";
 import { useLanguage } from "./language-provider";
 import { LanguageToggle } from "./language-toggle";
 import MobileFamilyTree, { Avatar, personMeta, relativesOf } from "./mobile-tree";
+import { getPortraitCandidates } from "@/lib/portraits";
 import MobileBottomNav from "./mobile-nav";
 import RelationshipFinderModal from "./relationship-finder";
 import TreeMap, { type HighlightedPathState, type MapFocusRequest, type PersonStats } from "./tree-map";
 import ChangeReviewPanel from "./change-review-panel";
 import { SuggestEditModal, SuggestNewPersonModal, SuggestRelativeModal } from "./suggest-change-modals";
 import WorldBirthMapView from "./world-map";
+import { CloseIcon, getDefaultAvatarSrc, UiIcon } from "./ui-icon";
 
 type RelationshipDetails = { hebrewMarriageDate?: string };
 type ViewMode = "canvas" | "explorer" | "directory" | "world";
@@ -83,8 +85,10 @@ function shiftHebrewMonth(date: Date, direction: -1 | 1): Date {
   return result;
 }
 
-function eventIcon(type: "birthday" | "anniversary" | "memorial" | "significant"): string {
-  return { birthday: "🎂", anniversary: "💍", memorial: "🕯️", significant: "📌" }[type];
+function eventIcon(type: "birthday" | "anniversary" | "memorial" | "significant"): React.ReactNode {
+  if (type === "birthday") return <UiIcon name="birthday" size="sm" />;
+  if (type === "memorial") return <UiIcon name="memorial" size="sm" />;
+  return type === "anniversary" ? "💍" : "📌";
 }
 
 function eventTypeLabel(type: "birthday" | "anniversary" | "memorial" | "significant", locale: Locale): string {
@@ -152,7 +156,7 @@ function MobileSearchSheet({
       <section className="panel mobile-search-sheet" role="dialog" aria-modal="true" aria-labelledby="mobile-search-title">
         <div className="panel-header">
           <h2 id="mobile-search-title">{t.search.mobileTitle}</h2>
-          <button type="button" className="button ghost close-btn" onClick={onClose} aria-label={t.profile.closeAria}>✕</button>
+          <button type="button" className="button ghost close-btn" onClick={onClose} aria-label={t.profile.closeAria}><CloseIcon /></button>
         </div>
 
         <div className="mobile-search-input-wrap">
@@ -219,7 +223,7 @@ function MobileSearchSheet({
                   >
                     <Avatar person={p} size="small" />
                     <div className="search-result-text">
-                      <strong>{personName(p, locale)}{isBday ? " 🎂" : ""}</strong>
+                      <strong>{personName(p, locale)}{isBday ? <> <UiIcon name="birthday" size="xs" /></> : null}</strong>
                       {subtitle && <small>{subtitle}</small>}
                     </div>
                   </button>
@@ -266,7 +270,7 @@ function MobileMoreSheet({
       <section className="panel mobile-more-sheet" role="dialog" aria-modal="true" aria-labelledby="mobile-more-title">
         <div className="panel-header">
           <h2 id="mobile-more-title">{t.mobileMore.title}</h2>
-          <button type="button" className="button ghost close-btn" onClick={onClose} aria-label={t.profile.closeAria}>✕</button>
+          <button type="button" className="button ghost close-btn" onClick={onClose} aria-label={t.profile.closeAria}><CloseIcon /></button>
         </div>
 
         <div className="mobile-more-list">
@@ -397,38 +401,43 @@ function QuickHelpPanel({
   onToggleEdit: () => void;
 }) {
   const { t } = useLanguage();
+  useEffect(() => {
+    const handleKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [onClose]);
   return (
     <div className="overlay" role="presentation" onPointerDown={event => { if (event.target === event.currentTarget) onClose(); }}>
       <section className="panel help-panel" role="dialog" aria-modal="true" aria-labelledby="help-dialog-title">
         <div className="panel-header">
           <h2 id="help-dialog-title">{t.help.title}</h2>
-          <button className="button ghost" aria-label={t.help.closeAria} onClick={onClose}>✕</button>
+          <button className="button ghost close-btn" aria-label={t.help.closeAria} onClick={onClose}><CloseIcon /></button>
         </div>
         <p className="help-intro">{t.help.intro}</p>
         <div className="help-cards">
           <button type="button" className="help-card" onClick={() => { onSelectMode("canvas"); onClose(); }}>
-            <span className="help-card-icon" aria-hidden="true">🌳</span>
+            <span className="help-card-icon" aria-hidden="true"><UiIcon name="tree" size="md" /></span>
             <div>
               <strong>{t.help.canvasTitle}</strong>
               <p>{t.help.canvasDesc}</p>
             </div>
           </button>
           <button type="button" className="help-card" onClick={() => { onSelectMode("explorer"); onClose(); }}>
-            <span className="help-card-icon" aria-hidden="true">🧭</span>
+            <span className="help-card-icon" aria-hidden="true"><UiIcon name="explorer" size="md" /></span>
             <div>
               <strong>{t.help.explorerTitle}</strong>
               <p>{t.help.explorerDesc}</p>
             </div>
           </button>
           <button type="button" className="help-card" onClick={() => { onSelectMode("directory"); onClose(); }}>
-            <span className="help-card-icon" aria-hidden="true">📖</span>
+            <span className="help-card-icon" aria-hidden="true"><UiIcon name="directory" size="md" /></span>
             <div>
               <strong>{t.help.directoryTitle}</strong>
               <p>{t.help.directoryDesc}</p>
             </div>
           </button>
           <button type="button" className="help-card" onClick={() => { onSelectMode("world"); onClose(); }}>
-            <span className="help-card-icon" aria-hidden="true">🌍</span>
+            <span className="help-card-icon" aria-hidden="true"><UiIcon name="world" size="md" /></span>
             <div>
               <strong>{t.help.worldTitle}</strong>
               <p>{t.help.worldDesc}</p>
@@ -474,6 +483,11 @@ function HebrewCalendarPanel({
 }) {
   const { locale, t } = useLanguage();
   const [filterType, setFilterType] = useState<"all" | "birthday" | "memorial" | "anniversary">("all");
+  useEffect(() => {
+    const handleKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [onClose]);
   const rawMonthName = currentHebrewMonth(date);
   const monthName = hebrewMonthLabel(date, locale);
   const isCurrentHebrewMonth = useMemo(() => {
@@ -517,7 +531,7 @@ function HebrewCalendarPanel({
             </div>
           </div>
           <button className="button ghost close-btn" aria-label={t.calendar.closeAria} onClick={onClose}>
-            ✕
+            <CloseIcon />
           </button>
         </div>
 
@@ -685,7 +699,13 @@ function HebrewCalendarPanel({
         ) : (
           <div className="calendar-empty-state">
             <span className="calendar-empty-illustration" aria-hidden="true">
-              {filterType === "birthday" ? "🎂" : filterType === "memorial" ? "🕯️" : "🗓️"}
+              {filterType === "birthday" ? (
+                <UiIcon name="birthday" size="lg" />
+              ) : filterType === "memorial" ? (
+                <UiIcon name="memorial" size="lg" />
+              ) : (
+                "🗓️"
+              )}
             </span>
             <h3>
               {filterType === "all"
@@ -1208,7 +1228,7 @@ function ImageViewerModal({ src, name, onClose }: { src: string; name: string; o
       <div className="lightbox-content">
         <div className="lightbox-header">
           <strong>{t.profile.lightboxTitle(name)}</strong>
-          <button type="button" className="button ghost close-btn" onClick={onClose} aria-label={t.profile.closeAria}>✕</button>
+          <button type="button" className="button ghost close-btn" onClick={onClose} aria-label={t.profile.closeAria}><CloseIcon /></button>
         </div>
         <div className="lightbox-body">
           <img src={src} alt={t.profile.lightboxAlt(name)} className="lightbox-image" />
@@ -1229,12 +1249,17 @@ function PhotoQuickChangeModal({
 }) {
   const { locale, t } = useLanguage();
   const [photo, setPhoto] = useState<string | undefined>(person.profileImageUrl);
+  useEffect(() => {
+    const handleKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [onClose]);
   return (
     <div className="overlay" role="dialog" aria-modal="true" onPointerDown={e => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="panel photo-quick-modal">
         <div className="panel-header">
           <h2>{t.profile.quickPhotoTitle(personName(person, locale))}</h2>
-          <button type="button" className="button ghost" onClick={onClose} aria-label={t.profile.closeAria}>✕</button>
+          <button type="button" className="button ghost close-btn" onClick={onClose} aria-label={t.profile.closeAria}><CloseIcon /></button>
         </div>
         <ProfileImageField value={photo} onChange={setPhoto} />
         <div className="panel-actions">
@@ -1356,6 +1381,14 @@ function ProfileViewPanel({
   const { locale, t } = useLanguage();
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [photoEditOpen, setPhotoEditOpen] = useState(false);
+  useEffect(() => {
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || lightboxOpen || photoEditOpen) return;
+      onClose();
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [lightboxOpen, photoEditOpen, onClose]);
   const childrenCount = stats.children;
   const descendantsCount = stats.descendants;
   const isDeceased = !person.isAlive || person.deathYear !== undefined;
@@ -1369,6 +1402,15 @@ function ProfileViewPanel({
   const birthCountry = personBirthCountry(person, locale);
   const burialPlace = personBurialPlace(person, locale);
   const story = personLifeStory(person, locale);
+  const portraitCandidates = useMemo(
+    () => getPortraitCandidates(person),
+    [person.id, person.profileImageUrl, person.gender]
+  );
+  const [portraitIdx, setPortraitIdx] = useState(0);
+  useEffect(() => {
+    setPortraitIdx(0);
+  }, [person.id, person.profileImageUrl, person.gender]);
+  const activePortraitUrl = portraitCandidates[portraitIdx];
 
   return <div className="overlay" role="dialog" aria-modal="true" aria-labelledby="person-profile-title" onPointerDown={event => { if (event.target === event.currentTarget) onClose(); }}>
     {hasBirthday && <BirthdayBalloons />}
@@ -1403,7 +1445,7 @@ function ProfileViewPanel({
             </>
           )}
           <SharePersonButton personId={person.id} />
-          <button className="button ghost close-btn" onClick={onClose} aria-label={t.profile.closeAria}>✕</button>
+          <button className="button ghost close-btn" onClick={onClose} aria-label={t.profile.closeAria}><CloseIcon /></button>
         </div>
       </div>
 
@@ -1429,7 +1471,7 @@ function ProfileViewPanel({
       <div className="person-details">
         <div className="person-hero">
           <div className="profile-panel">
-            {person.profileImageUrl ? (
+            {activePortraitUrl ? (
               <div className="profile-image-interactive-wrapper">
                 <button
                   type="button"
@@ -1437,7 +1479,11 @@ function ProfileViewPanel({
                   onClick={() => setLightboxOpen(true)}
                   title={t.profile.zoomImageTitle}
                 >
-                  <img src={person.profileImageUrl} alt={t.profile.imageAlt(displayName)} />
+                  <img
+                    src={activePortraitUrl}
+                    alt={t.profile.imageAlt(displayName)}
+                    onError={() => setPortraitIdx(idx => idx + 1)}
+                  />
                   <span className="profile-img-zoom-hint" aria-hidden="true">{t.profile.zoomHint}</span>
                 </button>
                 {canEdit && onUpdatePhoto && (
@@ -1453,7 +1499,12 @@ function ProfileViewPanel({
               </div>
             ) : (
               <div className="profile-placeholder-interactive-wrapper">
-                <span className={`profile-placeholder ${person.gender}`}>{displayName.charAt(0)}</span>
+                <img
+                  src={getDefaultAvatarSrc(person.gender)}
+                  alt={t.profile.imageAlt(displayName)}
+                  className={`profile-placeholder-img ${person.gender}`}
+                  draggable={false}
+                />
                 {canEdit && onUpdatePhoto && (
                   <button
                     type="button"
@@ -1517,13 +1568,13 @@ function ProfileViewPanel({
             )}
             {person.hebrewDeathDate && (
               <div className="detail-card-item">
-                <span className="detail-card-icon" aria-hidden="true">🕯️</span>
+                <span className="detail-card-icon" aria-hidden="true"><UiIcon name="memorial" size="sm" /></span>
                 <div><span>{t.profile.hebrewDeathDate}</span><strong>{person.hebrewDeathDate}</strong></div>
               </div>
             )}
             {person.deathYear && (
               <div className="detail-card-item">
-                <span className="detail-card-icon" aria-hidden="true">🕯️</span>
+                <span className="detail-card-icon" aria-hidden="true"><UiIcon name="memorial" size="sm" /></span>
                 <div><span>{t.profile.deathYear}</span><strong>{person.deathYear}</strong></div>
               </div>
             )}
@@ -1646,9 +1697,9 @@ function ProfileViewPanel({
         </div>
       </div>
     </div>
-    {lightboxOpen && person.profileImageUrl && (
+    {lightboxOpen && activePortraitUrl && (
       <ImageViewerModal
-        src={person.profileImageUrl}
+        src={activePortraitUrl}
         name={displayName}
         onClose={() => setLightboxOpen(false)}
       />
@@ -2618,8 +2669,8 @@ function FamilyDirectoryView({
                               {t.changes.pendingBadgeShort}
                             </span>
                           )}
-                          {hasBday && <span className="dir-bday-badge" title={t.explorer.birthdayTitle}>🎂</span>}
-                          {isDeceased && <span className="dir-deceased-badge" title={t.explorer.deceasedTitle}>🕯️</span>}
+                          {hasBday && <span className="dir-bday-badge" title={t.explorer.birthdayTitle}><UiIcon name="birthday" size="xs" /></span>}
+                          {isDeceased && <span className="dir-deceased-badge" title={t.explorer.deceasedTitle}><UiIcon name="memorial" size="xs" /></span>}
                         </div>
                       </div>
                       {prevLast && <small className="directory-card-maiden">{t.canvas.maidenPrefix(prevLast)}</small>}
@@ -2657,7 +2708,14 @@ function LoadingScreen({ error, onRetry }: { error: string | null; onRetry: () =
   const { t } = useLanguage();
   return <main className="loading-shell" aria-busy={!error}>
     <div className={`loading-card${error ? " loading-card-error" : ""}`} role={error ? "alert" : "status"}>
-      <div className="loading-brand" aria-hidden="true"><span className="loading-mark"><span /><span /><span /></span><span className="loading-brand-line" /></div>
+      <div className="loading-brand" aria-hidden="true">
+        <img
+          src="/assets/ui/eilon-tree.webp"
+          alt=""
+          className="loading-tree-emblem animate-fade-in-scale"
+          draggable={false}
+        />
+      </div>
       <p className="loading-eyebrow">{t.loading.eyebrow}</p>
       <h1>{error ? t.loading.errorHeading : t.loading.loadingHeading}</h1>
       {error ? <><p className="loading-message">{error}</p><button className="button primary loading-retry" onClick={onRetry}>{t.loading.retry}</button></> : <>
@@ -2701,7 +2759,9 @@ export default function HomePage() {
   const [addMemberForId, setAddMemberForId] = useState<string | null>(null);
   const [mapFocusRequest, setMapFocusRequest] = useState<MapFocusRequest | null>(null);
   const [query, setQuery] = useState("");
+  const [searchOpen, setSearchOpen] = useState(false);
   const [searchHighlightIdx, setSearchHighlightIdx] = useState(0);
+  const searchContainerRef = useRef<HTMLDivElement>(null);
   const [filter, setFilter] = useState<string | null>(null);
   const [canEdit, setCanEdit] = useState(false);
   const [viewportWidth, setViewportWidth] = useState(1200);
@@ -2710,6 +2770,20 @@ export default function HomePage() {
   const isMobile = useIsMobile();
   const [viewMode, setViewMode] = useState<ViewMode>("canvas");
   const didSetInitialMobileMode = useRef(false);
+
+  useEffect(() => {
+    setSearchOpen(false);
+  }, [viewMode]);
+
+  useEffect(() => {
+    const handleOutside = (event: PointerEvent) => {
+      if (searchContainerRef.current && !searchContainerRef.current.contains(event.target as Node)) {
+        setSearchOpen(false);
+      }
+    };
+    window.addEventListener("pointerdown", handleOutside);
+    return () => window.removeEventListener("pointerdown", handleOutside);
+  }, []);
 
   useEffect(() => {
     if (isMobile && !didSetInitialMobileMode.current) {
@@ -3104,7 +3178,7 @@ export default function HomePage() {
       <div className="topbar-right">
         <div className="brand-row">
           <div className="brand">
-            <span className="brand-mark" aria-hidden="true">🌳</span>
+            <span className="brand-mark" aria-hidden="true"><UiIcon name="tree" size="lg" eager /></span>
             <div className="brand-text">
               <span className="brand-title">{t.brand.title}</span>
               <small className="brand-subtitle">{t.brand.subtitleCount(graph.people.length)}</small>
@@ -3128,7 +3202,7 @@ export default function HomePage() {
               onClick={() => setCalendarOpen(true)}
               aria-label={t.topbar.mobileEventsAria}
             >
-              🎂
+              <UiIcon name="birthday" size="sm" eager />
               {currentMonthEvents.length > 0 && <span className="mobile-icon-badge">{currentMonthEvents.length}</span>}
             </button>
             <button
@@ -3156,28 +3230,28 @@ export default function HomePage() {
             className={`view-tab ${viewMode === "canvas" ? "active" : ""}`}
             onClick={() => setViewMode("canvas")}
           >
-            🌳 <span>{t.nav.canvas}</span>
+            <UiIcon name="tree" size="sm" eager /> <span>{t.nav.canvas}</span>
           </button>
           <button
             type="button"
             className={`view-tab ${viewMode === "explorer" ? "active" : ""}`}
             onClick={() => setViewMode("explorer")}
           >
-            🧭 <span>{t.nav.explorer}</span>
+            <UiIcon name="explorer" size="sm" eager /> <span>{t.nav.explorer}</span>
           </button>
           <button
             type="button"
             className={`view-tab ${viewMode === "directory" ? "active" : ""}`}
             onClick={() => setViewMode("directory")}
           >
-            📖 <span>{t.nav.directory}</span>
+            <UiIcon name="directory" size="sm" eager /> <span>{t.nav.directory}</span>
           </button>
           <button
             type="button"
             className={`view-tab ${viewMode === "world" ? "active" : ""}`}
             onClick={() => setViewMode("world")}
           >
-            🌍 <span>{t.nav.world}</span>
+            <UiIcon name="world" size="sm" eager /> <span>{t.nav.world}</span>
           </button>
           <Link
             href="/stories"
@@ -3186,29 +3260,30 @@ export default function HomePage() {
             title={t.nav.storiesTooltip}
             style={{ textDecoration: "none" }}
           >
-            📜 <span>{t.nav.stories}</span>
+            <UiIcon name="stories" size="sm" eager /> <span>{t.nav.stories}</span>
           </Link>
         </nav>
       </div>
 
       <div className="toolbar">
-        <div className="search-container">
+        <div className="search-container" ref={searchContainerRef}>
           <span className="search-icon" aria-hidden="true">🔍</span>
           <input
             className="search"
             aria-label={t.search.ariaLabel}
             placeholder={t.search.placeholder}
             value={query}
-            onChange={e => { setQuery(e.target.value); setSearchHighlightIdx(0); }}
+            onFocus={() => { if (query.trim().length >= 1) setSearchOpen(true); }}
+            onChange={e => { setQuery(e.target.value); setSearchHighlightIdx(0); setSearchOpen(true); }}
             onKeyDown={e => {
-              if (e.key === "Escape") { setQuery(""); }
-              else if (e.key === "ArrowDown" && matches.length > 0) { e.preventDefault(); setSearchHighlightIdx(i => (i + 1) % matches.length); }
-              else if (e.key === "ArrowUp" && matches.length > 0) { e.preventDefault(); setSearchHighlightIdx(i => (i - 1 + matches.length) % matches.length); }
-              else if (e.key === "Enter" && matches[searchHighlightIdx]) { e.preventDefault(); selectSearchMatch(matches[searchHighlightIdx].id); }
+              if (e.key === "Escape") { setQuery(""); setSearchOpen(false); }
+              else if (e.key === "ArrowDown" && matches.length > 0) { e.preventDefault(); setSearchHighlightIdx(i => (i + 1) % matches.length); setSearchOpen(true); }
+              else if (e.key === "ArrowUp" && matches.length > 0) { e.preventDefault(); setSearchHighlightIdx(i => (i - 1 + matches.length) % matches.length); setSearchOpen(true); }
+              else if (e.key === "Enter" && matches[searchHighlightIdx]) { e.preventDefault(); selectSearchMatch(matches[searchHighlightIdx].id); setSearchOpen(false); }
             }}
           />
-          {query && <button type="button" className="search-clear" onClick={() => setQuery("")} aria-label={t.search.clearAriaLabel}>✕</button>}
-          {matches.length > 0 && (
+          {query && <button type="button" className="search-clear" onClick={() => { setQuery(""); setSearchOpen(false); }} aria-label={t.search.clearAriaLabel}><CloseIcon /></button>}
+          {searchOpen && matches.length > 0 && (
             <div className="search-dropdown" role="listbox">
               {matches.map((p, index) => {
                 const subtitle = searchResultSubtitle(p, graph, locale);
@@ -3220,7 +3295,7 @@ export default function HomePage() {
                     role="option"
                     aria-selected={index === searchHighlightIdx}
                     className={`search-result-item ${index === searchHighlightIdx ? "highlighted" : ""}`}
-                    onClick={() => selectSearchMatch(p.id)}
+                    onClick={() => { selectSearchMatch(p.id); setSearchOpen(false); }}
                   >
                     <Avatar person={p} size="small" />
                     <div className="search-result-text">
@@ -3232,7 +3307,7 @@ export default function HomePage() {
               })}
             </div>
           )}
-          {trimmedQuery.length >= 1 && matches.length === 0 && (
+          {searchOpen && trimmedQuery.length >= 1 && matches.length === 0 && (
             <div className="search-dropdown search-empty" role="status">
               {t.search.notFound(trimmedQuery)}
             </div>
@@ -3299,7 +3374,7 @@ export default function HomePage() {
             onClick={() => setCalendarOpen(true)}
             title={t.topbar.eventsTitle}
           >
-            🎂 <span className="btn-label">{t.topbar.eventsBtn}</span>
+            <UiIcon name="birthday" size="sm" eager /> <span className="btn-label">{t.topbar.eventsBtn}</span>
             {currentMonthEvents.length > 0 && <span className="events-badge">{currentMonthEvents.length}</span>}
           </button>
         </div>
@@ -3309,7 +3384,7 @@ export default function HomePage() {
     {toastMessage && (
       <div className="toast-banner" role="status">
         <span>{toastMessage}</span>
-        <button type="button" className="button ghost small-btn" onClick={() => setToastMessage(null)} aria-label={t.profile.closeAria}>✕</button>
+        <button type="button" className="button ghost small-btn" onClick={() => setToastMessage(null)} aria-label={t.profile.closeAria}><CloseIcon /></button>
       </div>
     )}
 

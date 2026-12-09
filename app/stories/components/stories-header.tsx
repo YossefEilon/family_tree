@@ -5,6 +5,7 @@ import Link from "next/link";
 import { withLocaleParam } from "@/lib/i18n";
 import { useLanguage } from "../../language-provider";
 import { LanguageToggle } from "../../language-toggle";
+import { UiIcon } from "../../ui-icon";
 
 interface StoriesHeaderProps {
   canEdit: boolean;
@@ -39,7 +40,9 @@ export function StoriesHeader({
       <div className="topbar-right">
         <div className="brand-row">
           <Link href={homeHref()} className="brand" style={{ textDecoration: "none" }}>
-            <span className="brand-mark" aria-hidden="true">🌳</span>
+            <span className="brand-mark" aria-hidden="true">
+              <UiIcon name="tree" size="lg" eager />
+            </span>
             <div className="brand-text">
               <span className="brand-title">{t.brand.title}</span>
               <small className="brand-subtitle">{t.brand.storiesSubtitle}</small>
@@ -65,7 +68,7 @@ export function StoriesHeader({
               aria-label={t.topbar.mobileEventsAria}
               style={{ textDecoration: "none" }}
             >
-              🎂
+              <UiIcon name="birthday" size="sm" eager />
             </Link>
             {isCurrentStoryEditable && (
               <button
@@ -91,19 +94,19 @@ export function StoriesHeader({
           }}
         >
           <Link href={homeHref()} prefetch className="view-tab" style={{ textDecoration: "none" }}>
-            🌳 <span>{t.nav.canvas}</span>
+            <UiIcon name="tree" size="sm" eager /> <span>{t.nav.canvas}</span>
           </Link>
           <Link href={homeHref({ view: "explorer" })} prefetch className="view-tab" style={{ textDecoration: "none" }}>
-            🧭 <span>{t.nav.explorer}</span>
+            <UiIcon name="explorer" size="sm" eager /> <span>{t.nav.explorer}</span>
           </Link>
           <Link href={homeHref({ view: "directory" })} prefetch className="view-tab" style={{ textDecoration: "none" }}>
-            📖 <span>{t.nav.directory}</span>
+            <UiIcon name="directory" size="sm" eager /> <span>{t.nav.directory}</span>
           </Link>
           <Link href={homeHref({ view: "world" })} prefetch className="view-tab" style={{ textDecoration: "none" }}>
-            🌍 <span>{t.nav.world}</span>
+            <UiIcon name="world" size="sm" eager /> <span>{t.nav.world}</span>
           </Link>
           <span className="view-tab active" aria-current="page">
-            📜 <span>{t.nav.stories}</span>
+            <UiIcon name="stories" size="sm" eager /> <span>{t.nav.stories}</span>
           </span>
         </nav>
       </div>
@@ -176,7 +179,7 @@ export function StoriesHeader({
             title={t.topbar.eventsTitle}
             style={{ textDecoration: "none" }}
           >
-            🎂 <span className="btn-label">{t.topbar.eventsBtn}</span>
+            <UiIcon name="birthday" size="sm" eager /> <span className="btn-label">{t.topbar.eventsBtn}</span>
           </Link>
         </div>
       </div>

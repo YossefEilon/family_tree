@@ -43,7 +43,7 @@ export const STORIES_CATALOG: readonly StoryCatalogEntry[] = [
     },
     title: {
       he: "משפחת פודלובסקי מבלחטוב",
-      en: "The Podlowski Family of Bełchatów",
+      en: "The Pudlowski Family of Bełchatów",
     },
     subtitle: {
       he: "מחצר האדמו״ר מגור ועד אשרת סוגיהארה #1981",
@@ -59,20 +59,20 @@ export const STORIES_CATALOG: readonly StoryCatalogEntry[] = [
     id: "eissenstat",
     theme: "emerald",
     eyebrow: {
-      he: "6 דורות · בלארוס · ליטא · רוצ׳סטר · ירושלים",
-      en: "6 Generations · Belarus · Lithuania · Rochester · Jerusalem",
+      he: "7 דורות · בלארוס · ליטא · רוצ׳סטר · ירושלים",
+      en: "7 Generations · Belarus · Lithuania · Rochester · Jerusalem",
     },
     title: {
       he: "משפחת אייזנשטט מרוצ׳סטר",
       en: "The Eissenstat Family of Rochester",
     },
     subtitle: {
-      he: "מפאריץ׳ ורדושקוביצ׳י ועד 70 שנות נישואין",
-      en: "From Paryčy & Radoshkovichi to 70 Years of Marriage",
+      he: "משטארף (1827) ועד בן 103 ושני זוגות של 70 שנות נישואין",
+      en: "From Starf (1827) to Age 103 & Two 70-Year Marriages",
     },
     metaChips: {
-      he: ["5 פרקים", "50 דמויות", "64 מקורות"],
-      en: ["5 Chapters", "50 Figures", "64 Sources"],
+      he: ["5 פרקים", "197 דמויות", "81 מקורות"],
+      en: ["5 Chapters", "197 People", "81 Sources"],
     },
     editable: false,
   },

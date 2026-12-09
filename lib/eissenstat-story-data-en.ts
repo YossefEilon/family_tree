@@ -2,10 +2,10 @@ import type { EissenstatStoryData } from "./eissenstat-story-data";
 
 export const eissenstatStoryEn: EissenstatStoryData = {
   "id": "eissenstat",
-  "title": "From Paryčy and Radoshkovichi to Trenaman Street: A Century of the Eissenstat Family in Rochester",
-  "subtitle": "Six generations beginning in three shtetls of the Russian Empire, taking root within walking distance in Rochester's Ward 8, and branching out to American universities, the White House, and Jerusalem.",
+  "title": "From Paryčy & Radoshkovichi to Trenaman Street: Two Centuries of the Eissenstat Family",
+  "subtitle": "Seven generations — from Baruch Starf (~1827) and three towns in the Pale of Settlement, through Rochester's Ward 8, to American universities, the White House, and Jerusalem.",
   "heroBadge": "Documented Family Chronicle · Paryčy · Radoshkovichi · Pumpėnai · Rochester · Iteuil · Jerusalem",
-  "leadVerdict": "The database currently documents 95 family members in the Eissenstat–Gordon–Rubin–Rogachefsky branch — 50 historical figures and 45 living relatives — anchored by 64 linked archival and public sources. Alongside the tragic Holocaust story of the Podlowski family from Poland, the Eissenstat branch tells the complementary arc of Jewish migration: builders, tailors, and carpenters who reached New York on the eve of WWI, founded a remarkably long-lived dynasty, and within two generations became professors, scientists, a pioneering female realtor, and a senior U.S. trade official.",
+  "leadVerdict": "Following full integration of the MyHeritage family tree and verification against dozens of obituaries and burial registries, the database now documents 197 family members in the Eissenstat–Gordon–Rubin–Rogachefsky–Goldstein–Gray–Sklar branch (as of December 2026) — 107 historical figures and 90 living relatives — backed by 77 linked archival and public sources (plus 4 historical shtetl sources). Beside the tragedy of the Pudlowski family in Poland, the Eissenstat branch tells an extraordinary story of immigrant longevity — from a 103-year record (Sol Goldstein) to two couples who shared 70 years of marriage.",
   "heroImage": {
     "src": "/stories/eissenstat-ward8.jpg",
     "alt": "Watercolor and ink editorial illustration of a quiet 1930s residential street in Rochester, New York on an autumn afternoon, with wooden porch houses, a corner brick shop, and fall maples",
@@ -13,27 +13,27 @@ export const eissenstatStoryEn: EissenstatStoryData = {
   },
   "stats": {
     "marriageYears": "70 Years",
-    "marriageYearsDesc": "Marriage of Paul & Judy Eissenstat (1950–2021) — the anchor of the entire branch",
-    "people": "95 Figures",
-    "peopleDesc": "50 historical figures & 45 living relatives across 8 connected sub-branches (72 directly verified)",
-    "longevity": "91.8 Yrs",
-    "longevityDesc": "Average age at death of Harry & Nellie's four children: Paul (99), Bernie (96), Lillian (86), Sylvia (86)",
-    "sources": "64 Sources",
-    "sourcesDesc": "60 primary archival & public records plus 4 historical sources on the ancestral shtetls"
+    "marriageYearsDesc": "Marriage of Paul & Judy Eissenstat (1950–2021) — and also Seymour & Beverly Gray",
+    "people": "197 People",
+    "peopleDesc": "107 historical figures & 90 living across 11 connected sub-branches (up from 95)",
+    "longevity": "103 Years",
+    "longevityDesc": "Branch longevity record: Sol Goldstein (1918–2022), alongside a 91.8-year average for Harry & Nellie's 4 children",
+    "sources": "81 Sources",
+    "sourcesDesc": "77 database archival & public records + 4 historical sources on ancestral shtetls"
   },
   "shtetls": [
     {
       "id": "parycy",
       "title": "Paryčy, Belarus",
       "region": "Minsk Governorate · Russian Empire",
-      "stat": "14.2% Jewish in province (1897)",
-      "desc": "Ancestral town of Harry (Hersh) Eissenstat and his siblings in Minsk Governorate, in the heart of eastern Belarus's shtetl belt. Anna (Chana) née Rogachefsky emigrated to the U.S. in 1912, and Harry joined her in 1914 at age 19.",
+      "stat": "14.2% Jewish in Governorate (1897)",
+      "desc": "Ancestral town of Harry (Hersh) Eissenstat and his siblings in Minsk Governorate, eastern Belarus. Philip (Pinchas) and Anna (Chana née Rogachefsky) had six children now linked to verified branches: Lena Rogachefsky, Jacob, Harry, William, Sadie Kaplan, and Sophie (Sosya) Goldstein.",
       "members": [
         "Philip (Pinchas) & Anna Eissenstat",
         "Harry (Hersh) · Immigrated 1914",
-        "Jacob, Lena & William"
+        "Lena, Jacob, William, Sadie & Sophie"
       ],
-      "sourceLabel": "YIVO — Belarus Jewry",
+      "sourceLabel": "YIVO — Jews of Belarus",
       "sourceUrl": "https://encyclopedia.yivo.org/article/2003"
     },
     {
@@ -41,11 +41,11 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "title": "Radoshkovichi, Belarus",
       "region": "Vilna / Minsk Governorate",
       "stat": "1,519 Jews · 58.9% (1897)",
-      "desc": "Hometown of Nellie (Necha) Rubin (b. August 1, 1900). A vibrant Litvak community of timber and grain merchants and artisans, home to a Tarbut Hebrew school and a library named for poet Mordechai Zvi Mane. Abraham and Anna Rubin emigrated before 1915.",
+      "desc": "Hometown of Nellie (Neche) Rubin (b. August 1, 1900). The 1897 census recorded 1,519 Jews (58.9%), primarily Misnagdim, timber and grain merchants, and artisans. Alongside Nellie, her sister Lena (Leah) Gray (1896–1991) also immigrated and raised seven children in Rochester.",
       "members": [
         "Abraham & Anna Rubin",
-        "Nellie (Necha) Rubin · 1900–1981",
-        "Barney, Jacob, Isadore & Sena"
+        "Nellie (Neche) Rubin · 1900–1981",
+        "Lena (Leah) Gray · 1896–1991 (mother of 7)"
       ],
       "sourceLabel": "Jewish Virtual Library — Radoshkovichi",
       "sourceUrl": "https://jewishvirtuallibrary.org/radoshkovichi"
@@ -55,11 +55,11 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "title": "Pumpėnai, Lithuania",
       "region": "Northern Lithuania · Kovno Governorate",
       "stat": "1,017 Jews · 69% (1897)",
-      "desc": "Hometown of Blanche (Bluma) Kader Gordon (b. May 15, 1894), daughter of Yudel Kader. Native poet Benjamin Bialostotzky described its market square as an 'open palm' from which five streets radiated — with the thumb leading straight to the synagogue.",
+      "desc": "Hometown of sisters Blanche (Bluma) Gordon (1894–1989) and Becky (Rebecca) Sklar (1892–1986), daughters of Yudel and Yenta Kader (née Starf). In 1897 the community counted 1,017 Jews (69%) around a market square described as an 'open palm' whose thumb led straight to the synagogue.",
       "members": [
-        "Yudel Kader",
-        "Blanche (Bluma) Gordon · Immigrated ~1909",
-        "Max Gordon & their 4 children"
+        "Leib & Yudel Kader · Yenta née Starf",
+        "Blanche Gordon (94) & Becky Sklar (~94)",
+        "Baruch & Moshe Meir Starpe (~1827)"
       ],
       "sourceLabel": "Litvak Shtetls — Pumpėnai",
       "sourceUrl": "https://litvakshtetls.com/pumpenai-pumpyan/"
@@ -110,21 +110,11 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "id": "ave_a",
       "address": "26 Avenue A",
       "residents": "Jacob & Sophie Eissenstat, Bertha & Pearl",
-      "occupation": "Builder & real estate + Bertha (hairdresser)",
+      "occupation": "Building contractor + Bertha (hairdresser)",
       "years": "1936–1940",
-      "details": "Home of Jacob and Sophie with their daughters Bertha (hairdresser) and Pearl, and son Phillip.",
-      "sourceLabel": "1940 Rochester City Directory",
+      "details": "Home of Jacob and Sophie with daughters Bertha (hairdresser) and Pearl and son Phillip (previously at 64 Huntington Park, 1931–1932).",
+      "sourceLabel": "Rochester City Directory 1940",
       "sourceUrl": "https://www.libraryweb.org/rochcitydir/images/1940/1940d-f.pdf"
-    },
-    {
-      "id": "huntington",
-      "address": "64 Huntington Park",
-      "residents": "Jacob Eissenstat",
-      "occupation": "Building contractor",
-      "years": "1931–1932",
-      "details": "Jacob Eissenstat's earlier residence before moving to 26 Avenue A.",
-      "sourceLabel": "1932 Rochester City Directory",
-      "sourceUrl": "https://www.libraryweb.org/rochcitydir/images/1932/1932d-f.pdf"
     },
     {
       "id": "nassau",
@@ -135,13 +125,23 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "details": "Home of Lena and Nathan Rogachefsky and their sons Philip Nathan, Harry, and Dr. Hyman.",
       "sourceLabel": "1931 Rochester City Directory",
       "sourceUrl": "https://www.libraryweb.org/rochcitydir/images/1931/1931q-r.pdf"
+    },
+    {
+      "id": "chestnut",
+      "address": "215 Chestnut St.",
+      "residents": "Harold Lopatin (husband of Esther Eissenstat)",
+      "occupation": "Manager",
+      "years": "1946",
+      "details": "Documented address of Harold Lopatin (1917–1996), husband of Esther Eissenstat (1925–1974), in the 1946 Rochester City Directory.",
+      "sourceLabel": "Rochester City Directory 1946",
+      "sourceUrl": "https://www.libraryweb.org/rochcitydir/images/1946/1946d-f.pdf"
     }
   ],
   "iteuil": {
     "title": "“Tante Claire” of Iteuil — The Holocaust Rescue Story Joined to Rochester",
     "intro": "Although the Eissenstat branch immigrated to America decades before World War II, the Holocaust entered the family story through the marriage of Phillip Eissenstat (1929–2025, son of Jacob and first cousin of Paul) to Paris-born Jacqueline Halis (1936–1999).",
     "storyParagraphs": [
-      "In 1942, at age six and a half, Jacqueline and her 18-month-old baby sister Florence were sent by train by their parents to the small village of Iteuil in France's Poitou region, escorted by a Christian neighbor posing as their mother. The villagers gathered and pledged absolute silence to protect the girls; a widow and mother of two, Madame Claire Chobeau ('Tante Claire'), volunteered to take them in and raised them for two and a half years under false Christian identities.",
+      "In 1942, when Jacqueline was six and a half, her parents (a Paris garment manufacturer) sent her and her baby sister Florence Halis (18 months old, who later also lived in Brighton and passed away before May 2025) by train to the small village of Iteuil in Poitou, France, accompanied by a Christian neighbor who posed as their mother. The villagers agreed to shield the girls in a pact of silence, and a widow and mother of two, Madame Claire Chobeau ('Tante Claire'), volunteered to take them in and raise them for two and a half years under assumed Christian identities.",
       "Months later, their parents also reached the village and were hidden in a secret room behind a wardrobe in a farmhouse — and every Sunday, Tante Claire walked the sisters to church carrying a covered wicker basket filled with food for their hidden parents. When Jacqueline later asked why she risked her life, Claire replied simply that she could not 'just leave them in the street.'",
       "In 1974 Jacqueline wrote to a French newspaper so Claire's story would be known; France awarded her a medal of honor in 1975, and in 1976 Israel recognized her as Righteous Among the Nations and planted a tree in her honor. In Rochester, Jacqueline spoke frequently to schoolchildren, and after her death the Jacqueline Eissenstat Holocaust Memorial Fund was established in her memory."
     ],
@@ -178,7 +178,7 @@ export const eissenstatStoryEn: EissenstatStoryData = {
     "sourceLabel": "Brighton Post 1985 (Yad Vashem France Archive)",
     "sourceUrl": "https://yadvashem-france.org/wp-content/uploads/2020/08/Brighton-Post_15-mai-1985.pdf"
   },
-  "mountHopeSummary": "17 family members rest together at Mount Hope Cemetery in Rochester: 8 in Range 9a (Anna, Harry, Nellie, Jacob, Sophie, William, Marcia, and Jacqueline), 4 right nearby in Range 9c (Lena, Nathan, Harry, and Dr. Hyman Rogachefsky), and 5 more (Paul, Judy, Lillian, Sylvia, and Phillip).",
+  "mountHopeSummary": "The updated mapping documents 39 family burials across three Rochester cemeteries: 25 in Mount Hope Cemetery (Ranges 9a — Eissenstat and Bertha & Daniel Epstein, 9b — Harold & Esther Lopatin, 9c — Rogachefsky, 7 — Leonard Sklar, and 10a — Isaac & Lena Gray), 11 in Britton Road Cemetery (Sol, Belle, Perry & Joyce Goldstein; Edna, Garson & Kayla Marcus; Michael & Becky Sklar; Lesser & Sarah Gordon), and 3 in White Haven Memorial Park (Seymour & Beverly Gray, Stephen Pies).",
   "yahrzeits": [
     {
       "id": "y_anna",
@@ -247,43 +247,43 @@ export const eissenstatStoryEn: EissenstatStoryData = {
   "chapters": [
     {
       "id": "ch1_origins",
-      "era": "1860–1914",
+      "era": "1827–1914",
       "loc": "Paryčy · Radoshkovichi · Pumpėnai",
-      "title": "Three Shtetls in the Russian Empire Converge in Monroe County",
+      "title": "From Starf in 1827 to Three Shtetls Converging on Monroe County",
       "body": [
-        "In early 20th-century U.S. censuses, nearly every member of the founding generation was recorded simply under 'Russia.' Cross-referencing census schedules, the original Monroe County marriage certificate, and the family tree maintained by Rick Eissenstat restores three distinct Jewish shtetls in the Pale of Settlement — two in Belarus (Paryčy and Radoshkovichi) and one in Lithuania (Pumpėnai) — from which young immigrants departed in the great 1909–1914 wave on the eve of WWI.",
-        "Philip (Pinchas) Eissenstat (b. ~1860) and his wife Anna (Chana) née Rogachefsky (b. ~1867) raised six children in Belarus: Lena (1890), Jacob (1892), Harry (1895), William (1900), Sadie, and Sophia. According to the 1920 census, Anna immigrated to the United States in 1912, and Harry (Hersh) joined her in 1914 at age 19.",
-        "Meanwhile, Abraham and Anna Rubin departed Radoshkovichi (58.9% Jewish in 1897) for Rochester before 1915 with their daughter Nellie (Necha); and Blanche (Bluma) Kader left Pumpėnai, Lithuania (69% Jewish) around 1909 and married Max Gordon. Four Eastern European lines thus converged in a single upstate New York city."
+        "Uncovering Judy's branch pushed the family's documented horizon back to the first third of the 19th century: above Zeev Gordon (?–1918) and his wife Hinda (?–1940), the tree records Moshe Meir Starpe (~1827–1910), his wife Bluma Starpe (b. 1828), and his father Baruch Starf; in parallel, above Yudel Kader of Pumpėnai appear his father Leib Kader and wife Yenta née Starf (daughter of Moshe and Rivla Starf). The appearance of Starf / Starpe on both Max's and Blanche's sides points to an early town or kinship tie in Lithuania before emigration.",
+        "During the great migration wave of 1909–1914, the younger generation departed three shtetls in the Pale of Settlement — two in Belarus (Paryčy and Radoshkovichi) and one in Lithuania (Pumpėnai) — for western New York. Philip (Pinchas) and Anna (Chana née Rogachefsky) Eissenstat had six children now linked to verified branches: Lena Rogachefsky, Jacob, Harry, William, Sadie Kaplan, and Sophie (Sosya) Goldstein.",
+        "Meanwhile, Abraham and Anna Rubin left Radoshkovichi (1,519 Jews, 58.9% in 1897) for Rochester with daughters Nellie (Neche) and Lena (Leah) Gray (mother of seven in the city); and from Pumpėnai, Lithuania (1,017 Jews, 69%), came sisters Blanche (Bluma) Gordon and Becky (Rebecca) Sklar. Together, four Eastern European roots converged into 11 sub-branches and 197 documented relatives."
       ],
-      "quote": "“Pumpėnai's market square looked like an open palm from which five streets radiated — and the thumb led straight to the synagogue.”",
+      "quote": "\"Pumpėnai's market square looked like an open palm from which five streets radiated — and the thumb led straight to the synagogue.\"",
       "cite": "Poet Benjamin Bialostotzky, native of Pumpėnai (via Litvak Shtetls)",
       "highlights": [
         {
-          "label": "Paryčy, Belarus",
-          "val": "Origin of Philip, Anna & Harry (immigrated 1914)"
+          "label": "Earliest Root (1827)",
+          "val": "Baruch & Moshe Meir Starpe · Leib & Yudel Kader"
         },
         {
-          "label": "Radoshkovichi, Belarus",
-          "val": "1,519 Jews (58.9%) — Nellie Rubin's hometown"
+          "label": "Paryčy & Radoshkovichi",
+          "val": "6 children of Philip & Anna · Nellie & Lena (Rubin) Gray"
         },
         {
-          "label": "Pumpėnai, Lithuania",
-          "val": "1,017 Jews (69%) — Blanche Kader's hometown"
+          "label": "Pumpėnai (Lithuania)",
+          "val": "Blanche Gordon (94) & sister Becky Sklar (~94)"
         }
       ]
     },
     {
       "id": "ch2_ward8",
-      "era": "1931–1940",
+      "era": "1931–1946",
       "loc": "Ward 8, Rochester, New York",
       "title": "A Network of Seven Addresses: Builders, Tailors, and Carpenters in Ward 8",
       "body": [
-        "Historic Rochester City Directories (1931–1940) reveal a remarkably tight-knit community northeast of downtown, around St. Paul, Clinton Ave. North, and Joseph Ave. — the historic heart of Jewish Rochester. Family members not only lived minutes apart on foot; they worked in building trades and real estate (Harry and Jacob as builders, Nathan as carpenter, Charles as tailor, William as chemical manufacturer and teacher), bought property together, and sent their children to the same public high school — Benjamin Franklin High School.",
-        "Two detective discoveries stand out from these directories. First, Judy's father Max Gordon had long been missing from censuses until three city directories (1935–1939) listed her mother Blanche at 127 Hand St. as 'Blanche wid Max,' right beside her brother-in-law Charles Gordon's tailor shop at 129 Hand St. Max had died in 1928 when Judy was an infant, and Temple Beth El's 2025 Remembrance Book sealed the identification.",
-        "The second mystery involved the name Rogachefsky: because grandmother Anna's maiden name was Rogachefsky, Nathan Rogachefsky was initially suspected to be her brother. NUMIDENT records and Harry Rogachefsky's 2013 obituary proved Nathan was actually Anna's son-in-law — husband of her daughter Lena Eissenstat. The warmest human confirmation appeared in Judy's April 2021 guestbook, when their grandson Dave Rogachefsky addressed Paul as 'Cousin Paul.'"
+        "Historical Rochester city directories (1931–1946) reveal a remarkably tight-knit community northeast of downtown around St. Paul, Clinton Ave. North, and Joseph Ave. Relatives worked in the building trades and real estate, invested together, and sent their children to Benjamin Franklin High School — Leonard Gordon in the January 1934 class, and Sylvia Eissenstat in the Class of 1950 (confirmed in the original commencement program).",
+        "Three genealogical mysteries were solved by cross-referencing directories, headstones, and MyHeritage: (1) Max Gordon was identified via the entry 'Blanche wid Max' at 127 Hand St. alongside the Temple Beth El Remembrance Book; (2) Nathan Rogachefsky proved to be Anna's son-in-law (husband of her daughter Lena), not her brother — warmly confirmed when their grandson Dave Rogachefsky addressed Paul as 'Cousin Paul' in Judy's 2021 guestbook.",
+        "And (3) Harold Lopatin (manager at 215 Chestnut St. in the 1946 directory) and Daniel Epstein were locked in as the husbands of Esther and Bertha Eissenstat through their headstones in Mount Hope Cemetery Ranges 9a and 9b."
       ],
-      "quote": "“Cousin Paul and family, My heart aches for you immensely. Judith was a wonderful, kind, caring person I was always glad to be around.”",
-      "cite": "Dave Rogachefsky (grandson of Nathan & Lena née Eissenstat), Judy Eissenstat's Guestbook, April 22, 2021",
+      "quote": "\"Cousin Paul and family, My heart aches for you immensely. Judith was a wonderful, kind, caring person who I always enjoyed being around.\"",
+      "cite": "Dave Rogachefsky (grandson of Nathan & Lena née Eissenstat), Judith Eissenstat Guestbook, April 22, 2021",
       "image": {
         "src": "/stories/eissenstat-ward8.jpg",
         "alt": "1930s Ward 8 Rochester residential street",
@@ -291,47 +291,47 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       },
       "highlights": [
         {
-          "label": "11 Trenaman St.",
-          "val": "Home of Harry & Nellie and their four children"
+          "label": "7 Addresses (1931–1946)",
+          "val": "Trenaman · Hand · Ave A/B · Gorham · Nassau · Chestnut"
         },
         {
-          "label": "127–129 Hand St.",
-          "val": "Blanche wid Max + Charles Gordon's tailor shop"
+          "label": "Franklin High School",
+          "val": "Leonard Gordon (1934) & Sylvia Eissenstat (1950)"
         },
         {
-          "label": "The 'Cousin Paul' Clue",
-          "val": "Nathan Rogachefsky was Anna's son-in-law (Lena's husband)"
+          "label": "3 Mysteries Solved",
+          "val": "Max Gordon · Nathan Rogachefsky · Lopatin & Epstein"
         }
       ]
     },
     {
       "id": "ch3_longevity",
-      "era": "1923–2025",
+      "era": "1918–2025",
       "loc": "Rochester · Oklahoma · Toronto",
-      "title": "A Dynasty of Nonagenarians, a Trailblazer, and One April 22",
+      "title": "A Centenarian Dynasty: Age 103, Two 70-Year Marriages & the Double April 22",
       "body": [
-        "On March 25, 1923, Harry Eissenstat and Nellie Rubin married in Monroe County, New York. Between 1924 and 1932 they had four children in Rochester, every one of whom lived to extraordinary old age: Paul (1924–2023, age 99), Lillian (1925–2011, age 86), Bernard (1927–2024, age 96), and Sylvia (1932–2018, age 86). Their average age at death is 91.75 — echoed by cousins Harry Rogachefsky (95), Phillip Eissenstat (95), Aunt Lena (92), and maternal grandmother Blanche Gordon (94).",
-        "Paul and Judy married on June 25, 1950 and shared 70 years of marriage. Paul enlisted in the Army Air Corps during WWII before finishing high school, earned his University of Rochester degree at age 45 (Class of 1969) while working and raising four sons, and volunteered for decades at the Jewish Home, the State Hospital, and reading programs. Judy worked in the Irondequoit High School library, led children and grandchildren birdwatching, square danced, and played bridge.",
-        "A poignant coincidence links mother and daughter in the Gordon line: Blanche died on April 22, 1989 at age 94 (17 Nisan 5749); exactly 32 years later, on April 22, 2021, her daughter Judy died at age 93. Alongside Paul stood his sister Lillian S. Pies (1925–2011), recognized as the first licensed female real estate broker in Rochester — a trailblazing continuation of her father Harry's and uncle Jacob's building trade."
+        "On March 25, 1923, Harry Eissenstat and Nellie Rubin married in Monroe County. Their four children — Paul (99), Lillian (86), Bernard (96), and Sylvia (86) — averaged an extraordinary 91.8 years. Yet uncovering the branches of sisters Sophie Goldstein and Lena Gray revealed an even more remarkable pattern: Sol Goldstein (1918–2022, son of Harry's sister Sophie) lived to 103, was inducted into the Rochester Jewish Sports Hall of Fame (1979), served over a decade as president of Sports for Israel, and shared 68 years of marriage with Belle (née Zakofsky).",
+        "On Nellie's side, her sister Lena (Leah Rubin) Gray (1896–1991, ~95) raised seven children including Seymour Gray (1924–2018, ~94) and his wife Beverly Cohen (1927–2024, 96) — who, just like Paul and Judy, shared 70 years of marriage — and Dolores (Gray) Schwartz (1930–2024, 94), an East High teacher and counselor, Gold Life Master bridge player who traveled to all seven continents.",
+        "The same longevity repeats on Judy's side: her mother Blanche Gordon (94) and aunt Becky (Rebecca) Sklar (1892–1986, ~94) lived into their mid-90s, and Blanche and her daughter Judy passed away on the exact same calendar date — April 22 (1989 and 2021). Paul served in the Army Air Corps in WWII and earned his B.A. at the University of Rochester at age 45 (1969), while his sister Lillian S. Pies (b. 1925) blazed a trail as Rochester's first licensed female real estate broker."
       ],
-      "quote": "“70 years of marriage for Paul and Judy — the community anchor that connected the entire Rochester branch for over seven decades.”",
-      "cite": "From the Brighton Memorial Chapel obituaries of Judy (2021) and Paul (2023)",
+      "quote": "\"70 years of marriage for Paul & Judy — and for Seymour & Beverly Gray — alongside Sol Goldstein's 103-year milestone.\"",
+      "cite": "From Brighton Memorial Chapel obituaries (2018–2024)",
       "emphasis": {
         "numeral": "70",
-        "caption": "Years of marriage for Paul (99) & Judy (93) Eissenstat · June 25, 1950 – April 22, 2021"
+        "caption": "Years of marriage for Paul (99) & Judy (93) Eissenstat — and also Seymour (94) & Beverly (96) Gray"
       },
       "highlights": [
         {
-          "label": "Harry & Nellie's 4 Children",
-          "val": "91.8 yr average (99, 96, 86, 86)"
+          "label": "Branch Record (103)",
+          "val": "Sol Goldstein (1918–2022) · Jewish Sports Hall of Fame"
         },
         {
-          "label": "April 22 (1989 / 2021)",
-          "val": "Blanche (94) & daughter Judy (93) died on the exact same date"
+          "label": "Two 70-Year Marriages",
+          "val": "Paul & Judy Eissenstat · Seymour & Beverly Gray"
         },
         {
-          "label": "Lillian S. Pies",
-          "val": "First licensed female real estate broker in Rochester"
+          "label": "Double April 22",
+          "val": "Blanche (1989, age 94) & daughter Judy (2021, age 93)"
         }
       ]
     },
@@ -339,14 +339,14 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "id": "ch4_iteuil",
       "era": "1942–1976",
       "loc": "Paris · Iteuil (France) · Rochester",
-      "title": "“Tante Claire” of Iteuil — The Rescue Story Joined to the Branch",
+      "title": "\"Tante Claire\" of Iteuil — The Rescue of Jacqueline & Florence Halis",
       "body": [
-        "Although the Eissenstat branch immigrated to America decades before WWII, the Holocaust touched the family through the marriage of Phillip Eissenstat (1929–2025, Jacob's son and Paul's first cousin) to Paris-born Jacqueline Halis (1936–1999).",
-        "In 1942, aged six and a half, Jacqueline and her 18-month-old sister Florence were sent by train to the small village of Iteuil in France's Poitou region. The villagers formed a pact of silence to protect the children; a widow and mother of two, Madame Claire Chobeau ('Tante Claire'), took them into her home and raised them for two and a half years under false Christian identities. When their parents later reached the village and hid behind a wardrobe in a farmhouse, Claire walked the girls to church every Sunday carrying a covered wicker basket of food for their hidden parents.",
-        "In 1974 Jacqueline wrote to a French newspaper so Claire's courage would be remembered; France awarded her a medal of honor in 1975, and in 1976 Israel recognized her as Righteous Among the Nations and planted a tree in her honor. In Rochester, Jacqueline spoke widely to students, and after her death the Jacqueline Eissenstat Holocaust Memorial Fund was founded in her memory."
+        "Through the marriage of Phillip Eissenstat (1929–2025, Jacob's son) to Jacqueline Halis (1936–1999), an extraordinary Holocaust rescue story from France entered the heart of the Rochester family. In 1942 Jacqueline's parents (a Paris clothing manufacturer) sent her at age six and a half and her baby sister Florence Halis (18 months old, who later also lived in Brighton and passed away before May 2025) into hiding in the village of Iteuil.",
+        "A widow, Madame Claire Chobeau ('Tante Claire'), sheltered the two sisters for two and a half years under false Christian identities with the silent protection of the entire village, carrying food every Sunday in a covered wicker basket to their parents hidden behind a wardrobe in a nearby farmhouse. Following Jacqueline's 1974 letter to a French newspaper, Claire received a French Medal of Honor (1975) and recognition as Righteous Among the Nations by Yad Vashem (1976). In Rochester, the Jacqueline Eissenstat Holocaust Memorial Fund preserves her legacy.",
+        "Alongside the Iteuil story, the updated mapping documents 39 family burials across three Rochester cemeteries — 25 in Mount Hope (Ranges 9a, 9b, 9c, 7, and 10a), 11 in Britton Road, and 3 in White Haven — together with 7 verified Hebrew yahrzeit dates."
       ],
-      "quote": "“I want the world to know about ‘Tante Claire,’ who cared for us, fed us, loved us during those terrible days, and who gave us the most precious gift, the gift of life.”",
-      "cite": "Jacqueline (Halis) Eissenstat speaking to Rochester students — Brighton Post, May 15, 1985",
+      "quote": "\"I want the world to know about 'Tante Claire,' who cared for us, fed us, loved us during those terrible days, and who gave us the most precious gift, the gift of life.\"",
+      "cite": "Jacqueline (Halis) Eissenstat, age 49 — Brighton Post, May 15, 1985",
       "image": {
         "src": "/stories/eissenstat-iteuil.jpg",
         "alt": "Covered wicker basket on a wooden bench and antique wardrobe in a French farmhouse courtyard",
@@ -359,12 +359,12 @@ export const eissenstatStoryEn: EissenstatStoryData = {
           "val": "Recognized as Righteous Among the Nations (1976)"
         },
         {
-          "label": "Jacqueline (Halis) Eissenstat",
-          "val": "1936–1999 · Wife of Phillip · Range 9a"
+          "label": "Jacqueline & Florence Halis",
+          "val": "Sheltered 2.5 years in Iteuil (1942–1944)"
         },
         {
-          "label": "17 Graves at Mount Hope",
-          "val": "8 in Range 9a, 4 in Range 9c & 5 nearby"
+          "label": "39 Rochester Burials",
+          "val": "25 Mount Hope · 11 Britton Road · 3 White Haven"
         }
       ]
     },
@@ -376,7 +376,7 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "body": [
         "Within two generations, the carpenter's rule and blueprints transformed into history books, ecological science, and international diplomacy. Paul's brother Prof. Bernard (Bernie) Eissenstat (1927–2024) graduated with honors from the University of Rochester (1957), earned his PhD at the University of Kansas (1967), and taught Soviet history at Oklahoma State University. His former wife Martha Turnquist was a literature scholar at Kansas and NAU, and Bernie later raised their four sons (Eric, Edmund, Everett, and Ebert) as a single father. His son Everett Harry Eissenstat served as Deputy Director of the National Economic Council at the White House and G7/G20/APEC Sherpa, SVP of Global Public Policy at General Motors, and from mid-2026 as EVP & COO of the Inter-American Development Bank (IDB).",
         "Paul and Judy's four sons carry forward the same twin legacy of scholarship, science, community, and nature: Michael A. Eissenstat — research chemist and inventor in Maryland (whose late wife Christine Prada served as president of Beth Sholom in Frederick and won 2008 Volunteer of the Year in therapeutic riding); Prof. David Mark Eissenstat — retired after three decades as Professor of Woody Plant Physiology and chair of Ecology at Penn State; and Prof. Howard Eissenstat — UCLA PhD, Associate Professor and History Chair at St. Lawrence University, specializing in modern Turkey.",
-        "And in Jerusalem, the circle between the family tree's two chronicles closed: Richard (Rick) Eissenstat made aliyah to Israel with his wife Rochelle (Rachel) née Podlowski and built their home in Jerusalem — bridging the Podlowski branch from Bełchatów and the Eissenstat branch from Rochester."
+        "And in Jerusalem, the circle between the family tree's two chronicles closed: Richard (Rick) Eissenstat made aliyah to Israel with his wife Rochelle (Rachel) née Pudlowski and built their home in Jerusalem — bridging the Pudlowski branch from Bełchatów and the Eissenstat branch from Rochester."
       ],
       "quote": "“Bernie raised his four sons as a single father — an achievement his sons described as his most cherished legacy.”",
       "cite": "From the obituary of Prof. Bernard (Bernie) Eissenstat, Legacy Remembers, 2024",
@@ -395,7 +395,7 @@ export const eissenstatStoryEn: EissenstatStoryData = {
           "val": "Michael (Chemistry), Rick (Jerusalem), David (PSU), Howard (SLU)"
         },
         {
-          "label": "Bridge to Podlowski",
+          "label": "Bridge to Pudlowski",
           "val": "Rick & Rochelle (Rachel) Eissenstat in Jerusalem"
         }
       ]
@@ -422,43 +422,41 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "name": "Radoshkovichi",
       "region": "Belarus · until 1915",
       "branch": "Rubin Line",
-      "desc": "Hometown of Nellie (Necha) Rubin (b. 1900). In 1897, 1,519 Jews lived there (58.9% of the town), with a Tarbut school and a Hebrew library named after poet Mordechai Zvi Mane.",
+      "desc": "Hometown of Nellie (Neche) Rubin (b. 1900) and her sister Lena (Leah) Gray (1896–1991). The 1897 census recorded 1,519 Jews (58.9%), with a Tarbut school and Hebrew library named for poet Mordechai Zvi Mane.",
       "figures": [
         "Abraham & Anna Rubin",
-        "Nellie (Necha)",
-        "Barney (Berl)",
-        "Jacob (Yankel)",
-        "Isadore & Sena"
+        "Nellie (Neche) Eissenstat",
+        "Lena (Leah) Gray (mother of 7)",
+        "Barney, Jacob, Isadore & Sena"
       ],
       "memorial": "Documented in Jewish Virtual Library and the 1915 & 1920 New York censuses."
     },
     {
       "id": "pumpenai",
       "name": "Pumpėnai",
-      "region": "Northern Lithuania · until ~1909",
-      "branch": "Kader–Gordon Line",
-      "desc": "Hometown of Blanche (Bluma) Kader Gordon, daughter of Yudel Kader. In 1897, the community numbered 1,017 Jews (69% of residents) around its 'open palm' market square.",
+      "region": "Northern Lithuania · ~1827–1909",
+      "branch": "Starf–Kader–Gordon–Sklar Lineage",
+      "desc": "Hometown of sisters Blanche (Bluma) Kader Gordon and Becky (Rebecca) Sklar, daughters of Yudel and Yenta Kader (née Starf), alongside the roots of Moshe Meir and Baruch Starf (~1827). In 1897 the community counted 1,017 Jews (69%) around an 'open palm' market square.",
       "figures": [
-        "Yudel Kader",
-        "Blanche (Bluma) Kader Gordon"
+        "Baruch & Moshe Meir Starpe (~1827)",
+        "Leib & Yudel Kader · Yenta née Starf",
+        "Blanche Gordon (94) & Becky Sklar (~94)"
       ],
       "memorial": "Pumpėnai Jewish Cemetery (ESJF) and Litvak Shtetls archive."
     },
     {
       "id": "rochester_ward8",
-      "name": "Ward 8 & Mount Hope, Rochester",
+      "name": "Ward 8 & 39 Burials in Rochester",
       "region": "Monroe County, New York · 1912–2025",
-      "branch": "Eissenstat · Gordon · Rogachefsky",
-      "desc": "The American anchor of the branch for over a century: seven addresses within walking distance (Trenaman, Hand, Avenue A/B, Gorham, Nassau), Franklin High School, University of Rochester, synagogues TBE, TBD & Beth Sholom, and 17 family graves at Mount Hope (Ranges 9a & 9c).",
+      "branch": "Eissenstat · Gordon · Rogachefsky · Goldstein · Gray · Sklar",
+      "desc": "The American anchor of the branch for over a century: seven walking-distance addresses (Trenaman, Hand, Avenue A/B, Gorham, Nassau, Chestnut), Franklin High School (1934, 1950), the University of Rochester, synagogues TBE, TBD & Beth Sholom, and 39 family burials across three cemeteries (25 Mount Hope, 11 Britton Road, 3 White Haven).",
       "figures": [
-        "Harry & Nellie",
         "Paul & Judy (70 years married)",
-        "Lillian Pies",
-        "Jacob & Sophie",
-        "Nathan & Lena Rogachefsky",
-        "Blanche & Max Gordon"
+        "Seymour & Beverly Gray (70 years married)",
+        "Sol Goldstein (103) & Lillian Pies",
+        "Harry & Nellie · Blanche & Max · Nathan & Lena"
       ],
-      "memorial": "1931–1940 City Directories, Mount Hope Range 9a/9c registries, and TBE/TBD Remembrance Books."
+      "memorial": "1931–1946 City Directories, Mount Hope (9a/9b/9c/7/10a), Britton Road & White Haven registries, and TBE/TBD Remembrance Books."
     },
     {
       "id": "iteuil",
@@ -491,13 +489,13 @@ export const eissenstatStoryEn: EissenstatStoryData = {
     },
     {
       "id": "jerusalem_bridge",
-      "name": "Jerusalem — Bridge to the Podlowski Branch",
+      "name": "Jerusalem — Bridge to the Pudlowski Branch",
       "region": "Israel · Fourth Generation & Beyond",
-      "branch": "Eissenstat–Podlowski Bridge",
-      "desc": "Richard (Rick) Eissenstat's aliyah to Israel and marriage to Rochelle (Rachel) née Podlowski united in Jerusalem the two poles of Jewish migration: the Eissenstat branch from Belarus/Lithuania to Rochester, and the Podlowski branch from Bełchatów via Sugihara Visa #1981.",
+      "branch": "Eissenstat–Pudlowski Bridge",
+      "desc": "Richard (Rick) Eissenstat's aliyah to Israel and marriage to Rochelle (Rachel) née Pudlowski united in Jerusalem the two poles of Jewish migration: the Eissenstat branch from Belarus/Lithuania to Rochester, and the Pudlowski branch from Bełchatów via Sugihara Visa #1981.",
       "figures": [
         "Richard (Rick) Eissenstat",
-        "Rochelle (Rachel) née Podlowski",
+        "Rochelle (Rachel) née Pudlowski",
         "and their daughters"
       ],
       "memorial": "Eissenstat Web Site on MyHeritage, maintained by Rick Eissenstat."
@@ -516,19 +514,19 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "Verified",
       "links": [
         {
-          "url": "https://ancestors.familysearch.org/en/LKN3-T68/harry-eissenstat-1895-1962",
-          "title": "FamilySearch — פרופיל משפחתי: Harry Eissenstat (1895–1962)",
-          "num": 6
+          "num": 6,
+          "title": "FamilySearch — Family Profile: Harry Eissenstat (1895–1962)",
+          "url": "https://ancestors.familysearch.org/en/LKN3-T68/harry-eissenstat-1895-1962"
         },
         {
-          "url": "https://www.libraryweb.org/rochcitydir/images/1940/1940d-f.pdf",
-          "title": "מדריך העיר רוצ׳סטר 1940 (D–F) — אנה אלמנת פיליפ וויליאם (281 Avenue B), ג׳ייקוב (26 Avenue A)",
-          "num": 49
+          "num": 64,
+          "title": "Rochester City Directory 1940 (D–F) — Anna wid Philip & William (281 Avenue B), Jacob (26 Avenue A)",
+          "url": "https://www.libraryweb.org/rochcitydir/images/1940/1940d-f.pdf"
         },
         {
-          "url": "https://www.myheritage.co.il/family-sites/eissenstat/OYYV6QQ4GYFAWTJTLUCCWVXJS2ZC7NA",
-          "title": "MyHeritage — אתר המשפחה Eissenstat Web Site (בניהול ריק אייזנשטט)",
-          "num": 52
+          "num": 68,
+          "title": "MyHeritage — Eissenstat Web Site (Managed by Rick Eissenstat)",
+          "url": "https://www.myheritage.co.il/family-sites/eissenstat/OYYV6QQ4GYFAWTJTLUCCWVXJS2ZC7NA"
         }
       ]
     },
@@ -544,19 +542,19 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "Verified",
       "links": [
         {
-          "url": "https://www.familysearch.org/ark:/61903/1:1:KZ97-DS5?lang=en",
-          "title": "FamilySearch — תעודת נישואין מקורית: הארי אייזנשטט ונלי רובין (25 במרץ 1923, מחוז מונרו)",
-          "num": 29
+          "num": 44,
+          "title": "FamilySearch — Original Marriage Certificate: Harry Eissenstat & Nellie Rubin (Mar 25, 1923, Monroe County)",
+          "url": "https://www.familysearch.org/ark:/61903/1:1:KZ97-DS5?lang=en"
         },
         {
-          "url": "https://www.libraryweb.org/rochcitydir/images/1940/1940d-f.pdf",
-          "title": "מדריך העיר רוצ׳סטר 1940 (D–F) — אנה אלמנת פיליפ וויליאם (281 Avenue B), ג׳ייקוב (26 Avenue A)",
-          "num": 49
+          "num": 64,
+          "title": "Rochester City Directory 1940 (D–F) — Anna wid Philip & William (281 Avenue B), Jacob (26 Avenue A)",
+          "url": "https://www.libraryweb.org/rochcitydir/images/1940/1940d-f.pdf"
         },
         {
-          "url": "https://mcnygenealogy.com/cem/mthope-range-9a.htm",
-          "title": "Monroe County Genealogy — בית העלמין Mount Hope, חלקה Range 9a",
-          "num": 16
+          "num": 30,
+          "title": "Monroe County Genealogy — Mount Hope Cemetery, Range 9a (Eissenstat; Bertha 1919–1993 & Daniel 1913–2001 Epstein)",
+          "url": "https://mcnygenealogy.com/cem/mthope-range-9a.htm"
         }
       ]
     },
@@ -572,9 +570,9 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "Verified",
       "links": [
         {
-          "url": "https://www.familysearch.org/ark:/61903/1:1:KZ97-DS5?lang=en",
-          "title": "FamilySearch — תעודת נישואין מקורית: הארי אייזנשטט ונלי רובין (25 במרץ 1923, מחוז מונרו)",
-          "num": 29
+          "num": 44,
+          "title": "FamilySearch — Original Marriage Certificate: Harry Eissenstat & Nellie Rubin (Mar 25, 1923, Monroe County)",
+          "url": "https://www.familysearch.org/ark:/61903/1:1:KZ97-DS5?lang=en"
         }
       ]
     },
@@ -590,9 +588,9 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "Probable",
       "links": [
         {
-          "url": "https://www.familysearch.org/en/search/discovery/results?tab=records&page=1&results=12&q.birthLikeDate.from=1900&q.surname=Rubin&q.givenName=Nellie&q.anyPlace=Rochester%2C%20Monroe%2C%20New%20York%2C%20United%20States",
-          "title": "FamilySearch — מפקדי 1915 ו־1920, משפחת אברהם ואנה רובין, רוצ׳סטר",
-          "num": 30
+          "num": 45,
+          "title": "FamilySearch — 1915 & 1920 Censuses, Abraham & Anna Rubin Household, Rochester",
+          "url": "https://www.familysearch.org/en/search/discovery/results?tab=records&page=1&results=12&q.birthLikeDate.from=1900&q.surname=Rubin&q.givenName=Nellie&q.anyPlace=Rochester%2C%20Monroe%2C%20New%20York%2C%20United%20States"
         }
       ]
     },
@@ -608,9 +606,9 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "High (Family Tree)",
       "links": [
         {
-          "url": "https://www.myheritage.co.il/family-sites/eissenstat/OYYV6QQ4GYFAWTJTLUCCWVXJS2ZC7NA",
-          "title": "MyHeritage — אתר המשפחה Eissenstat Web Site (בניהול ריק אייזנשטט)",
-          "num": 52
+          "num": 68,
+          "title": "MyHeritage — Eissenstat Web Site (Managed by Rick Eissenstat)",
+          "url": "https://www.myheritage.co.il/family-sites/eissenstat/OYYV6QQ4GYFAWTJTLUCCWVXJS2ZC7NA"
         }
       ]
     },
@@ -626,9 +624,9 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "High (Family Tree)",
       "links": [
         {
-          "url": "https://www.myheritage.co.il/family-sites/eissenstat/OYYV6QQ4GYFAWTJTLUCCWVXJS2ZC7NA",
-          "title": "MyHeritage — אתר המשפחה Eissenstat Web Site (בניהול ריק אייזנשטט)",
-          "num": 52
+          "num": 68,
+          "title": "MyHeritage — Eissenstat Web Site (Managed by Rick Eissenstat)",
+          "url": "https://www.myheritage.co.il/family-sites/eissenstat/OYYV6QQ4GYFAWTJTLUCCWVXJS2ZC7NA"
         }
       ]
     },
@@ -644,9 +642,9 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "High (Family Tree)",
       "links": [
         {
-          "url": "https://www.myheritage.co.il/family-sites/eissenstat/OYYV6QQ4GYFAWTJTLUCCWVXJS2ZC7NA",
-          "title": "MyHeritage — אתר המשפחה Eissenstat Web Site (בניהול ריק אייזנשטט)",
-          "num": 52
+          "num": 68,
+          "title": "MyHeritage — Eissenstat Web Site (Managed by Rick Eissenstat)",
+          "url": "https://www.myheritage.co.il/family-sites/eissenstat/OYYV6QQ4GYFAWTJTLUCCWVXJS2ZC7NA"
         }
       ]
     },
@@ -662,19 +660,19 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "High",
       "links": [
         {
-          "url": "https://www.legacy.com/us/obituaries/democratandchronicle/name/harry-rogachefsky-obituary?id=24068774",
-          "title": "Democrat & Chronicle / Legacy — מודעת פטירה: Harry Rogachefsky (2013, בן 95)",
-          "num": 35
+          "num": 50,
+          "title": "Democrat & Chronicle / Legacy — Obituary: Harry Rogachefsky (2013, age 95)",
+          "url": "https://www.legacy.com/us/obituaries/democratandchronicle/name/harry-rogachefsky-obituary?id=24068774"
         },
         {
-          "url": "https://mcnygenealogy.com/cem/mthope-range-9c.htm",
-          "title": "Monroe County Genealogy — בית העלמין Mount Hope, חלקה Range 9c",
-          "num": 17
+          "num": 32,
+          "title": "Monroe County Genealogy — Mount Hope Cemetery, Range 9c (Rogachefsky Branch)",
+          "url": "https://mcnygenealogy.com/cem/mthope-range-9c.htm"
         },
         {
-          "url": "https://www.tberoc.org/wp-content/uploads/2026/10/2026-Remembrance-Book-most-recent.pdf",
-          "title": "Temple Beth El — ספר הזיכרון 2026 (ענף רוגצ׳בסקי)",
-          "num": 59
+          "num": 76,
+          "title": "Temple Beth El — 2026 Remembrance Book (Rogachefsky Branch)",
+          "url": "https://www.tberoc.org/wp-content/uploads/2026/10/2026-Remembrance-Book-most-recent.pdf"
         }
       ]
     },
@@ -690,19 +688,19 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "Verified / Cross-checked",
       "links": [
         {
-          "url": "https://www.legacy.com/us/obituaries/democratandchronicle/name/harry-rogachefsky-obituary?id=24068774",
-          "title": "Democrat & Chronicle / Legacy — מודעת פטירה: Harry Rogachefsky (2013, בן 95)",
-          "num": 35
+          "num": 50,
+          "title": "Democrat & Chronicle / Legacy — Obituary: Harry Rogachefsky (2013, age 95)",
+          "url": "https://www.legacy.com/us/obituaries/democratandchronicle/name/harry-rogachefsky-obituary?id=24068774"
         },
         {
-          "url": "https://mcnygenealogy.com/cem/mthope-range-9c.htm",
-          "title": "Monroe County Genealogy — בית העלמין Mount Hope, חלקה Range 9c",
-          "num": 17
+          "num": 32,
+          "title": "Monroe County Genealogy — Mount Hope Cemetery, Range 9c (Rogachefsky Branch)",
+          "url": "https://mcnygenealogy.com/cem/mthope-range-9c.htm"
         },
         {
-          "url": "https://www.tberoc.org/wp-content/uploads/2026/10/2026-Remembrance-Book-most-recent.pdf",
-          "title": "Temple Beth El — ספר הזיכרון 2026 (ענף רוגצ׳בסקי)",
-          "num": 59
+          "num": 76,
+          "title": "Temple Beth El — 2026 Remembrance Book (Rogachefsky Branch)",
+          "url": "https://www.tberoc.org/wp-content/uploads/2026/10/2026-Remembrance-Book-most-recent.pdf"
         }
       ]
     },
@@ -718,19 +716,19 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "Verified",
       "links": [
         {
-          "url": "https://www.bethsholomrochester.org/yahrzeits",
-          "title": "Congregation Beth Sholom, רוצ׳סטר — לוח יארצייט (אנה וג׳ייקוב אייזנשטט)",
-          "num": 28
+          "num": 43,
+          "title": "Congregation Beth Sholom, Rochester — Yahrzeit Calendar (Anna & Jacob Eissenstat)",
+          "url": "https://www.bethsholomrochester.org/yahrzeits"
         },
         {
-          "url": "https://www.libraryweb.org/rochcitydir/images/1932/1932d-f.pdf",
-          "title": "מדריך העיר רוצ׳סטר 1932 (D–F) — ג׳ייקוב אייזנשטט (64 Huntington Park) והארי (11 Trenaman St.)",
-          "num": 46
+          "num": 61,
+          "title": "Rochester City Directory 1932 (D–F) — Jacob (64 Huntington Park) & Harry (11 Trenaman St.)",
+          "url": "https://www.libraryweb.org/rochcitydir/images/1932/1932d-f.pdf"
         },
         {
-          "url": "https://www.libraryweb.org/rochcitydir/images/1940/1940d-f.pdf",
-          "title": "מדריך העיר רוצ׳סטר 1940 (D–F) — אנה אלמנת פיליפ וויליאם (281 Avenue B), ג׳ייקוב (26 Avenue A)",
-          "num": 49
+          "num": 64,
+          "title": "Rochester City Directory 1940 (D–F) — Anna wid Philip & William (281 Avenue B), Jacob (26 Avenue A)",
+          "url": "https://www.libraryweb.org/rochcitydir/images/1940/1940d-f.pdf"
         }
       ]
     },
@@ -746,14 +744,14 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "Verified",
       "links": [
         {
-          "url": "https://mcnygenealogy.com/cem/mthope-range-9a.htm",
-          "title": "Monroe County Genealogy — בית העלמין Mount Hope, חלקה Range 9a",
-          "num": 16
+          "num": 30,
+          "title": "Monroe County Genealogy — Mount Hope Cemetery, Range 9a (Eissenstat; Bertha 1919–1993 & Daniel 1913–2001 Epstein)",
+          "url": "https://mcnygenealogy.com/cem/mthope-range-9a.htm"
         },
         {
-          "url": "https://brightonmc.com/obituaries/phillip-eissenstat/2887/",
-          "title": "Brighton Memorial Chapel — מודעת פטירה: Phillip Eissenstat (2025, בן 95)",
-          "num": 10
+          "num": 16,
+          "title": "Brighton Memorial Chapel — Obituary: Phillip Eissenstat (2025, age 95)",
+          "url": "https://brightonmc.com/obituaries/phillip-eissenstat/2887/"
         }
       ]
     },
@@ -769,19 +767,19 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "Verified",
       "links": [
         {
-          "url": "https://www.familysearch.org/ark:/61903/1:1:KZ97-DS5?lang=en",
-          "title": "FamilySearch — תעודת נישואין מקורית: הארי אייזנשטט ונלי רובין (25 במרץ 1923, מחוז מונרו)",
-          "num": 29
+          "num": 44,
+          "title": "FamilySearch — Original Marriage Certificate: Harry Eissenstat & Nellie Rubin (Mar 25, 1923, Monroe County)",
+          "url": "https://www.familysearch.org/ark:/61903/1:1:KZ97-DS5?lang=en"
         },
         {
-          "url": "https://www.libraryweb.org/rochcitydir/images/1936/1936d-f.pdf",
-          "title": "מדריך העיר רוצ׳סטר 1936 (D–F) — הארי (11 Trenaman St.) וג׳ייקוב (26 Avenue A)",
-          "num": 47
+          "num": 62,
+          "title": "Rochester City Directory 1936 (D–F) — Harry (11 Trenaman St.) & Jacob (26 Avenue A)",
+          "url": "https://www.libraryweb.org/rochcitydir/images/1936/1936d-f.pdf"
         },
         {
-          "url": "http://www.tbdrochester.org/wp-content/uploads/2021/04/2021-May-June-Bulletin-Copy.pdf",
-          "title": "עלון Temple Beth David — מאי–יוני 2021 (יארצייט הארי כ״ז באייר ונלי י״ח בסיוון)",
-          "num": 3
+          "num": 3,
+          "title": "Temple Beth David Bulletin — May–June 2021 (Harry 27 Iyar & Nellie 18 Sivan Yahrzeits)",
+          "url": "http://www.tbdrochester.org/wp-content/uploads/2021/04/2021-May-June-Bulletin-Copy.pdf"
         }
       ]
     },
@@ -797,19 +795,19 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "Verified",
       "links": [
         {
-          "url": "https://www.familysearch.org/ark:/61903/1:1:KZ97-DS5?lang=en",
-          "title": "FamilySearch — תעודת נישואין מקורית: הארי אייזנשטט ונלי רובין (25 במרץ 1923, מחוז מונרו)",
-          "num": 29
+          "num": 44,
+          "title": "FamilySearch — Original Marriage Certificate: Harry Eissenstat & Nellie Rubin (Mar 25, 1923, Monroe County)",
+          "url": "https://www.familysearch.org/ark:/61903/1:1:KZ97-DS5?lang=en"
         },
         {
-          "url": "http://www.tbdrochester.org/wp-content/uploads/2021/04/2021-May-June-Bulletin-Copy.pdf",
-          "title": "עלון Temple Beth David — מאי–יוני 2021 (יארצייט הארי כ״ז באייר ונלי י״ח בסיוון)",
-          "num": 3
+          "num": 3,
+          "title": "Temple Beth David Bulletin — May–June 2021 (Harry 27 Iyar & Nellie 18 Sivan Yahrzeits)",
+          "url": "http://www.tbdrochester.org/wp-content/uploads/2021/04/2021-May-June-Bulletin-Copy.pdf"
         },
         {
-          "url": "https://mcnygenealogy.com/cem/mthope-range-9a.htm",
-          "title": "Monroe County Genealogy — בית העלמין Mount Hope, חלקה Range 9a",
-          "num": 16
+          "num": 30,
+          "title": "Monroe County Genealogy — Mount Hope Cemetery, Range 9a (Eissenstat; Bertha 1919–1993 & Daniel 1913–2001 Epstein)",
+          "url": "https://mcnygenealogy.com/cem/mthope-range-9a.htm"
         }
       ]
     },
@@ -825,19 +823,19 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "Verified",
       "links": [
         {
-          "url": "https://www.libraryweb.org/rochcitydir/images/1940/1940d-f.pdf",
-          "title": "מדריך העיר רוצ׳סטר 1940 (D–F) — אנה אלמנת פיליפ וויליאם (281 Avenue B), ג׳ייקוב (26 Avenue A)",
-          "num": 49
+          "num": 64,
+          "title": "Rochester City Directory 1940 (D–F) — Anna wid Philip & William (281 Avenue B), Jacob (26 Avenue A)",
+          "url": "https://www.libraryweb.org/rochcitydir/images/1940/1940d-f.pdf"
         },
         {
-          "url": "https://www.libraryweb.org/rochcitydir/images/1932/1932busdir.pdf",
-          "title": "מדריך העסקים רוצ׳סטר 1932 — Wilpe Chemical Mfg Co (ויליאם פ. אייזנשטט)",
-          "num": 45
+          "num": 60,
+          "title": "Rochester Business Directory 1932 — Wilpe Chemical Mfg Co (William P. Eissenstat)",
+          "url": "https://www.libraryweb.org/rochcitydir/images/1932/1932busdir.pdf"
         },
         {
-          "url": "https://mcnygenealogy.com/cem/mthope-range-9a.htm",
-          "title": "Monroe County Genealogy — בית העלמין Mount Hope, חלקה Range 9a",
-          "num": 16
+          "num": 30,
+          "title": "Monroe County Genealogy — Mount Hope Cemetery, Range 9a (Eissenstat; Bertha 1919–1993 & Daniel 1913–2001 Epstein)",
+          "url": "https://mcnygenealogy.com/cem/mthope-range-9a.htm"
         }
       ]
     },
@@ -853,9 +851,9 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "High",
       "links": [
         {
-          "url": "https://mcnygenealogy.com/cem/mthope-range-9a.htm",
-          "title": "Monroe County Genealogy — בית העלמין Mount Hope, חלקה Range 9a",
-          "num": 16
+          "num": 30,
+          "title": "Monroe County Genealogy — Mount Hope Cemetery, Range 9a (Eissenstat; Bertha 1919–1993 & Daniel 1913–2001 Epstein)",
+          "url": "https://mcnygenealogy.com/cem/mthope-range-9a.htm"
         }
       ]
     },
@@ -871,9 +869,9 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "Verified",
       "links": [
         {
-          "url": "https://ancestors.familysearch.org/en/LKN3-T68/harry-eissenstat-1895-1962",
-          "title": "FamilySearch — פרופיל משפחתי: Harry Eissenstat (1895–1962)",
-          "num": 6
+          "num": 6,
+          "title": "FamilySearch — Family Profile: Harry Eissenstat (1895–1962)",
+          "url": "https://ancestors.familysearch.org/en/LKN3-T68/harry-eissenstat-1895-1962"
         }
       ]
     },
@@ -881,17 +879,27 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "key": "eiss_fig_17",
       "group": "immigrants",
       "groupLabel": "Immigrant Generation to Rochester — Children of Philip & Anna, Rubin & Gordon",
-      "name": "Sophia Eissenstat",
+      "name": "Sophie (Sosya Eissenstat) Goldstein",
       "dates": "Unknown",
-      "rel": "Daughter of Philip & Anna",
-      "bio": "Documented in her brother Harry's FamilySearch profile; further details under research.",
+      "rel": "Daughter of Philip & Anna · Wife of Nathan Goldstein · Mother of Sol (103)",
+      "bio": "Harry Eissenstat's sister and wife of Nathan Goldstein; founders of the Rochester Goldstein branch (20 relatives), including Sol (age 103), Perry, William, Edna Marcus, and Ada Goldberg.",
       "certLevel": "high",
       "certLabel": "Verified",
       "links": [
         {
-          "url": "https://ancestors.familysearch.org/en/LKN3-T68/harry-eissenstat-1895-1962",
-          "title": "FamilySearch — פרופיל משפחתי: Harry Eissenstat (1895–1962)",
-          "num": 6
+          "num": 6,
+          "title": "FamilySearch — Family Profile: Harry Eissenstat (1895–1962)",
+          "url": "https://ancestors.familysearch.org/en/LKN3-T68/harry-eissenstat-1895-1962"
+        },
+        {
+          "num": 18,
+          "title": "Brighton Memorial Chapel — Obituary: Sol Goldstein (1918–2022, age 103)",
+          "url": "https://brightonmc.com/obituaries/sol-goldstein/2469/"
+        },
+        {
+          "num": 68,
+          "title": "MyHeritage — Eissenstat Web Site (Managed by Rick Eissenstat)",
+          "url": "https://www.myheritage.co.il/family-sites/eissenstat/OYYV6QQ4GYFAWTJTLUCCWVXJS2ZC7NA"
         }
       ]
     },
@@ -907,14 +915,14 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "Corroborated",
       "links": [
         {
-          "url": "https://www.familysearch.org/en/search/discovery/results?tab=records&page=1&results=12&q.birthLikeDate.from=1900&q.surname=Rubin&q.givenName=Nellie&q.anyPlace=Rochester%2C%20Monroe%2C%20New%20York%2C%20United%20States",
-          "title": "FamilySearch — מפקדי 1915 ו־1920, משפחת אברהם ואנה רובין, רוצ׳סטר",
-          "num": 30
+          "num": 45,
+          "title": "FamilySearch — 1915 & 1920 Censuses, Abraham & Anna Rubin Household, Rochester",
+          "url": "https://www.familysearch.org/en/search/discovery/results?tab=records&page=1&results=12&q.birthLikeDate.from=1900&q.surname=Rubin&q.givenName=Nellie&q.anyPlace=Rochester%2C%20Monroe%2C%20New%20York%2C%20United%20States"
         },
         {
-          "url": "https://www.myheritage.co.il/family-sites/eissenstat/OYYV6QQ4GYFAWTJTLUCCWVXJS2ZC7NA",
-          "title": "MyHeritage — אתר המשפחה Eissenstat Web Site (בניהול ריק אייזנשטט)",
-          "num": 52
+          "num": 68,
+          "title": "MyHeritage — Eissenstat Web Site (Managed by Rick Eissenstat)",
+          "url": "https://www.myheritage.co.il/family-sites/eissenstat/OYYV6QQ4GYFAWTJTLUCCWVXJS2ZC7NA"
         }
       ]
     },
@@ -930,14 +938,14 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "Corroborated",
       "links": [
         {
-          "url": "https://www.familysearch.org/en/search/discovery/results?tab=records&page=1&results=12&q.birthLikeDate.from=1900&q.surname=Rubin&q.givenName=Nellie&q.anyPlace=Rochester%2C%20Monroe%2C%20New%20York%2C%20United%20States",
-          "title": "FamilySearch — מפקדי 1915 ו־1920, משפחת אברהם ואנה רובין, רוצ׳סטר",
-          "num": 30
+          "num": 45,
+          "title": "FamilySearch — 1915 & 1920 Censuses, Abraham & Anna Rubin Household, Rochester",
+          "url": "https://www.familysearch.org/en/search/discovery/results?tab=records&page=1&results=12&q.birthLikeDate.from=1900&q.surname=Rubin&q.givenName=Nellie&q.anyPlace=Rochester%2C%20Monroe%2C%20New%20York%2C%20United%20States"
         },
         {
-          "url": "https://www.myheritage.co.il/family-sites/eissenstat/OYYV6QQ4GYFAWTJTLUCCWVXJS2ZC7NA",
-          "title": "MyHeritage — אתר המשפחה Eissenstat Web Site (בניהול ריק אייזנשטט)",
-          "num": 52
+          "num": 68,
+          "title": "MyHeritage — Eissenstat Web Site (Managed by Rick Eissenstat)",
+          "url": "https://www.myheritage.co.il/family-sites/eissenstat/OYYV6QQ4GYFAWTJTLUCCWVXJS2ZC7NA"
         }
       ]
     },
@@ -953,9 +961,9 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "Probable",
       "links": [
         {
-          "url": "https://www.familysearch.org/en/search/discovery/results?tab=records&page=1&results=12&q.birthLikeDate.from=1900&q.surname=Rubin&q.givenName=Nellie&q.anyPlace=Rochester%2C%20Monroe%2C%20New%20York%2C%20United%20States",
-          "title": "FamilySearch — מפקדי 1915 ו־1920, משפחת אברהם ואנה רובין, רוצ׳סטר",
-          "num": 30
+          "num": 45,
+          "title": "FamilySearch — 1915 & 1920 Censuses, Abraham & Anna Rubin Household, Rochester",
+          "url": "https://www.familysearch.org/en/search/discovery/results?tab=records&page=1&results=12&q.birthLikeDate.from=1900&q.surname=Rubin&q.givenName=Nellie&q.anyPlace=Rochester%2C%20Monroe%2C%20New%20York%2C%20United%20States"
         }
       ]
     },
@@ -971,9 +979,9 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "Probable",
       "links": [
         {
-          "url": "https://www.familysearch.org/en/search/discovery/results?tab=records&page=1&results=12&q.birthLikeDate.from=1900&q.surname=Rubin&q.givenName=Nellie&q.anyPlace=Rochester%2C%20Monroe%2C%20New%20York%2C%20United%20States",
-          "title": "FamilySearch — מפקדי 1915 ו־1920, משפחת אברהם ואנה רובין, רוצ׳סטר",
-          "num": 30
+          "num": 45,
+          "title": "FamilySearch — 1915 & 1920 Censuses, Abraham & Anna Rubin Household, Rochester",
+          "url": "https://www.familysearch.org/en/search/discovery/results?tab=records&page=1&results=12&q.birthLikeDate.from=1900&q.surname=Rubin&q.givenName=Nellie&q.anyPlace=Rochester%2C%20Monroe%2C%20New%20York%2C%20United%20States"
         }
       ]
     },
@@ -989,19 +997,19 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "Strongly Corroborated",
       "links": [
         {
-          "url": "https://www.tberoc.org/wp-content/uploads/2026/08/2025-TBE-Remembrance-Book-Correct-Copy-Ready-to-Print-1.pdf",
-          "title": "Temple Beth El — ספר הזיכרון 2025 (פול, ג׳ודי, הארי, נלי, מקס, בלאנש ולאונרד גורדון)",
-          "num": 58
+          "num": 75,
+          "title": "Temple Beth El — 2025 Remembrance Book (Paul, Judy, Harry, Nellie, Max, Blanche & Leonard Gordon)",
+          "url": "https://www.tberoc.org/wp-content/uploads/2026/08/2025-TBE-Remembrance-Book-Correct-Copy-Ready-to-Print-1.pdf"
         },
         {
-          "url": "http://www.tbdrochester.org/wp-content/uploads/2021/12/2022-January-Bulletin.pdf",
-          "title": "עלון Temple Beth David — ינואר 2022 (יארצייט מקס גורדון כ׳ בשבט)",
-          "num": 4
+          "num": 4,
+          "title": "Temple Beth David Bulletin — January 2022 (Max Gordon 20 Shevat Yahrzeit)",
+          "url": "http://www.tbdrochester.org/wp-content/uploads/2021/12/2022-January-Bulletin.pdf"
         },
         {
-          "url": "https://www.libraryweb.org/rochcitydir/images/1939/1939g-i.pdf",
-          "title": "מדריך העיר רוצ׳סטר 1939 (G–I) — בלאנש אלמנת מקס וצ׳ארלס גורדון, 127–129 Hand St.",
-          "num": 48
+          "num": 63,
+          "title": "Rochester City Directory 1939 (G–I) — Blanche wid Max & Charles Gordon, 127–129 Hand St.",
+          "url": "https://www.libraryweb.org/rochcitydir/images/1939/1939g-i.pdf"
         }
       ]
     },
@@ -1017,19 +1025,19 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "Corroborated",
       "links": [
         {
-          "url": "https://www.familysearch.org/en/search/discovery/results?tab=records&page=1&results=12&q.surname=Gordon&q.givenName=Blanche&q.anyPlace=Rochester%2C%20Monroe%2C%20New%20York%2C%20United%20States",
-          "title": "FamilySearch — מפקדי 1930–1950 ו־NUMIDENT, בלאנש גורדון",
-          "num": 32
+          "num": 47,
+          "title": "FamilySearch — 1930–1950 Censuses & NUMIDENT, Blanche Gordon",
+          "url": "https://www.familysearch.org/en/search/discovery/results?tab=records&page=1&results=12&q.surname=Gordon&q.givenName=Blanche&q.anyPlace=Rochester%2C%20Monroe%2C%20New%20York%2C%20United%20States"
         },
         {
-          "url": "https://www.libraryweb.org/rochcitydir/images/1939/1939g-i.pdf",
-          "title": "מדריך העיר רוצ׳סטר 1939 (G–I) — בלאנש אלמנת מקס וצ׳ארלס גורדון, 127–129 Hand St.",
-          "num": 48
+          "num": 63,
+          "title": "Rochester City Directory 1939 (G–I) — Blanche wid Max & Charles Gordon, 127–129 Hand St.",
+          "url": "https://www.libraryweb.org/rochcitydir/images/1939/1939g-i.pdf"
         },
         {
-          "url": "http://www.tbdrochester.org/wp-content/uploads/2025/06/2024-June-July-Bulletin.pdf",
-          "title": "עלון Temple Beth David — 2024 (יארצייט בלאנש גורדון י״ז בניסן)",
-          "num": 5
+          "num": 5,
+          "title": "Temple Beth David Bulletin — 2024 (Blanche Gordon 17 Nisan Yahrzeit)",
+          "url": "http://www.tbdrochester.org/wp-content/uploads/2025/06/2024-June-July-Bulletin.pdf"
         }
       ]
     },
@@ -1045,14 +1053,14 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "High (Family Tree)",
       "links": [
         {
-          "url": "https://www.myheritage.co.il/family-sites/eissenstat/OYYV6QQ4GYFAWTJTLUCCWVXJS2ZC7NA",
-          "title": "MyHeritage — אתר המשפחה Eissenstat Web Site (בניהול ריק אייזנשטט)",
-          "num": 52
+          "num": 68,
+          "title": "MyHeritage — Eissenstat Web Site (Managed by Rick Eissenstat)",
+          "url": "https://www.myheritage.co.il/family-sites/eissenstat/OYYV6QQ4GYFAWTJTLUCCWVXJS2ZC7NA"
         },
         {
-          "url": "https://www.libraryweb.org/rochcitydir/images/1939/1939g-i.pdf",
-          "title": "מדריך העיר רוצ׳סטר 1939 (G–I) — בלאנש אלמנת מקס וצ׳ארלס גורדון, 127–129 Hand St.",
-          "num": 48
+          "num": 63,
+          "title": "Rochester City Directory 1939 (G–I) — Blanche wid Max & Charles Gordon, 127–129 Hand St.",
+          "url": "https://www.libraryweb.org/rochcitydir/images/1939/1939g-i.pdf"
         }
       ]
     },
@@ -1068,9 +1076,9 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "High (Family Tree)",
       "links": [
         {
-          "url": "https://www.myheritage.co.il/family-sites/eissenstat/OYYV6QQ4GYFAWTJTLUCCWVXJS2ZC7NA",
-          "title": "MyHeritage — אתר המשפחה Eissenstat Web Site (בניהול ריק אייזנשטט)",
-          "num": 52
+          "num": 68,
+          "title": "MyHeritage — Eissenstat Web Site (Managed by Rick Eissenstat)",
+          "url": "https://www.myheritage.co.il/family-sites/eissenstat/OYYV6QQ4GYFAWTJTLUCCWVXJS2ZC7NA"
         }
       ]
     },
@@ -1086,9 +1094,9 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "High (Family Tree)",
       "links": [
         {
-          "url": "https://www.myheritage.co.il/family-sites/eissenstat/OYYV6QQ4GYFAWTJTLUCCWVXJS2ZC7NA",
-          "title": "MyHeritage — אתר המשפחה Eissenstat Web Site (בניהול ריק אייזנשטט)",
-          "num": 52
+          "num": 68,
+          "title": "MyHeritage — Eissenstat Web Site (Managed by Rick Eissenstat)",
+          "url": "https://www.myheritage.co.il/family-sites/eissenstat/OYYV6QQ4GYFAWTJTLUCCWVXJS2ZC7NA"
         }
       ]
     },
@@ -1104,19 +1112,19 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "Verified",
       "links": [
         {
-          "url": "https://brightonmc.com/obituaries/paul-eissenstat/2664/",
-          "title": "Brighton Memorial Chapel — מודעת פטירה: Paul Eissenstat (2023, בן 99)",
-          "num": 9
+          "num": 15,
+          "title": "Brighton Memorial Chapel — Obituary: Paul Eissenstat (2023, age 99)",
+          "url": "https://brightonmc.com/obituaries/paul-eissenstat/2664/"
         },
         {
-          "url": "https://www.rochester.edu/adv/class/memoriam?page=15",
-          "title": "University of Rochester In Memoriam — פול (מחזור 1969) וברנרד (מחזור 1957) אייזנשטט",
-          "num": 55
+          "num": 71,
+          "title": "University of Rochester In Memoriam — Paul ('69) & Bernard ('57) Eissenstat",
+          "url": "https://www.rochester.edu/adv/class/memoriam?page=15"
         },
         {
-          "url": "http://www.tbdrochester.org/wp-content/uploads/2017/05/2017MayJune.pdf",
-          "title": "עלון Temple Beth David, רוצ׳סטר — מאי–יוני 2017",
-          "num": 2
+          "num": 2,
+          "title": "Temple Beth David Bulletin, Rochester — May–June 2017",
+          "url": "http://www.tbdrochester.org/wp-content/uploads/2017/05/2017MayJune.pdf"
         }
       ]
     },
@@ -1132,19 +1140,19 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "Verified",
       "links": [
         {
-          "url": "https://brightonmc.com/obituaries/judith-eissenstat/2323/",
-          "title": "Brighton Memorial Chapel — מודעת פטירה: Judith (Judy) Eissenstat (2021)",
-          "num": 7
+          "num": 13,
+          "title": "Brighton Memorial Chapel — Obituary: Judith (Judy) Eissenstat (2021, age 93)",
+          "url": "https://brightonmc.com/obituaries/judith-eissenstat/2323/"
         },
         {
-          "url": "http://www.tbdrochester.org/wp-content/uploads/2017/05/2017MayJune.pdf",
-          "title": "עלון Temple Beth David, רוצ׳סטר — מאי–יוני 2017",
-          "num": 2
+          "num": 2,
+          "title": "Temple Beth David Bulletin, Rochester — May–June 2017",
+          "url": "http://www.tbdrochester.org/wp-content/uploads/2017/05/2017MayJune.pdf"
         },
         {
-          "url": "http://www.tbdrochester.org/wp-content/uploads/2012/05/June-2012.pdf",
-          "title": "עלון Temple Beth David, רוצ׳סטר — יוני 2012",
-          "num": 1
+          "num": 1,
+          "title": "Temple Beth David Bulletin, Rochester — June 2012",
+          "url": "http://www.tbdrochester.org/wp-content/uploads/2012/05/June-2012.pdf"
         }
       ]
     },
@@ -1160,14 +1168,14 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "Verified",
       "links": [
         {
-          "url": "https://www.legacy.com/us/obituaries/democratandchronicle/name/lillian-pies-obituary?id=26681028",
-          "title": "Democrat & Chronicle / Legacy — מודעת פטירה: Lillian S. Pies (2011, בת 86)",
-          "num": 36
+          "num": 51,
+          "title": "Democrat & Chronicle / Legacy — Obituary: Lillian S. Pies (2011, age 86)",
+          "url": "https://www.legacy.com/us/obituaries/democratandchronicle/name/lillian-pies-obituary?id=26681028"
         },
         {
-          "url": "https://www.tberoc.org/wp-content/uploads/2019/12/tbe_kol_jan_feb_mar_17_f_sp.pdf",
-          "title": "Temple Beth El, רוצ׳סטר — ביטאון קהילתי 2017 (ליליאן ולסטר פייס)",
-          "num": 57
+          "num": 74,
+          "title": "Temple Beth El, Rochester — Community Bulletin 2017 (Lillian & Lester Pies)",
+          "url": "https://www.tberoc.org/wp-content/uploads/2019/12/tbe_kol_jan_feb_mar_17_f_sp.pdf"
         }
       ]
     },
@@ -1183,14 +1191,14 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "Verified",
       "links": [
         {
-          "url": "https://www.legacy.com/us/obituaries/democratandchronicle/name/lillian-pies-obituary?id=26681028",
-          "title": "Democrat & Chronicle / Legacy — מודעת פטירה: Lillian S. Pies (2011, בת 86)",
-          "num": 36
+          "num": 51,
+          "title": "Democrat & Chronicle / Legacy — Obituary: Lillian S. Pies (2011, age 86)",
+          "url": "https://www.legacy.com/us/obituaries/democratandchronicle/name/lillian-pies-obituary?id=26681028"
         },
         {
-          "url": "https://www.tberoc.org/wp-content/uploads/2019/12/tbe_kol_jan_feb_mar_17_f_sp.pdf",
-          "title": "Temple Beth El, רוצ׳סטר — ביטאון קהילתי 2017 (ליליאן ולסטר פייס)",
-          "num": 57
+          "num": 74,
+          "title": "Temple Beth El, Rochester — Community Bulletin 2017 (Lillian & Lester Pies)",
+          "url": "https://www.tberoc.org/wp-content/uploads/2019/12/tbe_kol_jan_feb_mar_17_f_sp.pdf"
         }
       ]
     },
@@ -1206,19 +1214,19 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "Verified",
       "links": [
         {
-          "url": "https://obituaries.stwnewspress.com/obituary/bernard-eissenstat-1090256361",
-          "title": "The Stillwater NewsPress — מודעת פטירה: פרופ׳ Bernard Eissenstat (2024)",
-          "num": 23
+          "num": 38,
+          "title": "The Stillwater NewsPress — Obituary: Prof. Bernard Eissenstat (2024)",
+          "url": "https://obituaries.stwnewspress.com/obituary/bernard-eissenstat-1090256361"
         },
         {
-          "url": "https://emeriti.okstate.edu/in-memory/eissenstat_bernard.pdf",
-          "title": "Oklahoma State University Emeriti — לזכרו של פרופ׳ Bernard Eissenstat (2024)",
-          "num": 11
+          "num": 19,
+          "title": "Oklahoma State University Emeriti — In Memory of Prof. Bernard Eissenstat (2024)",
+          "url": "https://emeriti.okstate.edu/in-memory/eissenstat_bernard.pdf"
         },
         {
-          "url": "https://www.rochester.edu/adv/class/memoriam?page=15",
-          "title": "University of Rochester In Memoriam — פול (מחזור 1969) וברנרד (מחזור 1957) אייזנשטט",
-          "num": 55
+          "num": 71,
+          "title": "University of Rochester In Memoriam — Paul ('69) & Bernard ('57) Eissenstat",
+          "url": "https://www.rochester.edu/adv/class/memoriam?page=15"
         }
       ]
     },
@@ -1229,14 +1237,19 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "name": "Sylvia Jean (Eissenstat) Vicker",
       "dates": "1932–2018",
       "rel": "Daughter of Harry & Nellie · Age 86",
-      "bio": "Benjamin Franklin High School graduate (1950); moved to Toronto; buried at Mount Hope, Rochester.",
+      "bio": "Youngest child of Harry and Nellie. Benjamin Franklin High School Class of 1950 graduate (verified in original commencement program). Moved to Toronto with husband Fred Vicker; passed away at age 86.",
       "certLevel": "high",
       "certLabel": "Verified",
       "links": [
         {
-          "url": "https://www.legacy.com/us/obituaries/democratandchronicle/name/sylvia-vicker-obituary?id=17037387",
-          "title": "Democrat & Chronicle / Legacy — מודעת פטירה: Sylvia Jean Vicker (2018, בת 86)",
-          "num": 37
+          "num": 24,
+          "title": "Benjamin Franklin High School, Rochester — 1950 Commencement Program (Sylvia Eissenstat)",
+          "url": "https://mcnygenealogy.com/book/franklin-graduation-1950.pdf"
+        },
+        {
+          "num": 52,
+          "title": "Democrat & Chronicle / Legacy — Obituary: Sylvia Jean Vicker (2018, age 86)",
+          "url": "https://www.legacy.com/us/obituaries/democratandchronicle/name/sylvia-vicker-obituary?id=17037387"
         }
       ]
     },
@@ -1252,9 +1265,9 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "Verified",
       "links": [
         {
-          "url": "https://www.legacy.com/us/obituaries/democratandchronicle/name/sylvia-vicker-obituary?id=17037387",
-          "title": "Democrat & Chronicle / Legacy — מודעת פטירה: Sylvia Jean Vicker (2018, בת 86)",
-          "num": 37
+          "num": 52,
+          "title": "Democrat & Chronicle / Legacy — Obituary: Sylvia Jean Vicker (2018, age 86)",
+          "url": "https://www.legacy.com/us/obituaries/democratandchronicle/name/sylvia-vicker-obituary?id=17037387"
         }
       ]
     },
@@ -1270,14 +1283,14 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "Verified",
       "links": [
         {
-          "url": "https://brightonmc.com/obituaries/phillip-eissenstat/2887/",
-          "title": "Brighton Memorial Chapel — מודעת פטירה: Phillip Eissenstat (2025, בן 95)",
-          "num": 10
+          "num": 16,
+          "title": "Brighton Memorial Chapel — Obituary: Phillip Eissenstat (2025, age 95)",
+          "url": "https://brightonmc.com/obituaries/phillip-eissenstat/2887/"
         },
         {
-          "url": "https://www.legacy.com/us/obituaries/name/phillip-eissenstat-obituary?id=58368629",
-          "title": "Legacy — מודעת פטירה: Phillip Eissenstat (2025)",
-          "num": 41
+          "num": 56,
+          "title": "Legacy — Obituary: Phillip Eissenstat (2025)",
+          "url": "https://www.legacy.com/us/obituaries/name/phillip-eissenstat-obituary?id=58368629"
         }
       ]
     },
@@ -1293,19 +1306,19 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "Verified",
       "links": [
         {
-          "url": "https://yadvashem-france.org/wp-content/uploads/2020/08/Brighton-Post_15-mai-1985.pdf",
-          "title": "Brighton Post (15 במאי 1985) / Yad Vashem France — סיפור ההצלה של ז׳קלין אייזנשטט ו״טאנט קלייר״",
-          "num": 60
+          "num": 77,
+          "title": "Brighton Post (May 15, 1985) / Yad Vashem France — Rescue of Jacqueline & Florence Halis by 'Tante Claire'",
+          "url": "https://yadvashem-france.org/wp-content/uploads/2020/08/Brighton-Post_15-mai-1985.pdf"
         },
         {
-          "url": "https://jewishrochester-chai-archive.s3.us-east-2.amazonaws.com/E.html",
-          "title": "Jewish Federation of Rochester CHAI Archive — קרן הזיכרון לז׳קלין אייזנשטט",
-          "num": 13
+          "num": 21,
+          "title": "Jewish Federation of Rochester CHAI Archive — Jacqueline Eissenstat Holocaust Memorial Fund",
+          "url": "https://jewishrochester-chai-archive.s3.us-east-2.amazonaws.com/E.html"
         },
         {
-          "url": "https://mcnygenealogy.com/cem/mthope-range-9a.htm",
-          "title": "Monroe County Genealogy — בית העלמין Mount Hope, חלקה Range 9a",
-          "num": 16
+          "num": 30,
+          "title": "Monroe County Genealogy — Mount Hope Cemetery, Range 9a (Eissenstat; Bertha 1919–1993 & Daniel 1913–2001 Epstein)",
+          "url": "https://mcnygenealogy.com/cem/mthope-range-9a.htm"
         }
       ]
     },
@@ -1314,16 +1327,26 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "group": "first_american",
       "groupLabel": "First American Generation — Children of Harry, Jacob, Lena & Blanche",
       "name": "Esther (Eissenstat) Loftin",
-      "dates": "d. before 2025",
-      "rel": "Daughter of Jacob & Sophie",
-      "bio": "First cousin of Paul Eissenstat (named in her brother Phillip's 2025 obituary).",
+      "dates": "1925–1974",
+      "rel": "Daughter of Jacob & Sophie · Wife of Harold Lopatin (1917–1996)",
+      "bio": "Daughter of Jacob and Sophie Eissenstat, wife of Harold Lopatin (215 Chestnut St., 1946). Buried beside her husband in Mount Hope Cemetery, Range 9b.",
       "certLevel": "high",
       "certLabel": "Verified",
       "links": [
         {
-          "url": "https://brightonmc.com/obituaries/phillip-eissenstat/2887/",
-          "title": "Brighton Memorial Chapel — מודעת פטירה: Phillip Eissenstat (2025, בן 95)",
-          "num": 10
+          "num": 31,
+          "title": "Monroe County Genealogy — Mount Hope Cemetery, Range 9b (Esther 1925–1974 & Harold 1917–1996 Lopatin)",
+          "url": "https://mcnygenealogy.com/cem/mthope-range-9b.htm"
+        },
+        {
+          "num": 65,
+          "title": "Rochester City Directory 1946 (D–F) — Harold Lopatin (215 Chestnut St.)",
+          "url": "https://www.libraryweb.org/rochcitydir/images/1946/1946d-f.pdf"
+        },
+        {
+          "num": 11,
+          "title": "Brighton Memorial Chapel — Rochester Guestbook (2021, mentioning Nelson Lopatin)",
+          "url": "https://brightonmc.com/obituaries/esther-essie-germanow/2371/guestbook/"
         }
       ]
     },
@@ -1339,9 +1362,9 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "Verified",
       "links": [
         {
-          "url": "https://brightonmc.com/obituaries/phillip-eissenstat/2887/",
-          "title": "Brighton Memorial Chapel — מודעת פטירה: Phillip Eissenstat (2025, בן 95)",
-          "num": 10
+          "num": 16,
+          "title": "Brighton Memorial Chapel — Obituary: Phillip Eissenstat (2025, age 95)",
+          "url": "https://brightonmc.com/obituaries/phillip-eissenstat/2887/"
         }
       ]
     },
@@ -1350,16 +1373,21 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "group": "first_american",
       "groupLabel": "First American Generation — Children of Harry, Jacob, Lena & Blanche",
       "name": "Bertha (Eissenstat) Epstein",
-      "dates": "d. before 2025",
-      "rel": "Daughter of Jacob & Sophie",
-      "bio": "Hairdresser at 26 Avenue A (1940 directory); passed away before May 2025.",
+      "dates": "1919–1993",
+      "rel": "Daughter of Jacob & Sophie · Wife of Daniel Epstein (1913–2001)",
+      "bio": "Daughter of Jacob and Sophie Eissenstat (worked as a hairdresser at 26 Avenue A in 1940), wife of Daniel Epstein. Buried beside him in Mount Hope Cemetery, Range 9a.",
       "certLevel": "high",
       "certLabel": "Verified",
       "links": [
         {
-          "url": "https://brightonmc.com/obituaries/phillip-eissenstat/2887/",
-          "title": "Brighton Memorial Chapel — מודעת פטירה: Phillip Eissenstat (2025, בן 95)",
-          "num": 10
+          "num": 30,
+          "title": "Monroe County Genealogy — Mount Hope Cemetery, Range 9a (Eissenstat; Bertha 1919–1993 & Daniel 1913–2001 Epstein)",
+          "url": "https://mcnygenealogy.com/cem/mthope-range-9a.htm"
+        },
+        {
+          "num": 64,
+          "title": "Rochester City Directory 1940 (D–F) — Anna wid Philip & William (281 Avenue B), Jacob (26 Avenue A)",
+          "url": "https://www.libraryweb.org/rochcitydir/images/1940/1940d-f.pdf"
         }
       ]
     },
@@ -1375,19 +1403,19 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "Verified",
       "links": [
         {
-          "url": "https://www.legacy.com/us/obituaries/democratandchronicle/name/harry-rogachefsky-obituary?id=24068774",
-          "title": "Democrat & Chronicle / Legacy — מודעת פטירה: Harry Rogachefsky (2013, בן 95)",
-          "num": 35
+          "num": 50,
+          "title": "Democrat & Chronicle / Legacy — Obituary: Harry Rogachefsky (2013, age 95)",
+          "url": "https://www.legacy.com/us/obituaries/democratandchronicle/name/harry-rogachefsky-obituary?id=24068774"
         },
         {
-          "url": "https://keces.com/getperson.php?personID=I14640&tree=tree1",
-          "title": "Keces Genealogy — פיליפ נתן רוגצ׳בסקי (1911–1998)",
-          "num": 14
+          "num": 22,
+          "title": "Keces Genealogy — Philip Nathan Rogachefsky (1911–1998)",
+          "url": "https://keces.com/getperson.php?personID=I14640&tree=tree1"
         },
         {
-          "url": "https://tompkins.historyforge.net/buildings/45",
-          "title": "HistoryForge Tompkins County — מפקד 1950 באיתקה, ניו יורק (פיליפ ותמר רוגצ׳בסקי)",
-          "num": 25
+          "num": 40,
+          "title": "HistoryForge Tompkins County — 1950 Census in Ithaca, NY (Philip & Tamar Rogachefsky)",
+          "url": "https://tompkins.historyforge.net/buildings/45"
         }
       ]
     },
@@ -1403,19 +1431,19 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "Corroborated",
       "links": [
         {
-          "url": "https://keces.com/getperson.php?personID=i14630&tree=tree1",
-          "title": "Keces Genealogy — תמר (גולדמן) רוגצ׳בסקי",
-          "num": 15
+          "num": 23,
+          "title": "Keces Genealogy — Tamar (Goldman) Rogachefsky",
+          "url": "https://keces.com/getperson.php?personID=i14630&tree=tree1"
         },
         {
-          "url": "https://tompkins.historyforge.net/buildings/45",
-          "title": "HistoryForge Tompkins County — מפקד 1950 באיתקה, ניו יורק (פיליפ ותמר רוגצ׳בסקי)",
-          "num": 25
+          "num": 40,
+          "title": "HistoryForge Tompkins County — 1950 Census in Ithaca, NY (Philip & Tamar Rogachefsky)",
+          "url": "https://tompkins.historyforge.net/buildings/45"
         },
         {
-          "url": "https://www.tberoc.org/wp-content/uploads/2026/10/2026-Remembrance-Book-most-recent.pdf",
-          "title": "Temple Beth El — ספר הזיכרון 2026 (ענף רוגצ׳בסקי)",
-          "num": 59
+          "num": 76,
+          "title": "Temple Beth El — 2026 Remembrance Book (Rogachefsky Branch)",
+          "url": "https://www.tberoc.org/wp-content/uploads/2026/10/2026-Remembrance-Book-most-recent.pdf"
         }
       ]
     },
@@ -1431,14 +1459,14 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "Verified",
       "links": [
         {
-          "url": "https://www.legacy.com/us/obituaries/democratandchronicle/name/harry-rogachefsky-obituary?id=24068774",
-          "title": "Democrat & Chronicle / Legacy — מודעת פטירה: Harry Rogachefsky (2013, בן 95)",
-          "num": 35
+          "num": 50,
+          "title": "Democrat & Chronicle / Legacy — Obituary: Harry Rogachefsky (2013, age 95)",
+          "url": "https://www.legacy.com/us/obituaries/democratandchronicle/name/harry-rogachefsky-obituary?id=24068774"
         },
         {
-          "url": "https://mcnygenealogy.com/cem/mthope-range-9c.htm",
-          "title": "Monroe County Genealogy — בית העלמין Mount Hope, חלקה Range 9c",
-          "num": 17
+          "num": 32,
+          "title": "Monroe County Genealogy — Mount Hope Cemetery, Range 9c (Rogachefsky Branch)",
+          "url": "https://mcnygenealogy.com/cem/mthope-range-9c.htm"
         }
       ]
     },
@@ -1454,14 +1482,14 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "Verified",
       "links": [
         {
-          "url": "https://www.legacy.com/us/obituaries/name/miriam-rogachefsky-obituary?id=31520393",
-          "title": "Legacy — מודעת פטירה: Miriam S. Rogachefsky (2021, בת 89)",
-          "num": 40
+          "num": 55,
+          "title": "Legacy — Obituary: Miriam S. Rogachefsky (2021, age 89)",
+          "url": "https://www.legacy.com/us/obituaries/name/miriam-rogachefsky-obituary?id=31520393"
         },
         {
-          "url": "https://www.legacy.com/us/obituaries/democratandchronicle/name/harry-rogachefsky-obituary?id=24068774",
-          "title": "Democrat & Chronicle / Legacy — מודעת פטירה: Harry Rogachefsky (2013, בן 95)",
-          "num": 35
+          "num": 50,
+          "title": "Democrat & Chronicle / Legacy — Obituary: Harry Rogachefsky (2013, age 95)",
+          "url": "https://www.legacy.com/us/obituaries/democratandchronicle/name/harry-rogachefsky-obituary?id=24068774"
         }
       ]
     },
@@ -1477,19 +1505,19 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "Verified",
       "links": [
         {
-          "url": "https://www.legacy.com/us/obituaries/democratandchronicle/name/harry-rogachefsky-obituary?id=24068774",
-          "title": "Democrat & Chronicle / Legacy — מודעת פטירה: Harry Rogachefsky (2013, בן 95)",
-          "num": 35
+          "num": 50,
+          "title": "Democrat & Chronicle / Legacy — Obituary: Harry Rogachefsky (2013, age 95)",
+          "url": "https://www.legacy.com/us/obituaries/democratandchronicle/name/harry-rogachefsky-obituary?id=24068774"
         },
         {
-          "url": "https://mcnygenealogy.com/cem/mthope-range-9c.htm",
-          "title": "Monroe County Genealogy — בית העלמין Mount Hope, חלקה Range 9c",
-          "num": 17
+          "num": 32,
+          "title": "Monroe County Genealogy — Mount Hope Cemetery, Range 9c (Rogachefsky Branch)",
+          "url": "https://mcnygenealogy.com/cem/mthope-range-9c.htm"
         },
         {
-          "url": "https://www.tberoc.org/wp-content/uploads/2026/10/2026-Remembrance-Book-most-recent.pdf",
-          "title": "Temple Beth El — ספר הזיכרון 2026 (ענף רוגצ׳בסקי)",
-          "num": 59
+          "num": 76,
+          "title": "Temple Beth El — 2026 Remembrance Book (Rogachefsky Branch)",
+          "url": "https://www.tberoc.org/wp-content/uploads/2026/10/2026-Remembrance-Book-most-recent.pdf"
         }
       ]
     },
@@ -1505,19 +1533,19 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "Corroborated",
       "links": [
         {
-          "url": "https://www.libraryweb.org/~digitized/yearbooks/Franklin/1934_January.pdf",
-          "title": "ספר מחזור תיכון בנג׳מין פרנקלין, ינואר 1934 — לאונרד גורדון",
-          "num": 50
+          "num": 66,
+          "title": "Benjamin Franklin High School Yearbook, January 1934 — Leonard Gordon",
+          "url": "https://www.libraryweb.org/~digitized/yearbooks/Franklin/1934_January.pdf"
         },
         {
-          "url": "https://www.libraryweb.org/rochcitydir/images/1939/1939g-i.pdf",
-          "title": "מדריך העיר רוצ׳סטר 1939 (G–I) — בלאנש אלמנת מקס וצ׳ארלס גורדון, 127–129 Hand St.",
-          "num": 48
+          "num": 63,
+          "title": "Rochester City Directory 1939 (G–I) — Blanche wid Max & Charles Gordon, 127–129 Hand St.",
+          "url": "https://www.libraryweb.org/rochcitydir/images/1939/1939g-i.pdf"
         },
         {
-          "url": "https://www.tberoc.org/wp-content/uploads/2026/08/2025-TBE-Remembrance-Book-Correct-Copy-Ready-to-Print-1.pdf",
-          "title": "Temple Beth El — ספר הזיכרון 2025 (פול, ג׳ודי, הארי, נלי, מקס, בלאנש ולאונרד גורדון)",
-          "num": 58
+          "num": 75,
+          "title": "Temple Beth El — 2025 Remembrance Book (Paul, Judy, Harry, Nellie, Max, Blanche & Leonard Gordon)",
+          "url": "https://www.tberoc.org/wp-content/uploads/2026/08/2025-TBE-Remembrance-Book-Correct-Copy-Ready-to-Print-1.pdf"
         }
       ]
     },
@@ -1525,17 +1553,22 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "key": "eiss_fig_45",
       "group": "first_american",
       "groupLabel": "First American Generation — Children of Harry, Jacob, Lena & Blanche",
-      "name": "Lillian Gordon",
+      "name": "Lillian (Gordon) Goodman",
       "dates": "~1918–Unknown",
-      "rel": "Sister of Judy",
-      "bio": "Marriage license dated March 16, 1936 with Sidney Strassman (Syracuse), address 127 Hand St.",
+      "rel": "Daughter of Max & Blanche · Wife of Mike Goodman",
+      "bio": "Judy Eissenstat's sister from 127 Hand St.; married to Mike Goodman in Rick's tree (mother of Michael, Gail, and James), with a 1936 marriage license from 127 Hand St. under review.",
       "certLevel": "mid",
       "certLabel": "Corroborated",
       "links": [
         {
-          "url": "https://mcnygenealogy.com/vr/daily-record-1936a.htm",
-          "title": "Rochester Daily Record — רישיונות נישואין, מרץ 1936 (ליליאן גורדון, 127 Hand St.)",
-          "num": 18
+          "num": 33,
+          "title": "Rochester Daily Record — Marriage Licenses, March 1936 (Lillian Gordon, 127 Hand St.)",
+          "url": "https://mcnygenealogy.com/vr/daily-record-1936a.htm"
+        },
+        {
+          "num": 68,
+          "title": "MyHeritage — Eissenstat Web Site (Managed by Rick Eissenstat)",
+          "url": "https://www.myheritage.co.il/family-sites/eissenstat/OYYV6QQ4GYFAWTJTLUCCWVXJS2ZC7NA"
         }
       ]
     },
@@ -1551,9 +1584,9 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "Probable",
       "links": [
         {
-          "url": "https://www.familysearch.org/en/search/discovery/results?tab=records&page=1&results=12&q.birthLikeDate.from=1927&q.surname=Gordon&q.givenName=Judith&q.anyPlace=Rochester%2C%20Monroe%2C%20New%20York%2C%20United%20States",
-          "title": "FamilySearch — מפקדי 1930–1940, משק בית בלאנש וג׳ודית גורדון",
-          "num": 31
+          "num": 46,
+          "title": "FamilySearch — 1930–1940 Censuses, Blanche & Judith Gordon Household",
+          "url": "https://www.familysearch.org/en/search/discovery/results?tab=records&page=1&results=12&q.birthLikeDate.from=1927&q.surname=Gordon&q.givenName=Judith&q.anyPlace=Rochester%2C%20Monroe%2C%20New%20York%2C%20United%20States"
         }
       ]
     },
@@ -1569,19 +1602,19 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "Verified",
       "links": [
         {
-          "url": "https://vineyardgazette.com/obituaries/2017/09/18/christine-prada-eissenstat-volunteer-and-community-leader/",
-          "title": "Vineyard Gazette — הספד לכריסטין (כריס) פראדה אייזנשטט (2017)",
-          "num": 27
+          "num": 42,
+          "title": "Vineyard Gazette — Tribute to Christine (Chris) Prada Eissenstat (2017)",
+          "url": "https://vineyardgazette.com/obituaries/2017/09/18/christine-prada-eissenstat-volunteer-and-community-leader/"
         },
         {
-          "url": "https://www.mvtimes.com/2017/09/18/christine-eissenstat/",
-          "title": "MV Times — הספד לכריסטין אייזנשטט (2017)",
-          "num": 51
+          "num": 67,
+          "title": "MV Times — Obituary: Christine Eissenstat (2017)",
+          "url": "https://www.mvtimes.com/2017/09/18/christine-eissenstat/"
         },
         {
-          "url": "https://www.legacy.com/us/obituaries/fredericknewspost/name/christine-eissenstat-obituary?id=16496370",
-          "title": "Frederick News-Post / Legacy — מודעת פטירה: Christine Eissenstat (2017)",
-          "num": 38
+          "num": 53,
+          "title": "Frederick News-Post / Legacy — Obituary: Christine Eissenstat (2017)",
+          "url": "https://www.legacy.com/us/obituaries/fredericknewspost/name/christine-eissenstat-obituary?id=16496370"
         }
       ]
     },
@@ -1597,9 +1630,9 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "Verified",
       "links": [
         {
-          "url": "https://www.legacy.com/us/obituaries/legacyremembers/bernard-bernie-eissenstat-obituary?id=55691393",
-          "title": "Legacy Remembers — מודעת פטירה: Bernard (Bernie) Eissenstat (2024)",
-          "num": 39
+          "num": 54,
+          "title": "Legacy Remembers — Obituary: Bernard (Bernie) Eissenstat (2024)",
+          "url": "https://www.legacy.com/us/obituaries/legacyremembers/bernard-bernie-eissenstat-obituary?id=55691393"
         }
       ]
     },
@@ -1615,9 +1648,9 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "Verified",
       "links": [
         {
-          "url": "https://www.legacy.com/us/obituaries/name/stephen-pies-obituary?id=51590272",
-          "title": "Legacy — מודעת פטירה: Stephen Philip Pies (2023)",
-          "num": 42
+          "num": 57,
+          "title": "Legacy — Obituary: Stephen Philip Pies (2023)",
+          "url": "https://www.legacy.com/us/obituaries/name/stephen-pies-obituary?id=51590272"
         }
       ]
     },
@@ -1633,78 +1666,482 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "certLabel": "Verified",
       "links": [
         {
-          "url": "https://www.legacy.com/us/obituaries/name/stephen-pies-obituary?id=51590272",
-          "title": "Legacy — מודעת פטירה: Stephen Philip Pies (2023)",
-          "num": 42
+          "num": 57,
+          "title": "Legacy — Obituary: Stephen Philip Pies (2023)",
+          "url": "https://www.legacy.com/us/obituaries/name/stephen-pies-obituary?id=51590272"
+        }
+      ]
+    },
+    {
+      "key": "eiss_fig_51",
+      "group": "founders",
+      "groupLabel": "Founders (1827–1875)",
+      "name": "Baruch Starf",
+      "dates": "Early 19th c.",
+      "rel": "Father of Moshe Meir Starpe · Earliest documented ancestor",
+      "bio": "Earliest documented ancestor in the expanded family tree (~1827), father of Moshe Meir Starpe and grandfather of Zeev Gordon.",
+      "certLevel": "mid",
+      "certLabel": "Family Tree",
+      "links": [
+        {
+          "num": 68,
+          "title": "MyHeritage — Eissenstat Web Site (Managed by Rick Eissenstat)",
+          "url": "https://www.myheritage.co.il/family-sites/eissenstat/OYYV6QQ4GYFAWTJTLUCCWVXJS2ZC7NA"
+        }
+      ]
+    },
+    {
+      "key": "eiss_fig_52",
+      "group": "founders",
+      "groupLabel": "Founders (1827–1875)",
+      "name": "Moshe Meir Starpe",
+      "dates": "~1827–1910 (~83)",
+      "rel": "Son of Baruch Starf · Husband of Bluma · Father of Zeev Gordon",
+      "bio": "Born ~1827 and passed away in 1910 at ~83. Father of Zeev Gordon and head of the earliest documented line on Judy Eissenstat's side.",
+      "certLevel": "mid",
+      "certLabel": "Family Tree",
+      "links": [
+        {
+          "num": 68,
+          "title": "MyHeritage — Eissenstat Web Site (Managed by Rick Eissenstat)",
+          "url": "https://www.myheritage.co.il/family-sites/eissenstat/OYYV6QQ4GYFAWTJTLUCCWVXJS2ZC7NA"
+        }
+      ]
+    },
+    {
+      "key": "eiss_fig_53",
+      "group": "founders",
+      "groupLabel": "Founders (1827–1875)",
+      "name": "Bluma Starpe",
+      "dates": "b. 1828",
+      "rel": "Wife of Moshe Meir Starpe · Mother of Zeev Gordon",
+      "bio": "Born in 1828, wife of Moshe Meir Starpe and mother of Zeev Gordon.",
+      "certLevel": "mid",
+      "certLabel": "Family Tree",
+      "links": [
+        {
+          "num": 68,
+          "title": "MyHeritage — Eissenstat Web Site (Managed by Rick Eissenstat)",
+          "url": "https://www.myheritage.co.il/family-sites/eissenstat/OYYV6QQ4GYFAWTJTLUCCWVXJS2ZC7NA"
+        }
+      ]
+    },
+    {
+      "key": "eiss_fig_54",
+      "group": "founders",
+      "groupLabel": "Founders (1827–1875)",
+      "name": "Leib Kader",
+      "dates": "19th c.",
+      "rel": "Father of Yudel Kader · Pumpėnai, Lithuania",
+      "bio": "Father of Yudel Kader of Pumpėnai, Lithuania, and grandfather of sisters Blanche Gordon and Becky Sklar.",
+      "certLevel": "mid",
+      "certLabel": "Family Tree",
+      "links": [
+        {
+          "num": 68,
+          "title": "MyHeritage — Eissenstat Web Site (Managed by Rick Eissenstat)",
+          "url": "https://www.myheritage.co.il/family-sites/eissenstat/OYYV6QQ4GYFAWTJTLUCCWVXJS2ZC7NA"
+        }
+      ]
+    },
+    {
+      "key": "eiss_fig_55",
+      "group": "founders",
+      "groupLabel": "Founders (1827–1875)",
+      "name": "Yenta (Starf) Kader",
+      "dates": "19th c.",
+      "rel": "Daughter of Moshe & Rivla Starf · Wife of Yudel Kader",
+      "bio": "Wife of Yudel Kader of Pumpėnai and mother of Blanche Gordon and Becky Sklar. Her maiden name Starf suggests an early tie to the Starpe family on Max Gordon's side.",
+      "certLevel": "mid",
+      "certLabel": "Family Tree",
+      "links": [
+        {
+          "num": 68,
+          "title": "MyHeritage — Eissenstat Web Site (Managed by Rick Eissenstat)",
+          "url": "https://www.myheritage.co.il/family-sites/eissenstat/OYYV6QQ4GYFAWTJTLUCCWVXJS2ZC7NA"
+        }
+      ]
+    },
+    {
+      "key": "eiss_fig_56",
+      "group": "immigrants",
+      "groupLabel": "Rochester Immigrants",
+      "name": "Nathan Goldstein",
+      "dates": "20th c.",
+      "rel": "Husband of Sophie (Sosya Eissenstat) · Father of Sol (103)",
+      "bio": "Husband of Sophie (Sosya) née Eissenstat (Harry's sister) and co-founder of the Rochester Goldstein branch (20 relatives).",
+      "certLevel": "high",
+      "certLabel": "Verified",
+      "links": [
+        {
+          "num": 18,
+          "title": "Brighton Memorial Chapel — Obituary: Sol Goldstein (1918–2022, age 103)",
+          "url": "https://brightonmc.com/obituaries/sol-goldstein/2469/"
+        },
+        {
+          "num": 68,
+          "title": "MyHeritage — Eissenstat Web Site (Managed by Rick Eissenstat)",
+          "url": "https://www.myheritage.co.il/family-sites/eissenstat/OYYV6QQ4GYFAWTJTLUCCWVXJS2ZC7NA"
+        }
+      ]
+    },
+    {
+      "key": "eiss_fig_57",
+      "group": "immigrants",
+      "groupLabel": "Rochester Immigrants",
+      "name": "Lena (Leah Rubin) Gray",
+      "dates": "1896–1991 (~95)",
+      "rel": "Sister of Nellie Rubin · Wife of Isaac Gray · Mother of 7",
+      "bio": "Nellie Eissenstat's sister from Radoshkovichi. Immigrated to Rochester and raised seven children with Isaac Gray (17 relatives in the branch). Buried in Mount Hope Cemetery, Range 10a.",
+      "certLevel": "high",
+      "certLabel": "Verified",
+      "links": [
+        {
+          "num": 28,
+          "title": "Monroe County Genealogy — Mount Hope Cemetery, Range 10a (Isaac 1884–1975 & Lena 1896–1991 Gray)",
+          "url": "https://mcnygenealogy.com/cem/mthope-range-10a.htm"
+        },
+        {
+          "num": 17,
+          "title": "Brighton Memorial Chapel — Obituary: Seymour Gray (1924–2018, 70 years married)",
+          "url": "https://brightonmc.com/obituaries/seymour-gray/2280/"
+        },
+        {
+          "num": 10,
+          "title": "Brighton Memorial Chapel — Obituary: Dolores Gray Schwartz (1930–2024, age 94)",
+          "url": "https://brightonmc.com/obituaries/dolores-schwartz/2807/"
+        }
+      ]
+    },
+    {
+      "key": "eiss_fig_58",
+      "group": "immigrants",
+      "groupLabel": "Rochester Immigrants",
+      "name": "Isaac Gray",
+      "dates": "1884–1975 (~91)",
+      "rel": "Husband of Lena (Leah Rubin) Gray · Father of 7",
+      "bio": "Husband of Lena (Leah Rubin) and father of Seymour Gray, Dolores Schwartz, and Dr. Sylvia Bloom. Buried in Mount Hope Cemetery, Range 10a.",
+      "certLevel": "high",
+      "certLabel": "Verified",
+      "links": [
+        {
+          "num": 28,
+          "title": "Monroe County Genealogy — Mount Hope Cemetery, Range 10a (Isaac 1884–1975 & Lena 1896–1991 Gray)",
+          "url": "https://mcnygenealogy.com/cem/mthope-range-10a.htm"
+        }
+      ]
+    },
+    {
+      "key": "eiss_fig_59",
+      "group": "immigrants",
+      "groupLabel": "Rochester Immigrants",
+      "name": "Becky (Rebecca Kader) Sklar",
+      "dates": "1892–1986 (~94)",
+      "rel": "Sister of Blanche Gordon · Wife of Michael Sklar",
+      "bio": "Daughter of Yudel and Yenta Kader of Pumpėnai and sister of Blanche Gordon. Lived to ~94 and is buried beside her husband in Britton Road Cemetery.",
+      "certLevel": "high",
+      "certLabel": "Verified",
+      "links": [
+        {
+          "num": 27,
+          "title": "Monroe County Genealogy — Britton Road Cemetery (Michael 1886–1961 & Rebecca 1892–1986 Sklar)",
+          "url": "https://mcnygenealogy.com/cem/britton-road-cem-7.htm"
+        },
+        {
+          "num": 73,
+          "title": "Temple Beth El, Rochester — November 2014 (Rebecca & Leonard Sklar Yahrzeits)",
+          "url": "https://www.tberoc.org/wp-content/uploads/2019/12/november-2014.pdf"
+        }
+      ]
+    },
+    {
+      "key": "eiss_fig_60",
+      "group": "immigrants",
+      "groupLabel": "Rochester Immigrants",
+      "name": "Michael Sklar",
+      "dates": "1886–1961 (75)",
+      "rel": "Husband of Becky (Rebecca Kader) Sklar",
+      "bio": "Husband of Becky (Rebecca) Sklar and father of Leonard (1913–1990), Gertrude, and Willard Sklar. Buried in Britton Road Cemetery.",
+      "certLevel": "high",
+      "certLabel": "Verified",
+      "links": [
+        {
+          "num": 27,
+          "title": "Monroe County Genealogy — Britton Road Cemetery (Michael 1886–1961 & Rebecca 1892–1986 Sklar)",
+          "url": "https://mcnygenealogy.com/cem/britton-road-cem-7.htm"
+        }
+      ]
+    },
+    {
+      "key": "eiss_fig_61",
+      "group": "immigrants",
+      "groupLabel": "Rochester Immigrants",
+      "name": "Lesser Gordon",
+      "dates": "1890–1961 (71)",
+      "rel": "Gordon–Kader line · Husband of Sarah Gordon",
+      "bio": "Verified alongside his wife Sarah in the Britton Road Cemetery registry (1890–1961). Exact placement between the Kader and Zeev Gordon lines is under review with Rick.",
+      "certLevel": "high",
+      "certLabel": "Verified",
+      "links": [
+        {
+          "num": 25,
+          "title": "Monroe County Genealogy — Britton Road Cemetery (Perry Goldstein 1927–1994; Lesser & Sarah Gordon 1890–1961)",
+          "url": "https://mcnygenealogy.com/cem/britton-road-cem-3.htm"
+        },
+        {
+          "num": 68,
+          "title": "MyHeritage — Eissenstat Web Site (Managed by Rick Eissenstat)",
+          "url": "https://www.myheritage.co.il/family-sites/eissenstat/OYYV6QQ4GYFAWTJTLUCCWVXJS2ZC7NA"
+        }
+      ]
+    },
+    {
+      "key": "eiss_fig_62",
+      "group": "first_american",
+      "groupLabel": "1st American Generation",
+      "name": "Sol Goldstein",
+      "dates": "1918–Apr 28, 2022 (103)",
+      "rel": "Son of Sophie & Nathan Goldstein · Married to Belle (68 yrs)",
+      "bio": "Branch longevity record-holder (age 103!). Inducted into the Rochester Jewish Sports Hall of Fame (1979), president of Sports for Israel for over a decade, and married 68 years to Belle (née Zakofsky). Buried at Britton Road.",
+      "certLevel": "high",
+      "certLabel": "Verified",
+      "links": [
+        {
+          "num": 18,
+          "title": "Brighton Memorial Chapel — Obituary: Sol Goldstein (1918–2022, age 103)",
+          "url": "https://brightonmc.com/obituaries/sol-goldstein/2469/"
+        },
+        {
+          "num": 7,
+          "title": "Brighton Memorial Chapel — Obituary: Belle Goldstein née Zakofsky (2010, age 88)",
+          "url": "https://brightonmc.com/obituaries/belle-goldstein-nee-zakofsky/2468/"
+        }
+      ]
+    },
+    {
+      "key": "eiss_fig_63",
+      "group": "first_american",
+      "groupLabel": "1st American Generation",
+      "name": "Belle (Zakofsky) Goldstein",
+      "dates": "~1922–Apr 15, 2010 (88)",
+      "rel": "Wife of Sol Goldstein (68 years married)",
+      "bio": "Wife of Sol Goldstein for 68 years. Passed away in 2010 at age 88 and is buried in Britton Road Cemetery.",
+      "certLevel": "high",
+      "certLabel": "Verified",
+      "links": [
+        {
+          "num": 7,
+          "title": "Brighton Memorial Chapel — Obituary: Belle Goldstein née Zakofsky (2010, age 88)",
+          "url": "https://brightonmc.com/obituaries/belle-goldstein-nee-zakofsky/2468/"
+        },
+        {
+          "num": 18,
+          "title": "Brighton Memorial Chapel — Obituary: Sol Goldstein (1918–2022, age 103)",
+          "url": "https://brightonmc.com/obituaries/sol-goldstein/2469/"
+        }
+      ]
+    },
+    {
+      "key": "eiss_fig_64",
+      "group": "first_american",
+      "groupLabel": "1st American Generation",
+      "name": "Perry Goldstein",
+      "dates": "1927–1994 (67)",
+      "rel": "Son of Sophie & Nathan Goldstein · Husband of Joyce Hoffman",
+      "bio": "Brother of Sol Goldstein and husband of Joyce L. Hoffman (d. 2024), parents of four. Buried in Britton Road Cemetery.",
+      "certLevel": "high",
+      "certLabel": "Verified",
+      "links": [
+        {
+          "num": 25,
+          "title": "Monroe County Genealogy — Britton Road Cemetery (Perry Goldstein 1927–1994; Lesser & Sarah Gordon 1890–1961)",
+          "url": "https://mcnygenealogy.com/cem/britton-road-cem-3.htm"
+        },
+        {
+          "num": 12,
+          "title": "Brighton Memorial Chapel — Obituary: Joyce L. Goldstein née Hoffman (2024)",
+          "url": "https://brightonmc.com/obituaries/joyce-l-goldstein/2800/"
+        }
+      ]
+    },
+    {
+      "key": "eiss_fig_65",
+      "group": "first_american",
+      "groupLabel": "1st American Generation",
+      "name": "Seymour Gray",
+      "dates": "1924–Oct 11, 2018 (~94)",
+      "rel": "Son of Lena & Isaac Gray · 70 years married to Beverly",
+      "bio": "Nephew of Nellie Rubin Eissenstat. Shared 70 years of marriage in Rochester with his wife Beverly Cohen — matching his cousin Paul and Judy. Buried at White Haven Memorial Park.",
+      "certLevel": "high",
+      "certLabel": "Verified",
+      "links": [
+        {
+          "num": 17,
+          "title": "Brighton Memorial Chapel — Obituary: Seymour Gray (1924–2018, 70 years married)",
+          "url": "https://brightonmc.com/obituaries/seymour-gray/2280/"
+        },
+        {
+          "num": 9,
+          "title": "Brighton Memorial Chapel — Obituary: Beverly L. Gray née Cohen (1927–2024, age 96)",
+          "url": "https://brightonmc.com/obituaries/beverly-l-gray/2740/"
+        }
+      ]
+    },
+    {
+      "key": "eiss_fig_66",
+      "group": "first_american",
+      "groupLabel": "1st American Generation",
+      "name": "Beverly (Cohen) Gray",
+      "dates": "1927–Apr 1, 2024 (96)",
+      "rel": "Wife of Seymour Gray (70 years married)",
+      "bio": "Wife of Seymour Gray for 70 years. Passed away in 2024 at age 96 and is buried beside him at White Haven Memorial Park.",
+      "certLevel": "high",
+      "certLabel": "Verified",
+      "links": [
+        {
+          "num": 9,
+          "title": "Brighton Memorial Chapel — Obituary: Beverly L. Gray née Cohen (1927–2024, age 96)",
+          "url": "https://brightonmc.com/obituaries/beverly-l-gray/2740/"
+        },
+        {
+          "num": 17,
+          "title": "Brighton Memorial Chapel — Obituary: Seymour Gray (1924–2018, 70 years married)",
+          "url": "https://brightonmc.com/obituaries/seymour-gray/2280/"
+        }
+      ]
+    },
+    {
+      "key": "eiss_fig_67",
+      "group": "first_american",
+      "groupLabel": "1st American Generation",
+      "name": "Dolores (Gray) Schwartz",
+      "dates": "1930–Oct 17, 2024 (94)",
+      "rel": "Daughter of Lena & Isaac Gray · Paul's first cousin",
+      "bio": "Teacher and counselor at Rochester's East High, Gold Life Master bridge player who traveled to all seven continents. Passed away at age 94.",
+      "certLevel": "high",
+      "certLabel": "Verified",
+      "links": [
+        {
+          "num": 10,
+          "title": "Brighton Memorial Chapel — Obituary: Dolores Gray Schwartz (1930–2024, age 94)",
+          "url": "https://brightonmc.com/obituaries/dolores-schwartz/2807/"
+        }
+      ]
+    },
+    {
+      "key": "eiss_fig_68",
+      "group": "first_american",
+      "groupLabel": "1st American Generation",
+      "name": "Harold Lopatin",
+      "dates": "1917–1996 (79)",
+      "rel": "Husband of Esther (Eissenstat) Lopatin · 215 Chestnut St.",
+      "bio": "Rochester manager (listed at 215 Chestnut St. in the 1946 city directory), husband of Esther Eissenstat. Buried in the family plot at Mount Hope Cemetery, Range 9b.",
+      "certLevel": "high",
+      "certLabel": "Verified",
+      "links": [
+        {
+          "num": 31,
+          "title": "Monroe County Genealogy — Mount Hope Cemetery, Range 9b (Esther 1925–1974 & Harold 1917–1996 Lopatin)",
+          "url": "https://mcnygenealogy.com/cem/mthope-range-9b.htm"
+        },
+        {
+          "num": 65,
+          "title": "Rochester City Directory 1946 (D–F) — Harold Lopatin (215 Chestnut St.)",
+          "url": "https://www.libraryweb.org/rochcitydir/images/1946/1946d-f.pdf"
+        }
+      ]
+    },
+    {
+      "key": "eiss_fig_69",
+      "group": "first_american",
+      "groupLabel": "1st American Generation",
+      "name": "Daniel Epstein",
+      "dates": "1913–2001 (88)",
+      "rel": "Husband of Bertha (Eissenstat) Epstein",
+      "bio": "Husband of Bertha Eissenstat (daughter of Jacob and Sophie). Buried beside her in the family plot at Mount Hope Cemetery, Range 9a.",
+      "certLevel": "high",
+      "certLabel": "Verified",
+      "links": [
+        {
+          "num": 30,
+          "title": "Monroe County Genealogy — Mount Hope Cemetery, Range 9a (Eissenstat; Bertha 1919–1993 & Daniel 1913–2001 Epstein)",
+          "url": "https://mcnygenealogy.com/cem/mthope-range-9a.htm"
+        }
+      ]
+    },
+    {
+      "key": "eiss_fig_70",
+      "group": "first_american",
+      "groupLabel": "1st American Generation",
+      "name": "Florence Halis",
+      "dates": "~1940–before May 2025",
+      "rel": "Younger sister of Jacqueline (Halis) Eissenstat",
+      "bio": "Sent at 18 months old with her sister Jacqueline (6.5) from Paris into hiding with 'Tante Claire' in Iteuil (1942–1944). Later also lived in Brighton, Rochester, and passed away before May 2025.",
+      "certLevel": "high",
+      "certLabel": "Verified",
+      "links": [
+        {
+          "num": 77,
+          "title": "Brighton Post (May 15, 1985) / Yad Vashem France — Rescue of Jacqueline & Florence Halis by 'Tante Claire'",
+          "url": "https://yadvashem-france.org/wp-content/uploads/2020/08/Brighton-Post_15-mai-1985.pdf"
+        },
+        {
+          "num": 16,
+          "title": "Brighton Memorial Chapel — Obituary: Phillip Eissenstat (2025, age 95)",
+          "url": "https://brightonmc.com/obituaries/phillip-eissenstat/2887/"
         }
       ]
     }
   ],
-  "figuresNote": "Complete index of all 50 historical figures in the Eissenstat–Gordon–Rubin–Rogachefsky branch (the 45 living family members are kept private in the database). Click any card for a full profile, archival links, and family tree view.",
+  "figuresNote": "70 landmark historical figures (out of 107 historical figures and 90 living relatives — 197 total records across 11 sub-branches; December 2026). Click any card to open its full profile with direct archival links and live tree anchor.",
   "discrepancies": [
     {
-      "topic": "Nellie Rubin's Father",
-      "primaryRecord": "Abraham Rubin on the original marriage certificate (March 25, 1923, Monroe County).",
-      "treeGap": "MyHeritage tree lists the name 'Peretz.'",
+      "topic": "Nellie Rubin's Parents",
+      "primaryRecord": "Abraham Rubin on the marriage certificate (Mar 25, 1923) and Anna in the 1915/1920 censuses.",
+      "treeGap": "MyHeritage tree lists 'Peretz Rubin' and 'Rive Rubin.'",
       "statusLabel": "Conflict",
       "statusType": "mid",
-      "nextStep": "Check with Rick whether Peretz was a middle/Yiddish name or from another family source."
+      "nextStep": "Check with Rick whether these are Yiddish/middle names or from a separate family record."
     },
     {
-      "topic": "Harry's Year of Death",
-      "primaryRecord": "May 31, 1962 (27 Iyar 5722 — verified in TBD yahrzeit bulletin).",
-      "treeGap": "MyHeritage tree lists 1961.",
+      "topic": "Irving, Roy & Lesser Gordon",
+      "primaryRecord": "Lesser & Sarah Gordon verified at Britton Road Cemetery (1890–1961).",
+      "treeGap": "Placed under Yudel & Yenta Kader in Rick's tree while carrying the surname Gordon.",
+      "statusLabel": "Under Review",
+      "statusType": "mid",
+      "nextStep": "Verify whether they Americanized Kader → Gordon or were Max's brothers (sons of Zeev & Hinda)."
+    },
+    {
+      "topic": "Lillian Gordon (1936 vs. Goodman)",
+      "primaryRecord": "March 16, 1936 marriage license from 127 Hand St. with Sidney Strassman.",
+      "treeGap": "In Rick's tree married to Mike Goodman (mother of Michael, Gail & James).",
+      "statusLabel": "Under Review",
+      "statusType": "mid",
+      "nextStep": "Confirm whether there was a second marriage or a neighbor Lillian B. at 127 Hand St."
+    },
+    {
+      "topic": "Death Years of Harry & Philip",
+      "primaryRecord": "Harry: May 31, 1962 (verified in TBD yahrzeit). Philip: before 1940 (likely before 1929).",
+      "treeGap": "In Rick's tree: Harry 1961, Philip ~1900.",
       "statusLabel": "1962 Verified",
       "statusType": "high",
-      "nextStep": "Share the 1962 primary record with Rick; display 1962 in the application."
+      "nextStep": "Keep 1962 in the app and verify Philip's death year with Rick."
     },
     {
-      "topic": "Philip's Year of Death",
-      "primaryRecord": "Died before 1940 (wid Philip), likely before 1929 (grandson Phillip).",
-      "treeGap": "MyHeritage tree lists ~1900 (around William's birth).",
-      "statusLabel": "To Verify",
-      "statusType": "mid",
-      "nextStep": "Confirm whether he died in Belarus before Anna's 1912 immigration or in the U.S."
-    },
-    {
-      "topic": "Irving & Roy Gordon",
-      "primaryRecord": "Not currently matched in Blanche's 1930–1940 census households.",
-      "treeGap": "Appear in Rick's tree alongside the Gordon family; also Goodman (née Gordon).",
-      "statusLabel": "Open",
-      "statusType": "low",
-      "nextStep": "Verify with Rick whether they are Charles/Reuben's sons or Judy's siblings."
-    },
-    {
-      "topic": "Edmund / Edwin Spelling",
-      "primaryRecord": "Edmund Darwin Leif Eissenstat in the Legacy obituary.",
-      "treeGap": "OSU Emeriti PDF contains a typo 'Edwin (Margo).'",
-      "statusLabel": "Resolved",
+      "topic": "4 Duplicates in Rick's Tree + Philip Rogachefsky's Children",
+      "primaryRecord": "In our DB: Deborah Rogachefsky (1950 Ithaca census); Esther & Bertha under Jacob only.",
+      "treeGap": "In Rick's tree: David & Neil under Philip Rogachefsky; 4 Epstein/Lopatin duplicates under Pinchas.",
+      "statusLabel": "Cleaned in DB",
       "statusType": "high",
-      "nextStep": "Retain Edmund and note the OSU typo only as a footnote."
+      "nextStep": "Duplicates excluded from DB; keep all three of Philip's children pending verification."
     },
     {
-      "topic": "Birth Order: Paul & Lillian",
-      "primaryRecord": "Paul born Jan 8, 1924; Lillian born 1925.",
-      "treeGap": "Lillian's DB bio erroneously says 'Paul's older sister.'",
-      "statusLabel": "DB Fix",
-      "statusType": "mid",
-      "nextStep": "Update DB wording to 'Paul's sister (born a year after him).'"
-    },
-    {
-      "topic": "Anna Rogachefsky's Parents",
-      "primaryRecord": "Only maiden name (Rochofsky / Rogachefsky) and Hebrew name Chana are known.",
-      "treeGap": "1951 death certificate (note 'Ulster' indexing error) and 1912 ship manifest not yet located.",
+      "topic": "Starf / Starpe Tie & Rachel's Side",
+      "primaryRecord": "Two early ancestors carry the Starf/Starpe surname (1827). Rachel's side on MyHeritage not yet scanned.",
+      "treeGap": "~50 people remain out of 220 in Rick's tree (mostly on the Pudlowski side).",
       "statusLabel": "Open",
       "statusType": "low",
-      "nextStep": "Order Monroe County death certificate copy or search 1912 passenger manifests."
-    },
-    {
-      "topic": "Sadie Kaplan, Sophia & 2 Sisters",
-      "primaryRecord": "Sadie & Sophia in FamilySearch; Vivian Dorren & Lillian Gordon (1936).",
-      "treeGap": "Direct marriage certificates for Lena & Nathan and later censuses for Sadie & Sophia still pending.",
-      "statusLabel": "Open",
-      "statusType": "low",
-      "nextStep": "Complete Monroe County marriage search and continue reviewing Rick's tree."
+      "nextStep": "Capture .mht from Rachel's screen if completing 100% of the 220-person tree."
     }
   ],
   "sources": [
@@ -1724,21 +2161,21 @@ export const eissenstatStoryEn: EissenstatStoryData = {
     },
     {
       "id": 3,
-      "title": "Temple Beth David Bulletin — May–June 2021 (Harry 27 Iyar & Nellie 18 Sivan yahrzeits)",
+      "title": "Temple Beth David Bulletin — May–June 2021 (Harry 27 Iyar & Nellie 18 Sivan Yahrzeits)",
       "host": "tbdrochester.org",
       "url": "http://www.tbdrochester.org/wp-content/uploads/2021/04/2021-May-June-Bulletin-Copy.pdf",
       "category": "archive"
     },
     {
       "id": 4,
-      "title": "Temple Beth David Bulletin — January 2022 (Max Gordon 20 Shevat yahrzeit)",
+      "title": "Temple Beth David Bulletin — January 2022 (Max Gordon 20 Shevat Yahrzeit)",
       "host": "tbdrochester.org",
       "url": "http://www.tbdrochester.org/wp-content/uploads/2021/12/2022-January-Bulletin.pdf",
       "category": "archive"
     },
     {
       "id": 5,
-      "title": "Temple Beth David Bulletin — 2024 (Blanche Gordon 17 Nisan yahrzeit)",
+      "title": "Temple Beth David Bulletin — 2024 (Blanche Gordon 17 Nisan Yahrzeit)",
       "host": "tbdrochester.org",
       "url": "http://www.tbdrochester.org/wp-content/uploads/2025/06/2024-June-July-Bulletin.pdf",
       "category": "archive"
@@ -1752,410 +2189,641 @@ export const eissenstatStoryEn: EissenstatStoryData = {
     },
     {
       "id": 7,
-      "title": "Brighton Memorial Chapel — Obituary: Judith (Judy) Eissenstat (2021)",
+      "title": "Brighton Memorial Chapel — Obituary: Belle Goldstein née Zakofsky (2010, age 88)",
+      "host": "brightonmc.com",
+      "url": "https://brightonmc.com/obituaries/belle-goldstein-nee-zakofsky/2468/",
+      "category": "archive"
+    },
+    {
+      "id": 8,
+      "title": "Brighton Memorial Chapel — Obituary: Bernice Sklar née Lipchitz (1926–2019)",
+      "host": "brightonmc.com",
+      "url": "https://brightonmc.com/obituaries/bernice-sklar/341/",
+      "category": "archive"
+    },
+    {
+      "id": 9,
+      "title": "Brighton Memorial Chapel — Obituary: Beverly L. Gray née Cohen (1927–2024, age 96)",
+      "host": "brightonmc.com",
+      "url": "https://brightonmc.com/obituaries/beverly-l-gray/2740/",
+      "category": "archive"
+    },
+    {
+      "id": 10,
+      "title": "Brighton Memorial Chapel — Obituary: Dolores Gray Schwartz (1930–2024, age 94)",
+      "host": "brightonmc.com",
+      "url": "https://brightonmc.com/obituaries/dolores-schwartz/2807/",
+      "category": "archive"
+    },
+    {
+      "id": 11,
+      "title": "Brighton Memorial Chapel — Rochester Guestbook (2021, mentioning Nelson Lopatin)",
+      "host": "brightonmc.com",
+      "url": "https://brightonmc.com/obituaries/esther-essie-germanow/2371/guestbook/",
+      "category": "archive"
+    },
+    {
+      "id": 12,
+      "title": "Brighton Memorial Chapel — Obituary: Joyce L. Goldstein née Hoffman (2024)",
+      "host": "brightonmc.com",
+      "url": "https://brightonmc.com/obituaries/joyce-l-goldstein/2800/",
+      "category": "archive"
+    },
+    {
+      "id": 13,
+      "title": "Brighton Memorial Chapel — Obituary: Judith (Judy) Eissenstat (2021, age 93)",
       "host": "brightonmc.com",
       "url": "https://brightonmc.com/obituaries/judith-eissenstat/2323/",
       "category": "archive"
     },
     {
-      "id": 8,
-      "title": "Brighton Memorial Chapel — Guestbook for Judy Eissenstat ('Cousin Paul', 2021)",
+      "id": 14,
+      "title": "Brighton Memorial Chapel — Judith Eissenstat Guestbook (\"Cousin Paul\", 2021)",
       "host": "brightonmc.com",
       "url": "https://brightonmc.com/obituaries/judith-eissenstat/2323/guestbook/",
       "category": "archive"
     },
     {
-      "id": 9,
+      "id": 15,
       "title": "Brighton Memorial Chapel — Obituary: Paul Eissenstat (2023, age 99)",
       "host": "brightonmc.com",
       "url": "https://brightonmc.com/obituaries/paul-eissenstat/2664/",
       "category": "archive"
     },
     {
-      "id": 10,
+      "id": 16,
       "title": "Brighton Memorial Chapel — Obituary: Phillip Eissenstat (2025, age 95)",
       "host": "brightonmc.com",
       "url": "https://brightonmc.com/obituaries/phillip-eissenstat/2887/",
       "category": "archive"
     },
     {
-      "id": 11,
+      "id": 17,
+      "title": "Brighton Memorial Chapel — Obituary: Seymour Gray (1924–2018, 70 years married)",
+      "host": "brightonmc.com",
+      "url": "https://brightonmc.com/obituaries/seymour-gray/2280/",
+      "category": "archive"
+    },
+    {
+      "id": 18,
+      "title": "Brighton Memorial Chapel — Obituary: Sol Goldstein (1918–2022, age 103)",
+      "host": "brightonmc.com",
+      "url": "https://brightonmc.com/obituaries/sol-goldstein/2469/",
+      "category": "archive"
+    },
+    {
+      "id": 19,
       "title": "Oklahoma State University Emeriti — In Memory of Prof. Bernard Eissenstat (2024)",
       "host": "emeriti.okstate.edu",
       "url": "https://emeriti.okstate.edu/in-memory/eissenstat_bernard.pdf",
       "category": "archive"
     },
     {
-      "id": 12,
-      "title": "Wikipedia — Everett Eissenstat (public biography)",
+      "id": 20,
+      "title": "Wikipedia — Everett Eissenstat (Public Biography)",
       "host": "en.wikipedia.org",
       "url": "https://en.wikipedia.org/wiki/Everett_Eissenstat",
       "category": "archive"
     },
     {
-      "id": 13,
+      "id": 21,
       "title": "Jewish Federation of Rochester CHAI Archive — Jacqueline Eissenstat Holocaust Memorial Fund",
       "host": "jewishrochester-chai-archive.s3.us-east-2.amazonaws.com",
       "url": "https://jewishrochester-chai-archive.s3.us-east-2.amazonaws.com/E.html",
       "category": "archive"
     },
     {
-      "id": 14,
+      "id": 22,
       "title": "Keces Genealogy — Philip Nathan Rogachefsky (1911–1998)",
       "host": "keces.com",
       "url": "https://keces.com/getperson.php?personID=I14640&tree=tree1",
       "category": "archive"
     },
     {
-      "id": 15,
+      "id": 23,
       "title": "Keces Genealogy — Tamar (Goldman) Rogachefsky",
       "host": "keces.com",
       "url": "https://keces.com/getperson.php?personID=i14630&tree=tree1",
       "category": "archive"
     },
     {
-      "id": 16,
-      "title": "Monroe County Genealogy — Mount Hope Cemetery, Range 9a",
+      "id": 24,
+      "title": "Benjamin Franklin High School, Rochester — 1950 Commencement Program (Sylvia Eissenstat)",
+      "host": "mcnygenealogy.com",
+      "url": "https://mcnygenealogy.com/book/franklin-graduation-1950.pdf",
+      "category": "archive"
+    },
+    {
+      "id": 25,
+      "title": "Monroe County Genealogy — Britton Road Cemetery (Perry Goldstein 1927–1994; Lesser & Sarah Gordon 1890–1961)",
+      "host": "mcnygenealogy.com",
+      "url": "https://mcnygenealogy.com/cem/britton-road-cem-3.htm",
+      "category": "archive"
+    },
+    {
+      "id": 26,
+      "title": "Monroe County Genealogy — Britton Road Cemetery (Edna, Garson & Kayla Ann Marcus)",
+      "host": "mcnygenealogy.com",
+      "url": "https://mcnygenealogy.com/cem/britton-road-cem-5.htm",
+      "category": "archive"
+    },
+    {
+      "id": 27,
+      "title": "Monroe County Genealogy — Britton Road Cemetery (Michael 1886–1961 & Rebecca 1892–1986 Sklar)",
+      "host": "mcnygenealogy.com",
+      "url": "https://mcnygenealogy.com/cem/britton-road-cem-7.htm",
+      "category": "archive"
+    },
+    {
+      "id": 28,
+      "title": "Monroe County Genealogy — Mount Hope Cemetery, Range 10a (Isaac 1884–1975 & Lena 1896–1991 Gray)",
+      "host": "mcnygenealogy.com",
+      "url": "https://mcnygenealogy.com/cem/mthope-range-10a.htm",
+      "category": "archive"
+    },
+    {
+      "id": 29,
+      "title": "Monroe County Genealogy — Mount Hope Cemetery, Range 7 (Leonard Sklar 1913–1990)",
+      "host": "mcnygenealogy.com",
+      "url": "https://mcnygenealogy.com/cem/mthope-range-7b.htm",
+      "category": "archive"
+    },
+    {
+      "id": 30,
+      "title": "Monroe County Genealogy — Mount Hope Cemetery, Range 9a (Eissenstat; Bertha 1919–1993 & Daniel 1913–2001 Epstein)",
       "host": "mcnygenealogy.com",
       "url": "https://mcnygenealogy.com/cem/mthope-range-9a.htm",
       "category": "archive"
     },
     {
-      "id": 17,
-      "title": "Monroe County Genealogy — Mount Hope Cemetery, Range 9c",
+      "id": 31,
+      "title": "Monroe County Genealogy — Mount Hope Cemetery, Range 9b (Esther 1925–1974 & Harold 1917–1996 Lopatin)",
+      "host": "mcnygenealogy.com",
+      "url": "https://mcnygenealogy.com/cem/mthope-range-9b.htm",
+      "category": "archive"
+    },
+    {
+      "id": 32,
+      "title": "Monroe County Genealogy — Mount Hope Cemetery, Range 9c (Rogachefsky Branch)",
       "host": "mcnygenealogy.com",
       "url": "https://mcnygenealogy.com/cem/mthope-range-9c.htm",
       "category": "archive"
     },
     {
-      "id": 18,
+      "id": 33,
       "title": "Rochester Daily Record — Marriage Licenses, March 1936 (Lillian Gordon, 127 Hand St.)",
       "host": "mcnygenealogy.com",
       "url": "https://mcnygenealogy.com/vr/daily-record-1936a.htm",
       "category": "archive"
     },
     {
-      "id": 19,
+      "id": 34,
       "title": "University of Virginia Miller Center — Everett Eissenstat Profile",
       "host": "millercenter.org",
       "url": "https://millercenter.org/experts/everett-eissenstat",
       "category": "archive"
     },
     {
-      "id": 20,
+      "id": 35,
       "title": "OSU Global Studies News — Everett Eissenstat (2023)",
       "host": "news.okstate.edu",
       "url": "https://news.okstate.edu/articles/global-studies/2023/global_briefing_series_everett_eissenstat",
       "category": "archive"
     },
     {
-      "id": 21,
-      "title": "Arizona Daily Sun (Aug 26, 1972) — Martha Eissenstat joins NAU faculty",
+      "id": 36,
+      "title": "Arizona Daily Sun (August 26, 1972) — Martha Eissenstat Joins NAU Faculty",
       "host": "newspaperarchive.com",
       "url": "https://newspaperarchive.com/arizona-daily-sun-aug-26-1972-p-1/",
       "category": "archive"
     },
     {
-      "id": 22,
-      "title": "Lawrence Journal-World (June 19, 1963) — Birth notice in Lawrence, Kansas",
+      "id": 37,
+      "title": "Lawrence Journal-World (June 19, 1963) — Birth Notice in Lawrence, Kansas",
       "host": "newspaperarchive.com",
       "url": "https://newspaperarchive.com/lawrence-journal-world-jun-19-1963-p-2/",
       "category": "archive"
     },
     {
-      "id": 23,
+      "id": 38,
       "title": "The Stillwater NewsPress — Obituary: Prof. Bernard Eissenstat (2024)",
       "host": "obituaries.stwnewspress.com",
       "url": "https://obituaries.stwnewspress.com/obituary/bernard-eissenstat-1090256361",
       "category": "archive"
     },
     {
-      "id": 24,
+      "id": 39,
       "title": "University of Idaho — Commencement Program, May 1981 (David Eissenstat)",
       "host": "objects.lib.uidaho.edu",
       "url": "https://objects.lib.uidaho.edu/commencement/commencement-may1981.pdf",
       "category": "archive"
     },
     {
-      "id": 25,
+      "id": 40,
       "title": "HistoryForge Tompkins County — 1950 Census in Ithaca, NY (Philip & Tamar Rogachefsky)",
       "host": "tompkins.historyforge.net",
       "url": "https://tompkins.historyforge.net/buildings/45",
       "category": "archive"
     },
     {
-      "id": 26,
-      "title": "Modern Drama (May 1962) — Arthur Miller bibliography by Martha Turnquist Eissenstat",
+      "id": 41,
+      "title": "Modern Drama (May 1962) — Arthur Miller Bibliography by Martha Turnquist Eissenstat",
       "host": "utppublishing.com",
       "url": "https://utppublishing.com/doi/abs/10.3138/md.5.1.93",
       "category": "archive"
     },
     {
-      "id": 27,
-      "title": "Vineyard Gazette — Obituary: Christine (Chris) Prada Eissenstat (2017)",
+      "id": 42,
+      "title": "Vineyard Gazette — Tribute to Christine (Chris) Prada Eissenstat (2017)",
       "host": "vineyardgazette.com",
       "url": "https://vineyardgazette.com/obituaries/2017/09/18/christine-prada-eissenstat-volunteer-and-community-leader/",
       "category": "archive"
     },
     {
-      "id": 28,
-      "title": "Congregation Beth Sholom, Rochester — Yahrzeit List (Anna & Jacob Eissenstat)",
+      "id": 43,
+      "title": "Congregation Beth Sholom, Rochester — Yahrzeit Calendar (Anna & Jacob Eissenstat)",
       "host": "bethsholomrochester.org",
       "url": "https://www.bethsholomrochester.org/yahrzeits",
       "category": "archive"
     },
     {
-      "id": 29,
+      "id": 44,
       "title": "FamilySearch — Original Marriage Certificate: Harry Eissenstat & Nellie Rubin (Mar 25, 1923, Monroe County)",
       "host": "familysearch.org",
       "url": "https://www.familysearch.org/ark:/61903/1:1:KZ97-DS5?lang=en",
       "category": "archive"
     },
     {
-      "id": 30,
-      "title": "FamilySearch — 1915 & 1920 Censuses, Abraham & Anna Rubin household, Rochester",
+      "id": 45,
+      "title": "FamilySearch — 1915 & 1920 Censuses, Abraham & Anna Rubin Household, Rochester",
       "host": "familysearch.org",
       "url": "https://www.familysearch.org/en/search/discovery/results?tab=records&page=1&results=12&q.birthLikeDate.from=1900&q.surname=Rubin&q.givenName=Nellie&q.anyPlace=Rochester%2C%20Monroe%2C%20New%20York%2C%20United%20States",
       "category": "archive"
     },
     {
-      "id": 31,
-      "title": "FamilySearch — 1930–1940 Censuses, Blanche & Judith Gordon household",
+      "id": 46,
+      "title": "FamilySearch — 1930–1940 Censuses, Blanche & Judith Gordon Household",
       "host": "familysearch.org",
       "url": "https://www.familysearch.org/en/search/discovery/results?tab=records&page=1&results=12&q.birthLikeDate.from=1927&q.surname=Gordon&q.givenName=Judith&q.anyPlace=Rochester%2C%20Monroe%2C%20New%20York%2C%20United%20States",
       "category": "archive"
     },
     {
-      "id": 32,
+      "id": 47,
       "title": "FamilySearch — 1930–1950 Censuses & NUMIDENT, Blanche Gordon",
       "host": "familysearch.org",
       "url": "https://www.familysearch.org/en/search/discovery/results?tab=records&page=1&results=12&q.surname=Gordon&q.givenName=Blanche&q.anyPlace=Rochester%2C%20Monroe%2C%20New%20York%2C%20United%20States",
       "category": "archive"
     },
     {
-      "id": 33,
-      "title": "GenealogyBuff Arizona — Turnquist record (Arizona)",
+      "id": 48,
+      "title": "GenealogyBuff Arizona — Turnquist Record (Arizona)",
       "host": "genealogybuff.com",
       "url": "https://www.genealogybuff.com/az/state/webbbs_config.pl/noframes/read/818",
       "category": "archive"
     },
     {
-      "id": 34,
+      "id": 49,
       "title": "Inter-American Development Bank (IDB) — Official Biography: Everett Eissenstat, EVP & COO",
       "host": "iadb.org",
       "url": "https://www.iadb.org/en/who-we-are/how-we-are-organized/management-biographies/everett-eissenstat",
       "category": "archive"
     },
     {
-      "id": 35,
+      "id": 50,
       "title": "Democrat & Chronicle / Legacy — Obituary: Harry Rogachefsky (2013, age 95)",
       "host": "legacy.com",
       "url": "https://www.legacy.com/us/obituaries/democratandchronicle/name/harry-rogachefsky-obituary?id=24068774",
       "category": "archive"
     },
     {
-      "id": 36,
+      "id": 51,
       "title": "Democrat & Chronicle / Legacy — Obituary: Lillian S. Pies (2011, age 86)",
       "host": "legacy.com",
       "url": "https://www.legacy.com/us/obituaries/democratandchronicle/name/lillian-pies-obituary?id=26681028",
       "category": "archive"
     },
     {
-      "id": 37,
+      "id": 52,
       "title": "Democrat & Chronicle / Legacy — Obituary: Sylvia Jean Vicker (2018, age 86)",
       "host": "legacy.com",
       "url": "https://www.legacy.com/us/obituaries/democratandchronicle/name/sylvia-vicker-obituary?id=17037387",
       "category": "archive"
     },
     {
-      "id": 38,
+      "id": 53,
       "title": "Frederick News-Post / Legacy — Obituary: Christine Eissenstat (2017)",
       "host": "legacy.com",
       "url": "https://www.legacy.com/us/obituaries/fredericknewspost/name/christine-eissenstat-obituary?id=16496370",
       "category": "archive"
     },
     {
-      "id": 39,
+      "id": 54,
       "title": "Legacy Remembers — Obituary: Bernard (Bernie) Eissenstat (2024)",
       "host": "legacy.com",
       "url": "https://www.legacy.com/us/obituaries/legacyremembers/bernard-bernie-eissenstat-obituary?id=55691393",
       "category": "archive"
     },
     {
-      "id": 40,
+      "id": 55,
       "title": "Legacy — Obituary: Miriam S. Rogachefsky (2021, age 89)",
       "host": "legacy.com",
       "url": "https://www.legacy.com/us/obituaries/name/miriam-rogachefsky-obituary?id=31520393",
       "category": "archive"
     },
     {
-      "id": 41,
+      "id": 56,
       "title": "Legacy — Obituary: Phillip Eissenstat (2025)",
       "host": "legacy.com",
       "url": "https://www.legacy.com/us/obituaries/name/phillip-eissenstat-obituary?id=58368629",
       "category": "archive"
     },
     {
-      "id": 42,
+      "id": 57,
       "title": "Legacy — Obituary: Stephen Philip Pies (2023)",
       "host": "legacy.com",
       "url": "https://www.legacy.com/us/obituaries/name/stephen-pies-obituary?id=51590272",
       "category": "archive"
     },
     {
-      "id": 43,
+      "id": 58,
       "title": "LegiStorm — Congressional & Executive Biography: Everett Harry Eissenstat",
       "host": "legistorm.com",
       "url": "https://www.legistorm.com/person/bio/8070/Everett_Harry_Eissenstat.html",
       "category": "archive"
     },
     {
-      "id": 44,
+      "id": 59,
       "title": "Rochester City Directory 1931 (Q–R) — Nathan & Lena Rogachefsky, 79 Nassau St.",
       "host": "libraryweb.org",
       "url": "https://www.libraryweb.org/rochcitydir/images/1931/1931q-r.pdf",
       "category": "archive"
     },
     {
-      "id": 45,
+      "id": 60,
       "title": "Rochester Business Directory 1932 — Wilpe Chemical Mfg Co (William P. Eissenstat)",
       "host": "libraryweb.org",
       "url": "https://www.libraryweb.org/rochcitydir/images/1932/1932busdir.pdf",
       "category": "archive"
     },
     {
-      "id": 46,
-      "title": "Rochester City Directory 1932 (D–F) — Jacob Eissenstat (64 Huntington Park) & Harry (11 Trenaman St.)",
+      "id": 61,
+      "title": "Rochester City Directory 1932 (D–F) — Jacob (64 Huntington Park) & Harry (11 Trenaman St.)",
       "host": "libraryweb.org",
       "url": "https://www.libraryweb.org/rochcitydir/images/1932/1932d-f.pdf",
       "category": "archive"
     },
     {
-      "id": 47,
+      "id": 62,
       "title": "Rochester City Directory 1936 (D–F) — Harry (11 Trenaman St.) & Jacob (26 Avenue A)",
       "host": "libraryweb.org",
       "url": "https://www.libraryweb.org/rochcitydir/images/1936/1936d-f.pdf",
       "category": "archive"
     },
     {
-      "id": 48,
+      "id": 63,
       "title": "Rochester City Directory 1939 (G–I) — Blanche wid Max & Charles Gordon, 127–129 Hand St.",
       "host": "libraryweb.org",
       "url": "https://www.libraryweb.org/rochcitydir/images/1939/1939g-i.pdf",
       "category": "archive"
     },
     {
-      "id": 49,
+      "id": 64,
       "title": "Rochester City Directory 1940 (D–F) — Anna wid Philip & William (281 Avenue B), Jacob (26 Avenue A)",
       "host": "libraryweb.org",
       "url": "https://www.libraryweb.org/rochcitydir/images/1940/1940d-f.pdf",
       "category": "archive"
     },
     {
-      "id": 50,
+      "id": 65,
+      "title": "Rochester City Directory 1946 (D–F) — Harold Lopatin (215 Chestnut St.)",
+      "host": "libraryweb.org",
+      "url": "https://www.libraryweb.org/rochcitydir/images/1946/1946d-f.pdf",
+      "category": "archive"
+    },
+    {
+      "id": 66,
       "title": "Benjamin Franklin High School Yearbook, January 1934 — Leonard Gordon",
       "host": "libraryweb.org",
       "url": "https://www.libraryweb.org/~digitized/yearbooks/Franklin/1934_January.pdf",
       "category": "archive"
     },
     {
-      "id": 51,
+      "id": 67,
       "title": "MV Times — Obituary: Christine Eissenstat (2017)",
       "host": "mvtimes.com",
       "url": "https://www.mvtimes.com/2017/09/18/christine-eissenstat/",
       "category": "archive"
     },
     {
-      "id": 52,
-      "title": "MyHeritage — Eissenstat Web Site (managed by Rick Eissenstat)",
+      "id": 68,
+      "title": "MyHeritage — Eissenstat Web Site (Managed by Rick Eissenstat)",
       "host": "myheritage.co.il",
       "url": "https://www.myheritage.co.il/family-sites/eissenstat/OYYV6QQ4GYFAWTJTLUCCWVXJS2ZC7NA",
       "category": "archive"
     },
     {
-      "id": 53,
-      "title": "Penn State News — Prof. David Eissenstat retires after three decades",
+      "id": 69,
+      "title": "Penn State News — Prof. David Eissenstat Retires After Three Decades",
       "host": "psu.edu",
       "url": "https://www.psu.edu/news/academics/story/eissenstat-retires-college-ag-sciences-after-three-decades-penn-state",
       "category": "archive"
     },
     {
-      "id": 54,
+      "id": 70,
       "title": "Resthaven Memorial Gardens — Obituary: Christine Eissenstat (2017)",
       "host": "resthaven.us",
       "url": "https://www.resthaven.us/obituaries/christine-eissenstat-46726/obituary",
       "category": "archive"
     },
     {
-      "id": 55,
-      "title": "University of Rochester In Memoriam — Paul (Class of '69) & Bernard (Class of '57) Eissenstat",
+      "id": 71,
+      "title": "University of Rochester In Memoriam — Paul ('69) & Bernard ('57) Eissenstat",
       "host": "rochester.edu",
       "url": "https://www.rochester.edu/adv/class/memoriam?page=15",
       "category": "archive"
     },
     {
-      "id": 56,
+      "id": 72,
       "title": "St. Lawrence University — Faculty Profile: Prof. Howard Eissenstat",
       "host": "stlawu.edu",
       "url": "https://www.stlawu.edu/people/dr-howard-eissenstat",
       "category": "archive"
     },
     {
-      "id": 57,
+      "id": 73,
+      "title": "Temple Beth El, Rochester — November 2014 (Rebecca & Leonard Sklar Yahrzeits)",
+      "host": "tberoc.org",
+      "url": "https://www.tberoc.org/wp-content/uploads/2019/12/november-2014.pdf",
+      "category": "archive"
+    },
+    {
+      "id": 74,
       "title": "Temple Beth El, Rochester — Community Bulletin 2017 (Lillian & Lester Pies)",
       "host": "tberoc.org",
       "url": "https://www.tberoc.org/wp-content/uploads/2019/12/tbe_kol_jan_feb_mar_17_f_sp.pdf",
       "category": "archive"
     },
     {
-      "id": 58,
+      "id": 75,
       "title": "Temple Beth El — 2025 Remembrance Book (Paul, Judy, Harry, Nellie, Max, Blanche & Leonard Gordon)",
       "host": "tberoc.org",
       "url": "https://www.tberoc.org/wp-content/uploads/2026/08/2025-TBE-Remembrance-Book-Correct-Copy-Ready-to-Print-1.pdf",
       "category": "archive"
     },
     {
-      "id": 59,
-      "title": "Temple Beth El — 2026 Remembrance Book (Rogachefsky branch)",
+      "id": 76,
+      "title": "Temple Beth El — 2026 Remembrance Book (Rogachefsky Branch)",
       "host": "tberoc.org",
       "url": "https://www.tberoc.org/wp-content/uploads/2026/10/2026-Remembrance-Book-most-recent.pdf",
       "category": "archive"
     },
     {
-      "id": 60,
-      "title": "Brighton Post (May 15, 1985) / Yad Vashem France — Rescue story of Jacqueline Eissenstat & 'Tante Claire'",
+      "id": 77,
+      "title": "Brighton Post (May 15, 1985) / Yad Vashem France — Rescue of Jacqueline & Florence Halis by 'Tante Claire'",
       "host": "yadvashem-france.org",
       "url": "https://yadvashem-france.org/wp-content/uploads/2020/08/Brighton-Post_15-mai-1985.pdf",
       "category": "archive"
     },
     {
-      "id": 61,
-      "title": "Jewish Virtual Library — History of Radoshkovichi (1897 Census: 1,519 Jews, 58.9%)",
+      "id": 78,
+      "title": "Jewish Virtual Library — History of the Radoshkovichi Community (1897 Census: 1,519 Jews, 58.9%)",
       "host": "jewishvirtuallibrary.org",
       "url": "https://jewishvirtuallibrary.org/radoshkovichi",
       "category": "shtetl"
     },
     {
-      "id": 62,
-      "title": "ESJF Jewish Cemeteries — Pumpėnai, Lithuania (1897 Census: 1,017 Jews, 69%)",
+      "id": 79,
+      "title": "ESJF Jewish Cemeteries — Pumpėnai Community, Lithuania (1897 Census: 1,017 Jews, 69%)",
       "host": "jewishcemeteries.eu",
       "url": "https://www.jewishcemeteries.eu/cemeteries/pumpenai-jewish-cemetery",
       "category": "shtetl"
     },
     {
-      "id": 63,
-      "title": "Litvak Shtetls — Pumpėnai ('open palm' market square)",
+      "id": 80,
+      "title": "Litvak Shtetls — Pumpėnai ('Open Palm' Market Square)",
       "host": "litvakshtetls.com",
       "url": "https://litvakshtetls.com/pumpenai-pumpyan/",
       "category": "shtetl"
     },
     {
-      "id": 64,
-      "title": "YIVO Encyclopedia of Jews in Eastern Europe — Belarus Jewry in the 19th–20th Centuries",
+      "id": 81,
+      "title": "YIVO Encyclopedia of Jews in Eastern Europe — Jews of Belarus (19th–20th Centuries)",
       "host": "encyclopedia.yivo.org",
       "url": "https://encyclopedia.yivo.org/article/2003",
       "category": "shtetl"
     }
   ],
-  "colophon": "Compiled from family_tree_DB (Eissenstat branch: 95 figures — 50 historical & 45 living; 60 archival sources + 4 historical shtetl sources). All three illustrations in this chronicle are original editorial illustrations, not archival photographs."
+  "colophon": "Compiled from family_tree_DB (verified snapshot: 558 nodes, 919 edges; Eissenstat branch: 197 people — 107 historical & 90 living; 77 archival sources + 4 historical shtetl sources), December 2026. All three illustrations are original editorial artworks, not archival photographs.",
+  "subBranches": [
+    {
+      "id": "gordon_kader",
+      "name": "Gordon–Kader–Starf (Judy's Line)",
+      "total": 46,
+      "historical": 33,
+      "living": 13,
+      "years": "1827–2024",
+      "summary": "Moshe Meir & Bluma Starpe, Zeev & Hinda Gordon (?–1918, ?–1940), Leib/Yudel & Yenta Kader, Max & Blanche (94), Zavel & Dora, Lesser & Sarah (1890–1961), Irving & Roy, and the families of Leonard, Lillian Goodman, and Vivian.",
+      "cemeteries": "Mount Hope · Britton Rd"
+    },
+    {
+      "id": "core_paul_bernie",
+      "name": "Philip & Anna, Harry & Nellie (Paul & Bernie)",
+      "total": 26,
+      "historical": 11,
+      "living": 15,
+      "years": "1860–2026",
+      "summary": "Founders from Paryčy & Radoshkovichi; Harry (1895–1962) & Nellie (1900–1981); William & Marcia; Paul (99) & Judy (93) and their 4 sons (Michael & Chris, Rick, David, Howard); Prof. Bernie (96), Martha Turnquist & their 4 sons (incl. Everett).",
+      "cemeteries": "Mount Hope 9a · Fairlawn · Resthaven"
+    },
+    {
+      "id": "goldstein",
+      "name": "Sophie (Sosya) & Nathan Goldstein",
+      "total": 20,
+      "historical": 11,
+      "living": 9,
+      "years": "1918–2024",
+      "summary": "Harry's sister and husband Nathan; Sol (1918–2022, age 103) & Belle (68 yrs married), Perry (1927–1994) & Joyce (d. 2024) and their 4 children, William & Rhoda, Edna (1933–1997), Garson & Kayla Ann Marcus, and Ada Goldberg.",
+      "cemeteries": "Britton Road (6)"
+    },
+    {
+      "id": "pies",
+      "name": "Lillian & Lester Pies",
+      "total": 20,
+      "historical": 4,
+      "living": 16,
+      "years": "1925–2023",
+      "summary": "Lillian S. (Eissenstat) Pies (1925–2011, Rochester's first licensed female real estate broker) & Lester Pies; Stephen Philip (d. 2023, 5 children, 14 grandchildren, 8 great-grandchildren), Harvey, Mitchell & Debra.",
+      "cemeteries": "Mount Hope · White Haven"
+    },
+    {
+      "id": "rogachefsky",
+      "name": "Lena & Nathan Rogachefsky",
+      "total": 19,
+      "historical": 7,
+      "living": 12,
+      "years": "1890–2021",
+      "summary": "Lena née Eissenstat (1890–1982) & Nathan (1890–1955, carpenter at 79 Nassau St.); Philip Nathan & Tamar (Ithaca), Harry (1918–2013, 95) & Miriam (89), Dr. Hyman (1920–1987) & Diana.",
+      "cemeteries": "Mount Hope Range 9c (4)"
+    },
+    {
+      "id": "gray",
+      "name": "Lena (Leah Rubin) & Isaac Gray",
+      "total": 17,
+      "historical": 11,
+      "living": 6,
+      "years": "1884–2024",
+      "summary": "Nellie's sister (1896–1991) & Isaac Gray (1884–1975); 7 children — Dolores Schwartz (1930–2024, 94), Seymour (94) & Beverly (96) Gray (70 yrs married), Dr. Sylvia & Dr. Sam Bloom, Evelyn, Marvin, David & Louis.",
+      "cemeteries": "Mount Hope 10a · White Haven"
+    },
+    {
+      "id": "jacob_halis",
+      "name": "Jacob & Sophie Eissenstat (+ Halis)",
+      "total": 15,
+      "historical": 11,
+      "living": 4,
+      "years": "1892–2025",
+      "summary": "Jacob (1892–1955) & Sophie Miller (1895–1951); Phillip (1929–2025, 95) & Jacqueline Halis (1936–1999) + sister Florence Halis & parents; Esther (1925–1974) & Harold (1917–1996) Lopatin; Bertha (1919–1993) & Daniel (1913–2001) Epstein; Pearl Altman.",
+      "cemeteries": "Mount Hope Range 9a/9b"
+    },
+    {
+      "id": "rubin",
+      "name": "Abraham & Anna Rubin (Nellie's Siblings)",
+      "total": 15,
+      "historical": 9,
+      "living": 6,
+      "years": "1900–Present",
+      "summary": "Abraham & Anna Rubin of Rochester (1915/1920 censuses; Peretz & Rive in Rick's tree); Barney/Berl (+ Mary), Jacob/Yankel (+ Mary; Jane, Harvey, Sandy Levy), Isadore (+ Sarah), and Sena.",
+      "cemeteries": "Under review"
+    },
+    {
+      "id": "kaplan",
+      "name": "Sadie & Nathan Kaplan",
+      "total": 8,
+      "historical": 2,
+      "living": 6,
+      "years": "20th Century",
+      "summary": "Sadie (Eissenstat) Kaplan (Harry's sister) & husband Nathan Kaplan; Phil & Gail, Fannie & Ben, Rose (June) & Joe Rock.",
+      "cemeteries": "Under review"
+    },
+    {
+      "id": "sklar",
+      "name": "Becky (Kader) & Michael Sklar",
+      "total": 6,
+      "historical": 6,
+      "living": 0,
+      "years": "1886–2019",
+      "summary": "Becky/Rebecca (1892–1986, Blanche's sister) & Michael (1886–1961) Sklar; Leonard (1913–1990), Gertrude, Willard & wife Bernice (1926–2019).",
+      "cemeteries": "Britton Rd · Mount Hope 7"
+    },
+    {
+      "id": "vicker",
+      "name": "Sylvia & Fred Vicker",
+      "total": 5,
+      "historical": 2,
+      "living": 3,
+      "years": "1932–2018",
+      "summary": "Sylvia Jean (Eissenstat) Vicker (1932–2018, 86; Franklin HS 1950; moved to Toronto), Fred Vicker, Robert & Phillip.",
+      "cemeteries": "Mount Hope"
+    }
+  ]
 };

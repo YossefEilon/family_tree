@@ -107,4 +107,11 @@ describe("world-geo country & place resolution", () => {
     expect(data.countries).toHaveLength(1);
     expect(data.countries[0].country.iso).toBe("504");
   });
+
+  it("filters by generationRange while preserving cross-generation migration flows", () => {
+    const data = buildWorldMapData(demoGraph, "he", { mode: "birth", generationRange: [2, 2] });
+    // Gen 2 in demoGraph consists of children born in Israel whose Gen 1 parents were born in Morocco
+    expect(data.countries.some(c => c.country.iso === "376")).toBe(true);
+    expect(data.flows.some(f => f.from.iso === "504" && f.to.iso === "376")).toBe(true);
+  });
 });

@@ -273,6 +273,7 @@ export default function StoriesPage() {
 
   return (
     <div className="stories-shell" dir={dir} lang={locale}>
+      <div className="stories-heritage-backdrop" aria-hidden="true" />
       <StoriesHeader
         canEdit={canEdit}
         isCurrentStoryEditable={currentStoryEntry.editable}

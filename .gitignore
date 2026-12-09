@@ -8,3 +8,4 @@ out/
 family-import.json
 npm-debug.log*
 prisma/.cache/
+tmp/

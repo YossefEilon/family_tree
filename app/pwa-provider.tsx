@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useLanguage } from "./language-provider";
+import { CloseIcon } from "./ui-icon";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -71,13 +72,13 @@ export function PwaProvider() {
 
   return (
     <div className="pwa-install" role="dialog" aria-live="polite" aria-label={t.pwa.ariaLabel}>
-      <img className="pwa-install-icon" src="/pwa-icon/192" alt="" width={40} height={40} />
+      <img className="pwa-install-icon" src="/icons/icon-192.png" alt="" width={40} height={40} />
       <div className="pwa-install-text">
         <strong>{t.pwa.title}</strong>
         <span>{t.pwa.subtitle}</span>
       </div>
       <button type="button" className="pwa-install-accept" onClick={() => void install()}>{t.pwa.install}</button>
-      <button type="button" className="pwa-install-dismiss" onClick={dismiss} aria-label={t.pwa.dismissAria}>✕</button>
+      <button type="button" className="pwa-install-dismiss" onClick={dismiss} aria-label={t.pwa.dismissAria}><CloseIcon /></button>
     </div>
   );
 }

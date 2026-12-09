@@ -1,10 +1,26 @@
 /* Service worker for the Family Tree PWA (Chrome on Android install support). */
-const VERSION = "v1";
+const VERSION = "v2";
 const STATIC_CACHE = `family-tree-static-${VERSION}`;
 const PAGE_CACHE = `family-tree-pages-${VERSION}`;
 const DATA_CACHE = `family-tree-data-${VERSION}`;
 const OFFLINE_URL = "/offline";
-const PRECACHE_URLS = [OFFLINE_URL, "/manifest.webmanifest", "/pwa-icon/192", "/pwa-icon/512"];
+const PRECACHE_URLS = [
+  OFFLINE_URL,
+  "/manifest.webmanifest",
+  "/icons/icon-192.png",
+  "/icons/icon-512.png",
+  "/icons/apple-touch-icon.png",
+  "/assets/ui/eilon-tree.webp",
+  "/assets/ui/icon-explorer.webp",
+  "/assets/ui/icon-directory.webp",
+  "/assets/ui/icon-world.webp",
+  "/assets/ui/icon-stories.webp",
+  "/assets/ui/icon-memorial.webp",
+  "/assets/ui/icon-birthday.webp",
+  "/assets/ui/avatar-ancestor-female.webp",
+  "/assets/ui/avatar-ancestor-male.webp",
+  "/assets/ui/bg-heritage-backdrop.webp",
+];
 
 // Read-only data endpoints that may be served from cache when offline.
 const CACHEABLE_API = ["/api/google-sheet", "/api/stories"];
@@ -73,7 +89,13 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/pwa-icon/")) {
+  if (
+    url.pathname.startsWith("/_next/static/") ||
+    url.pathname.startsWith("/pwa-icon/") ||
+    url.pathname.startsWith("/assets/ui/") ||
+    url.pathname.startsWith("/assets/parallax/") ||
+    url.pathname.startsWith("/icons/")
+  ) {
     event.respondWith(cacheFirst(request));
   }
 });
