@@ -11,9 +11,9 @@ import {
   type Locale,
 } from "@/lib/i18n";
 import { renderTextWithLinks } from "@/lib/linkify";
-import { getPortraitCandidates } from "@/lib/portraits";
 import { useLanguage } from "./language-provider";
-import { getDefaultAvatarSrc, UiIcon } from "./ui-icon";
+import { PersonAvatar } from "./person-avatar";
+import { UiIcon } from "./ui-icon";
 
 export type Relatives = { parents: Person[]; siblings: Person[]; partners: Person[]; children: Person[] };
 
@@ -58,45 +58,7 @@ export function personMeta(person: Person, locale: Locale = "he"): string {
 }
 
 export function Avatar({ person, size }: { person: Person; size: "large" | "small" }) {
-  const { locale } = useLanguage();
-  const displayName = personName(person, locale);
-  const initial = displayName.trim().charAt(0) || "?";
-  const candidates = useMemo(
-    () => getPortraitCandidates(person),
-    [person.id, person.profileImageUrl, person.gender]
-  );
-  const [candidateIndex, setCandidateIndex] = useState(0);
-
-  useEffect(() => {
-    setCandidateIndex(0);
-  }, [person.id, person.profileImageUrl, person.gender]);
-
-  const activeSrc = candidates[candidateIndex];
-  if (activeSrc) {
-    return (
-      <span className={`mobile-avatar-ring heritage-avatar-ring ${size} ${person.gender}`}>
-        <img
-          className={`mobile-avatar ${size}`}
-          src={activeSrc}
-          alt=""
-          aria-hidden="true"
-          onError={() => setCandidateIndex(idx => idx + 1)}
-        />
-      </span>
-    );
-  }
-  const cameoSrc = getDefaultAvatarSrc(person.gender);
-  return (
-    <span className={`mobile-avatar-ring heritage-avatar-ring ${size} ${person.gender}`}>
-      <img
-        className={`mobile-avatar ${size} cameo`}
-        src={cameoSrc}
-        alt=""
-        aria-hidden="true"
-        draggable={false}
-      />
-    </span>
-  );
+  return <PersonAvatar person={person} size={size} />;
 }
 
 function PersonTile({

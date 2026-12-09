@@ -17,7 +17,7 @@ describe("portraits helper", () => {
     ).toEqual([
       "/assets/portraits/p1.webp",
       "https://example.com/photo.jpg",
-      "/assets/avatar-ancestor-male.webp",
+      "/assets/ui/avatar-ancestor-male.webp",
     ]);
 
     expect(
@@ -27,11 +27,19 @@ describe("portraits helper", () => {
       )
     ).toEqual([
       "https://example.com/p2.jpg",
-      "/assets/avatar-ancestor-female.webp",
+      "/assets/ui/avatar-ancestor-female.webp",
     ]);
 
     expect(
       getPortraitCandidates({ id: "p3", profileImageUrl: undefined, gender: "neutral" }, manifest)
     ).toEqual([]);
+
+    expect(
+      getPortraitCandidates({ id: "p4", profileImageUrl: undefined, gender: "נקבה" }, manifest)
+    ).toEqual(["/assets/ui/avatar-ancestor-female.webp"]);
+
+    expect(
+      getPortraitCandidates({ id: "p5", profileImageUrl: undefined, gender: "F" }, manifest)
+    ).toEqual(["/assets/ui/avatar-ancestor-female.webp"]);
   });
 });

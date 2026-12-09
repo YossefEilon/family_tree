@@ -40,10 +40,10 @@ import {
   type SemanticLod,
   type TimelineStatus,
 } from "@/lib/map-utils";
-import { getPortraitCandidates } from "@/lib/portraits";
 import { useLanguage } from "./language-provider";
-import { Avatar, relativesOf } from "./mobile-tree";
-import { CloseIcon, getDefaultAvatarSrc, UiIcon } from "./ui-icon";
+import { relativesOf } from "./mobile-tree";
+import { PersonAvatar } from "./person-avatar";
+import { CloseIcon, FitAllIcon, UiIcon } from "./ui-icon";
 import { EraParallaxBackdrop } from "./era-parallax-backdrop";
 
 // With a 1:1 screen-pixel SVG viewBox, scale = 1.0 renders each 250x132 card
@@ -156,16 +156,6 @@ function MapPersonNode({
   const { locale, t } = useLanguage();
   const isDeceased = !person.isAlive || person.deathYear !== undefined;
   const fullDisplayName = personName(person, locale);
-  const initial = fullDisplayName.trim().charAt(0) || "?";
-  const portraitCandidates = useMemo(
-    () => getPortraitCandidates(person),
-    [person.id, person.profileImageUrl, person.gender]
-  );
-  const [portraitIdx, setPortraitIdx] = useState(0);
-  useEffect(() => {
-    setPortraitIdx(0);
-  }, [person.id, person.profileImageUrl, person.gender]);
-  const portraitSrc = portraitCandidates[portraitIdx];
   const hasBirthdayThisMonth = !isDeceased && isBirthdayInCurrentHebrewMonth(person);
   const hasStory = Boolean(person.lifeStory?.trim() || person.lifeStoryEn?.trim());
   const birthCountry = personBirthCountry(person, locale);
@@ -315,50 +305,15 @@ function MapPersonNode({
       <circle
         className={`person-card-ring ${person.gender}`}
         style={
-          portraitSrc
-            ? { stroke: "rgba(199, 210, 254, 0.85)", strokeWidth: 2 }
-            : lens !== "default"
-              ? { stroke: accentColor }
-              : undefined
+          lens !== "default"
+            ? { stroke: accentColor, strokeWidth: 2 }
+            : { stroke: "rgba(199, 210, 254, 0.85)", strokeWidth: 2 }
         }
         cx="39"
         cy="48"
         r="24"
       />
-      {portraitSrc ? (
-        <image
-          className="profile-image"
-          href={portraitSrc}
-          x="17"
-          y="26"
-          width="44"
-          height="44"
-          preserveAspectRatio="xMidYMin slice"
-          onError={() => setPortraitIdx(idx => idx + 1)}
-        />
-      ) : lens === "default" ? (
-        <image
-          className="profile-image cameo-avatar"
-          href={getDefaultAvatarSrc(person.gender)}
-          x="17"
-          y="26"
-          width="44"
-          height="44"
-          clipPath="url(#studio-avatar-clip)"
-          preserveAspectRatio="xMidYMid slice"
-        />
-      ) : (
-        <g>
-          <circle
-            className={`dot ${person.gender}`}
-            style={{ fill: accentColor }}
-            cx="39"
-            cy="48"
-            r="21"
-          />
-          <text className="avatar-initial" x="39" y="54" textAnchor="middle">{initial}</text>
-        </g>
-      )}
+      <PersonAvatar person={person} variant="svg" />
 
       <text className="name" x="72" y="38" textAnchor="start" direction="ltr" unicodeBidi="plaintext">
         <title>{fullDisplayName}</title>
@@ -505,6 +460,7 @@ export default function TreeMap({
   const [timelineActive, setTimelineActive] = useState(false);
   const [timelineYear, setTimelineYear] = useState<number>(yearBounds.maxYear);
   const [timelinePlaying, setTimelinePlaying] = useState(false);
+  const [pinnedGenerationLevel, setPinnedGenerationLevel] = useState<number | null>(null);
 
   // Real CSS pixel dimensions of the SVG canvas (1:1 screen-pixel coordinate space)
   const [svgSize, setSvgSize] = useState<{ width: number; height: number }>({
@@ -681,6 +637,7 @@ export default function TreeMap({
     (personId: string, options?: { openInspector?: boolean; targetScale?: number; instant?: boolean }) => {
       const positioned = layout.people.find(p => p.id === personId);
       if (!positioned) return;
+      setPinnedGenerationLevel(null);
       const targetScale = options?.targetScale ?? (isMobile ? 0.85 : 0.95);
       animateCameraTo(
         {
@@ -701,6 +658,7 @@ export default function TreeMap({
 
   const fitTreeToScreen = useCallback(
     (instant = false) => {
+      setPinnedGenerationLevel(null);
       const cam = computeBoundsCamera(layout.people, svgSize, {
         paddingX: 120,
         paddingY: 160,
@@ -724,6 +682,7 @@ export default function TreeMap({
 
   const jumpToGeneration = useCallback(
     (level: number) => {
+      setPinnedGenerationLevel(level);
       const nodesInGen = layout.people.filter(p => p.level === level);
       if (nodesInGen.length === 0) return;
       // Keep generation jumps at a readable scale (>= 0.55) so cards stay legible even on very wide rows
@@ -794,6 +753,7 @@ export default function TreeMap({
 
   const zoomAtClientPoint = useCallback(
     (clientX: number, clientY: number, nextScale: number) => {
+      setPinnedGenerationLevel(null);
       cancelAnimation();
       const viewPoint = clientToSvgPoint(clientX, clientY);
       const clamped = clampScale(nextScale, dynamicMinScale);
@@ -808,6 +768,7 @@ export default function TreeMap({
 
   const zoomByFactor = useCallback(
     (factor: number) => {
+      setPinnedGenerationLevel(null);
       const base = targetCameraRef.current ?? cameraRef.current;
       const nextScale = clampScale(base.scale * factor, dynamicMinScale);
       if (Math.abs(nextScale - base.scale) < 0.0001) return;
@@ -898,6 +859,7 @@ export default function TreeMap({
     const pts = [...pointers.current.values()];
 
     if (pts.length >= 2 && pinchStart.current) {
+      setPinnedGenerationLevel(null);
       const distance = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
       const nextScale = clampScale((pinchStart.current.scale * distance) / pinchStart.current.distance, dynamicMinScale);
       const midpoint = clientToSvgPoint((pts[0].x + pts[1].x) / 2, (pts[0].y + pts[1].y) / 2);
@@ -916,6 +878,7 @@ export default function TreeMap({
       const dy = event.clientY - panStart.current.y;
       if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
         didDrag.current = true;
+        setPinnedGenerationLevel(null);
         if (!event.currentTarget.hasPointerCapture(event.pointerId)) {
           event.currentTarget.setPointerCapture(event.pointerId);
         }
@@ -954,6 +917,7 @@ export default function TreeMap({
   // Minimap interaction: click or drag to move camera
   const panCameraToMinimapPoint = useCallback(
     (clientX: number, clientY: number, animate: boolean) => {
+      setPinnedGenerationLevel(null);
       const mini = minimapSvgRef.current;
       if (!mini) return;
       const rect = mini.getBoundingClientRect();
@@ -976,9 +940,12 @@ export default function TreeMap({
     [treeBounds, svgSize.width, svgSize.height, animateCameraTo, cancelAnimation]
   );
 
-  // Compute active generation nearest to vertical viewport center
+  // Compute active generation nearest to vertical viewport center (or pinned generation from ruler click)
   const activeGenerationLevel = useMemo(() => {
     if (generations.length === 0) return null;
+    if (pinnedGenerationLevel !== null && generations.some(g => g.level === pinnedGenerationLevel)) {
+      return pinnedGenerationLevel;
+    }
     const centerWorldY = (svgSize.height / 2 - camera.y) / camera.scale;
     let best = generations[0];
     let bestDist = Math.abs(best.y - centerWorldY);
@@ -990,7 +957,7 @@ export default function TreeMap({
       }
     }
     return best.level;
-  }, [generations, svgSize.height, camera.y, camera.scale]);
+  }, [generations, pinnedGenerationLevel, svgSize.height, camera.y, camera.scale]);
 
   const activeGenerationNumber = useMemo(() => {
     if (activeGenerationLevel === null) return null;
@@ -1086,7 +1053,7 @@ export default function TreeMap({
 
   return (
     <section
-      className={`canvas-shell map-studio ${mapTheme === "dark" ? "map-theme-dark" : "map-theme-light"} ${zenMode ? "zen-mode" : ""}`}
+      className={`canvas-shell map-studio ${mapTheme === "dark" ? "map-theme-dark" : "map-theme-light"} ${zenMode ? "zen-mode" : ""} ${timelineActive ? "timeline-active" : ""}`}
     >
       <EraParallaxBackdrop
         activeGeneration={activeGenerationNumber}
@@ -1420,7 +1387,7 @@ export default function TreeMap({
       {inspectorPerson && inspectorRelatives && inspectorStats && !zenMode && (
         <aside className="studio-inspector" aria-label={personName(inspectorPerson, locale)}>
           <div className="studio-inspector-head">
-            <Avatar person={inspectorPerson} size="small" />
+            <PersonAvatar person={inspectorPerson} size="small" />
             <div className="studio-inspector-title">
               <strong>{personName(inspectorPerson, locale)}</strong>
               <small>
@@ -1587,7 +1554,7 @@ export default function TreeMap({
             aria-label={t.canvas.timeTravelClose}
             title={t.canvas.timeTravelClose}
           >
-            ✕
+            <CloseIcon />
           </button>
         </div>
       )}
@@ -1639,7 +1606,8 @@ export default function TreeMap({
         <span className="dock-divider" aria-hidden="true" />
 
         <button type="button" className="dock-btn dock-text-btn" onClick={() => fitTreeToScreen()} title={t.canvas.fitTreeTitle}>
-          {t.canvas.fitTree}
+          <FitAllIcon />
+          <span>{t.canvas.fitTree}</span>
         </button>
         <button type="button" className="dock-btn dock-text-btn" onClick={focusRoot} title={t.canvas.focusRootTitle}>
           {t.canvas.focusRoot}
@@ -1711,7 +1679,7 @@ export default function TreeMap({
                   onClick={() => setShowMinimap(false)}
                   aria-label={t.canvas.quickInspectClose}
                 >
-                  ✕
+                  <CloseIcon />
                 </button>
               </div>
               <svg
@@ -1793,7 +1761,7 @@ export default function TreeMap({
       {saveError && (
         <div className="save-error" role="alert">
           <span>{saveError}</span>
-          <button className="button" onClick={onClearSaveError} aria-label={t.canvas.closeErrorAria}>✕</button>
+          <button className="button" onClick={onClearSaveError} aria-label={t.canvas.closeErrorAria}><CloseIcon /></button>
         </div>
       )}
     </section>

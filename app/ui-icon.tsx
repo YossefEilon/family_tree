@@ -1,4 +1,4 @@
-import type { Person } from "@/lib/domain";
+import { normalizeGender } from "@/lib/portraits";
 
 export type UiIconName =
   | "tree"
@@ -22,9 +22,10 @@ const UI_ICON_PATHS: Record<UiIconName, string> = {
 };
 
 /** Returns the default heritage cameo WebP path for a person without a custom photo. */
-export function getDefaultAvatarSrc(gender: Person["gender"]): string {
-  if (gender === "male") return "/assets/ui/avatar-ancestor-male.webp";
-  if (gender === "female") return "/assets/ui/avatar-ancestor-female.webp";
+export function getDefaultAvatarSrc(gender?: string | null): string {
+  const normalized = normalizeGender(gender);
+  if (normalized === "male") return "/assets/ui/avatar-ancestor-male.webp";
+  if (normalized === "female") return "/assets/ui/avatar-ancestor-female.webp";
   return "/assets/ui/eilon-tree.webp";
 }
 
@@ -70,6 +71,47 @@ export function CloseIcon({ className = "" }: { className?: string }) {
       className={`close-icon-svg${className ? ` ${className}` : ""}`}
     >
       <path d="M5 5l10 10M15 5L5 15" />
+    </svg>
+  );
+}
+
+/** Crisp inline SVG fit-to-screen glyph replacing ⛶ in the zoom dock. */
+export function FitAllIcon({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      width="15"
+      height="15"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={`fit-all-icon-svg${className ? ` ${className}` : ""}`}
+    >
+      <path d="M3 7V4a1 1 0 0 1 1-1h3M13 3h3a1 1 0 0 1 1 1v3M17 13v3a1 1 0 0 1-1 1h-3M7 17H4a1 1 0 0 1-1-1v-3" />
+    </svg>
+  );
+}
+
+/** Crisp inline SVG reset-view glyph replacing ↺ in World Map controls. */
+export function ResetViewIcon({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      width="16"
+      height="16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={`reset-view-icon-svg${className ? ` ${className}` : ""}`}
+    >
+      <path d="M4 10a6 6 0 1 0 1.76-4.24L4 7.5" />
+      <path d="M4 3.5v4h4" />
     </svg>
   );
 }

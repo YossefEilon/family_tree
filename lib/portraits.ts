@@ -15,9 +15,17 @@ export function getUnifiedPortraitUrl(personId: string): string {
   return `/assets/portraits/${encodeURIComponent(sanitizePortraitId(personId))}.webp`;
 }
 
-export function getCameoAvatarUrl(gender: Person["gender"]): string | undefined {
-  if (gender === "male") return "/assets/avatar-ancestor-male.webp";
-  if (gender === "female") return "/assets/avatar-ancestor-female.webp";
+export function normalizeGender(gender?: string | null): Person["gender"] {
+  const g = (gender ?? "").trim().toLowerCase();
+  if (g === "female" || g === "f" || g === "נקבה" || g === "woman" || g === "girl") return "female";
+  if (g === "male" || g === "m" || g === "זכר" || g === "man" || g === "boy") return "male";
+  return "neutral";
+}
+
+export function getCameoAvatarUrl(gender?: string | null): string | undefined {
+  const normalized = normalizeGender(gender);
+  if (normalized === "male") return "/assets/ui/avatar-ancestor-male.webp";
+  if (normalized === "female") return "/assets/ui/avatar-ancestor-female.webp";
   return undefined;
 }
 
@@ -28,7 +36,7 @@ export function getCameoAvatarUrl(gender: Person["gender"]): string | undefined 
  * 3. Phase 1 cameo ancestor avatar (if gender is male/female)
  */
 export function getPortraitCandidates(
-  person: Pick<Person, "id" | "profileImageUrl" | "gender">,
+  person: Pick<Person, "id" | "profileImageUrl"> & { gender?: string | null },
   manifestIds: ReadonlySet<string> = UNIFIED_SET
 ): string[] {
   const candidates: string[] = [];

@@ -97,6 +97,9 @@ export function EraParallaxBackdrop({
     <div
       ref={containerRef}
       aria-hidden="true"
+      data-era={eraIndex + 1}
+      data-active-generation={activeGeneration ?? ""}
+      data-active-year={activeYear ?? ""}
       className={`era-parallax era-parallax-${intensity}${className ? ` ${className}` : ""}`}
     >
       {ERA_IMAGES.map((src, idx) => (

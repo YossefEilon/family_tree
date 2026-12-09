@@ -7213,8 +7213,9 @@ img.mobile-avatar { object-fit: cover; object-position: top; }
   flex-direction: column;
   gap: 0.75rem;
   padding: 0.95rem;
-  background: var(--studio-hud-bg);
-  backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--studio-hud-border);
   border-radius: 1.15rem;
   box-shadow: var(--studio-hud-shadow);
@@ -7222,8 +7223,12 @@ img.mobile-avatar { object-fit: cover; object-position: top; }
   animation: studio-slide-in 0.2s ease-out;
 }
 
+.map-theme-dark .studio-inspector {
+  background: rgba(15, 23, 42, 0.95);
+}
+
 @keyframes studio-slide-in {
-  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  from { opacity: 1; transform: translateY(8px) scale(0.98); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
@@ -7446,6 +7451,10 @@ img.mobile-avatar { object-fit: cover; object-position: top; }
 
 .map-studio .studio-dock .dock-btn {
   color: var(--studio-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.32rem;
 }
 
 .map-studio .studio-dock .dock-btn:hover,
@@ -7528,6 +7537,11 @@ img.mobile-avatar { object-fit: cover; object-position: top; }
   flex-direction: column;
   align-items: flex-end;
   gap: 0.5rem;
+  transition: bottom 0.22s ease;
+}
+
+.map-studio.timeline-active .studio-corner-stack {
+  bottom: 9.2rem;
 }
 
 .studio-minimap {
@@ -7629,6 +7643,10 @@ img.mobile-avatar { object-fit: cover; object-position: top; }
   .studio-corner-stack {
     bottom: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom) + 4.3rem);
     right: 0.65rem;
+  }
+
+  .map-studio.timeline-active .studio-corner-stack {
+    bottom: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom) + 8.5rem);
   }
 
   .studio-minimap {
@@ -11527,11 +11545,13 @@ img.mobile-avatar { object-fit: cover; object-position: top; }
   background: #f5f3ff;
 }
 
-/* Desktop PWA install banner: keep clear of canvas bottom-left zoom & bottom-right legend */
+/* Desktop PWA install banner: compact bottom-center toast clear of top header/lens bar and corner docks */
 @media (min-width: 769px) {
   .pwa-install {
-    top: 4.75rem;
-    bottom: auto;
+    top: auto;
+    bottom: 1rem;
+    max-width: 420px;
+    padding: 10px 14px;
   }
 }
 

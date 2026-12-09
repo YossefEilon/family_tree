@@ -26,7 +26,8 @@ import {
   type LocationMode,
 } from "@/lib/world-geo";
 import { useLanguage } from "./language-provider";
-import { Avatar } from "./mobile-tree";
+import { PersonAvatar } from "./person-avatar";
+import { CloseIcon, ResetViewIcon } from "./ui-icon";
 
 type ProjectionMode = "globe" | "flat";
 type SideTab = "insights" | "country";
@@ -1143,7 +1144,7 @@ export default function WorldBirthMapView({
                   aria-label={t.world.closePopover}
                   title={t.world.closePopover}
                 >
-                  ✕
+                  <CloseIcon />
                 </button>
               </div>
               <div className="world-pin-popover-list">
@@ -1154,7 +1155,7 @@ export default function WorldBirthMapView({
                       className="world-pin-popover-person"
                       onClick={() => onSelectPerson(person.id)}
                     >
-                      <Avatar person={person} size="small" />
+                      <PersonAvatar person={person} size="small" />
                       <div className="world-pin-popover-meta">
                         <span>{personName(person, locale)}</span>
                         {person.birthYear && <small>{person.birthYear}</small>}
@@ -1252,13 +1253,15 @@ export default function WorldBirthMapView({
               aria-label={t.world.resetView}
               title={t.world.resetView}
             >
-              ↺
+              <ResetViewIcon />
             </button>
           </div>
 
-          <div className="world-stage-hint">
-            {projectionMode === "globe" ? t.world.dragHintGlobe : t.world.dragHintFlat}
-          </div>
+          {!(popoverOpen && selectedCountry) && (
+            <div className="world-stage-hint">
+              {projectionMode === "globe" ? t.world.dragHintGlobe : t.world.dragHintFlat}
+            </div>
+          )}
         </div>
 
         {/* Optional Timeline Scrubber Bar */}
@@ -1709,7 +1712,7 @@ export default function WorldBirthMapView({
                         className="world-person-main"
                         onClick={() => onSelectPerson(person.id)}
                       >
-                        <Avatar person={person} size="small" />
+                        <PersonAvatar person={person} size="small" />
                         <div className="world-person-info">
                           <strong>{personName(person, locale)}</strong>
                           <small>

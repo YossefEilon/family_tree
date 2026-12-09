@@ -31,7 +31,8 @@ import { renderTextWithLinks } from "@/lib/linkify";
 import type { RelationshipResult } from "@/lib/relationship";
 import { useLanguage } from "./language-provider";
 import { LanguageToggle } from "./language-toggle";
-import MobileFamilyTree, { Avatar, personMeta, relativesOf } from "./mobile-tree";
+import MobileFamilyTree, { personMeta, relativesOf } from "./mobile-tree";
+import { PersonAvatar } from "./person-avatar";
 import { getPortraitCandidates } from "@/lib/portraits";
 import MobileBottomNav from "./mobile-nav";
 import RelationshipFinderModal from "./relationship-finder";
@@ -172,7 +173,7 @@ function MobileSearchSheet({
             aria-label={t.search.mobileAriaLabel}
           />
           {sheetQuery && (
-            <button type="button" className="search-clear" onClick={() => setSheetQuery("")} aria-label={t.search.clearAriaLabel}>✕</button>
+            <button type="button" className="search-clear" onClick={() => setSheetQuery("")} aria-label={t.search.clearAriaLabel}><CloseIcon /></button>
           )}
         </div>
 
@@ -192,7 +193,7 @@ function MobileSearchSheet({
                       onClose();
                     }}
                   >
-                    <Avatar person={p} size="small" />
+                    <PersonAvatar person={p} size="small" />
                     <div className="search-result-text">
                       <strong>{personName(p, locale)}{prevLast ? ` (${prevLast})` : ""}</strong>
                       {subtitle && <small>{subtitle}</small>}
@@ -221,7 +222,7 @@ function MobileSearchSheet({
                       onClose();
                     }}
                   >
-                    <Avatar person={p} size="small" />
+                    <PersonAvatar person={p} size="small" />
                     <div className="search-result-text">
                       <strong>{personName(p, locale)}{isBday ? <> <UiIcon name="birthday" size="xs" /></> : null}</strong>
                       {subtitle && <small>{subtitle}</small>}
@@ -681,7 +682,7 @@ function HebrewCalendarPanel({
                             title={t.calendar.openCardTitle(pName)}
                           >
                             <div className="calendar-btn-person-info">
-                              <Avatar person={person} size="small" />
+                              <PersonAvatar person={person} size="small" />
                               <span className="calendar-btn-person-name">{pName}</span>
                             </div>
                             <span className="calendar-btn-cta">
@@ -1603,7 +1604,7 @@ function ProfileViewPanel({
                   <div className="profile-rel-cards">
                     {rels.parents.map(rel => (
                       <button key={rel.id} type="button" className="profile-rel-card" onClick={() => onSelectRelative(rel.id)}>
-                        <Avatar person={rel} size="small" />
+                        <PersonAvatar person={rel} size="small" />
                         <div className="profile-rel-card-text">
                           <strong>{personName(rel, locale)}</strong>
                           {personMeta(rel, locale) && <small>{personMeta(rel, locale)}</small>}
@@ -1626,7 +1627,7 @@ function ProfileViewPanel({
                   <div className="profile-rel-cards">
                     {rels.partners.map(rel => (
                       <button key={rel.id} type="button" className="profile-rel-card" onClick={() => onSelectRelative(rel.id)}>
-                        <Avatar person={rel} size="small" />
+                        <PersonAvatar person={rel} size="small" />
                         <div className="profile-rel-card-text">
                           <strong>{personName(rel, locale)}</strong>
                           {personMeta(rel, locale) && <small>{personMeta(rel, locale)}</small>}
@@ -1643,7 +1644,7 @@ function ProfileViewPanel({
                   <div className="profile-rel-cards">
                     {rels.children.map(rel => (
                       <button key={rel.id} type="button" className="profile-rel-card" onClick={() => onSelectRelative(rel.id)}>
-                        <Avatar person={rel} size="small" />
+                        <PersonAvatar person={rel} size="small" />
                         <div className="profile-rel-card-text">
                           <strong>{personName(rel, locale)}</strong>
                           {personMeta(rel, locale) && <small>{personMeta(rel, locale)}</small>}
@@ -1660,7 +1661,7 @@ function ProfileViewPanel({
                   <div className="profile-rel-cards">
                     {rels.siblings.map(rel => (
                       <button key={rel.id} type="button" className="profile-rel-card" onClick={() => onSelectRelative(rel.id)}>
-                        <Avatar person={rel} size="small" />
+                        <PersonAvatar person={rel} size="small" />
                         <div className="profile-rel-card-text">
                           <strong>{personName(rel, locale)}</strong>
                           {personMeta(rel, locale) && <small>{personMeta(rel, locale)}</small>}
@@ -2433,7 +2434,7 @@ function AddRelationshipPanel({
                         className={`existing-person-item ${isSelected ? "selected" : ""} ${person.gender}`}
                         onClick={() => setTargetId(person.id)}
                       >
-                        <Avatar person={person} size="small" />
+                        <PersonAvatar person={person} size="small" />
                         <div className="existing-person-info">
                           <strong className="existing-person-name">{personName(person, locale)}</strong>
                           <span className="existing-person-meta">
@@ -2608,7 +2609,7 @@ function FamilyDirectoryView({
               value={dirSearch}
               onChange={e => setDirSearch(e.target.value)}
             />
-            {dirSearch && <button className="search-clear" onClick={() => setDirSearch("")} aria-label={t.directory.clearAria}>✕</button>}
+            {dirSearch && <button className="search-clear" onClick={() => setDirSearch("")} aria-label={t.directory.clearAria}><CloseIcon /></button>}
           </div>
         </div>
 
@@ -2659,7 +2660,7 @@ function FamilyDirectoryView({
                 <article key={person.id} className={`directory-card ${isDeceased ? "deceased" : ""}`}>
                   <span className={`directory-card-accent ${person.gender}`} aria-hidden="true" />
                   <button type="button" className="directory-card-main" onClick={() => onSelectPerson(person.id)}>
-                    <Avatar person={person} size="small" />
+                    <PersonAvatar person={person} size="small" />
                     <div className="directory-card-info">
                       <div className="directory-card-title-row">
                         <strong>{personName(person, locale)}</strong>
@@ -3297,7 +3298,7 @@ export default function HomePage() {
                     className={`search-result-item ${index === searchHighlightIdx ? "highlighted" : ""}`}
                     onClick={() => { selectSearchMatch(p.id); setSearchOpen(false); }}
                   >
-                    <Avatar person={p} size="small" />
+                    <PersonAvatar person={p} size="small" />
                     <div className="search-result-text">
                       <strong>{personName(p, locale)}{prevLast ? ` (${prevLast})` : ""}</strong>
                       {subtitle && <small>{subtitle}</small>}
