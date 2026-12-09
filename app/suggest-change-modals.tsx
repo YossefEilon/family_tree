@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { spouses, type FamilyGraph, type Person, type Relationship } from "@/lib/domain";
 import { computePersonPatch, type ChangeRequest } from "@/lib/changes";
 import { submitChangeRequest } from "@/lib/google-sheet";
-import { personName } from "@/lib/i18n";
+import { personName, type Locale } from "@/lib/i18n";
 import { useLanguage } from "./language-provider";
 
 const SUBMITTER_STORAGE_KEY = "family_tree_submitter_name";
@@ -36,7 +36,9 @@ type DraftFields = {
   name: string;
   nameEn?: string;
   previousLastName?: string;
+  previousLastNameEn?: string;
   role?: string;
+  roleEn?: string;
   gender: "male" | "female" | "neutral";
   isAlive: boolean;
   birthDate?: string;
@@ -45,8 +47,11 @@ type DraftFields = {
   deathYear?: number;
   hebrewDeathDate?: string;
   birthCountry?: string;
+  birthCountryEn?: string;
   burialPlace?: string;
+  burialPlaceEn?: string;
   lifeStory?: string;
+  lifeStoryEn?: string;
   profileImageUrl?: string;
 };
 
@@ -59,10 +64,12 @@ function cleanDraftToPerson(id: string, familyId: string, draft: DraftFields): P
   return {
     id,
     familyId,
-    name: draft.name.trim(),
+    name: draft.name.trim() || draft.nameEn?.trim() || "",
     nameEn: draft.nameEn?.trim() || undefined,
     previousLastName: draft.previousLastName?.trim() || undefined,
+    previousLastNameEn: draft.previousLastNameEn?.trim() || undefined,
     role: draft.role?.trim() || undefined,
+    roleEn: draft.roleEn?.trim() || undefined,
     gender: draft.gender,
     isAlive: draft.isAlive,
     birthDate,
@@ -71,10 +78,19 @@ function cleanDraftToPerson(id: string, familyId: string, draft: DraftFields): P
     deathYear,
     hebrewDeathDate: draft.isAlive ? undefined : (draft.hebrewDeathDate?.trim() || undefined),
     birthCountry: draft.birthCountry?.trim() || undefined,
+    birthCountryEn: draft.birthCountryEn?.trim() || undefined,
     burialPlace: draft.isAlive ? undefined : (draft.burialPlace?.trim() || undefined),
+    burialPlaceEn: draft.isAlive ? undefined : (draft.burialPlaceEn?.trim() || undefined),
     lifeStory: draft.lifeStory?.trim() || undefined,
+    lifeStoryEn: draft.lifeStoryEn?.trim() || undefined,
     profileImageUrl: draft.profileImageUrl?.trim() || undefined,
   };
+}
+
+function draftHasName(draft: DraftFields, locale: Locale): boolean {
+  return locale === "en"
+    ? Boolean(draft.nameEn?.trim() || draft.name.trim())
+    : Boolean(draft.name.trim());
 }
 
 function SimplePersonFields({
@@ -84,21 +100,35 @@ function SimplePersonFields({
   draft: DraftFields;
   onChange: <K extends keyof DraftFields>(key: K, value: DraftFields[K]) => void;
 }) {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
   const [showMore, setShowMore] = useState(false);
+  const isEn = locale === "en";
 
   return (
     <div className="suggest-fields-stack">
       <div className="form-grid">
-        <label className="field">
-          <span>{t.changes.fieldLabels.name} *</span>
-          <input
-            type="text"
-            value={draft.name}
-            onChange={e => onChange("name", e.target.value)}
-            required
-          />
-        </label>
+        {isEn ? (
+          <label className="field">
+            <span>{t.changes.fieldLabels.nameEn} *</span>
+            <input
+              type="text"
+              dir="ltr"
+              value={draft.nameEn ?? ""}
+              onChange={e => onChange("nameEn", e.target.value || undefined)}
+              required
+            />
+          </label>
+        ) : (
+          <label className="field">
+            <span>{t.changes.fieldLabels.name} *</span>
+            <input
+              type="text"
+              value={draft.name}
+              onChange={e => onChange("name", e.target.value)}
+              required
+            />
+          </label>
+        )}
 
         <label className="field">
           <span>{t.changes.fieldLabels.gender}</span>
@@ -150,14 +180,26 @@ function SimplePersonFields({
           />
         </label>
 
-        <label className="field">
-          <span>{t.changes.fieldLabels.birthCountry}</span>
-          <input
-            type="text"
-            value={draft.birthCountry ?? ""}
-            onChange={e => onChange("birthCountry", e.target.value || undefined)}
-          />
-        </label>
+        {isEn ? (
+          <label className="field">
+            <span>{t.changes.fieldLabels.birthCountryEn}</span>
+            <input
+              type="text"
+              dir="ltr"
+              value={draft.birthCountryEn ?? ""}
+              onChange={e => onChange("birthCountryEn", e.target.value || undefined)}
+            />
+          </label>
+        ) : (
+          <label className="field">
+            <span>{t.changes.fieldLabels.birthCountry}</span>
+            <input
+              type="text"
+              value={draft.birthCountry ?? ""}
+              onChange={e => onChange("birthCountry", e.target.value || undefined)}
+            />
+          </label>
+        )}
 
         <label className="field full suggest-checkbox-row">
           <input
@@ -199,14 +241,26 @@ function SimplePersonFields({
           </>
         )}
 
-        <label className="field full">
-          <span>{t.changes.fieldLabels.lifeStory}</span>
-          <textarea
-            rows={3}
-            value={draft.lifeStory ?? ""}
-            onChange={e => onChange("lifeStory", e.target.value || undefined)}
-          />
-        </label>
+        {isEn ? (
+          <label className="field full">
+            <span>{t.changes.fieldLabels.lifeStoryEn}</span>
+            <textarea
+              rows={3}
+              dir="ltr"
+              value={draft.lifeStoryEn ?? ""}
+              onChange={e => onChange("lifeStoryEn", e.target.value || undefined)}
+            />
+          </label>
+        ) : (
+          <label className="field full">
+            <span>{t.changes.fieldLabels.lifeStory}</span>
+            <textarea
+              rows={3}
+              value={draft.lifeStory ?? ""}
+              onChange={e => onChange("lifeStory", e.target.value || undefined)}
+            />
+          </label>
+        )}
       </div>
 
       <button
@@ -220,37 +274,31 @@ function SimplePersonFields({
       {showMore && (
         <div className="form-grid suggest-more-grid">
           <label className="field">
-            <span>{t.changes.fieldLabels.nameEn}</span>
+            <span>{isEn ? t.changes.fieldLabels.previousLastNameEn : t.changes.fieldLabels.previousLastName}</span>
             <input
               type="text"
-              dir="ltr"
-              value={draft.nameEn ?? ""}
-              onChange={e => onChange("nameEn", e.target.value || undefined)}
+              dir={isEn ? "ltr" : undefined}
+              value={isEn ? (draft.previousLastNameEn ?? "") : (draft.previousLastName ?? "")}
+              onChange={e => onChange(isEn ? "previousLastNameEn" : "previousLastName", e.target.value || undefined)}
             />
           </label>
           <label className="field">
-            <span>{t.changes.fieldLabels.previousLastName}</span>
+            <span>{isEn ? t.changes.fieldLabels.roleEn : t.changes.fieldLabels.role}</span>
             <input
               type="text"
-              value={draft.previousLastName ?? ""}
-              onChange={e => onChange("previousLastName", e.target.value || undefined)}
-            />
-          </label>
-          <label className="field">
-            <span>{t.changes.fieldLabels.role}</span>
-            <input
-              type="text"
-              value={draft.role ?? ""}
-              onChange={e => onChange("role", e.target.value || undefined)}
+              dir={isEn ? "ltr" : undefined}
+              value={isEn ? (draft.roleEn ?? "") : (draft.role ?? "")}
+              onChange={e => onChange(isEn ? "roleEn" : "role", e.target.value || undefined)}
             />
           </label>
           {!draft.isAlive && (
             <label className="field">
-              <span>{t.changes.fieldLabels.burialPlace}</span>
+              <span>{isEn ? t.changes.fieldLabels.burialPlaceEn : t.changes.fieldLabels.burialPlace}</span>
               <input
                 type="text"
-                value={draft.burialPlace ?? ""}
-                onChange={e => onChange("burialPlace", e.target.value || undefined)}
+                dir={isEn ? "ltr" : undefined}
+                value={isEn ? (draft.burialPlaceEn ?? "") : (draft.burialPlace ?? "")}
+                onChange={e => onChange(isEn ? "burialPlaceEn" : "burialPlace", e.target.value || undefined)}
               />
             </label>
           )}
@@ -336,7 +384,9 @@ export function SuggestEditModal({
     name: person.name,
     nameEn: person.nameEn,
     previousLastName: person.previousLastName,
+    previousLastNameEn: person.previousLastNameEn,
     role: person.role,
+    roleEn: person.roleEn,
     gender: person.gender,
     isAlive: person.isAlive,
     birthDate: person.birthDate,
@@ -345,8 +395,11 @@ export function SuggestEditModal({
     deathYear: person.deathYear,
     hebrewDeathDate: person.hebrewDeathDate,
     birthCountry: person.birthCountry,
+    birthCountryEn: person.birthCountryEn,
     burialPlace: person.burialPlace,
+    burialPlaceEn: person.burialPlaceEn,
     lifeStory: person.lifeStory,
+    lifeStoryEn: person.lifeStoryEn,
     profileImageUrl: person.profileImageUrl,
   });
   const [submittedBy, setSubmittedBy] = useState(loadSavedSubmitter);
@@ -427,7 +480,7 @@ export function SuggestEditModal({
 
         <div className="panel-actions sticky-actions">
           <button type="button" className="button" onClick={onClose}>{t.editor.cancel}</button>
-          <button type="submit" className="button primary" disabled={submitting || !draft.name.trim()}>
+          <button type="submit" className="button primary" disabled={submitting || !draftHasName(draft, locale)}>
             {submitting ? t.changes.submittingProposal : t.changes.submitProposal}
           </button>
         </div>
@@ -599,7 +652,7 @@ export function SuggestRelativeModal({
           <button
             type="submit"
             className="button primary"
-            disabled={submitting || (mode === "new" ? !draft.name.trim() : !existingId)}
+            disabled={submitting || (mode === "new" ? !draftHasName(draft, locale) : !existingId)}
           >
             {submitting ? t.changes.submittingProposal : t.changes.submitProposal}
           </button>
@@ -616,7 +669,7 @@ export function SuggestNewPersonModal({
   onClose: () => void;
   onSubmitted: (request: ChangeRequest) => void;
 }) {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
   const [draft, setDraft] = useState<DraftFields>({
     name: "",
     gender: "neutral",
@@ -693,7 +746,7 @@ export function SuggestNewPersonModal({
 
         <div className="panel-actions sticky-actions">
           <button type="button" className="button" onClick={onClose}>{t.editor.cancel}</button>
-          <button type="submit" className="button primary" disabled={submitting || !draft.name.trim()}>
+          <button type="submit" className="button primary" disabled={submitting || !draftHasName(draft, locale)}>
             {submitting ? t.changes.submittingProposal : t.changes.submitProposal}
           </button>
         </div>
