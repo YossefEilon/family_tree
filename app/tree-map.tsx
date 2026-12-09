@@ -26,10 +26,12 @@ import {
 } from "@/lib/layout";
 import {
   computeBoundsCamera,
+  computeGenerationCamera,
   computeGenerations,
   computeTreeBounds,
   extractBirthCountries,
   GENERATION_PALETTE,
+  generationLevelForYear,
   lineageOf,
   pruneCollapsedSubtrees,
   semanticLodForScale,
@@ -446,6 +448,7 @@ export default function TreeMap({
   const [edgeStyle, setEdgeStyle] = useState<EdgeStyle>("curved");
   const [mapTheme, setMapTheme] = useState<MapTheme>("light");
   const [showMinimap, setShowMinimap] = useState<boolean>(() => !isMobile);
+  const [genRulerMinimized, setGenRulerMinimized] = useState(false);
   const [zenMode, setZenMode] = useState(false);
   const [displayMenuOpen, setDisplayMenuOpen] = useState(false);
 
@@ -685,8 +688,13 @@ export default function TreeMap({
       setPinnedGenerationLevel(level);
       const nodesInGen = layout.people.filter(p => p.level === level);
       if (nodesInGen.length === 0) return;
-      // Keep generation jumps at a readable scale (>= 0.55) so cards stay legible even on very wide rows
-      const cam = computeBoundsCamera(nodesInGen, svgSize, {
+      // When Time Travel is active, prefer nodes already born by the active year
+      const visibleNodesInGen = timelineActive
+        ? nodesInGen.filter(p => timelineStatusForYear(p, timelineYear) !== "unborn")
+        : nodesInGen;
+      const targetNodes = visibleNodesInGen.length > 0 ? visibleNodesInGen : nodesInGen;
+      // Frame the generation's visible nodes (or densest cluster on wide rows) at a readable scale
+      const cam = computeGenerationCamera(targetNodes, svgSize, {
         paddingX: 140,
         paddingY: 200,
         minScale: 0.55,
@@ -694,7 +702,7 @@ export default function TreeMap({
       });
       animateCameraTo({ scale: cam.scale, x: cam.offset.x, y: cam.offset.y }, 440);
     },
-    [layout.people, svgSize, animateCameraTo]
+    [layout.people, timelineActive, timelineYear, svgSize, animateCameraTo]
   );
 
   // Initial camera placement on mount (wait until real SVG dimensions are measured)
@@ -940,9 +948,12 @@ export default function TreeMap({
     [treeBounds, svgSize.width, svgSize.height, animateCameraTo, cancelAnimation]
   );
 
-  // Compute active generation nearest to vertical viewport center (or pinned generation from ruler click)
+  // Compute active generation: synced to Time Travel year when scrubbing, otherwise pinned or viewport center
   const activeGenerationLevel = useMemo(() => {
     if (generations.length === 0) return null;
+    if (timelineActive) {
+      return generationLevelForYear(generations, timelineYear, yearBounds);
+    }
     if (pinnedGenerationLevel !== null && generations.some(g => g.level === pinnedGenerationLevel)) {
       return pinnedGenerationLevel;
     }
@@ -957,7 +968,7 @@ export default function TreeMap({
       }
     }
     return best.level;
-  }, [generations, pinnedGenerationLevel, svgSize.height, camera.y, camera.scale]);
+  }, [generations, timelineActive, timelineYear, yearBounds, pinnedGenerationLevel, svgSize.height, camera.y, camera.scale]);
 
   const activeGenerationNumber = useMemo(() => {
     if (activeGenerationLevel === null) return null;
@@ -1192,40 +1203,112 @@ export default function TreeMap({
 
       {/* Generation Ruler (Desktop side rail) */}
       {!zenMode && !isMobile && generations.length > 1 && (
-        <aside className="studio-gen-ruler" aria-label={t.canvas.generationAria}>
-          {generations.map(gen => {
-            const isActive = activeGenerationLevel === gen.level;
-            const yearRange =
-              gen.minBirthYear && gen.maxBirthYear
-                ? gen.minBirthYear === gen.maxBirthYear
-                  ? `${gen.minBirthYear}`
-                  : `${gen.minBirthYear}–${gen.maxBirthYear}`
-                : null;
-            return (
-              <button
-                key={gen.level}
-                type="button"
-                className={`studio-gen-btn ${isActive ? "active" : ""}`}
-                onClick={() => jumpToGeneration(gen.level)}
-                title={`${t.canvas.generationLabel(gen.index)} · ${t.canvas.generationMembers(gen.count)}`}
+        <aside
+          className={`studio-gen-ruler ${genRulerMinimized ? "minimized" : ""}`}
+          aria-label={t.canvas.generationAria}
+        >
+          {genRulerMinimized ? (
+            <button
+              type="button"
+              className="studio-gen-restore-btn"
+              onClick={() => setGenRulerMinimized(false)}
+              aria-label={t.canvas.generationExpand}
+              title={t.canvas.generationExpand}
+              aria-expanded={false}
+            >
+              <span
+                className="studio-gen-dot"
+                style={{
+                  backgroundColor:
+                    lens === "generations" && activeGenerationLevel !== null
+                      ? GENERATION_PALETTE[activeGenerationLevel % GENERATION_PALETTE.length]
+                      : undefined,
+                }}
+              />
+              <span className="studio-gen-restore-label">
+                {activeGenerationNumber !== null
+                  ? t.canvas.generationLabel(activeGenerationNumber)
+                  : t.canvas.lensGenerations}
+              </span>
+              <svg
+                className="studio-gen-chevron"
+                viewBox="0 0 16 16"
+                width="13"
+                height="13"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
               >
-                <span
-                  className="studio-gen-dot"
-                  style={{
-                    backgroundColor:
-                      lens === "generations"
-                        ? GENERATION_PALETTE[gen.level % GENERATION_PALETTE.length]
-                        : undefined,
-                  }}
-                />
-                <span className="studio-gen-text">
-                  <strong>{t.canvas.generationLabel(gen.index)}</strong>
-                  {yearRange && <small>{yearRange}</small>}
-                </span>
-                <span className="studio-gen-count">{gen.count}</span>
-              </button>
-            );
-          })}
+                <path d="M4 6l4 4 4-4" />
+              </svg>
+            </button>
+          ) : (
+            <>
+              <div className="studio-gen-header">
+                <span className="studio-gen-header-title">{t.canvas.lensGenerations}</span>
+                <button
+                  type="button"
+                  className="studio-gen-toggle"
+                  onClick={() => setGenRulerMinimized(true)}
+                  aria-label={t.canvas.generationMinimize}
+                  title={t.canvas.generationMinimize}
+                  aria-expanded={true}
+                >
+                  <svg
+                    viewBox="0 0 16 16"
+                    width="13"
+                    height="13"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M3.5 8h9" />
+                  </svg>
+                </button>
+              </div>
+              <div className="studio-gen-list">
+                {generations.map(gen => {
+                  const isActive = activeGenerationLevel === gen.level;
+                  const yearRange =
+                    gen.minBirthYear && gen.maxBirthYear
+                      ? gen.minBirthYear === gen.maxBirthYear
+                        ? `${gen.minBirthYear}`
+                        : `${gen.minBirthYear}–${gen.maxBirthYear}`
+                      : null;
+                  return (
+                    <button
+                      key={gen.level}
+                      type="button"
+                      className={`studio-gen-btn ${isActive ? "active" : ""}`}
+                      onClick={() => jumpToGeneration(gen.level)}
+                      title={`${t.canvas.generationLabel(gen.index)} · ${t.canvas.generationMembers(gen.count)}`}
+                    >
+                      <span
+                        className="studio-gen-dot"
+                        style={{
+                          backgroundColor:
+                            lens === "generations"
+                              ? GENERATION_PALETTE[gen.level % GENERATION_PALETTE.length]
+                              : undefined,
+                        }}
+                      />
+                      <span className="studio-gen-text">
+                        <strong>{t.canvas.generationLabel(gen.index)}</strong>
+                        {yearRange && <small>{yearRange}</small>}
+                      </span>
+                      <span className="studio-gen-count">{gen.count}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </>
+          )}
         </aside>
       )}
 
@@ -1541,6 +1624,7 @@ export default function TreeMap({
             max={yearBounds.maxYear}
             value={timelineYear}
             onChange={e => {
+              setPinnedGenerationLevel(null);
               setTimelinePlaying(false);
               setTimelineYear(Number(e.target.value));
             }}

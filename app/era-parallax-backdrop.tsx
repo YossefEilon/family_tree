@@ -103,10 +103,16 @@ export function EraParallaxBackdrop({
       className={`era-parallax era-parallax-${intensity}${className ? ` ${className}` : ""}`}
     >
       {ERA_IMAGES.map((src, idx) => (
-        <div
+        <img
           key={src}
+          src={src}
+          alt=""
+          loading="eager"
+          decoding="async"
+          draggable={false}
+          data-era-index={idx + 1}
+          data-active={idx === eraIndex ? "true" : "false"}
           className={`era-parallax-layer era-parallax-era${idx === eraIndex ? " active" : ""}`}
-          style={{ backgroundImage: `url('${src}')` }}
         />
       ))}
       <div

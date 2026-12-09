@@ -28,18 +28,18 @@ export function StoriesHeader({
 }: StoriesHeaderProps) {
   const { locale, t } = useLanguage();
 
-  const homeHref = (extra: Record<string, string> = {}) => {
+  const routeHref = (pathname: "/" | "/canvas" | "/explorer" | "/directory" | "/world" | "/research", extra: Record<string, string> = {}) => {
     const params = new URLSearchParams(extra);
     withLocaleParam(params, locale);
     const search = params.toString();
-    return { pathname: "/", search: search ? `?${search}` : "" };
+    return { pathname, search: search ? `?${search}` : "" };
   };
 
   return (
     <header className="topbar">
       <div className="topbar-right">
         <div className="brand-row">
-          <Link href={homeHref()} className="brand" style={{ textDecoration: "none" }}>
+          <Link href={routeHref("/")} className="brand" style={{ textDecoration: "none" }}>
             <span className="brand-mark" aria-hidden="true">
               <UiIcon name="tree" size="lg" eager />
             </span>
@@ -53,7 +53,7 @@ export function StoriesHeader({
           <div className="mobile-header-actions">
             <LanguageToggle />
             <Link
-              href={homeHref({ modal: "search" })}
+              href={routeHref("/", { modal: "search" })}
               prefetch
               className="mobile-icon-btn"
               aria-label={t.topbar.mobileSearchAria}
@@ -62,7 +62,7 @@ export function StoriesHeader({
               🔍
             </Link>
             <Link
-              href={homeHref({ modal: "events" })}
+              href={routeHref("/", { modal: "events" })}
               prefetch
               className="mobile-icon-btn mobile-events-btn"
               aria-label={t.topbar.mobileEventsAria}
@@ -93,19 +93,19 @@ export function StoriesHeader({
             }
           }}
         >
-          <Link href={homeHref()} prefetch className="view-tab" style={{ textDecoration: "none" }}>
+          <Link href={routeHref("/canvas")} prefetch className="view-tab" style={{ textDecoration: "none" }}>
             <UiIcon name="tree" size="sm" eager /> <span>{t.nav.canvas}</span>
           </Link>
-          <Link href={homeHref({ view: "explorer" })} prefetch className="view-tab" style={{ textDecoration: "none" }}>
+          <Link href={routeHref("/explorer")} prefetch className="view-tab" style={{ textDecoration: "none" }}>
             <UiIcon name="explorer" size="sm" eager /> <span>{t.nav.explorer}</span>
           </Link>
-          <Link href={homeHref({ view: "directory" })} prefetch className="view-tab" style={{ textDecoration: "none" }}>
+          <Link href={routeHref("/directory")} prefetch className="view-tab" style={{ textDecoration: "none" }}>
             <UiIcon name="directory" size="sm" eager /> <span>{t.nav.directory}</span>
           </Link>
-          <Link href={homeHref({ view: "world" })} prefetch className="view-tab" style={{ textDecoration: "none" }}>
+          <Link href={routeHref("/world")} prefetch className="view-tab" style={{ textDecoration: "none" }}>
             <UiIcon name="world" size="sm" eager /> <span>{t.nav.world}</span>
           </Link>
-          <Link href={homeHref({ view: "research" })} prefetch className="view-tab" style={{ textDecoration: "none" }}>
+          <Link href={routeHref("/research")} prefetch className="view-tab" style={{ textDecoration: "none" }}>
             <ResearchIcon /> <span>{t.nav.research}</span>
           </Link>
           <span className="view-tab active" aria-current="page">
@@ -155,7 +155,7 @@ export function StoriesHeader({
           )}
 
           <Link
-            href={homeHref({ modal: "help" })}
+            href={routeHref("/", { modal: "help" })}
             prefetch
             className="button ghost help-trigger"
             aria-label={t.topbar.helpAriaLabel}
@@ -166,7 +166,7 @@ export function StoriesHeader({
           </Link>
 
           <Link
-            href={homeHref({ modal: "relation" })}
+            href={routeHref("/", { modal: "relation" })}
             prefetch
             className="button relation-trigger"
             title={t.topbar.relationTitle}
@@ -176,7 +176,7 @@ export function StoriesHeader({
           </Link>
 
           <Link
-            href={homeHref({ modal: "events" })}
+            href={routeHref("/", { modal: "events" })}
             prefetch
             className="button events-trigger"
             title={t.topbar.eventsTitle}

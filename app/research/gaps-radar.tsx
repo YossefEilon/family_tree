@@ -54,7 +54,7 @@ export function GapsRadar({
     missingMarriageDate: t.research.gaps.filterMissingMarriageDate,
   };
 
-  const filteredRecords = useMemo(() => {
+  const baseFilteredRecords = useMemo(() => {
     const base = onlyBrickWalls ? summary.brickWalls : summary.allRecords;
     const q = searchQuery.trim().toLowerCase();
 
@@ -63,14 +63,35 @@ export function GapsRadar({
       if (surnameFilter !== "all" && record.surnameHe !== surnameFilter) return false;
       if (birthplaceFilter !== "all" && record.birthplaceHe !== birthplaceFilter) return false;
       if (q && !personSearchText(record.person).toLowerCase().includes(q)) return false;
-      if (activeGaps.size > 0) {
-        for (const gap of activeGaps) {
-          if (!record.gaps[gap]) return false;
-        }
+      return true;
+    });
+  }, [summary, onlyBrickWalls, genFilter, surnameFilter, birthplaceFilter, searchQuery]);
+
+  const gapCounts = useMemo(() => {
+    const counts: Record<DataGapType, number> = {
+      missingBirthYear: 0,
+      missingDeathYear: 0,
+      missingBirthplace: 0,
+      missingPhoto: 0,
+      missingMarriageDate: 0,
+    };
+    for (const record of baseFilteredRecords) {
+      for (const gap of GAP_TYPES) {
+        if (record.gaps[gap]) counts[gap] += 1;
+      }
+    }
+    return counts;
+  }, [baseFilteredRecords]);
+
+  const filteredRecords = useMemo(() => {
+    if (activeGaps.size === 0) return baseFilteredRecords;
+    return baseFilteredRecords.filter(record => {
+      for (const gap of activeGaps) {
+        if (!record.gaps[gap]) return false;
       }
       return true;
     });
-  }, [summary, onlyBrickWalls, genFilter, surnameFilter, birthplaceFilter, searchQuery, activeGaps]);
+  }, [baseFilteredRecords, activeGaps]);
 
   const visibleRecords = filteredRecords.slice(0, 120);
 
@@ -155,7 +176,7 @@ export function GapsRadar({
                 onClick={() => toggleGap(gapType)}
               >
                 <span>{gapLabels[gapType]}</span>
-                <span className="research-chip-count">{summary.gapCounts[gapType]}</span>
+                <span className="research-chip-count">{gapCounts[gapType]}</span>
               </button>
             );
           })}

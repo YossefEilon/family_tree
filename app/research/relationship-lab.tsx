@@ -23,10 +23,7 @@ export function RelationshipLab({
   onShowPathOnMap,
 }: RelationshipLabProps) {
   const { locale, t } = useLanguage();
-  const [fromId, setFromId] = useState<string | null>(() => {
-    const root = index.graph.people.find(p => p.name.trim() === "יצחק אילון");
-    return root?.id ?? index.graph.people[0]?.id ?? null;
-  });
+  const [fromId, setFromId] = useState<string | null>(null);
   const [toId, setToId] = useState<string | null>(null);
 
   const labResult = useMemo(() => {
@@ -158,28 +155,26 @@ export function RelationshipLab({
                         )}
                       </span>
                     </div>
-                    <div className="research-path-chain">
+                    <ol className="research-path-chain">
                       {ap.path.map((p: Person, stepIdx: number) => {
                         const isAncestor = p.id === ap.ancestor.id;
                         return (
-                          <span key={`${p.id}-${stepIdx}`} className="research-chain-item">
+                          <li key={`${p.id}-${stepIdx}`} className="research-chain-item">
                             <button
                               type="button"
                               className={`research-person-chip compact${isAncestor ? " mrca-highlight" : ""}`}
                               onClick={() => onSelectPerson(p.id)}
                             >
+                              <span className="research-chain-step" aria-hidden="true">
+                                {stepIdx + 1}
+                              </span>
                               <PersonAvatar person={p} size="small" />
                               <span>{personName(p, locale)}</span>
                             </button>
-                            {stepIdx < ap.path.length - 1 && (
-                              <span className="research-chain-arrow" aria-hidden="true">
-                                {locale === "he" ? "←" : "→"}
-                              </span>
-                            )}
-                          </span>
+                          </li>
                         );
                       })}
-                    </div>
+                    </ol>
                   </div>
                 ))}
               </div>
@@ -189,25 +184,23 @@ export function RelationshipLab({
           {labResult.shortest && labResult.shortest.path.length > 1 && labResult.ancestralPaths.length === 0 && (
             <div className="research-panel-card">
               <h3>{t.research.lab.shortestPathTitle}</h3>
-              <div className="research-path-chain">
+              <ol className="research-path-chain">
                 {labResult.shortest.path.map((p: Person, idx: number) => (
-                  <span key={`${p.id}-${idx}`} className="research-chain-item">
+                  <li key={`${p.id}-${idx}`} className="research-chain-item">
                     <button
                       type="button"
                       className="research-person-chip compact"
                       onClick={() => onSelectPerson(p.id)}
                     >
+                      <span className="research-chain-step" aria-hidden="true">
+                        {idx + 1}
+                      </span>
                       <PersonAvatar person={p} size="small" />
                       <span>{personName(p, locale)}</span>
                     </button>
-                    {idx < labResult.shortest!.path.length - 1 && (
-                      <span className="research-chain-arrow" aria-hidden="true">
-                        {locale === "he" ? "←" : "→"}
-                      </span>
-                    )}
-                  </span>
+                  </li>
                 ))}
-              </div>
+              </ol>
             </div>
           )}
         </div>

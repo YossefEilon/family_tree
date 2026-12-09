@@ -18,52 +18,142 @@ export interface ResearchGraphIndex {
   descendantCountOf: Map<string, number>;
 }
 
+const LEADING_HONORIFIC_RE =
+  /^(?:הרב|רבי|רב|ר['׳]|ד["״]ר|דר['׳.]?|פרופ['׳.]?|פרופסור|מרן|מוהר["״]ר|כ["״]ק|הרה["״]ג|הגאון|הקדוש|הצדיק|החכם|מר|גב['׳]|גברת|rabbi|rav|dr\.?|prof\.?|professor|mr\.?|mrs\.?|ms\.?|sir)(?:\s+|$)/i;
+
+const POST_NOMINAL_RE =
+  /(?:^|\s)(?:זצ["״]?ל|ז["״]?ל|הי["״]?ד|ב["״]ר)(?=\s|$)/gi;
+
+const COMPOUND_GIVEN_NAMES = new Set<string>([
+  "בן ציון",
+  "בת שבע",
+  "בר כוכבא",
+  "בת אל",
+  "בת חן",
+  "בת עמי",
+  "בת אור",
+  "בת קול",
+  "בן עמי",
+  "בן אל",
+  "בן צבי",
+  "בן אור",
+  "בן ארי",
+  "בן דוד",
+  "בן חיים",
+  "בר לב",
+  "בר אור",
+  "בר עוז",
+  "אבי חי",
+  "אבי עד",
+  "אור אל",
+  "שיר אל",
+  "ben zion",
+  "ben tzion",
+  "bat sheva",
+  "bath sheba",
+  "bar kochba",
+  "bar kokhba",
+  "bat el",
+  "bat chen",
+  "bat ami",
+  "ben ami",
+  "ben el",
+  "ben zvi",
+  "ben ari",
+  "avi chai",
+]);
+
+const UNKNOWN_PLACEHOLDER_RE = /(?:לא\s+ידוע(?:ה|ים)?|\bunknown\b|\bunnamed\b|\banonymous\b)/i;
+
+const PLACEHOLDER_TOKENS = new Set<string>([
+  "ידוע",
+  "ידועה",
+  "ידועים",
+  "לא",
+  "פלוני",
+  "פלונית",
+  "אלמוני",
+  "אלמונית",
+  "בעל",
+  "אשת",
+  "unknown",
+  "unnamed",
+  "anonymous",
+  "none",
+  "na",
+]);
+
+function stripHonorifics(raw: string): string {
+  let text = (raw || "")
+    .replace(/[\u0591-\u05BD\u05BF-\u05C7]/g, "")
+    .replace(/\([^)]*\)/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  // Strip one or more leading honorific prefixes (e.g., "הרב ד״ר ...")
+  while (LEADING_HONORIFIC_RE.test(text)) {
+    text = text.replace(LEADING_HONORIFIC_RE, "").trim();
+  }
+
+  return text.replace(POST_NOMINAL_RE, " ").replace(/\s+/g, " ").trim();
+}
+
 /**
  * Normalizes a person's name (Hebrew or Latin) for comparison and deduplication.
  * Strips Hebrew niqqud, cantillation, quotes, honorifics, and Latin diacritics.
  */
 export function normalizeResearchName(raw: string): string {
-  return (raw || "")
+  return stripHonorifics(raw)
     .normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[\u0591-\u05BD\u05BF-\u05C7]/g, "")
     .replace(/["'״׳“”‘’`()[\]\-–—.,]/g, " ")
-    .replace(
-      /\b(רבי|הרב|זצ״ל|זצל|ז״ל|זל|הי״ד|היד|ב״ר|בר|מרן|הקדוש|rabbi|dr|mr|mrs|ms)\b/gi,
-      " "
-    )
     .toLowerCase()
     .replace(/\s+/g, " ")
     .trim();
 }
 
 /**
- * Extracts the given name (first token) from a full name string.
+ * Extracts the given name from a full name string, stripping honorific prefixes
+ * and preserving known compound Hebrew/English first names (e.g. "בן ציון", "בת שבע").
  */
 export function extractGivenName(raw: string): string {
-  const cleaned = (raw || "")
-    .replace(/[\u0591-\u05BD\u05BF-\u05C7]/g, "")
+  if (UNKNOWN_PLACEHOLDER_RE.test(raw || "")) return "";
+  const cleaned = stripHonorifics(raw)
     .replace(/["'״׳“”‘’()\-–—.,]/g, " ")
-    .replace(/\b(רבי|הרב|זצ״ל|זצל|ז״ל|זל|הי״ד|היד|ב״ר|בר|מרן|הקדוש)\b/g, " ")
     .replace(/\s+/g, " ")
     .trim();
   if (!cleaned) return "";
-  return cleaned.split(" ")[0] ?? "";
+  const tokens = cleaned.split(" ").filter(Boolean);
+  if (tokens.length === 0) return "";
+  if (tokens.length >= 2) {
+    const pair = `${tokens[0]} ${tokens[1]}`;
+    if (COMPOUND_GIVEN_NAMES.has(pair) || COMPOUND_GIVEN_NAMES.has(pair.toLowerCase())) {
+      return pair;
+    }
+  }
+  const first = tokens[0] ?? "";
+  if (PLACEHOLDER_TOKENS.has(first.toLowerCase())) return "";
+  return first;
 }
 
 /**
  * Extracts the surname (last token) from a full name string, when at least 2 tokens exist.
+ * Ignores parenthetical notes and unknown-person placeholders such as "(לא ידוע)" or "(Unknown)".
  */
 export function extractSurname(raw: string): string {
+  if (UNKNOWN_PLACEHOLDER_RE.test(raw || "")) return "";
   const cleaned = (raw || "")
     .replace(/[\u0591-\u05BD\u05BF-\u05C7]/g, "")
+    .replace(/\([^)]*\)/g, " ")
     .replace(/["'״׳“”‘’()\-–—.,]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
   if (!cleaned) return "";
-  const parts = cleaned.split(" ");
+  const parts = cleaned.split(" ").filter(Boolean);
   if (parts.length < 2) return "";
-  return parts[parts.length - 1] ?? "";
+  const last = parts[parts.length - 1] ?? "";
+  if (PLACEHOLDER_TOKENS.has(last.toLowerCase())) return "";
+  return last;
 }
 
 /**

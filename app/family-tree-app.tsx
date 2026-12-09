@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { ageLabel, currentHebrewMonth, findPersonInGraph, formatBirthDate, isBirthdayInCurrentHebrewMonth, monthlyEvents, spouses, type FamilyGraph, type Person } from "@/lib/domain";
+import { parseLegacyViewParam, pathForTab, pathForView, viewModeFromPathname, type NavTab, type ViewMode } from "@/lib/routes";
 import { buildEffectiveGraph, computePersonPatch, type ChangeRequest } from "@/lib/changes";
 import {
   applyDirectAdminChange,
@@ -44,7 +46,6 @@ import ResearchWorkbench from "./research/research-workbench";
 import { CloseIcon, getDefaultAvatarSrc, ResearchIcon, UiIcon } from "./ui-icon";
 
 type RelationshipDetails = { hebrewMarriageDate?: string };
-type ViewMode = "canvas" | "explorer" | "directory" | "world" | "research";
 
 function newPersonId(): string {
   if (typeof crypto !== "undefined" && "randomUUID" in crypto) return crypto.randomUUID();
@@ -2706,27 +2707,52 @@ function FamilyDirectoryView({
   );
 }
 
-function LoadingScreen({ error, onRetry }: { error: string | null; onRetry: () => void }) {
+function LoadingScreen({
+  error,
+  onRetry,
+  exiting = false,
+}: {
+  error: string | null;
+  onRetry: () => void;
+  exiting?: boolean;
+}) {
   const { t } = useLanguage();
-  return <main className="loading-shell" aria-busy={!error}>
-    <div className={`loading-card${error ? " loading-card-error" : ""}`} role={error ? "alert" : "status"}>
-      <div className="loading-brand" aria-hidden="true">
-        <img
-          src="/assets/ui/eilon-tree.webp"
-          alt=""
-          className="loading-tree-emblem animate-fade-in-scale"
-          draggable={false}
-        />
+  return (
+    <div
+      className={`loading-shell${exiting ? " loading-shell-exiting" : ""}`}
+      aria-busy={!error && !exiting}
+      aria-hidden={exiting || undefined}
+    >
+      <div className={`loading-card${error ? " loading-card-error" : ""}`} role={error ? "alert" : "status"}>
+        <div className="loading-brand" aria-hidden="true">
+          <picture className="loading-tree-picture">
+            <source srcSet="/assets/ui/eilon-tree.webp" media="(prefers-reduced-motion: reduce)" />
+            <img
+              src="/assets/ui/eilon-tree-loader.gif"
+              alt=""
+              className="loading-tree-emblem"
+              decoding="async"
+              fetchPriority="high"
+              draggable={false}
+            />
+          </picture>
+        </div>
+        <p className="loading-eyebrow">{t.loading.eyebrow}</p>
+        <h1>{error ? t.loading.errorHeading : t.loading.loadingHeading}</h1>
+        {error ? (
+          <>
+            <p className="loading-message">{error}</p>
+            <button className="button primary loading-retry" onClick={onRetry}>{t.loading.retry}</button>
+          </>
+        ) : (
+          <>
+            <p className="loading-message">{t.loading.loadingMessage}</p>
+            <div className="loading-dots" aria-hidden="true"><span /><span /><span /></div>
+          </>
+        )}
       </div>
-      <p className="loading-eyebrow">{t.loading.eyebrow}</p>
-      <h1>{error ? t.loading.errorHeading : t.loading.loadingHeading}</h1>
-      {error ? <><p className="loading-message">{error}</p><button className="button primary loading-retry" onClick={onRetry}>{t.loading.retry}</button></> : <>
-        <p className="loading-message">{t.loading.loadingMessage}</p>
-        <div className="loading-graph" aria-hidden="true"><span className="loading-line loading-line-one" /><span className="loading-line loading-line-two" /><span className="loading-node loading-node-one" /><span className="loading-node loading-node-two" /><span className="loading-node loading-node-three" /></div>
-        <div className="loading-dots" aria-hidden="true"><span /><span /><span /></div>
-      </>}
     </div>
-  </main>;
+  );
 }
 
 export default function HomePage() {
@@ -2754,8 +2780,8 @@ export default function HomePage() {
   const [suggestRelativeForId, setSuggestRelativeForId] = useState<string | null>(null);
   const [suggestNewOpen, setSuggestNewOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
-  const [liveGraph, setLiveGraph] = useState<FamilyGraph | null>(() => getCachedGoogleSheetGraph());
-  const [changeRequests, setChangeRequests] = useState<ChangeRequest[]>(() => getCachedChangeRequests());
+  const [liveGraph, setLiveGraph] = useState<FamilyGraph | null>(null);
+  const [changeRequests, setChangeRequests] = useState<ChangeRequest[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [explorerPersonId, setExplorerPersonId] = useState<string | undefined>(undefined);
   const [addMemberForId, setAddMemberForId] = useState<string | null>(null);
@@ -2770,8 +2796,38 @@ export default function HomePage() {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
   const isMobile = useIsMobile();
-  const [viewMode, setViewMode] = useState<ViewMode>("canvas");
+  const pathname = usePathname();
+  const router = useRouter();
+  const routeViewMode = viewModeFromPathname(pathname);
+  const [defaultRootMode, setDefaultRootMode] = useState<ViewMode>("canvas");
+  const viewMode: ViewMode = routeViewMode ?? defaultRootMode;
   const didSetInitialMobileMode = useRef(false);
+  const suppressNextPersonUrlSync = useRef(false);
+
+  const tabHref = (tab: NavTab) => {
+    const targetPath = pathForTab(tab);
+    const params = new URLSearchParams();
+    withLocaleParam(params, locale);
+    const search = params.toString();
+    return { pathname: targetPath, search: search ? `?${search}` : "" };
+  };
+
+  const navigateToView = (mode: ViewMode, options?: { clearPerson?: boolean }) => {
+    const targetPath = pathForView(mode);
+    if (pathname === targetPath) return;
+    const params = new URLSearchParams();
+    withLocaleParam(params, locale);
+    if (!options?.clearPerson && selectedId) {
+      params.set("person", selectedId);
+    }
+    if (options?.clearPerson) {
+      suppressNextPersonUrlSync.current = true;
+      lastFocusedPersonParam.current = null;
+    }
+    const search = params.toString();
+    const targetUrl = search ? `${targetPath}?${search}` : targetPath;
+    router.push(targetUrl as Parameters<typeof router.push>[0]);
+  };
 
   useEffect(() => {
     setSearchOpen(false);
@@ -2789,10 +2845,12 @@ export default function HomePage() {
 
   useEffect(() => {
     if (isMobile && !didSetInitialMobileMode.current) {
-      setViewMode("explorer");
       didSetInitialMobileMode.current = true;
+      if (routeViewMode === null) {
+        setDefaultRootMode("explorer");
+      }
     }
-  }, [isMobile]);
+  }, [isMobile, routeViewMode]);
 
   const didInitialFocus = useRef(false);
   const lastFocusedPersonParam = useRef<string | null>(null);
@@ -2891,6 +2949,10 @@ export default function HomePage() {
       });
   };
   useEffect(() => {
+    const cachedGraph = getCachedGoogleSheetGraph();
+    if (cachedGraph) setLiveGraph(cachedGraph);
+    const cachedRequests = getCachedChangeRequests();
+    if (cachedRequests.length > 0) setChangeRequests(cachedRequests);
     loadGraph();
     const params = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
     const wantsManage = Boolean(params?.has("manage") || params?.has("admin"));
@@ -2907,9 +2969,13 @@ export default function HomePage() {
         if (wantsManage) setManagePasswordOpen(true);
       });
     if (params) {
-      const v = params.get("view");
-      if (v === "explorer" || v === "directory" || v === "canvas" || v === "world" || v === "research") {
-        setViewMode(v);
+      const legacyView = parseLegacyViewParam(params.get("view"));
+      if (legacyView && pathname === "/") {
+        const nextParams = new URLSearchParams(params);
+        nextParams.delete("view");
+        const nextSearch = nextParams.toString();
+        const target = `${pathForView(legacyView)}${nextSearch ? `?${nextSearch}` : ""}`;
+        router.replace(target as Parameters<typeof router.replace>[0]);
       }
       const modal = params.get("modal");
       if (modal === "relation") setRelationshipFinderOpen(true);
@@ -2971,6 +3037,10 @@ export default function HomePage() {
   // fresh is not stripped before it is read.
   useEffect(() => {
     if (typeof window === "undefined" || !didInitialFocus.current) return;
+    if (suppressNextPersonUrlSync.current) {
+      suppressNextPersonUrlSync.current = false;
+      return;
+    }
     const url = new URL(window.location.href);
     const current = url.searchParams.get("person");
     if (selectedId === current) return;
@@ -3014,8 +3084,30 @@ export default function HomePage() {
 
   const currentMonthEvents = useMemo(() => monthlyEvents(activeGraph, new Date(), locale), [activeGraph, locale]);
 
-  if (!graph || !liveGraph) return <LoadingScreen error={loadError} onRetry={loadGraph} />;
+  const isDataReady = Boolean(graph && liveGraph);
+  const [splashVisible, setSplashVisible] = useState(true);
+  const [splashExiting, setSplashExiting] = useState(false);
 
+  useEffect(() => {
+    if (!isDataReady) {
+      setSplashVisible(true);
+      setSplashExiting(false);
+      return;
+    }
+    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setSplashVisible(false);
+      return;
+    }
+    const raf = window.requestAnimationFrame(() => setSplashExiting(true));
+    const timer = window.setTimeout(() => setSplashVisible(false), 360);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.clearTimeout(timer);
+    };
+  }, [isDataReady]);
+
+  let mainApp: ReactNode = null;
+  if (graph && liveGraph) {
   const selected = graph.people.find(p => p.id === selectedId);
   const trimmedQuery = query.trim();
   const lowerQuery = trimmedQuery.toLowerCase();
@@ -3127,9 +3219,9 @@ export default function HomePage() {
       .catch(() => persistGraph(next));
   };
 
-  const focusOnPerson = (personId: string, openInspector = true) => {
+  const focusOnPerson = (personId: string, openInspector = true, clearPerson = false) => {
     setFilter(null);
-    setViewMode("canvas");
+    navigateToView("canvas", { clearPerson });
     setExplorerPersonId(personId);
     requestMapFocus({ personId, openInspector });
   };
@@ -3148,7 +3240,7 @@ export default function HomePage() {
       edgeKeys.add(`${step.toId}|${step.fromId}`);
     }
     setFilter(null);
-    setViewMode("canvas");
+    navigateToView("canvas", { clearPerson: true });
     setSelectedId(null);
     setHighlightedPath({
       fromId: result.fromPerson.id,
@@ -3175,7 +3267,7 @@ export default function HomePage() {
     void fetch("/api/manage", { method: "DELETE" });
   };
 
-  return <main className="app-shell">
+  mainApp = <main className="app-shell">
     <header className="topbar">
       <div className="topbar-right">
         <div className="brand-row">
@@ -3227,43 +3319,53 @@ export default function HomePage() {
             }
           }}
         >
-          <button
-            type="button"
+          <Link
+            href={tabHref("canvas")}
+            prefetch
             className={`view-tab ${viewMode === "canvas" ? "active" : ""}`}
-            onClick={() => setViewMode("canvas")}
+            aria-current={viewMode === "canvas" ? "page" : undefined}
+            style={{ textDecoration: "none" }}
           >
             <UiIcon name="tree" size="sm" eager /> <span>{t.nav.canvas}</span>
-          </button>
-          <button
-            type="button"
+          </Link>
+          <Link
+            href={tabHref("explorer")}
+            prefetch
             className={`view-tab ${viewMode === "explorer" ? "active" : ""}`}
-            onClick={() => setViewMode("explorer")}
+            aria-current={viewMode === "explorer" ? "page" : undefined}
+            style={{ textDecoration: "none" }}
           >
             <UiIcon name="explorer" size="sm" eager /> <span>{t.nav.explorer}</span>
-          </button>
-          <button
-            type="button"
+          </Link>
+          <Link
+            href={tabHref("directory")}
+            prefetch
             className={`view-tab ${viewMode === "directory" ? "active" : ""}`}
-            onClick={() => setViewMode("directory")}
+            aria-current={viewMode === "directory" ? "page" : undefined}
+            style={{ textDecoration: "none" }}
           >
             <UiIcon name="directory" size="sm" eager /> <span>{t.nav.directory}</span>
-          </button>
-          <button
-            type="button"
+          </Link>
+          <Link
+            href={tabHref("world")}
+            prefetch
             className={`view-tab ${viewMode === "world" ? "active" : ""}`}
-            onClick={() => setViewMode("world")}
+            aria-current={viewMode === "world" ? "page" : undefined}
+            style={{ textDecoration: "none" }}
           >
             <UiIcon name="world" size="sm" eager /> <span>{t.nav.world}</span>
-          </button>
-          <button
-            type="button"
+          </Link>
+          <Link
+            href={tabHref("research")}
+            prefetch
             className={`view-tab ${viewMode === "research" ? "active" : ""}`}
-            onClick={() => setViewMode("research")}
+            aria-current={viewMode === "research" ? "page" : undefined}
+            style={{ textDecoration: "none" }}
           >
             <ResearchIcon /> <span>{t.nav.research}</span>
-          </button>
+          </Link>
           <Link
-            href="/stories"
+            href={tabHref("stories")}
             prefetch
             className="view-tab"
             title={t.nav.storiesTooltip}
@@ -3407,7 +3509,7 @@ export default function HomePage() {
         onAddMember={id => (canEdit ? setAddMemberForId(id) : setSuggestRelativeForId(id))}
         onShowCanvas={id => {
           if (id) focusOnPerson(id, true);
-          else setViewMode("canvas");
+          else navigateToView("canvas");
         }}
       />
     )}
@@ -3418,7 +3520,7 @@ export default function HomePage() {
         personStats={personStats}
         pendingPersonIds={pendingPersonIds}
         onSelectPerson={id => { setSelectedId(id); setExplorerPersonId(id); }}
-        onOpenExplorer={id => { setExplorerPersonId(id); setViewMode("explorer"); }}
+        onOpenExplorer={id => { setExplorerPersonId(id); navigateToView("explorer"); }}
         onFocusOnMap={id => focusOnPerson(id, true)}
       />
     )}
@@ -3427,7 +3529,7 @@ export default function HomePage() {
       <WorldBirthMapView
         graph={graph}
         onSelectPerson={id => { setSelectedId(id); setExplorerPersonId(id); }}
-        onOpenExplorer={id => { setExplorerPersonId(id); setViewMode("explorer"); }}
+        onOpenExplorer={id => { setExplorerPersonId(id); navigateToView("explorer"); }}
         onFocusOnMap={id => focusOnPerson(id, true)}
       />
     )}
@@ -3489,8 +3591,8 @@ export default function HomePage() {
         onClose={() => setSelectedId(null)}
         onDelete={deletePerson}
         onSelectRelative={id => { setSelectedId(id); setExplorerPersonId(id); }}
-        onFocusOnMap={() => { focusOnPerson(selected.id, true); setSelectedId(null); }}
-        onOpenInExplorer={() => { setExplorerPersonId(selected.id); setViewMode("explorer"); setSelectedId(null); }}
+        onFocusOnMap={() => { focusOnPerson(selected.id, true, true); setSelectedId(null); }}
+        onOpenInExplorer={() => { setExplorerPersonId(selected.id); navigateToView("explorer", { clearPerson: true }); setSelectedId(null); }}
         onAddRelative={() => { const id = selected.id; setSelectedId(null); setAddMemberForId(id); }}
         onSuggestEdit={() => { const person = selected; setSelectedId(null); setSuggestEditPerson(person); }}
         onSuggestRelative={() => { const id = selected.id; setSelectedId(null); setSuggestRelativeForId(id); }}
@@ -3498,7 +3600,7 @@ export default function HomePage() {
         onFindRelationship={() => { const id = selected.id; setSelectedId(null); openRelationshipFinder(id); }}
         onFilter={() => {
           setFilter(selected.id);
-          setViewMode("canvas");
+          navigateToView("canvas", { clearPerson: true });
           setSelectedId(null);
           requestMapFocus({ fitAll: true });
         }}
@@ -3551,7 +3653,7 @@ export default function HomePage() {
       <QuickHelpPanel
         canEdit={canEdit}
         onClose={() => setHelpOpen(false)}
-        onSelectMode={mode => setViewMode(mode)}
+        onSelectMode={mode => navigateToView(mode)}
         onToggleEdit={() => (canEdit ? leaveManageMode() : setManagePasswordOpen(true))}
       />
     )}
@@ -3629,6 +3731,20 @@ export default function HomePage() {
       />
     )}
 
-    <MobileBottomNav active={viewMode} onSelectView={setViewMode} />
+    <MobileBottomNav active={viewMode} />
   </main>;
+  }
+
+  return (
+    <>
+      {mainApp}
+      {splashVisible && (
+        <LoadingScreen
+          error={loadError}
+          onRetry={loadGraph}
+          exiting={splashExiting}
+        />
+      )}
+    </>
+  );
 }

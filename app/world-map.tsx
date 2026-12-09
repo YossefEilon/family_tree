@@ -831,6 +831,42 @@ export default function WorldBirthMapView({
           </div>
         </div>
 
+        {/* Generation-Range & Migration Arcs Filter Bar (docked below toolbar so it never covers the map) */}
+        <div className="world-floating-filter-bar" role="group" aria-label={t.world.genFilterAria}>
+          <button
+            type="button"
+            className={`world-gen-pill ${generationRange === null ? "active" : ""}`}
+            onClick={() => setGenerationRange(null)}
+          >
+            {t.world.genFilterAll}
+          </button>
+          {GENERATION_RANGES.map(({ key, range }) => {
+            const isActive =
+              generationRange !== null &&
+              generationRange[0] === range[0] &&
+              generationRange[1] === range[1];
+            return (
+              <button
+                key={key}
+                type="button"
+                className={`world-gen-pill ${isActive ? "active" : ""}`}
+                onClick={() => setGenerationRange(isActive ? null : range)}
+              >
+                {t.world.genRangeLabel(range[0], range[1])}
+              </button>
+            );
+          })}
+          <span className="world-filter-divider" aria-hidden="true" />
+          <button
+            type="button"
+            className={`world-gen-pill arcs-pill ${showFlows ? "active" : ""}`}
+            onClick={() => setShowFlows(v => !v)}
+            aria-pressed={showFlows}
+          >
+            ✨ {t.world.arcsToggle}
+          </button>
+        </div>
+
         {/* SVG Globe / Flat Map */}
         <div className="world-canvas-wrap">
           <svg
@@ -1054,42 +1090,6 @@ export default function WorldBirthMapView({
               </g>
             </g>
           </svg>
-
-          {/* Compact Floating Generation-Range & Migration Arcs Filter Pill Bar */}
-          <div className="world-floating-filter-bar" role="group" aria-label={t.world.genFilterAria}>
-            <button
-              type="button"
-              className={`world-gen-pill ${generationRange === null ? "active" : ""}`}
-              onClick={() => setGenerationRange(null)}
-            >
-              {t.world.genFilterAll}
-            </button>
-            {GENERATION_RANGES.map(({ key, range }) => {
-              const isActive =
-                generationRange !== null &&
-                generationRange[0] === range[0] &&
-                generationRange[1] === range[1];
-              return (
-                <button
-                  key={key}
-                  type="button"
-                  className={`world-gen-pill ${isActive ? "active" : ""}`}
-                  onClick={() => setGenerationRange(isActive ? null : range)}
-                >
-                  {t.world.genRangeLabel(range[0], range[1])}
-                </button>
-              );
-            })}
-            <span className="world-filter-divider" aria-hidden="true" />
-            <button
-              type="button"
-              className={`world-gen-pill arcs-pill ${showFlows ? "active" : ""}`}
-              onClick={() => setShowFlows(v => !v)}
-              aria-pressed={showFlows}
-            >
-              ✨ {t.world.arcsToggle}
-            </button>
-          </div>
 
           {/* Hover Tooltip Overlay (Country or Migration Arc) */}
           {hoveredCountry ? (

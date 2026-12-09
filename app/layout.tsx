@@ -27,6 +27,9 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="he" dir="rtl" suppressHydrationWarning>
+      <head>
+        <link rel="preload" as="image" href="/assets/ui/eilon-tree-loader.gif" />
+      </head>
       <body>
         <LanguageProvider>
           {children}

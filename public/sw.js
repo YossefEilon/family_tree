@@ -1,5 +1,5 @@
 /* Service worker for the Family Tree PWA (Chrome on Android install support). */
-const VERSION = "v2";
+const VERSION = "v3";
 const STATIC_CACHE = `family-tree-static-${VERSION}`;
 const PAGE_CACHE = `family-tree-pages-${VERSION}`;
 const DATA_CACHE = `family-tree-data-${VERSION}`;
@@ -11,6 +11,7 @@ const PRECACHE_URLS = [
   "/icons/icon-512.png",
   "/icons/apple-touch-icon.png",
   "/assets/ui/eilon-tree.webp",
+  "/assets/ui/eilon-tree-loader.gif",
   "/assets/ui/icon-explorer.webp",
   "/assets/ui/icon-directory.webp",
   "/assets/ui/icon-world.webp",

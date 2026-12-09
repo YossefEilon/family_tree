@@ -1,4 +1,5 @@
 import type { Person } from "../domain";
+import type { Locale } from "../i18n";
 import {
   effectiveBirthYear,
   extractGivenName,
@@ -61,22 +62,65 @@ export interface DemographicsAnalytics {
   lifespanByEra: EraLifespanPoint[];
 }
 
+const HEBREW_FINAL_LETTER_MAP: Record<string, string> = {
+  ך: "כ",
+  ם: "מ",
+  ן: "נ",
+  ף: "פ",
+  ץ: "צ",
+};
+
+const SURNAME_MIN_FUZZY_LENGTH = 4;
+const SURNAME_MIN_SIMILARITY = 0.78;
+
 /**
- * Generates a phonetic/visual consonant skeleton for surname variant clustering
- * (e.g., grouping "Starpe" and "Starf", or Hebrew/Latin transliterations).
+ * Generates a phonetic-normalized surname string (preserving vowels so unrelated
+ * surnames don't collapse together, while unifying common transliteration pairs
+ * such as ph/f/p, v/w, c/k/q, s/z, double letters, and Hebrew final letters).
  */
-function surnameSkeleton(raw: string): string {
+function phoneticSurnameNorm(raw: string): string {
   const norm = normalizeResearchName(raw);
   if (!norm) return "";
-  // Collapse common Latin phonetic equivalents (ph/f, p/f, v/w, c/k, double letters)
   return norm
+    .replace(/[ךםןףץ]/g, ch => HEBREW_FINAL_LETTER_MAP[ch] ?? ch)
     .replace(/ph/g, "f")
     .replace(/[vw]/g, "v")
     .replace(/[ckq]/g, "k")
     .replace(/[pf]/g, "p")
     .replace(/[sz]/g, "s")
-    .replace(/([a-z\u0590-\u05ff])\1+/g, "$1")
-    .replace(/[aeiouyאהוי]/g, "");
+    .replace(/([a-z\u0590-\u05ff])\1+/g, "$1");
+}
+
+/**
+ * Returns the leading phonetic consonant of a phonetic-normalized surname.
+ */
+function firstPhoneticConsonant(phonNorm: string): string {
+  const consonants = phonNorm.replace(/[aeiouyאהוי\s]/g, "");
+  return consonants[0] ?? "";
+}
+
+function normalizedSimilarity(a: string, b: string): number {
+  const maxLen = Math.max(a.length, b.length);
+  if (maxLen === 0) return 1;
+  return 1 - editDistance(a, b) / maxLen;
+}
+
+function areSurnameVariants(
+  aNorm: string,
+  aPhon: string,
+  aFirstCons: string,
+  bNorm: string,
+  bPhon: string,
+  bFirstCons: string
+): boolean {
+  if (aNorm === bNorm) return true;
+  if (aNorm.length < SURNAME_MIN_FUZZY_LENGTH || bNorm.length < SURNAME_MIN_FUZZY_LENGTH) {
+    return false;
+  }
+  const sameScript = /^[\u0590-\u05ff]/.test(aNorm) === /^[\u0590-\u05ff]/.test(bNorm);
+  if (!sameScript) return false;
+  if (!aFirstCons || aFirstCons !== bFirstCons) return false;
+  return normalizedSimilarity(aPhon, bPhon) >= SURNAME_MIN_SIMILARITY;
 }
 
 function editDistance(a: string, b: string): number {
@@ -111,8 +155,12 @@ const ERA_BUCKETS = [
 /**
  * Analyzes naming patterns, "named after" matches, surname spelling variants,
  * average family sizes by generation, and average lifespans by birth era.
+ * When `locale` is provided, surname variants and birthplaces are scoped to that language.
  */
-export function analyzeDemographics(index: ResearchGraphIndex): DemographicsAnalytics {
+export function analyzeDemographics(
+  index: ResearchGraphIndex,
+  locale?: Locale
+): DemographicsAnalytics {
   const { graph, peopleById, parentsOf, childrenOf, generationById } = index;
 
   // 1. Recurring given names
@@ -205,7 +253,8 @@ export function analyzeDemographics(index: ResearchGraphIndex): DemographicsAnal
   interface RawSurnameEntry {
     raw: string;
     norm: string;
-    skeleton: string;
+    phonNorm: string;
+    firstConsonant: string;
     personId: string;
     gen: number;
     birthplace: string;
@@ -214,22 +263,40 @@ export function analyzeDemographics(index: ResearchGraphIndex): DemographicsAnal
   const surnameEntries: RawSurnameEntry[] = [];
   for (const person of graph.people) {
     const gen = generationById.get(person.id) ?? 1;
-    const birthplace = person.birthCountry?.trim() || person.birthCountryEn?.trim() || "";
-    const candidates = [
-      extractSurname(person.name),
-      person.previousLastName?.trim() ?? "",
-      extractSurname(person.nameEn ?? ""),
-      person.previousLastNameEn?.trim() ?? "",
-    ].filter(s => s.length >= 2);
+    const birthplace =
+      locale === "en"
+        ? person.birthCountryEn?.trim() || ""
+        : locale === "he"
+          ? person.birthCountry?.trim() || ""
+          : person.birthCountry?.trim() || person.birthCountryEn?.trim() || "";
+    const rawCandidates =
+      locale === "he"
+        ? [extractSurname(person.name), person.previousLastName?.trim() ?? ""]
+        : locale === "en"
+          ? [extractSurname(person.nameEn ?? ""), person.previousLastNameEn?.trim() ?? ""]
+          : [
+              extractSurname(person.name),
+              person.previousLastName?.trim() ?? "",
+              extractSurname(person.nameEn ?? ""),
+              person.previousLastNameEn?.trim() ?? "",
+            ];
+    const candidates = rawCandidates.filter(s => {
+      if (s.length < 2) return false;
+      if (locale === "he") return /[\u0590-\u05ff]/.test(s);
+      if (locale === "en") return /[a-zA-Z]/.test(s) && !/[\u0590-\u05ff]/.test(s);
+      return true;
+    });
 
     const uniqueForPerson = new Set(candidates);
     for (const raw of uniqueForPerson) {
       const norm = normalizeResearchName(raw);
       if (!norm || norm.length < 2) continue;
+      const phonNorm = phoneticSurnameNorm(raw);
       surnameEntries.push({
         raw,
         norm,
-        skeleton: surnameSkeleton(raw),
+        phonNorm,
+        firstConsonant: firstPhoneticConsonant(phonNorm),
         personId: person.id,
         gen,
         birthplace,
@@ -237,12 +304,14 @@ export function analyzeDemographics(index: ResearchGraphIndex): DemographicsAnal
     }
   }
 
-  // Cluster by normalized surname first, then merge similar variants
+  // Group by normalized surname first, then cluster against canonical anchors
+  // (no transitive union-find chaining, preventing unrelated surnames from drifting together).
   const byNorm = new Map<
     string,
     {
       displayCounts: Map<string, number>;
-      skeleton: string;
+      phonNorm: string;
+      firstConsonant: string;
       personIds: Set<string>;
       generations: Set<number>;
       birthplaces: Set<string>;
@@ -252,7 +321,8 @@ export function analyzeDemographics(index: ResearchGraphIndex): DemographicsAnal
   for (const entry of surnameEntries) {
     const bucket = byNorm.get(entry.norm) ?? {
       displayCounts: new Map<string, number>(),
-      skeleton: entry.skeleton,
+      phonNorm: entry.phonNorm,
+      firstConsonant: entry.firstConsonant,
       personIds: new Set<string>(),
       generations: new Set<number>(),
       birthplaces: new Set<string>(),
@@ -264,75 +334,73 @@ export function analyzeDemographics(index: ResearchGraphIndex): DemographicsAnal
     byNorm.set(entry.norm, bucket);
   }
 
-  const normKeys = [...byNorm.keys()];
-  const parentCluster = new Map<string, string>(normKeys.map(k => [k, k]));
-  const findCluster = (k: string): string => {
-    let curr = k;
-    while (parentCluster.get(curr) !== curr) {
-      curr = parentCluster.get(curr)!;
-    }
-    return curr;
-  };
-  const unionCluster = (a: string, b: string) => {
-    const ra = findCluster(a);
-    const rb = findCluster(b);
-    if (ra !== rb) parentCluster.set(rb, ra);
-  };
+  const sortedNormKeys = [...byNorm.keys()].sort((a, b) => {
+    const countDiff = (byNorm.get(b)?.personIds.size ?? 0) - (byNorm.get(a)?.personIds.size ?? 0);
+    return countDiff !== 0 ? countDiff : a.localeCompare(b, "he");
+  });
 
-  for (let i = 0; i < normKeys.length; i += 1) {
-    const a = normKeys[i];
-    const bA = byNorm.get(a)!;
-    for (let j = i + 1; j < normKeys.length; j += 1) {
-      const b = normKeys[j];
-      const bB = byNorm.get(b)!;
-      // Same script check before fuzzy edit distance
-      const sameScript = /^[\u0590-\u05ff]/.test(a) === /^[\u0590-\u05ff]/.test(b);
-      if (!sameScript) continue;
-      const dist = editDistance(a, b);
-      const maxAllow = Math.min(2, Math.floor(Math.max(a.length, b.length) / 3));
-      const skeletonMatch = Boolean(bA.skeleton && bA.skeleton === bB.skeleton && bA.skeleton.length >= 3);
-      if (dist <= maxAllow || (skeletonMatch && dist <= 3)) {
-        unionCluster(a, b);
+  const mergedClusters: Array<{
+    root: string;
+    anchorPhon: string;
+    anchorFirstCons: string;
+    variants: Map<string, number>;
+    personIds: Set<string>;
+    generations: Set<number>;
+    birthplaces: Set<string>;
+  }> = [];
+
+  for (const key of sortedNormKeys) {
+    const src = byNorm.get(key)!;
+    let bestCluster: (typeof mergedClusters)[number] | null = null;
+    let bestSim = 0;
+
+    for (const cluster of mergedClusters) {
+      if (
+        areSurnameVariants(
+          cluster.root,
+          cluster.anchorPhon,
+          cluster.anchorFirstCons,
+          key,
+          src.phonNorm,
+          src.firstConsonant
+        )
+      ) {
+        const sim = normalizedSimilarity(cluster.anchorPhon, src.phonNorm);
+        if (sim > bestSim) {
+          bestSim = sim;
+          bestCluster = cluster;
+        }
       }
     }
+
+    if (bestCluster) {
+      for (const [v, cnt] of src.displayCounts.entries()) {
+        bestCluster.variants.set(v, (bestCluster.variants.get(v) ?? 0) + cnt);
+      }
+      src.personIds.forEach(id => bestCluster!.personIds.add(id));
+      src.generations.forEach(g => bestCluster!.generations.add(g));
+      src.birthplaces.forEach(bp => bestCluster!.birthplaces.add(bp));
+    } else {
+      mergedClusters.push({
+        root: key,
+        anchorPhon: src.phonNorm,
+        anchorFirstCons: src.firstConsonant,
+        variants: new Map(src.displayCounts),
+        personIds: new Set(src.personIds),
+        generations: new Set(src.generations),
+        birthplaces: new Set(src.birthplaces),
+      });
+    }
   }
 
-  const mergedClusters = new Map<
-    string,
-    {
-      variants: Map<string, number>;
-      personIds: Set<string>;
-      generations: Set<number>;
-      birthplaces: Set<string>;
-    }
-  >();
-
-  for (const key of normKeys) {
-    const root = findCluster(key);
-    const src = byNorm.get(key)!;
-    const dst = mergedClusters.get(root) ?? {
-      variants: new Map<string, number>(),
-      personIds: new Set<string>(),
-      generations: new Set<number>(),
-      birthplaces: new Set<string>(),
-    };
-    for (const [v, cnt] of src.displayCounts.entries()) {
-      dst.variants.set(v, (dst.variants.get(v) ?? 0) + cnt);
-    }
-    src.personIds.forEach(id => dst.personIds.add(id));
-    src.generations.forEach(g => dst.generations.add(g));
-    src.birthplaces.forEach(bp => dst.birthplaces.add(bp));
-    mergedClusters.set(root, dst);
-  }
-
-  const surnameGroups: SurnameVariantGroup[] = [...mergedClusters.entries()]
-    .map(([root, cluster]) => {
+  const surnameGroups: SurnameVariantGroup[] = mergedClusters
+    .map(cluster => {
       const variants = [...cluster.variants.entries()]
         .map(([name, count]) => ({ name, count }))
         .sort((a, b) => b.count - a.count);
       return {
-        id: root,
-        canonicalLabel: variants[0]?.name ?? root,
+        id: cluster.root,
+        canonicalLabel: variants[0]?.name ?? cluster.root,
         variants,
         totalPeople: cluster.personIds.size,
         generations: [...cluster.generations].sort((a, b) => a - b),

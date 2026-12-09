@@ -204,6 +204,9 @@ export function DemographicsPanel({
       {/* Surname & Spelling Variants */}
       <div className="research-panel-card">
         <h3>{t.research.analytics.surnameVariantsTitle}</h3>
+        {analytics.surnameGroups.length === 0 ? (
+          <p className="research-muted-note">{t.research.common.noResults}</p>
+        ) : (
         <div className="research-cards-grid">
           {analytics.surnameGroups.map(group => (
             <article key={group.id} className="research-surname-card">
@@ -242,6 +245,7 @@ export function DemographicsPanel({
             </article>
           ))}
         </div>
+        )}
       </div>
     </section>
   );

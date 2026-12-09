@@ -7,16 +7,19 @@ import { analyzeDemographics } from "@/lib/research/analytics";
 import { analyzeDataGaps } from "@/lib/research/gaps";
 import { buildResearchGraphIndex } from "@/lib/research/graph-index";
 import { runGenealogyLinter } from "@/lib/research/linter";
-import { defaultResearchLogStorage, type ResearchLogItem } from "@/lib/research/log-storage";
 import { useLanguage } from "../language-provider";
 import { ResearchIcon } from "../ui-icon";
 import { DemographicsPanel } from "./demographics-panel";
 import { GapsRadar } from "./gaps-radar";
 import { LinterPanel } from "./linter-panel";
 import { RelationshipLab } from "./relationship-lab";
-import { ResearchLogPanel } from "./research-log-panel";
 
-type ResearchSubTab = "gaps" | "linter" | "relationships" | "analytics" | "log";
+type ResearchSubTab = "gaps" | "linter" | "relationships" | "analytics";
+const RESEARCH_SUB_TABS: readonly ResearchSubTab[] = ["gaps", "linter", "relationships", "analytics"];
+
+function parseResearchSubTab(value: string | null): ResearchSubTab {
+  return value && (RESEARCH_SUB_TABS as readonly string[]).includes(value) ? (value as ResearchSubTab) : "gaps";
+}
 
 export interface ResearchWorkbenchProps {
   graph: FamilyGraph;
@@ -33,58 +36,31 @@ export default function ResearchWorkbench({
   onSuggestEdit,
   onShowPathOnMap,
 }: ResearchWorkbenchProps) {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
   const [subTab, setSubTab] = useState<ResearchSubTab>("gaps");
-  const [logItems, setLogItems] = useState<ResearchLogItem[]>([]);
 
   useEffect(() => {
-    setLogItems(defaultResearchLogStorage.load());
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    setSubTab(parseResearchSubTab(params.get("tab")));
   }, []);
+
+  const handleChangeSubTab = (next: ResearchSubTab) => {
+    setSubTab(next);
+    if (typeof window === "undefined") return;
+    const url = new URL(window.location.href);
+    if (next !== "gaps") {
+      url.searchParams.set("tab", next);
+    } else {
+      url.searchParams.delete("tab");
+    }
+    window.history.replaceState({}, "", url.toString());
+  };
 
   const index = useMemo(() => buildResearchGraphIndex(graph), [graph]);
   const gapsSummary = useMemo(() => analyzeDataGaps(index), [index]);
   const linterReport = useMemo(() => runGenealogyLinter(index), [index]);
-  const demographics = useMemo(() => analyzeDemographics(index), [index]);
-
-  const openHypothesesCount = useMemo(
-    () => logItems.filter(item => item.status !== "verified").length,
-    [logItems]
-  );
-
-  const handleSaveLogItem = (item: ResearchLogItem) => {
-    setLogItems(prev => {
-      const exists = prev.some(existing => existing.id === item.id);
-      const next = exists
-        ? prev.map(existing => (existing.id === item.id ? item : existing))
-        : [item, ...prev];
-      defaultResearchLogStorage.save(next);
-      return next;
-    });
-  };
-
-  const handleDeleteLogItem = (id: string) => {
-    setLogItems(prev => {
-      const next = prev.filter(item => item.id !== id);
-      defaultResearchLogStorage.save(next);
-      return next;
-    });
-  };
-
-  const handleImportLogItems = (rawJson: string): { count: number } | { error: string } => {
-    try {
-      const imported = defaultResearchLogStorage.parseImportJson(rawJson);
-      setLogItems(prev => {
-        const byId = new Map(prev.map(i => [i.id, i]));
-        for (const item of imported) byId.set(item.id, item);
-        const next = [...byId.values()];
-        defaultResearchLogStorage.save(next);
-        return next;
-      });
-      return { count: imported.length };
-    } catch {
-      return { error: "invalid" };
-    }
-  };
+  const demographics = useMemo(() => analyzeDemographics(index, locale), [index, locale]);
 
   return (
     <div className="research-workbench" role="region" aria-label={t.research.title}>
@@ -104,7 +80,7 @@ export default function ResearchWorkbench({
             <button
               type="button"
               className="research-kpi-card"
-              onClick={() => setSubTab("gaps")}
+              onClick={() => handleChangeSubTab("gaps")}
             >
               <span className="research-kpi-label">{t.research.kpiCompleteness}</span>
               <strong className="research-kpi-value indigo">{gapsSummary.completenessPercent}%</strong>
@@ -113,7 +89,7 @@ export default function ResearchWorkbench({
             <button
               type="button"
               className="research-kpi-card"
-              onClick={() => setSubTab("gaps")}
+              onClick={() => handleChangeSubTab("gaps")}
             >
               <span className="research-kpi-label">{t.research.kpiBrickWalls}</span>
               <strong className="research-kpi-value gold">{gapsSummary.brickWallCount}</strong>
@@ -122,19 +98,10 @@ export default function ResearchWorkbench({
             <button
               type="button"
               className="research-kpi-card"
-              onClick={() => setSubTab("linter")}
+              onClick={() => handleChangeSubTab("linter")}
             >
               <span className="research-kpi-label">{t.research.kpiAnomalies}</span>
               <strong className="research-kpi-value rose">{linterReport.issues.length}</strong>
-            </button>
-
-            <button
-              type="button"
-              className="research-kpi-card"
-              onClick={() => setSubTab("log")}
-            >
-              <span className="research-kpi-label">{t.research.kpiHypotheses}</span>
-              <strong className="research-kpi-value indigo">{openHypothesesCount}</strong>
             </button>
           </div>
 
@@ -145,14 +112,13 @@ export default function ResearchWorkbench({
                 ["linter", t.research.tabs.linter],
                 ["relationships", t.research.tabs.relationships],
                 ["analytics", t.research.tabs.analytics],
-                ["log", t.research.tabs.log],
               ] as Array<[ResearchSubTab, string]>
             ).map(([tabKey, label]) => (
               <button
                 key={tabKey}
                 type="button"
                 className={`research-subtab${subTab === tabKey ? " active" : ""}`}
-                onClick={() => setSubTab(tabKey)}
+                onClick={() => handleChangeSubTab(tabKey)}
               >
                 {label}
               </button>
@@ -190,19 +156,6 @@ export default function ResearchWorkbench({
           <DemographicsPanel
             analytics={demographics}
             peopleById={index.peopleById}
-            onSelectPerson={onSelectPerson}
-          />
-        )}
-
-        {subTab === "log" && (
-          <ResearchLogPanel
-            items={logItems}
-            people={graph.people}
-            peopleById={index.peopleById}
-            onSaveItem={handleSaveLogItem}
-            onDeleteItem={handleDeleteLogItem}
-            onImportItems={handleImportLogItems}
-            exportJson={() => defaultResearchLogStorage.exportJson(logItems)}
             onSelectPerson={onSelectPerson}
           />
         )}
