@@ -5,6 +5,7 @@ import { spouses, type FamilyGraph, type Person, type Relationship } from "@/lib
 import { computePersonPatch, type ChangeRequest } from "@/lib/changes";
 import { submitChangeRequest } from "@/lib/google-sheet";
 import { personName, type Locale } from "@/lib/i18n";
+import { BirthDateFields, HebrewDateFields, ProfileImageField } from "./person-form-fields";
 import { useLanguage } from "./language-provider";
 
 const SUBMITTER_STORAGE_KEY = "family_tree_submitter_name";
@@ -129,33 +130,38 @@ function SimplePersonFields({
           </label>
         )}
 
-        <label className="field">
+        <div className="field">
           <span>{t.changes.fieldLabels.gender}</span>
-          <select
-            value={draft.gender}
-            onChange={e => onChange("gender", e.target.value as "male" | "female" | "neutral")}
-          >
-            <option value="male">{t.editor.genderMale}</option>
-            <option value="female">{t.editor.genderFemale}</option>
-            <option value="neutral">{t.editor.genderNeutral}</option>
-          </select>
-        </label>
+          <div className="segmented-control" role="radiogroup" aria-label={t.changes.fieldLabels.gender}>
+            <button
+              type="button"
+              className={`segmented-item ${draft.gender === "male" ? "active male" : ""}`}
+              onClick={() => onChange("gender", "male")}
+            >
+              <span>👨</span> <strong>{t.editor.genderMale}</strong>
+            </button>
+            <button
+              type="button"
+              className={`segmented-item ${draft.gender === "female" ? "active female" : ""}`}
+              onClick={() => onChange("gender", "female")}
+            >
+              <span>👩</span> <strong>{t.editor.genderFemale}</strong>
+            </button>
+            <button
+              type="button"
+              className={`segmented-item ${draft.gender === "neutral" ? "active neutral" : ""}`}
+              onClick={() => onChange("gender", "neutral")}
+            >
+              <span>👤</span> <strong>{t.editor.genderNeutral}</strong>
+            </button>
+          </div>
+        </div>
 
-        <label className="field">
-          <span>{t.changes.fieldLabels.birthDate}</span>
-          <input
-            type="date"
-            value={draft.birthDate ?? ""}
-            onChange={e => {
-              const val = e.target.value || undefined;
-              onChange("birthDate", val);
-              if (val) {
-                const y = Number(val.slice(0, 4));
-                if (Number.isInteger(y)) onChange("birthYear", y);
-              }
-            }}
-          />
-        </label>
+        <BirthDateFields
+          birthDate={draft.birthDate}
+          hebrewBirthDate={draft.hebrewBirthDate}
+          onChange={(key, val) => onChange(key, val)}
+        />
 
         <label className="field">
           <span>{t.changes.fieldLabels.birthYear}</span>
@@ -166,16 +172,6 @@ function SimplePersonFields({
             max={2100}
             value={draft.birthYear ?? ""}
             onChange={e => onChange("birthYear", e.target.value ? Number(e.target.value) : undefined)}
-          />
-        </label>
-
-        <label className="field">
-          <span>{t.changes.fieldLabels.hebrewBirthDate}</span>
-          <input
-            type="text"
-            placeholder='למשל: י"ד בניסן תש"י'
-            value={draft.hebrewBirthDate ?? ""}
-            onChange={e => onChange("hebrewBirthDate", e.target.value || undefined)}
           />
         </label>
 
@@ -200,21 +196,25 @@ function SimplePersonFields({
           </label>
         )}
 
-        <label className="field full suggest-checkbox-row">
-          <input
-            type="checkbox"
-            checked={draft.isAlive}
-            onChange={e => {
-              const alive = e.target.checked;
-              onChange("isAlive", alive);
-              if (alive) {
-                onChange("deathYear", undefined);
-                onChange("hebrewDeathDate", undefined);
-              }
-            }}
-          />
-          <span>{t.profile.aliveStatus}</span>
-        </label>
+        <div className="field">
+          <span>{t.changes.fieldLabels.isAlive}</span>
+          <div className="segmented-control" role="radiogroup" aria-label={t.changes.fieldLabels.isAlive}>
+            <button
+              type="button"
+              className={`segmented-item ${draft.isAlive ? "active alive" : ""}`}
+              onClick={() => onChange("isAlive", true)}
+            >
+              <strong>{t.editor.statusAlive}</strong>
+            </button>
+            <button
+              type="button"
+              className={`segmented-item ${!draft.isAlive ? "active deceased" : ""}`}
+              onClick={() => onChange("isAlive", false)}
+            >
+              <strong>{t.editor.statusDeceased}</strong>
+            </button>
+          </div>
+        </div>
 
         {!draft.isAlive && (
           <>
@@ -229,14 +229,11 @@ function SimplePersonFields({
                 onChange={e => onChange("deathYear", e.target.value ? Number(e.target.value) : undefined)}
               />
             </label>
-            <label className="field">
-              <span>{t.changes.fieldLabels.hebrewDeathDate}</span>
-              <input
-                type="text"
-                value={draft.hebrewDeathDate ?? ""}
-                onChange={e => onChange("hebrewDeathDate", e.target.value || undefined)}
-              />
-            </label>
+            <HebrewDateFields
+              value={draft.hebrewDeathDate}
+              label={t.changes.fieldLabels.hebrewDeathDate}
+              onChange={val => onChange("hebrewDeathDate", val)}
+            />
           </>
         )}
 
@@ -292,16 +289,11 @@ function SimplePersonFields({
               />
             </label>
           )}
-          <label className="field full">
-            <span>{t.changes.fieldLabels.profileImageUrl} (URL)</span>
-            <input
-              type="url"
-              dir="ltr"
-              placeholder="https://..."
-              value={draft.profileImageUrl ?? ""}
-              onChange={e => onChange("profileImageUrl", e.target.value || undefined)}
-            />
-          </label>
+          <ProfileImageField
+            value={draft.profileImageUrl}
+            onChange={url => onChange("profileImageUrl", url)}
+            maxChars={30000}
+          />
         </div>
     </div>
   );
