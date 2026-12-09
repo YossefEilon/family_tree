@@ -36,7 +36,9 @@ type DraftFields = {
   name: string;
   nameEn?: string;
   previousLastName?: string;
+  previousLastNameEn?: string;
   role?: string;
+  roleEn?: string;
   gender: "male" | "female" | "neutral";
   isAlive: boolean;
   birthDate?: string;
@@ -45,8 +47,11 @@ type DraftFields = {
   deathYear?: number;
   hebrewDeathDate?: string;
   birthCountry?: string;
+  birthCountryEn?: string;
   burialPlace?: string;
+  burialPlaceEn?: string;
   lifeStory?: string;
+  lifeStoryEn?: string;
   profileImageUrl?: string;
 };
 
@@ -62,7 +67,9 @@ function cleanDraftToPerson(id: string, familyId: string, draft: DraftFields): P
     name: draft.name.trim(),
     nameEn: draft.nameEn?.trim() || undefined,
     previousLastName: draft.previousLastName?.trim() || undefined,
+    previousLastNameEn: draft.previousLastNameEn?.trim() || undefined,
     role: draft.role?.trim() || undefined,
+    roleEn: draft.roleEn?.trim() || undefined,
     gender: draft.gender,
     isAlive: draft.isAlive,
     birthDate,
@@ -71,8 +78,11 @@ function cleanDraftToPerson(id: string, familyId: string, draft: DraftFields): P
     deathYear,
     hebrewDeathDate: draft.isAlive ? undefined : (draft.hebrewDeathDate?.trim() || undefined),
     birthCountry: draft.birthCountry?.trim() || undefined,
+    birthCountryEn: draft.birthCountryEn?.trim() || undefined,
     burialPlace: draft.isAlive ? undefined : (draft.burialPlace?.trim() || undefined),
+    burialPlaceEn: draft.isAlive ? undefined : (draft.burialPlaceEn?.trim() || undefined),
     lifeStory: draft.lifeStory?.trim() || undefined,
+    lifeStoryEn: draft.lifeStoryEn?.trim() || undefined,
     profileImageUrl: draft.profileImageUrl?.trim() || undefined,
   };
 }
@@ -237,11 +247,38 @@ function SimplePersonFields({
             />
           </label>
           <label className="field">
+            <span>{t.changes.fieldLabels.previousLastNameEn}</span>
+            <input
+              type="text"
+              dir="ltr"
+              value={draft.previousLastNameEn ?? ""}
+              onChange={e => onChange("previousLastNameEn", e.target.value || undefined)}
+            />
+          </label>
+          <label className="field">
             <span>{t.changes.fieldLabels.role}</span>
             <input
               type="text"
               value={draft.role ?? ""}
               onChange={e => onChange("role", e.target.value || undefined)}
+            />
+          </label>
+          <label className="field">
+            <span>{t.changes.fieldLabels.roleEn}</span>
+            <input
+              type="text"
+              dir="ltr"
+              value={draft.roleEn ?? ""}
+              onChange={e => onChange("roleEn", e.target.value || undefined)}
+            />
+          </label>
+          <label className="field">
+            <span>{t.changes.fieldLabels.birthCountryEn}</span>
+            <input
+              type="text"
+              dir="ltr"
+              value={draft.birthCountryEn ?? ""}
+              onChange={e => onChange("birthCountryEn", e.target.value || undefined)}
             />
           </label>
           {!draft.isAlive && (
@@ -254,6 +291,17 @@ function SimplePersonFields({
               />
             </label>
           )}
+          {!draft.isAlive && (
+            <label className="field">
+              <span>{t.changes.fieldLabels.burialPlaceEn}</span>
+              <input
+                type="text"
+                dir="ltr"
+                value={draft.burialPlaceEn ?? ""}
+                onChange={e => onChange("burialPlaceEn", e.target.value || undefined)}
+              />
+            </label>
+          )}
           <label className="field full">
             <span>{t.changes.fieldLabels.profileImageUrl} (URL)</span>
             <input
@@ -262,6 +310,15 @@ function SimplePersonFields({
               placeholder="https://..."
               value={draft.profileImageUrl ?? ""}
               onChange={e => onChange("profileImageUrl", e.target.value || undefined)}
+            />
+          </label>
+          <label className="field full">
+            <span>{t.changes.fieldLabels.lifeStoryEn}</span>
+            <textarea
+              rows={3}
+              dir="ltr"
+              value={draft.lifeStoryEn ?? ""}
+              onChange={e => onChange("lifeStoryEn", e.target.value || undefined)}
             />
           </label>
         </div>
@@ -336,7 +393,9 @@ export function SuggestEditModal({
     name: person.name,
     nameEn: person.nameEn,
     previousLastName: person.previousLastName,
+    previousLastNameEn: person.previousLastNameEn,
     role: person.role,
+    roleEn: person.roleEn,
     gender: person.gender,
     isAlive: person.isAlive,
     birthDate: person.birthDate,
@@ -345,8 +404,11 @@ export function SuggestEditModal({
     deathYear: person.deathYear,
     hebrewDeathDate: person.hebrewDeathDate,
     birthCountry: person.birthCountry,
+    birthCountryEn: person.birthCountryEn,
     burialPlace: person.burialPlace,
+    burialPlaceEn: person.burialPlaceEn,
     lifeStory: person.lifeStory,
+    lifeStoryEn: person.lifeStoryEn,
     profileImageUrl: person.profileImageUrl,
   });
   const [submittedBy, setSubmittedBy] = useState(loadSavedSubmitter);
