@@ -4,8 +4,10 @@ import { calculateFamilyLayout, edgePath, spouseConnectorMidpoint } from "./layo
 import {
   ancestorsOf,
   computeBoundsCamera,
+  computeGenerationCamera,
   computeGenerations,
   extractBirthCountries,
+  generationLevelForYear,
   lineageOf,
   pruneCollapsedSubtrees,
   semanticLodForScale,
@@ -94,5 +96,44 @@ describe("map-utils", () => {
     expect(cam.scale).toBeLessThanOrEqual(4);
     expect(Number.isFinite(cam.offset.x)).toBe(true);
     expect(Number.isFinite(cam.offset.y)).toBe(true);
+  });
+
+  it("centers generation jumps on visible nodes instead of empty gaps between wide branches", () => {
+    const viewport = { width: 1280, height: 720 };
+    // Two distant clusters with a huge empty gap (x = 1200..8800) in the middle
+    const gappedGenNodes = [
+      { x: 200, y: 1200 },
+      { x: 500, y: 1200 },
+      { x: 9000, y: 1200 },
+      { x: 9300, y: 1200 },
+      { x: 9600, y: 1200 },
+    ];
+    const cam = computeGenerationCamera(gappedGenNodes, viewport, {
+      paddingX: 140,
+      paddingY: 200,
+      minScale: 0.55,
+      maxScale: 0.95,
+    });
+    // Check that at least the densest cluster (the 3 nodes at 9000..9600) is inside the viewport
+    const visibleInViewport = gappedGenNodes.filter(n => {
+      const sx = n.x * cam.scale + cam.offset.x;
+      const sy = n.y * cam.scale + cam.offset.y;
+      return sx >= 0 && sx <= viewport.width && sy >= 0 && sy <= viewport.height;
+    });
+    expect(visibleInViewport.length).toBeGreaterThanOrEqual(3);
+  });
+
+  it("syncs active generation band with Time Travel year", () => {
+    const gens = [
+      { level: 0, index: 1, y: 100, count: 2, minBirthYear: 1827, maxBirthYear: 1850, medianBirthYear: 1838, personIds: ["1"] },
+      { level: 1, index: 2, y: 380, count: 4, minBirthYear: 1860, maxBirthYear: 1890, medianBirthYear: 1875, personIds: ["2"] },
+      { level: 2, index: 3, y: 660, count: 8, minBirthYear: 1900, maxBirthYear: 1930, medianBirthYear: 1915, personIds: ["3"] },
+      { level: 3, index: 4, y: 940, count: 10, minBirthYear: 1955, maxBirthYear: 1980, medianBirthYear: 1968, personIds: ["4"] },
+      { level: 4, index: 5, y: 1220, count: 6, minBirthYear: 2000, maxBirthYear: 2024, medianBirthYear: 2015, personIds: ["5"] },
+    ];
+    expect(generationLevelForYear(gens, 1827)).toBe(0);
+    expect(generationLevelForYear(gens, 1918)).toBe(2);
+    expect(generationLevelForYear(gens, 1970)).toBe(3);
+    expect(generationLevelForYear(gens, 2024)).toBe(4);
   });
 });

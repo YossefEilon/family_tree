@@ -26,10 +26,12 @@ import {
 } from "@/lib/layout";
 import {
   computeBoundsCamera,
+  computeGenerationCamera,
   computeGenerations,
   computeTreeBounds,
   extractBirthCountries,
   GENERATION_PALETTE,
+  generationLevelForYear,
   lineageOf,
   pruneCollapsedSubtrees,
   semanticLodForScale,
@@ -41,7 +43,10 @@ import {
   type TimelineStatus,
 } from "@/lib/map-utils";
 import { useLanguage } from "./language-provider";
-import { Avatar, relativesOf } from "./mobile-tree";
+import { relativesOf } from "./mobile-tree";
+import { PersonAvatar } from "./person-avatar";
+import { CloseIcon, FitAllIcon, UiIcon } from "./ui-icon";
+import { EraParallaxBackdrop } from "./era-parallax-backdrop";
 
 // With a 1:1 screen-pixel SVG viewBox, scale = 1.0 renders each 250x132 card
 // at its exact 250x132 CSS pixel size regardless of total tree width.
@@ -153,7 +158,6 @@ function MapPersonNode({
   const { locale, t } = useLanguage();
   const isDeceased = !person.isAlive || person.deathYear !== undefined;
   const fullDisplayName = personName(person, locale);
-  const initial = fullDisplayName.trim().charAt(0) || "?";
   const hasBirthdayThisMonth = !isDeceased && isBirthdayInCurrentHebrewMonth(person);
   const hasStory = Boolean(person.lifeStory?.trim() || person.lifeStoryEn?.trim());
   const birthCountry = personBirthCountry(person, locale);
@@ -302,33 +306,16 @@ function MapPersonNode({
 
       <circle
         className={`person-card-ring ${person.gender}`}
-        style={lens !== "default" ? { stroke: accentColor } : undefined}
+        style={
+          lens !== "default"
+            ? { stroke: accentColor, strokeWidth: 2 }
+            : { stroke: "rgba(199, 210, 254, 0.85)", strokeWidth: 2 }
+        }
         cx="39"
         cy="48"
         r="24"
       />
-      {person.profileImageUrl ? (
-        <image
-          className="profile-image"
-          href={person.profileImageUrl}
-          x="17"
-          y="26"
-          width="44"
-          height="44"
-          preserveAspectRatio="xMidYMid slice"
-        />
-      ) : (
-        <g>
-          <circle
-            className={`dot ${person.gender}`}
-            style={lens !== "default" ? { fill: accentColor } : undefined}
-            cx="39"
-            cy="48"
-            r="21"
-          />
-          <text className="avatar-initial" x="39" y="54" textAnchor="middle">{initial}</text>
-        </g>
-      )}
+      <PersonAvatar person={person} variant="svg" />
 
       <text className="name" x="72" y="38" textAnchor="start" direction="ltr" unicodeBidi="plaintext">
         <title>{fullDisplayName}</title>
@@ -461,6 +448,7 @@ export default function TreeMap({
   const [edgeStyle, setEdgeStyle] = useState<EdgeStyle>("curved");
   const [mapTheme, setMapTheme] = useState<MapTheme>("light");
   const [showMinimap, setShowMinimap] = useState<boolean>(() => !isMobile);
+  const [genRulerMinimized, setGenRulerMinimized] = useState(false);
   const [zenMode, setZenMode] = useState(false);
   const [displayMenuOpen, setDisplayMenuOpen] = useState(false);
 
@@ -475,6 +463,7 @@ export default function TreeMap({
   const [timelineActive, setTimelineActive] = useState(false);
   const [timelineYear, setTimelineYear] = useState<number>(yearBounds.maxYear);
   const [timelinePlaying, setTimelinePlaying] = useState(false);
+  const [pinnedGenerationLevel, setPinnedGenerationLevel] = useState<number | null>(null);
 
   // Real CSS pixel dimensions of the SVG canvas (1:1 screen-pixel coordinate space)
   const [svgSize, setSvgSize] = useState<{ width: number; height: number }>({
@@ -651,6 +640,7 @@ export default function TreeMap({
     (personId: string, options?: { openInspector?: boolean; targetScale?: number; instant?: boolean }) => {
       const positioned = layout.people.find(p => p.id === personId);
       if (!positioned) return;
+      setPinnedGenerationLevel(null);
       const targetScale = options?.targetScale ?? (isMobile ? 0.85 : 0.95);
       animateCameraTo(
         {
@@ -671,6 +661,7 @@ export default function TreeMap({
 
   const fitTreeToScreen = useCallback(
     (instant = false) => {
+      setPinnedGenerationLevel(null);
       const cam = computeBoundsCamera(layout.people, svgSize, {
         paddingX: 120,
         paddingY: 160,
@@ -694,10 +685,16 @@ export default function TreeMap({
 
   const jumpToGeneration = useCallback(
     (level: number) => {
+      setPinnedGenerationLevel(level);
       const nodesInGen = layout.people.filter(p => p.level === level);
       if (nodesInGen.length === 0) return;
-      // Keep generation jumps at a readable scale (>= 0.55) so cards stay legible even on very wide rows
-      const cam = computeBoundsCamera(nodesInGen, svgSize, {
+      // When Time Travel is active, prefer nodes already born by the active year
+      const visibleNodesInGen = timelineActive
+        ? nodesInGen.filter(p => timelineStatusForYear(p, timelineYear) !== "unborn")
+        : nodesInGen;
+      const targetNodes = visibleNodesInGen.length > 0 ? visibleNodesInGen : nodesInGen;
+      // Frame the generation's visible nodes (or densest cluster on wide rows) at a readable scale
+      const cam = computeGenerationCamera(targetNodes, svgSize, {
         paddingX: 140,
         paddingY: 200,
         minScale: 0.55,
@@ -705,7 +702,7 @@ export default function TreeMap({
       });
       animateCameraTo({ scale: cam.scale, x: cam.offset.x, y: cam.offset.y }, 440);
     },
-    [layout.people, svgSize, animateCameraTo]
+    [layout.people, timelineActive, timelineYear, svgSize, animateCameraTo]
   );
 
   // Initial camera placement on mount (wait until real SVG dimensions are measured)
@@ -764,6 +761,7 @@ export default function TreeMap({
 
   const zoomAtClientPoint = useCallback(
     (clientX: number, clientY: number, nextScale: number) => {
+      setPinnedGenerationLevel(null);
       cancelAnimation();
       const viewPoint = clientToSvgPoint(clientX, clientY);
       const clamped = clampScale(nextScale, dynamicMinScale);
@@ -778,6 +776,7 @@ export default function TreeMap({
 
   const zoomByFactor = useCallback(
     (factor: number) => {
+      setPinnedGenerationLevel(null);
       const base = targetCameraRef.current ?? cameraRef.current;
       const nextScale = clampScale(base.scale * factor, dynamicMinScale);
       if (Math.abs(nextScale - base.scale) < 0.0001) return;
@@ -868,6 +867,7 @@ export default function TreeMap({
     const pts = [...pointers.current.values()];
 
     if (pts.length >= 2 && pinchStart.current) {
+      setPinnedGenerationLevel(null);
       const distance = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
       const nextScale = clampScale((pinchStart.current.scale * distance) / pinchStart.current.distance, dynamicMinScale);
       const midpoint = clientToSvgPoint((pts[0].x + pts[1].x) / 2, (pts[0].y + pts[1].y) / 2);
@@ -886,6 +886,7 @@ export default function TreeMap({
       const dy = event.clientY - panStart.current.y;
       if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
         didDrag.current = true;
+        setPinnedGenerationLevel(null);
         if (!event.currentTarget.hasPointerCapture(event.pointerId)) {
           event.currentTarget.setPointerCapture(event.pointerId);
         }
@@ -924,6 +925,7 @@ export default function TreeMap({
   // Minimap interaction: click or drag to move camera
   const panCameraToMinimapPoint = useCallback(
     (clientX: number, clientY: number, animate: boolean) => {
+      setPinnedGenerationLevel(null);
       const mini = minimapSvgRef.current;
       if (!mini) return;
       const rect = mini.getBoundingClientRect();
@@ -946,9 +948,15 @@ export default function TreeMap({
     [treeBounds, svgSize.width, svgSize.height, animateCameraTo, cancelAnimation]
   );
 
-  // Compute active generation nearest to vertical viewport center
+  // Compute active generation: synced to Time Travel year when scrubbing, otherwise pinned or viewport center
   const activeGenerationLevel = useMemo(() => {
     if (generations.length === 0) return null;
+    if (timelineActive) {
+      return generationLevelForYear(generations, timelineYear, yearBounds);
+    }
+    if (pinnedGenerationLevel !== null && generations.some(g => g.level === pinnedGenerationLevel)) {
+      return pinnedGenerationLevel;
+    }
     const centerWorldY = (svgSize.height / 2 - camera.y) / camera.scale;
     let best = generations[0];
     let bestDist = Math.abs(best.y - centerWorldY);
@@ -960,7 +968,12 @@ export default function TreeMap({
       }
     }
     return best.level;
-  }, [generations, svgSize.height, camera.y, camera.scale]);
+  }, [generations, timelineActive, timelineYear, yearBounds, pinnedGenerationLevel, svgSize.height, camera.y, camera.scale]);
+
+  const activeGenerationNumber = useMemo(() => {
+    if (activeGenerationLevel === null) return null;
+    return generations.find(g => g.level === activeGenerationLevel)?.index ?? null;
+  }, [generations, activeGenerationLevel]);
 
   // Accent color per person according to active Map Lens
   const accentColorForPerson = useCallback(
@@ -1051,19 +1064,24 @@ export default function TreeMap({
 
   return (
     <section
-      className={`canvas-shell map-studio ${mapTheme === "dark" ? "map-theme-dark" : "map-theme-light"} ${zenMode ? "zen-mode" : ""}`}
+      className={`canvas-shell map-studio ${mapTheme === "dark" ? "map-theme-dark" : "map-theme-light"} ${zenMode ? "zen-mode" : ""} ${timelineActive ? "timeline-active" : ""}`}
     >
+      <EraParallaxBackdrop
+        activeGeneration={activeGenerationNumber}
+        activeYear={timelineActive ? timelineYear : null}
+        intensity={timelineActive ? "vivid" : "subtle"}
+      />
       {/* Top-Center Floating HUD: Lenses + Time-Travel + Status Banners */}
       {!zenMode && (
         <div className="studio-top-hud">
           <div className="studio-lens-bar" role="toolbar" aria-label={t.canvas.lensesAria}>
             {(
               [
-                { id: "default", label: t.canvas.lensDefault, icon: "🌳" },
-                { id: "living", label: t.canvas.lensLiving, icon: "🌿" },
-                { id: "countries", label: t.canvas.lensCountries, icon: "🌍" },
+                { id: "default", label: t.canvas.lensDefault, icon: <UiIcon name="tree" size="xs" eager /> },
+                { id: "living", label: t.canvas.lensLiving, icon: <UiIcon name="memorial" size="xs" eager /> },
+                { id: "countries", label: t.canvas.lensCountries, icon: <UiIcon name="world" size="xs" eager /> },
                 { id: "generations", label: t.canvas.lensGenerations, icon: "🧬" },
-                { id: "stories", label: t.canvas.lensStories, icon: "📖" },
+                { id: "stories", label: t.canvas.lensStories, icon: <UiIcon name="directory" size="xs" eager /> },
               ] as const
             ).map(item => (
               <button
@@ -1075,7 +1093,7 @@ export default function TreeMap({
                   if (item.id !== "countries") setSelectedCountry(null);
                 }}
               >
-                <span aria-hidden="true">{item.icon}</span>
+                <span className="studio-lens-icon" aria-hidden="true">{item.icon}</span>
                 <span>{item.label}</span>
               </button>
             ))}
@@ -1185,40 +1203,112 @@ export default function TreeMap({
 
       {/* Generation Ruler (Desktop side rail) */}
       {!zenMode && !isMobile && generations.length > 1 && (
-        <aside className="studio-gen-ruler" aria-label={t.canvas.generationAria}>
-          {generations.map(gen => {
-            const isActive = activeGenerationLevel === gen.level;
-            const yearRange =
-              gen.minBirthYear && gen.maxBirthYear
-                ? gen.minBirthYear === gen.maxBirthYear
-                  ? `${gen.minBirthYear}`
-                  : `${gen.minBirthYear}–${gen.maxBirthYear}`
-                : null;
-            return (
-              <button
-                key={gen.level}
-                type="button"
-                className={`studio-gen-btn ${isActive ? "active" : ""}`}
-                onClick={() => jumpToGeneration(gen.level)}
-                title={`${t.canvas.generationLabel(gen.index)} · ${t.canvas.generationMembers(gen.count)}`}
+        <aside
+          className={`studio-gen-ruler ${genRulerMinimized ? "minimized" : ""}`}
+          aria-label={t.canvas.generationAria}
+        >
+          {genRulerMinimized ? (
+            <button
+              type="button"
+              className="studio-gen-restore-btn"
+              onClick={() => setGenRulerMinimized(false)}
+              aria-label={t.canvas.generationExpand}
+              title={t.canvas.generationExpand}
+              aria-expanded={false}
+            >
+              <span
+                className="studio-gen-dot"
+                style={{
+                  backgroundColor:
+                    lens === "generations" && activeGenerationLevel !== null
+                      ? GENERATION_PALETTE[activeGenerationLevel % GENERATION_PALETTE.length]
+                      : undefined,
+                }}
+              />
+              <span className="studio-gen-restore-label">
+                {activeGenerationNumber !== null
+                  ? t.canvas.generationLabel(activeGenerationNumber)
+                  : t.canvas.lensGenerations}
+              </span>
+              <svg
+                className="studio-gen-chevron"
+                viewBox="0 0 16 16"
+                width="13"
+                height="13"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
               >
-                <span
-                  className="studio-gen-dot"
-                  style={{
-                    backgroundColor:
-                      lens === "generations"
-                        ? GENERATION_PALETTE[gen.level % GENERATION_PALETTE.length]
-                        : undefined,
-                  }}
-                />
-                <span className="studio-gen-text">
-                  <strong>{t.canvas.generationLabel(gen.index)}</strong>
-                  {yearRange && <small>{yearRange}</small>}
-                </span>
-                <span className="studio-gen-count">{gen.count}</span>
-              </button>
-            );
-          })}
+                <path d="M4 6l4 4 4-4" />
+              </svg>
+            </button>
+          ) : (
+            <>
+              <div className="studio-gen-header">
+                <span className="studio-gen-header-title">{t.canvas.lensGenerations}</span>
+                <button
+                  type="button"
+                  className="studio-gen-toggle"
+                  onClick={() => setGenRulerMinimized(true)}
+                  aria-label={t.canvas.generationMinimize}
+                  title={t.canvas.generationMinimize}
+                  aria-expanded={true}
+                >
+                  <svg
+                    viewBox="0 0 16 16"
+                    width="13"
+                    height="13"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M3.5 8h9" />
+                  </svg>
+                </button>
+              </div>
+              <div className="studio-gen-list">
+                {generations.map(gen => {
+                  const isActive = activeGenerationLevel === gen.level;
+                  const yearRange =
+                    gen.minBirthYear && gen.maxBirthYear
+                      ? gen.minBirthYear === gen.maxBirthYear
+                        ? `${gen.minBirthYear}`
+                        : `${gen.minBirthYear}–${gen.maxBirthYear}`
+                      : null;
+                  return (
+                    <button
+                      key={gen.level}
+                      type="button"
+                      className={`studio-gen-btn ${isActive ? "active" : ""}`}
+                      onClick={() => jumpToGeneration(gen.level)}
+                      title={`${t.canvas.generationLabel(gen.index)} · ${t.canvas.generationMembers(gen.count)}`}
+                    >
+                      <span
+                        className="studio-gen-dot"
+                        style={{
+                          backgroundColor:
+                            lens === "generations"
+                              ? GENERATION_PALETTE[gen.level % GENERATION_PALETTE.length]
+                              : undefined,
+                        }}
+                      />
+                      <span className="studio-gen-text">
+                        <strong>{t.canvas.generationLabel(gen.index)}</strong>
+                        {yearRange && <small>{yearRange}</small>}
+                      </span>
+                      <span className="studio-gen-count">{gen.count}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </>
+          )}
         </aside>
       )}
 
@@ -1241,6 +1331,11 @@ export default function TreeMap({
         }}
         aria-label={t.canvas.svgAria}
       >
+        <defs>
+          <clipPath id="studio-avatar-clip">
+            <circle cx="39" cy="48" r="22" />
+          </clipPath>
+        </defs>
         <g transform={`translate(${camera.x} ${camera.y}) scale(${camera.scale})`}>
           {/* Subtle Generation Swimlane Bands */}
           {generations.map((gen, idx) => (
@@ -1375,7 +1470,7 @@ export default function TreeMap({
       {inspectorPerson && inspectorRelatives && inspectorStats && !zenMode && (
         <aside className="studio-inspector" aria-label={personName(inspectorPerson, locale)}>
           <div className="studio-inspector-head">
-            <Avatar person={inspectorPerson} size="small" />
+            <PersonAvatar person={inspectorPerson} size="small" />
             <div className="studio-inspector-title">
               <strong>{personName(inspectorPerson, locale)}</strong>
               <small>
@@ -1399,7 +1494,7 @@ export default function TreeMap({
               onClick={() => setInspectorId(null)}
               aria-label={t.canvas.quickInspectClose}
             >
-              ✕
+              <CloseIcon />
             </button>
           </div>
 
@@ -1529,6 +1624,7 @@ export default function TreeMap({
             max={yearBounds.maxYear}
             value={timelineYear}
             onChange={e => {
+              setPinnedGenerationLevel(null);
               setTimelinePlaying(false);
               setTimelineYear(Number(e.target.value));
             }}
@@ -1542,7 +1638,7 @@ export default function TreeMap({
             aria-label={t.canvas.timeTravelClose}
             title={t.canvas.timeTravelClose}
           >
-            ✕
+            <CloseIcon />
           </button>
         </div>
       )}
@@ -1594,7 +1690,8 @@ export default function TreeMap({
         <span className="dock-divider" aria-hidden="true" />
 
         <button type="button" className="dock-btn dock-text-btn" onClick={() => fitTreeToScreen()} title={t.canvas.fitTreeTitle}>
-          {t.canvas.fitTree}
+          <FitAllIcon />
+          <span>{t.canvas.fitTree}</span>
         </button>
         <button type="button" className="dock-btn dock-text-btn" onClick={focusRoot} title={t.canvas.focusRootTitle}>
           {t.canvas.focusRoot}
@@ -1666,7 +1763,7 @@ export default function TreeMap({
                   onClick={() => setShowMinimap(false)}
                   aria-label={t.canvas.quickInspectClose}
                 >
-                  ✕
+                  <CloseIcon />
                 </button>
               </div>
               <svg
@@ -1748,7 +1845,7 @@ export default function TreeMap({
       {saveError && (
         <div className="save-error" role="alert">
           <span>{saveError}</span>
-          <button className="button" onClick={onClearSaveError} aria-label={t.canvas.closeErrorAria}>✕</button>
+          <button className="button" onClick={onClearSaveError} aria-label={t.canvas.closeErrorAria}><CloseIcon /></button>
         </div>
       )}
     </section>

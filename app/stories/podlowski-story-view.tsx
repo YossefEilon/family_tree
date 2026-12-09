@@ -109,7 +109,7 @@ export default function PodlowskiStoryView({
 
       {/* STICKY TAB NAVIGATION */}
       <StoryTabBar
-        ariaLabel={isEn ? "Podlowski story sections" : "פרקי סיפור משפחת פודלובסקי"}
+        ariaLabel={isEn ? "Pudlowski story sections" : "פרקי סיפור משפחת פודלובסקי"}
         tabs={tabs}
         activeTab={activeTab}
         onSelectTab={onChangeTab}
@@ -227,7 +227,7 @@ export default function PodlowskiStoryView({
                 role="img"
                 aria-label={
                   isEn
-                    ? "Four-generation lineage diagram of the Podlowski and Glazer family"
+                    ? "Four-generation lineage diagram of the Pudlowski and Glazer family"
                     : "תרשים שושלת של ארבעה דורות במשפחת פודלובסקי וגלזר"
                 }
               >
@@ -259,7 +259,7 @@ export default function PodlowskiStoryView({
                     {isEn ? "Shlomo Zalman" : "שלמה זלמן"}
                   </text>
                   <text x="565" y="47" textAnchor="middle" fontSize="11" fill="#434B56">
-                    {isEn ? "Podlowski · Łyszkowice" : "פודלובסקי · לישקוביץ"}
+                    {isEn ? "Pudlowski · Łyszkowice" : "פודלובסקי · לישקוביץ"}
                   </text>
                 </g>
                 <g className="tree-node">
@@ -285,7 +285,7 @@ export default function PodlowskiStoryView({
                 <g className="tree-node">
                   <rect x="410" y="104" width="190" height="56" rx="6" fill="#FAF2F0" stroke="#8C3B2B" strokeWidth="2" />
                   <text x="505" y="126" textAnchor="middle" fontSize="14" fontWeight="700" fill="#11161D">
-                    {isEn ? "Moshe Eliezer Podlowski" : "משה אליעזר פודלובסקי"}
+                    {isEn ? "Moshe Eliezer Pudlowski" : "משה אליעזר פודלובסקי"}
                   </text>
                   <text x="505" y="146" textAnchor="middle" fontSize="12" fill="#6B2618">1872–1942</text>
                 </g>
@@ -437,8 +437,9 @@ export default function PodlowskiStoryView({
               <svg
                 className="podlowski-viz-svg"
                 viewBox="0 0 740 430"
+                direction="ltr"
                 role="img"
-                aria-label={isEn ? "Podlowski family lifespan chart 1870–2008" : "תרשים ציר חיים במשפחת פודלובסקי 1870–2008"}
+                aria-label={isEn ? "Pudlowski family lifespan chart 1870–2008" : "תרשים ציר חיים במשפחת פודלובסקי 1870–2008"}
               >
                 <g stroke="#D5DCE4" strokeWidth="1">
                   <line x1="38.4" y1="24" x2="38.4" y2="392" />
@@ -470,8 +471,8 @@ export default function PodlowskiStoryView({
                   { he: "משה אליעזר", en: "Moshe Eliezer", x: 45.8, w: 258.3, age: "70", ageX: 311, shoah: true },
                   { he: "לאה לייב", en: "Lea Lejb", x: 119.6, w: 184.5, age: "50", ageX: 311, shoah: true },
                   { he: "רחל (אשת זלמן)", en: "Rachel (Zalman's)", x: 119.6, w: 184.5, age: "~50", ageX: 311, shoah: true, op: 0.72 },
-                  { he: "זלמן פודלובסקי", en: "Zalman Podlowski", x: 123.3, w: 284.1, age: "~77", ageX: 414, shoah: false, bold: true },
-                  { he: "לייבל פודלובסקי", en: "Leibl Podlowski", x: 145.4, w: 295.2, age: "~80", ageX: 447, shoah: false },
+                  { he: "זלמן פודלובסקי", en: "Zalman Pudlowski", x: 123.3, w: 284.1, age: "~77", ageX: 414, shoah: false, bold: true },
+                  { he: "לייבל פודלובסקי", en: "Leibl Pudlowski", x: 145.4, w: 295.2, age: "~80", ageX: 447, shoah: false },
                   { he: "פייגה אייזן", en: "Fajga Ajzen", x: 149.1, w: 155.0, age: "42", ageX: 311, shoah: true },
                   { he: "איטה (אשת מלך)", en: "Yta (Melech's)", x: 156.5, w: 147.6, age: "40", ageX: 311, shoah: true },
                   { he: "הרש מנדל", en: "Hersh Mendel", x: 222.9, w: 324.7, age: "88", ageX: 553, shoah: false, bold: true },
@@ -495,7 +496,8 @@ export default function PodlowskiStoryView({
                       <text
                         x="732"
                         y={y + 13}
-                        textAnchor="end"
+                        direction={isEn ? "ltr" : "rtl"}
+                        textAnchor={isEn ? "end" : "start"}
                         fontSize="13"
                         fontWeight={row.bold ? "700" : "500"}
                         fill="currentColor"
@@ -516,7 +518,7 @@ export default function PodlowskiStoryView({
         <section className="story-tab-panel">
           <ChapterReader
             locale={locale}
-            heading={isEn ? "Podlowski Family Chapters" : "פרקי סיפור משפחת פודלובסקי"}
+            heading={isEn ? "Pudlowski Family Chapters" : "פרקי סיפור משפחת פודלובסקי"}
             chapters={story.chapters}
             activeIndex={chapterIdx}
             onSelectIndex={setChapterIdx}

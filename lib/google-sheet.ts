@@ -1,4 +1,5 @@
 import { personSchema, relationshipSchema, type FamilyGraph, type Person, type Relationship } from "./domain";
+import { normalizeGender } from "./portraits";
 import {
   changeRequestSchema,
   type ChangeRequest,
@@ -71,7 +72,7 @@ function toPerson(raw: SheetPerson): Person {
     deathYear: yearFrom(raw.deathYear ?? raw.death), hebrewDeathDate: String(raw.hebrewDeathDate ?? "") || undefined,
     significantDates: significantDatesFrom(raw.significantDates),
     isAlive: raw.isAlive === undefined ? !raw.death : Boolean(raw.isAlive),
-    gender: raw.gender === "male" || raw.gender === "female" ? raw.gender : "neutral",
+    gender: normalizeGender(typeof raw.gender === "string" ? raw.gender : undefined),
     birthCountry: String(raw.birthCountry ?? "") || undefined,
     birthCountryEn: String(raw.birthCountryEn ?? "") || undefined,
     burialPlace: String(raw.burialPlace ?? "") || undefined,

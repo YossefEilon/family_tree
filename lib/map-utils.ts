@@ -24,6 +24,7 @@ export type GenerationBand = {
   count: number;
   minBirthYear?: number;
   maxBirthYear?: number;
+  medianBirthYear?: number;
   personIds: string[];
 };
 
@@ -189,17 +190,57 @@ export function computeGenerations(people: PositionedPerson[]): GenerationBand[]
     const members = byLevel.get(level)!;
     const birthYears = members
       .map(m => m.birthYear)
-      .filter((y): y is number => typeof y === "number" && Number.isFinite(y));
+      .filter((y): y is number => typeof y === "number" && Number.isFinite(y))
+      .sort((a, b) => a - b);
+    const medianBirthYear = birthYears.length
+      ? birthYears[Math.floor(birthYears.length / 2)]
+      : undefined;
     return {
       level,
       index: idx + 1,
       y: members[0].y,
       count: members.length,
-      minBirthYear: birthYears.length ? Math.min(...birthYears) : undefined,
-      maxBirthYear: birthYears.length ? Math.max(...birthYears) : undefined,
+      minBirthYear: birthYears.length ? birthYears[0] : undefined,
+      maxBirthYear: birthYears.length ? birthYears[birthYears.length - 1] : undefined,
+      medianBirthYear,
       personIds: members.map(m => m.id),
     };
   });
+}
+
+/**
+ * Maps a Time Travel year to the closest generation band so the right-side
+ * generation ruler stays synchronized while scrubbing across history.
+ */
+export function generationLevelForYear(
+  generations: GenerationBand[],
+  year: number,
+  yearBounds?: { minYear: number; maxYear: number }
+): number | null {
+  if (generations.length === 0) return null;
+  if (generations.length === 1) return generations[0].level;
+
+  const fallbackMin = yearBounds?.minYear ?? 1820;
+  const fallbackMax = yearBounds?.maxYear ?? new Date().getFullYear();
+  const span = Math.max(1, fallbackMax - fallbackMin);
+
+  let best = generations[0];
+  let bestDist = Infinity;
+
+  generations.forEach((gen, idx) => {
+    const anchor =
+      gen.medianBirthYear ??
+      (gen.minBirthYear !== undefined && gen.maxBirthYear !== undefined
+        ? Math.round((gen.minBirthYear + gen.maxBirthYear) / 2)
+        : Math.round(fallbackMin + (idx / Math.max(1, generations.length - 1)) * span));
+    const dist = Math.abs(anchor - year);
+    if (dist < bestDist) {
+      bestDist = dist;
+      best = gen;
+    }
+  });
+
+  return best.level;
 }
 
 export function extractBirthCountries(people: Person[], locale: Locale): CountrySwatch[] {
@@ -297,4 +338,65 @@ export function computeBoundsCamera(
       y: viewport.height / 2 - nextScale * centerY,
     },
   };
+}
+
+/**
+ * Computes a camera that centers on a generation's visible nodes without ever
+ * landing in an empty gap between widely separated branches.
+ */
+export function computeGenerationCamera(
+  nodes: Array<{ x: number; y: number }>,
+  viewport: Pick<LayoutResult, "width" | "height">,
+  options?: { paddingX?: number; paddingY?: number; minScale?: number; maxScale?: number }
+): { scale: number; offset: { x: number; y: number } } {
+  if (nodes.length === 0) {
+    return { scale: 1, offset: { x: 0, y: 0 } };
+  }
+  const padX = options?.paddingX ?? 140;
+  const padY = options?.paddingY ?? 200;
+  const minScale = options?.minScale ?? 0.55;
+  const maxScale = options?.maxScale ?? 0.95;
+
+  const minX = Math.min(...nodes.map(n => n.x - NODE_WIDTH / 2));
+  const maxX = Math.max(...nodes.map(n => n.x + NODE_WIDTH / 2));
+  const boxW = Math.max(NODE_WIDTH, maxX - minX) + padX;
+  const fitScaleX = viewport.width / boxW;
+
+  // If the entire generation fits at a readable scale, frame all of its nodes directly.
+  if (fitScaleX >= minScale || nodes.length === 1) {
+    return computeBoundsCamera(nodes, viewport, { paddingX: padX, paddingY: padY, minScale, maxScale });
+  }
+
+  // Otherwise the generation is wider than the viewport at minScale: find the densest
+  // horizontal cluster of nodes that fits within one readable viewport width so we never
+  // center on an empty gap between distant subtrees.
+  const sorted = [...nodes].sort((a, b) => a.x - b.x);
+  const maxWindowWorldWidth = Math.max(NODE_WIDTH, viewport.width / minScale - padX);
+  const medianX = sorted[Math.floor(sorted.length / 2)].x;
+
+  let bestStart = 0;
+  let bestEnd = 0;
+  let bestCount = 0;
+  let bestDistToMedian = Infinity;
+
+  let right = 0;
+  for (let left = 0; left < sorted.length; left += 1) {
+    if (right < left) right = left;
+    const leftEdge = sorted[left].x - NODE_WIDTH / 2;
+    while (right + 1 < sorted.length && sorted[right + 1].x + NODE_WIDTH / 2 - leftEdge <= maxWindowWorldWidth) {
+      right += 1;
+    }
+    const count = right - left + 1;
+    const windowCenterX = (sorted[left].x + sorted[right].x) / 2;
+    const distToMedian = Math.abs(windowCenterX - medianX);
+    if (count > bestCount || (count === bestCount && distToMedian < bestDistToMedian)) {
+      bestCount = count;
+      bestStart = left;
+      bestEnd = right;
+      bestDistToMedian = distToMedian;
+    }
+  }
+
+  const clusterNodes = sorted.slice(bestStart, bestEnd + 1);
+  return computeBoundsCamera(clusterNodes, viewport, { paddingX: padX, paddingY: padY, minScale, maxScale });
 }

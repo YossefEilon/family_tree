@@ -103,24 +103,24 @@ export type WorldMapData = {
 
 const BIRTH_PALETTE = [
   { color: "#4f46e5", softBg: "#eef2ff" },
-  { color: "#0284c7", softBg: "#e0f2fe" },
-  { color: "#059669", softBg: "#d1fae5" },
+  { color: "#6366f1", softBg: "#e0e7ff" },
   { color: "#d97706", softBg: "#fef3c7" },
-  { color: "#db2777", softBg: "#fce7f3" },
-  { color: "#7c3aed", softBg: "#ede9fe" },
-  { color: "#0d9488", softBg: "#ccfbf1" },
-  { color: "#ea580c", softBg: "#ffedd5" },
+  { color: "#4338ca", softBg: "#eef2ff" },
+  { color: "#7c3aed", softBg: "#f5f3ff" },
+  { color: "#f59e0b", softBg: "#fef3c7" },
+  { color: "#3730a3", softBg: "#e0e7ff" },
+  { color: "#818cf8", softBg: "#eef2ff" },
 ];
 
 const BURIAL_PALETTE = [
-  { color: "#0f766e", softBg: "#ccfbf1" },
-  { color: "#b45309", softBg: "#fef3c7" },
   { color: "#4338ca", softBg: "#e0e7ff" },
-  { color: "#be123c", softBg: "#ffe4e6" },
-  { color: "#6d28d9", softBg: "#ede9fe" },
-  { color: "#0369a1", softBg: "#e0f2fe" },
-  { color: "#4d7c0f", softBg: "#ecfccb" },
-  { color: "#9a3412", softBg: "#ffedd5" },
+  { color: "#b45309", softBg: "#fef3c7" },
+  { color: "#4f46e5", softBg: "#eef2ff" },
+  { color: "#6d28d9", softBg: "#f5f3ff" },
+  { color: "#d97706", softBg: "#fef3c7" },
+  { color: "#3730a3", softBg: "#e0e7ff" },
+  { color: "#6366f1", softBg: "#eef2ff" },
+  { color: "#92400e", softBg: "#fef3c7" },
 ];
 
 export const WORLD_COUNTRIES: CountryEntry[] = [
@@ -978,6 +978,8 @@ function personRelevantYear(person: Person, mode: LocationMode): number | undefi
   return mode === "birth" ? person.birthYear : (person.deathYear ?? person.birthYear);
 }
 
+export type GenerationRange = [number, number];
+
 export function buildWorldMapData(
   graph: FamilyGraph,
   locale: Locale,
@@ -985,11 +987,13 @@ export function buildWorldMapData(
     mode?: LocationMode;
     maxYear?: number | null;
     livingFilter?: LivingFilter;
+    generationRange?: GenerationRange | null;
   }
 ): WorldMapData {
   const mode: LocationMode = options?.mode ?? "birth";
   const maxYear = options?.maxYear ?? null;
   const livingFilter: LivingFilter = mode === "burial" ? "deceased" : (options?.livingFilter ?? "all");
+  const generationRange = options?.generationRange ?? null;
 
   // Compute generation index per person matching TreeMap's deterministic layout
   const generationById = new Map<string, number>();
@@ -1006,9 +1010,17 @@ export function buildWorldMapData(
   // Scope people based on mode and filters
   const scopedBase = graph.people.filter(person => {
     const deceased = isPersonDeceased(person);
-    if (mode === "burial") return deceased;
-    if (livingFilter === "alive") return !deceased;
-    if (livingFilter === "deceased") return deceased;
+    if (mode === "burial" && !deceased) return false;
+    if (mode === "birth") {
+      if (livingFilter === "alive" && deceased) return false;
+      if (livingFilter === "deceased" && !deceased) return false;
+    }
+    if (generationRange) {
+      const gen = generationById.get(person.id);
+      if (gen === undefined || gen < generationRange[0] || gen > generationRange[1]) {
+        return false;
+      }
+    }
     return true;
   });
 
@@ -1061,6 +1073,15 @@ export function buildWorldMapData(
       existing.people.push(located);
     } else {
       bucketMap.set(resolved.country.iso, { country: resolved.country, people: [located] });
+    }
+  }
+
+  // Keep a full-graph birth location map for cross-generation parent->child flow attribution
+  const allBirthResolvedById = new Map<string, ResolvedLocation>();
+  if (mode === "birth" && generationRange) {
+    for (const person of graph.people) {
+      const loc = resolvePersonLocation(person, "birth", locale);
+      if (loc) allBirthResolvedById.set(person.id, loc);
     }
   }
 
@@ -1121,8 +1142,10 @@ export function buildWorldMapData(
     const seenPairs = new Set<string>();
     for (const rel of graph.relationships) {
       if (rel.type !== "parent") continue;
-      const fromLoc = resolvedByPersonId.get(rel.sourceId);
       const toLoc = resolvedByPersonId.get(rel.targetId);
+      const fromLoc = generationRange
+        ? (resolvedByPersonId.get(rel.sourceId) ?? allBirthResolvedById.get(rel.sourceId))
+        : resolvedByPersonId.get(rel.sourceId);
       if (!fromLoc || !toLoc || fromLoc.country.iso === toLoc.country.iso) continue;
 
       // Deduplicate by child + fromCountry -> toCountry so two parents from the same country count as 1 child migration

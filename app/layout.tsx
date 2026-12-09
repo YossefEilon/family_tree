@@ -11,8 +11,8 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: "עץ משפחה", statusBarStyle: "default" },
   formatDetection: { telephone: false },
   icons: {
-    icon: [{ url: "/pwa-icon/192", sizes: "192x192", type: "image/png" }],
-    apple: [{ url: "/pwa-icon/maskable-192", sizes: "192x192", type: "image/png" }],
+    icon: [{ url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }],
+    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   other: { "mobile-web-app-capable": "yes" },
 };
@@ -27,6 +27,9 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="he" dir="rtl" suppressHydrationWarning>
+      <head>
+        <link rel="preload" as="image" href="/assets/ui/eilon-tree-loader.gif" />
+      </head>
       <body>
         <LanguageProvider>
           {children}

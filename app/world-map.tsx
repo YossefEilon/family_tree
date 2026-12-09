@@ -20,12 +20,14 @@ import {
   isPersonDeceased,
   regionDisplayName,
   type CountryLocationStats,
+  type GenerationRange,
   type LivingFilter,
   type LocationFlow,
   type LocationMode,
 } from "@/lib/world-geo";
 import { useLanguage } from "./language-provider";
-import { Avatar } from "./mobile-tree";
+import { PersonAvatar } from "./person-avatar";
+import { CloseIcon, ResetViewIcon } from "./ui-icon";
 
 type ProjectionMode = "globe" | "flat";
 type SideTab = "insights" | "country";
@@ -49,6 +51,33 @@ const DEFAULT_ROTATION: [number, number, number] = [-22, -30, 0];
 function padIso(id: string | number | undefined): string {
   if (id === undefined || id === null) return "";
   return String(id).padStart(3, "0");
+}
+
+const GENERATION_RANGES: Array<{ key: string; range: GenerationRange }> = [
+  { key: "1-2", range: [1, 2] },
+  { key: "3-4", range: [3, 4] },
+  { key: "5-6", range: [5, 6] },
+  { key: "7-8", range: [7, 8] },
+];
+
+function buildFlatBezierArcPath(fromPt: [number, number], toPt: [number, number]): string {
+  const [x1, y1] = fromPt;
+  const [x2, y2] = toPt;
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const dist = Math.hypot(dx, dy);
+  if (dist < 1) return `M ${x1} ${y1} L ${x2} ${y2}`;
+  // Lift control point perpendicular to the chord (upward in screen space when possible)
+  const curveLift = Math.min(95, Math.max(22, dist * 0.28));
+  let nx = -dy / dist;
+  let ny = dx / dist;
+  if (ny > 0) {
+    nx = -nx;
+    ny = -ny;
+  }
+  const cx = (x1 + x2) / 2 + nx * curveLift;
+  const cy = (y1 + y2) / 2 + ny * curveLift * 0.85 - curveLift * 0.22;
+  return `M ${x1.toFixed(2)} ${y1.toFixed(2)} Q ${cx.toFixed(2)} ${cy.toFixed(2)} ${x2.toFixed(2)} ${y2.toFixed(2)}`;
 }
 
 function buildArcGeoJson(from: [number, number], to: [number, number]): GeoPermissibleObjects {
@@ -127,11 +156,15 @@ export default function WorldBirthMapView({
   onSelectPerson,
   onFocusOnMap,
   onOpenExplorer,
+  generationRange: controlledGenRange,
+  onGenerationRangeChange,
 }: {
   graph: FamilyGraph;
   onSelectPerson: (id: string) => void;
   onFocusOnMap: (id: string) => void;
   onOpenExplorer: (id: string) => void;
+  generationRange?: GenerationRange | null;
+  onGenerationRangeChange?: (range: GenerationRange | null) => void;
 }) {
   const { locale, t } = useLanguage();
   const isRtl = locale === "he";
@@ -139,9 +172,17 @@ export default function WorldBirthMapView({
   const [locationMode, setLocationMode] = useState<LocationMode>("birth");
   const [projectionMode, setProjectionMode] = useState<ProjectionMode>("flat");
   const [showFlows, setShowFlows] = useState<boolean>(true);
+  const [internalGenRange, setInternalGenRange] = useState<GenerationRange | null>(null);
+  const [popoverOpen, setPopoverOpen] = useState<boolean>(false);
   const [timelineEnabled, setTimelineEnabled] = useState<boolean>(false);
   const [timelineYear, setTimelineYear] = useState<number | null>(null);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
+
+  const generationRange = controlledGenRange !== undefined ? controlledGenRange : internalGenRange;
+  const setGenerationRange = (next: GenerationRange | null) => {
+    if (controlledGenRange === undefined) setInternalGenRange(next);
+    onGenerationRangeChange?.(next);
+  };
 
   const [rotation, setRotation] = useState<[number, number, number]>(DEFAULT_ROTATION);
   const [zoom, setZoom] = useState<number>(1.08);
@@ -226,8 +267,9 @@ export default function WorldBirthMapView({
       buildWorldMapData(graph, locale, {
         mode: locationMode,
         maxYear: timelineEnabled ? timelineYear : null,
+        generationRange,
       }),
-    [graph, locale, locationMode, timelineEnabled, timelineYear]
+    [graph, locale, locationMode, timelineEnabled, timelineYear, generationRange]
   );
 
   // Keep timelineYear clamped to bounds when switching mode
@@ -370,6 +412,7 @@ export default function WorldBirthMapView({
     const stat = data.countryByIso.get(iso);
     if (!stat) return;
     setSelectedIso(iso);
+    setPopoverOpen(true);
     setActiveTab("country");
     setActiveFlowId(null);
     setCountrySearch("");
@@ -418,8 +461,14 @@ export default function WorldBirthMapView({
   const flatFlowPaths = useMemo(() => {
     const map = new Map<string, string>();
     for (const flow of data.flows.slice(0, 14)) {
-      const d = flatBase.pathGen(buildArcGeoJson(flow.from.coords, flow.to.coords));
-      if (d) map.set(flow.id, d);
+      const fromPt = flatBase.projection(flow.from.coords);
+      const toPt = flatBase.projection(flow.to.coords);
+      if (fromPt && toPt) {
+        map.set(flow.id, buildFlatBezierArcPath(fromPt, toPt));
+      } else {
+        const d = flatBase.pathGen(buildArcGeoJson(flow.from.coords, flow.to.coords));
+        if (d) map.set(flow.id, d);
+      }
     }
     return map;
   }, [data.flows, flatBase]);
@@ -684,20 +733,20 @@ export default function WorldBirthMapView({
     );
   }, [data.flows, selectedCountry]);
 
+  const hoveredFlow = hoveredFlowId
+    ? data.flows.find(f => f.id === hoveredFlowId)
+    : undefined;
+
   const countryFill = (stat: CountryLocationStats | undefined, isSelected: boolean, isHovered: boolean): string => {
     if (!stat) {
-      return locationMode === "burial" ? "#e5e7eb" : "#e2e8f0";
+      return "#f8fafc";
     }
     const ratio = Math.sqrt(stat.count / maxCountryCount);
-    if (isSelected) return locationMode === "burial" ? "#0f766e" : "#4338ca";
-    if (isHovered) return locationMode === "burial" ? "#14b8a6" : "#6366f1";
-    if (locationMode === "burial") {
-      if (ratio > 0.72) return "#0d9488";
-      if (ratio > 0.42) return "#2dd4bf";
-      return "#99f6e4";
-    }
+    if (isSelected) return "#4f46e5";
+    if (isHovered) return "#6366f1";
     if (ratio > 0.72) return "#4f46e5";
-    if (ratio > 0.42) return "#818cf8";
+    if (ratio > 0.42) return "#6366f1";
+    if (ratio > 0.18) return "#818cf8";
     return "#c7d2fe";
   };
 
@@ -782,6 +831,42 @@ export default function WorldBirthMapView({
           </div>
         </div>
 
+        {/* Generation-Range & Migration Arcs Filter Bar (docked below toolbar so it never covers the map) */}
+        <div className="world-floating-filter-bar" role="group" aria-label={t.world.genFilterAria}>
+          <button
+            type="button"
+            className={`world-gen-pill ${generationRange === null ? "active" : ""}`}
+            onClick={() => setGenerationRange(null)}
+          >
+            {t.world.genFilterAll}
+          </button>
+          {GENERATION_RANGES.map(({ key, range }) => {
+            const isActive =
+              generationRange !== null &&
+              generationRange[0] === range[0] &&
+              generationRange[1] === range[1];
+            return (
+              <button
+                key={key}
+                type="button"
+                className={`world-gen-pill ${isActive ? "active" : ""}`}
+                onClick={() => setGenerationRange(isActive ? null : range)}
+              >
+                {t.world.genRangeLabel(range[0], range[1])}
+              </button>
+            );
+          })}
+          <span className="world-filter-divider" aria-hidden="true" />
+          <button
+            type="button"
+            className={`world-gen-pill arcs-pill ${showFlows ? "active" : ""}`}
+            onClick={() => setShowFlows(v => !v)}
+            aria-pressed={showFlows}
+          >
+            ✨ {t.world.arcsToggle}
+          </button>
+        </div>
+
         {/* SVG Globe / Flat Map */}
         <div className="world-canvas-wrap">
           <svg
@@ -794,19 +879,41 @@ export default function WorldBirthMapView({
             onPointerCancel={handlePointerUp}
           >
             <defs>
-              <radialGradient id="world-ocean-birth" cx="38%" cy="32%" r="70%">
-                <stop offset="0%" stopColor="#eff6ff" />
-                <stop offset="55%" stopColor="#dbeafe" />
-                <stop offset="100%" stopColor="#bfdbfe" />
+              <radialGradient id="world-ocean-birth" cx="38%" cy="32%" r="72%">
+                <stop offset="0%" stopColor="#f5f3ff" />
+                <stop offset="55%" stopColor="#eef2ff" />
+                <stop offset="100%" stopColor="#e0e7ff" />
               </radialGradient>
-              <radialGradient id="world-ocean-burial" cx="38%" cy="32%" r="70%">
-                <stop offset="0%" stopColor="#f0fdfa" />
-                <stop offset="55%" stopColor="#ccfbf1" />
-                <stop offset="100%" stopColor="#99f6e4" />
+              <radialGradient id="world-ocean-burial" cx="38%" cy="32%" r="72%">
+                <stop offset="0%" stopColor="#f5f3ff" />
+                <stop offset="55%" stopColor="#eef2ff" />
+                <stop offset="100%" stopColor="#ddd6fe" />
               </radialGradient>
+              <linearGradient id="world-flat-ocean" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#f5f3ff" />
+                <stop offset="55%" stopColor="#eef2ff" />
+                <stop offset="100%" stopColor="#e0e7ff" />
+              </linearGradient>
               <filter id="world-globe-shadow" x="-12%" y="-12%" width="124%" height="124%">
-                <feDropShadow dx="0" dy="10" stdDeviation="14" floodColor="#1e293b" floodOpacity="0.16" />
+                <feDropShadow dx="0" dy="10" stdDeviation="14" floodColor="#312e81" floodOpacity="0.14" />
               </filter>
+              <filter id="world-gold-glow" x="-25%" y="-25%" width="150%" height="150%">
+                <feDropShadow dx="0" dy="0" stdDeviation="4" floodColor="#f59e0b" floodOpacity="0.65" />
+              </filter>
+              <filter id="world-pin-shadow" x="-30%" y="-30%" width="160%" height="160%">
+                <feDropShadow dx="0" dy="2" stdDeviation="2.5" floodColor="#1e1b4b" floodOpacity="0.28" />
+              </filter>
+              <marker
+                id="world-arc-arrow"
+                viewBox="0 0 10 10"
+                refX="7.5"
+                refY="5"
+                markerWidth="5.5"
+                markerHeight="5.5"
+                orient="auto-start-reverse"
+              >
+                <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#d97706" />
+              </marker>
             </defs>
 
             {/* Sphere Ocean Background */}
@@ -814,7 +921,7 @@ export default function WorldBirthMapView({
               <path
                 d={globeProj.pathGen({ type: "Sphere" }) ?? ""}
                 fill={locationMode === "burial" ? "url(#world-ocean-burial)" : "url(#world-ocean-birth)"}
-                stroke={locationMode === "burial" ? "#5eead4" : "#93c5fd"}
+                stroke="#c7d2fe"
                 strokeWidth={1.5}
                 filter="url(#world-globe-shadow)"
               />
@@ -825,7 +932,7 @@ export default function WorldBirthMapView({
                 width={SVG_WIDTH}
                 height={SVG_HEIGHT}
                 rx={18}
-                fill={locationMode === "burial" ? "#f0fdfa" : "#eff6ff"}
+                fill="url(#world-flat-ocean)"
               />
             )}
 
@@ -841,7 +948,7 @@ export default function WorldBirthMapView({
               <path
                 d={projectionMode === "flat" ? flatBase.graticuleD : (globeProj.pathGen(graticule) ?? "")}
                 fill="none"
-                stroke={locationMode === "burial" ? "rgba(15, 118, 110, 0.1)" : "rgba(79, 70, 229, 0.1)"}
+                stroke="rgba(99, 102, 241, 0.14)"
                 strokeWidth={0.7}
                 vectorEffect="non-scaling-stroke"
               />
@@ -866,8 +973,9 @@ export default function WorldBirthMapView({
                       d={d}
                       className={`world-country-path ${stat ? "has-data" : ""} ${isSelected ? "selected" : ""}`}
                       fill={countryFill(stat, isSelected, isHovered)}
-                      stroke={isSelected ? "#ffffff" : stat ? "#ffffff" : "#cbd5e1"}
-                      strokeWidth={isSelected ? 1.6 : stat ? 0.9 : 0.55}
+                      stroke={isSelected ? "#f59e0b" : isHovered && stat ? "#f59e0b" : stat ? "#eef2ff" : "#c7d2fe"}
+                      strokeWidth={isSelected ? 1.8 : isHovered && stat ? 1.3 : stat ? 0.9 : 0.65}
+                      filter={isSelected ? "url(#world-gold-glow)" : undefined}
                       vectorEffect="non-scaling-stroke"
                       onMouseEnter={() => { if (stat) setHoveredIso(iso); }}
                       onMouseLeave={() => { if (hoveredIso === iso) setHoveredIso(null); }}
@@ -880,7 +988,7 @@ export default function WorldBirthMapView({
                 })}
               </g>
 
-              {/* Migration / Life-Journey Great-Circle Arcs */}
+              {/* Migration / Life-Journey Curved Bézier Arcs */}
               {showFlows && data.flows.length > 0 && (
                 <g className="world-flows-layer">
                   {data.flows.slice(0, 14).map(flow => {
@@ -891,25 +999,20 @@ export default function WorldBirthMapView({
                     if (!arcPath) return null;
                     const isHighlighted = activeFlowId === flow.id || hoveredFlowId === flow.id;
                     const dimmed = Boolean(activeFlowId && activeFlowId !== flow.id);
-                    const strokeWidth = clamp(1.6 + Math.sqrt(flow.count) * 0.9, 1.8, 5.2);
+                    const strokeWidth = clamp(1.5 + Math.sqrt(flow.count) * 0.85, 1.7, 4.6);
                     return (
                       <path
                         key={flow.id}
                         d={arcPath}
                         fill="none"
-                        stroke={
-                          isHighlighted
-                            ? "#f59e0b"
-                            : locationMode === "burial"
-                              ? "#d97706"
-                              : "#ec4899"
-                        }
+                        stroke={isHighlighted ? "#d97706" : "#f59e0b"}
                         strokeWidth={isHighlighted ? strokeWidth + 1.2 : strokeWidth}
                         strokeLinecap="round"
-                        strokeDasharray={isHighlighted ? "none" : "6 4"}
+                        strokeDasharray={isHighlighted ? "10 5" : "7 5"}
+                        markerEnd="url(#world-arc-arrow)"
                         vectorEffect="non-scaling-stroke"
-                        opacity={dimmed ? 0.18 : isHighlighted ? 1 : 0.78}
-                        className="world-flow-arc"
+                        opacity={dimmed ? 0.16 : isHighlighted ? 1 : 0.82}
+                        className={`world-flow-arc ${isHighlighted ? "highlighted" : ""}`}
                         onMouseEnter={() => setHoveredFlowId(flow.id)}
                         onMouseLeave={() => setHoveredFlowId(null)}
                         onClick={e => {
@@ -922,7 +1025,7 @@ export default function WorldBirthMapView({
                 </g>
               )}
 
-              {/* Proportional Country Markers */}
+              {/* Custom Heritage Indigo & Antique Gold Pins */}
               <g className="world-markers-layer">
                 {data.countries.map(stat => {
                   if (!markerIsVisible(stat.country.coords)) return null;
@@ -934,7 +1037,7 @@ export default function WorldBirthMapView({
                   const [cx, cy] = pt;
                   const isSelected = selectedIso === stat.country.iso;
                   const isHovered = hoveredIso === stat.country.iso;
-                  const radius = clamp(9 + Math.sqrt(stat.count) * 2.6, 10, 22);
+                  const radius = clamp(9.5 + Math.sqrt(stat.count) * 2.4, 10.5, 22);
                   const markerInvScale = projectionMode === "flat" ? 1 / Math.pow(flatCam.z, 0.78) : 1;
                   return (
                     <g
@@ -949,26 +1052,33 @@ export default function WorldBirthMapView({
                         if (!dragStateRef.current.moved) handleSelectCountry(stat.country.iso);
                       }}
                     >
-                      {isSelected && (
+                      {(isSelected || isHovered) && (
                         <circle
-                          r={radius + 6}
-                          fill="none"
-                          stroke={locationMode === "burial" ? "#0f766e" : "#4f46e5"}
-                          strokeWidth={2}
-                          opacity={0.55}
+                          r={radius + 5.5}
+                          fill="rgba(245, 158, 11, 0.16)"
+                          stroke="#f59e0b"
+                          strokeWidth={1.6}
+                          className="world-marker-halo"
                         />
                       )}
                       <circle
-                        r={isHovered || isSelected ? radius + 2 : radius}
-                        fill={isSelected ? (locationMode === "burial" ? "#0f766e" : "#3730a3") : stat.color}
-                        stroke="#ffffff"
-                        strokeWidth={2.2}
+                        r={isHovered || isSelected ? radius + 1.8 : radius}
+                        fill={isSelected ? "#4338ca" : "#4f46e5"}
+                        stroke="#f59e0b"
+                        strokeWidth={isSelected ? 2.6 : 2}
+                        filter="url(#world-pin-shadow)"
+                      />
+                      <circle
+                        r={Math.max(4, (isHovered || isSelected ? radius + 1.8 : radius) - 2.4)}
+                        fill="none"
+                        stroke="rgba(238, 242, 255, 0.35)"
+                        strokeWidth={0.8}
                       />
                       <text
                         textAnchor="middle"
                         dominantBaseline="central"
                         fill="#ffffff"
-                        fontSize={radius >= 16 ? 12 : 10.5}
+                        fontSize={radius >= 16 ? 11.5 : 10}
                         fontWeight={800}
                         style={{ pointerEvents: "none" }}
                       >
@@ -981,8 +1091,8 @@ export default function WorldBirthMapView({
             </g>
           </svg>
 
-          {/* Hover Tooltip Overlay */}
-          {hoveredCountry && (
+          {/* Hover Tooltip Overlay (Country or Migration Arc) */}
+          {hoveredCountry ? (
             <div className="world-floating-tooltip" role="status">
               <span className="world-tooltip-flag">{hoveredCountry.country.flag}</span>
               <div>
@@ -993,6 +1103,88 @@ export default function WorldBirthMapView({
                     : t.world.buriedHereCount(hoveredCountry.count, hoveredCountry.sharePct)}
                 </span>
               </div>
+            </div>
+          ) : hoveredFlow ? (
+            <div className="world-floating-tooltip" role="status">
+              <span className="world-tooltip-flag">
+                {hoveredFlow.from.flag} {arrowChar} {hoveredFlow.to.flag}
+              </span>
+              <div>
+                <strong>
+                  {countryDisplayName(hoveredFlow.from, locale)} {arrowChar}{" "}
+                  {countryDisplayName(hoveredFlow.to, locale)}
+                </strong>
+                <span>
+                  {t.world.flowTooltip(hoveredFlow.count)}
+                  {hoveredFlow.examples[0] ? ` · ${hoveredFlow.examples[0].label}` : ""}
+                </span>
+              </div>
+            </div>
+          ) : null}
+
+          {/* Interactive Pin / Country Popover Card */}
+          {popoverOpen && selectedCountry && (
+            <div className="world-pin-popover" role="dialog" aria-label={countryDisplayName(selectedCountry.country, locale)}>
+              <div className="world-pin-popover-head">
+                <div className="world-pin-popover-title">
+                  <span className="world-pin-popover-flag">{selectedCountry.country.flag}</span>
+                  <div>
+                    <strong>{countryDisplayName(selectedCountry.country, locale)}</strong>
+                    <small>
+                      {locationMode === "birth"
+                        ? t.world.bornHereCount(selectedCountry.count, selectedCountry.sharePct)
+                        : t.world.buriedHereCount(selectedCountry.count, selectedCountry.sharePct)}
+                    </small>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  className="world-pin-popover-close"
+                  onClick={() => setPopoverOpen(false)}
+                  aria-label={t.world.closePopover}
+                  title={t.world.closePopover}
+                >
+                  <CloseIcon />
+                </button>
+              </div>
+              <div className="world-pin-popover-list">
+                {selectedCountry.people.slice(0, 5).map(({ person }) => (
+                  <div key={person.id} className="world-pin-popover-item">
+                    <button
+                      type="button"
+                      className="world-pin-popover-person"
+                      onClick={() => onSelectPerson(person.id)}
+                    >
+                      <PersonAvatar person={person} size="small" />
+                      <div className="world-pin-popover-meta">
+                        <span>{personName(person, locale)}</span>
+                        {person.birthYear && <small>{person.birthYear}</small>}
+                      </div>
+                    </button>
+                    <button
+                      type="button"
+                      className="world-action-chip"
+                      onClick={() => onFocusOnMap(person.id)}
+                      title={t.world.openInTree}
+                      aria-label={t.world.openInTree}
+                    >
+                      🌳
+                    </button>
+                  </div>
+                ))}
+              </div>
+              {selectedCountry.people.length > 5 && (
+                <button
+                  type="button"
+                  className="world-pin-popover-more"
+                  onClick={() => {
+                    setActiveTab("country");
+                    setPopoverOpen(false);
+                  }}
+                >
+                  {t.world.viewAllInCountry} ({selectedCountry.people.length})
+                </button>
+              )}
             </div>
           )}
 
@@ -1061,13 +1253,15 @@ export default function WorldBirthMapView({
               aria-label={t.world.resetView}
               title={t.world.resetView}
             >
-              ↺
+              <ResetViewIcon />
             </button>
           </div>
 
-          <div className="world-stage-hint">
-            {projectionMode === "globe" ? t.world.dragHintGlobe : t.world.dragHintFlat}
-          </div>
+          {!(popoverOpen && selectedCountry) && (
+            <div className="world-stage-hint">
+              {projectionMode === "globe" ? t.world.dragHintGlobe : t.world.dragHintFlat}
+            </div>
+          )}
         </div>
 
         {/* Optional Timeline Scrubber Bar */}
@@ -1518,7 +1712,7 @@ export default function WorldBirthMapView({
                         className="world-person-main"
                         onClick={() => onSelectPerson(person.id)}
                       >
-                        <Avatar person={person} size="small" />
+                        <PersonAvatar person={person} size="small" />
                         <div className="world-person-info">
                           <strong>{personName(person, locale)}</strong>
                           <small>
