@@ -6,6 +6,7 @@ import { personName, personPreviousLastName, personSearchText } from "@/lib/i18n
 import { findRelationship, type RelationshipResult } from "@/lib/relationship";
 import { useLanguage } from "./language-provider";
 import { Avatar, personMeta } from "./mobile-tree";
+import { UiIcon } from "./ui-icon";
 
 function matchesPersonQuery(person: Person, rawQuery: string): boolean {
   const q = rawQuery.trim();
@@ -100,7 +101,7 @@ function PersonPickerField({
         </div>
       ) : (
         <div className="rel-picker-input-wrap">
-          <span className="rel-picker-search-icon" aria-hidden="true">🔍</span>
+          <span className="rel-picker-search-icon" aria-hidden="true"><UiIcon name="research" size="xs" /></span>
           <input
             type="text"
             className="rel-picker-input"

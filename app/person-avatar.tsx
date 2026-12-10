@@ -1,14 +1,42 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { Person } from "@/lib/domain";
-import { getPortraitCandidates, normalizeGender } from "@/lib/portraits";
-import { getDefaultAvatarSrc } from "./ui-icon";
+import { getEraAvatar } from "@/lib/getEraAvatar";
+import { getRealPortraitCandidates, normalizeGender } from "@/lib/portraits";
 
 export type PersonAvatarSize = "small" | "large";
 
+const AvatarGenerationContext = createContext<ReadonlyMap<string, number> | null>(null);
+
+export function AvatarGenerationProvider({
+  generationById,
+  children,
+}: {
+  generationById: ReadonlyMap<string, number>;
+  children: ReactNode;
+}) {
+  return (
+    <AvatarGenerationContext.Provider value={generationById}>
+      {children}
+    </AvatarGenerationContext.Provider>
+  );
+}
+
+export function usePersonGeneration(personId?: string | null): number | undefined {
+  const map = useContext(AvatarGenerationContext);
+  if (!map || !personId) return undefined;
+  return map.get(personId);
+}
+
 export interface PersonAvatarProps {
-  person: Pick<Person, "id" | "profileImageUrl"> & { gender?: string | null };
+  person: Pick<Person, "id" | "profileImageUrl"> & {
+    gender?: string | null;
+    birthYear?: number | string | null;
+    birthDate?: string | null;
+    generation?: number | null;
+  };
+  generation?: number | null;
   size?: PersonAvatarSize;
   variant?: "ring" | "svg";
   className?: string;
@@ -17,31 +45,40 @@ export interface PersonAvatarProps {
 
 /**
  * Shared avatar component across Tree Nodes, Full Profile Modal, Global Search,
- * Directory, Mobile Tree, and World Map. Always falls back to the gender-aware
- * heritage cameo WebP so neither empty circles nor letter circles ever appear.
+ * Directory, Mobile Tree, Research Workbench, and World Map. Falls back to the
+ * 8-generation era-matched oak-leaf cameo WebP when no real photo is present.
  */
 export function PersonAvatar({
   person,
+  generation,
   size = "small",
   variant = "ring",
   className = "",
   clipPath = "url(#studio-avatar-clip)",
 }: PersonAvatarProps) {
   const normalizedGender = normalizeGender(person.gender);
+  const contextGeneration = usePersonGeneration(person.id);
+  const resolvedGeneration = generation ?? person.generation ?? contextGeneration;
+  const birthYearOrDate = person.birthYear ?? person.birthDate;
+
   const candidates = useMemo(
-    () => getPortraitCandidates(person),
-    [person.id, person.profileImageUrl, person.gender]
+    () => getRealPortraitCandidates(person),
+    [person.id, person.profileImageUrl]
   );
   const [candidateIndex, setCandidateIndex] = useState(0);
 
   useEffect(() => {
     setCandidateIndex(0);
-  }, [person.id, person.profileImageUrl, person.gender]);
+  }, [person.id, person.profileImageUrl]);
 
   const activeSrc = candidates[candidateIndex];
-  const fallbackSrc = getDefaultAvatarSrc(normalizedGender);
+  const fallbackSrc = getEraAvatar({
+    gender: person.gender,
+    generation: resolvedGeneration,
+    birthYear: birthYearOrDate,
+  });
   const src = activeSrc ?? fallbackSrc;
-  const isCameo = !activeSrc || src === fallbackSrc;
+  const isCameo = !activeSrc;
 
   if (variant === "svg") {
     return (
@@ -53,7 +90,7 @@ export function PersonAvatar({
         width="44"
         height="44"
         clipPath={clipPath}
-        preserveAspectRatio={isCameo ? "xMidYMid slice" : "xMidYMin slice"}
+        preserveAspectRatio={isCameo ? "xMidYMid meet" : "xMidYMin slice"}
         onError={() => {
           if (activeSrc) {
             setCandidateIndex(idx => idx + 1);

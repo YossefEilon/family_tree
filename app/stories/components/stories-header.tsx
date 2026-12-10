@@ -59,7 +59,7 @@ export function StoriesHeader({
               aria-label={t.topbar.mobileSearchAria}
               style={{ textDecoration: "none" }}
             >
-              🔍
+              <UiIcon name="research" size="sm" eager />
             </Link>
             <Link
               href={routeHref("/", { modal: "events" })}

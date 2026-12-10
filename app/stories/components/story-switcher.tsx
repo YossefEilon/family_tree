@@ -40,22 +40,35 @@ export function StorySwitcher({ locale, activeStory, onSelectStory }: StorySwitc
               onClick={() => onSelectStory(entry.id)}
               aria-pressed={isActive}
             >
-              <div className="story-switcher-top">
-                <span className="story-switcher-eyebrow">{entry.eyebrow[locale]}</span>
+              <div className="story-switcher-cover">
+                <img
+                  src={entry.coverSrc}
+                  alt={entry.coverAlt[locale]}
+                  className="story-switcher-cover-img"
+                  loading="eager"
+                  draggable={false}
+                />
+                <div className="story-switcher-cover-overlay" aria-hidden="true" />
                 {isActive && (
-                  <span className="story-switcher-active-pill">
+                  <span className="story-switcher-active-pill story-switcher-cover-pill">
                     {isEn ? "Reading" : "בקריאה"}
                   </span>
                 )}
               </div>
-              <strong>{entry.title[locale]}</strong>
-              <small>{entry.subtitle[locale]}</small>
-              <div className="story-switcher-chips">
-                {entry.metaChips[locale].map((chip) => (
-                  <span key={chip} className="story-meta-chip">
-                    {chip}
-                  </span>
-                ))}
+
+              <div className="story-switcher-body">
+                <div className="story-switcher-top">
+                  <span className="story-switcher-eyebrow">{entry.eyebrow[locale]}</span>
+                </div>
+                <strong>{entry.title[locale]}</strong>
+                <small>{entry.subtitle[locale]}</small>
+                <div className="story-switcher-chips">
+                  {entry.metaChips[locale].map((chip) => (
+                    <span key={chip} className="story-meta-chip">
+                      {chip}
+                    </span>
+                  ))}
+                </div>
               </div>
             </button>
           );

@@ -3,10 +3,16 @@
 import React, { useRef } from "react";
 import type { Locale } from "@/lib/i18n";
 import type { GeoStation } from "@/lib/stories-data";
+import type { StoryId } from "@/lib/stories-catalog";
+import { buildAtlasForStory } from "@/lib/stories-atlas-config";
 import { renderWithLinks } from "./render-links";
+import { UiIcon } from "../../ui-icon";
+import { StoriesAtlasMap } from "./stories-atlas-map";
+import { StoryChapterStamp, inferHeritageStampRegion } from "./story-chapter-ornament";
 
 interface GeoAtlasProps {
   locale: Locale;
+  storyId?: StoryId;
   stations: GeoStation[];
   activeIndex: number;
   onSelectIndex: (index: number) => void;
@@ -24,6 +30,7 @@ interface GeoAtlasProps {
 
 export function GeoAtlas({
   locale,
+  storyId,
   stations,
   activeIndex,
   onSelectIndex,
@@ -36,6 +43,16 @@ export function GeoAtlas({
   const detailRef = useRef<HTMLDivElement | null>(null);
   const safeIdx = Math.min(Math.max(activeIndex, 0), Math.max(stations.length - 1, 0));
   const current = stations[safeIdx];
+  const atlas = storyId ? buildAtlasForStory(storyId, stations) : null;
+  const activeStop = atlas?.stops[safeIdx];
+  const activeStampRegion =
+    activeStop?.region ??
+    (current
+      ? inferHeritageStampRegion(
+          `${current.name} ${current.region}`,
+          storyId === "podlowski" ? "poland" : storyId === "eissenstat" ? "rochester" : "morocco",
+        )
+      : "israel");
 
   const handleSelect = (idx: number) => {
     onSelectIndex(idx);
@@ -50,7 +67,21 @@ export function GeoAtlas({
   if (!current) return null;
 
   return (
-    <div className={`geo-layout geo-theme-${theme}`}>
+    <div className={`geo-atlas-stack geo-theme-${theme}`}>
+      {atlas && atlas.stops.length > 0 && (
+        <StoriesAtlasMap
+          stops={atlas.stops}
+          routes={atlas.routes}
+          activeStopId={current.id}
+          onSelectStop={(stopId) => {
+            const idx = stations.findIndex((s) => s.id === stopId);
+            if (idx >= 0) handleSelect(idx);
+          }}
+          lang={locale}
+        />
+      )}
+
+      <div className={`geo-layout geo-theme-${theme}`}>
       {/* Numbered Journey Stations Rail */}
       <aside className="geo-stations" aria-label={isEn ? "Geographic Stations" : "תחנות גיאוגרפיות"}>
         <div className="geo-stations-head">
@@ -102,7 +133,10 @@ export function GeoAtlas({
             </span>
           </div>
 
-          {editControls && (
+          <div className="geo-detail-head-actions">
+            <StoryChapterStamp region={activeStampRegion} size="sm" />
+
+            {editControls && (
             <div className="chapter-edit-actions">
               <button
                 type="button"
@@ -123,10 +157,11 @@ export function GeoAtlas({
               )}
             </div>
           )}
+          </div>
         </div>
 
         <h3 className="geo-detail-title">{current.name}</h3>
-        <p className="geo-detail-region">📍 {current.region}</p>
+        <p className="geo-detail-region"><UiIcon name="location" size="xs" /> {current.region}</p>
         <p className="geo-detail-desc">{renderWithLinks(current.desc)}</p>
 
         <div className="geo-figures-box">
@@ -167,6 +202,7 @@ export function GeoAtlas({
           </button>
         </nav>
       </article>
+      </div>
     </div>
   );
 }

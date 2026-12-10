@@ -11,8 +11,10 @@ import type {
 import { storyPortraits } from "@/lib/stories-portraits";
 import { withLocaleParam, type Locale } from "@/lib/i18n";
 import { useLanguage } from "../../language-provider";
+import { UiIcon } from "../../ui-icon";
 import { ChapterReader, type ReadingScale } from "./chapter-reader";
 import { GeoAtlas } from "./geo-atlas";
+import { inferHeritageStampRegion } from "./story-chapter-ornament";
 import { StoryModal } from "./story-modal";
 import { renderWithLinks } from "./render-links";
 import { StoryTabBar, StorySectionFooter, type StoryTabItem } from "./story-tab-bar";
@@ -335,6 +337,9 @@ export function ElbazAmzalagView({
             prevLabel={t.stories.prevChapter}
             nextLabel={t.stories.nextChapter}
             theme="warm"
+            coverImageSrc="/assets/stories/cover-elbaz-amzaleg.webp"
+            coverAlt={isEn ? "Elbaz & Amzallag Dynasties" : "שושלות אלבז ואמזלג"}
+            getStampRegion={(ch) => inferHeritageStampRegion(`${ch.loc} ${ch.title}`, "morocco")}
             editControls={
               canEdit
                 ? {
@@ -383,6 +388,9 @@ export function ElbazAmzalagView({
             prevLabel={t.stories.prevChapter}
             nextLabel={t.stories.nextChapter}
             theme="warm"
+            coverImageSrc="/assets/stories/cover-elbaz-amzaleg.webp"
+            coverAlt={isEn ? "Elbaz & Amzallag Dynasties" : "שושלות אלבז ואמזלג"}
+            getStampRegion={(ch) => inferHeritageStampRegion(`${ch.loc} ${ch.title}`, "morocco")}
             editControls={
               canEdit
                 ? {
@@ -421,6 +429,7 @@ export function ElbazAmzalagView({
         <section className="story-tab-panel">
           <GeoAtlas
             locale={locale}
+            storyId="elbaz_amzalag"
             stations={data.geoStations}
             activeIndex={geoIdx}
             onSelectIndex={setGeoIdx}
@@ -613,7 +622,7 @@ export function ElbazAmzalagView({
                     <p className="member-bio">{renderWithLinks(p.bio)}</p>
                   </div>
                   <div className="member-foot">
-                    <span>📍 {renderWithLinks(p.burial)}</span>
+                    <span><UiIcon name="location" size="xs" /> {renderWithLinks(p.burial)}</span>
                     <strong className="member-foot-cta">
                       {isEn ? "Full Profile →" : "לכרטיס המלא ←"}
                     </strong>

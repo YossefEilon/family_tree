@@ -235,7 +235,7 @@ export default function MobileFamilyTree({ graph, initialId, canEdit, pendingPer
     const timer = setTimeout(() => {
       target.scrollIntoView({
         behavior: isInitialMount.current ? "auto" : "smooth",
-        block: "center",
+        block: isInitialMount.current ? "nearest" : "center",
         inline: "center",
       });
       isInitialMount.current = false;
@@ -382,11 +382,11 @@ export default function MobileFamilyTree({ graph, initialId, canEdit, pendingPer
               {focusPrevLast && <p className="mobile-focus-maiden">{t.canvas.maidenPrefix(focusPrevLast)}</p>}
               {focusRole && <span className="mobile-focus-role-badge">{focusRole}</span>}
               <div className="mobile-focus-chips">
-                {focusAge && <span className="focus-info-chip">⏳ {isDeceased ? t.explorer.ageDeceased(focusAge) : t.explorer.ageLiving(focusAge)}</span>}
-                {focus.birthYear && <span className="focus-info-chip">📅 {focus.birthYear}{focus.deathYear ? `–${focus.deathYear}` : ""}</span>}
-                {focus.hebrewBirthDate && <span className="focus-info-chip">✡️ {focus.hebrewBirthDate}</span>}
-                {focusBirthCountry && <span className="focus-info-chip">📍 {focusBirthCountry}</span>}
-                {relatives.children.length > 0 && <span className="focus-info-chip">👶 {t.explorer.childrenCount(relatives.children.length)}</span>}
+                {focusAge && <span className="focus-info-chip"><UiIcon name="hourglass" size="xs" /> {isDeceased ? t.explorer.ageDeceased(focusAge) : t.explorer.ageLiving(focusAge)}</span>}
+                {focus.birthYear && <span className="focus-info-chip"><UiIcon name="calendar" size="xs" /> {focus.birthYear}{focus.deathYear ? `–${focus.deathYear}` : ""}</span>}
+                {focus.hebrewBirthDate && <span className="focus-info-chip"><UiIcon name="calendar" size="xs" /> {focus.hebrewBirthDate}</span>}
+                {focusBirthCountry && <span className="focus-info-chip"><UiIcon name="location" size="xs" /> {focusBirthCountry}</span>}
+                {relatives.children.length > 0 && <span className="focus-info-chip"><UiIcon name="sprout" size="xs" /> {t.explorer.childrenCount(relatives.children.length)}</span>}
               </div>
             </div>
           </div>

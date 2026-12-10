@@ -35,8 +35,10 @@ import { useLanguage } from "./language-provider";
 import { BirthDateFields, HebrewDateFields, ProfileImageField } from "./person-form-fields";
 import { LanguageToggle } from "./language-toggle";
 import MobileFamilyTree, { personMeta, relativesOf } from "./mobile-tree";
-import { PersonAvatar } from "./person-avatar";
-import { getPortraitCandidates } from "@/lib/portraits";
+import { AvatarGenerationProvider, PersonAvatar, usePersonGeneration } from "./person-avatar";
+import { getEraAvatar } from "@/lib/getEraAvatar";
+import { calculateFamilyLayout } from "@/lib/layout";
+import { getRealPortraitCandidates } from "@/lib/portraits";
 import MobileBottomNav from "./mobile-nav";
 import RelationshipFinderModal from "./relationship-finder";
 import TreeMap, { type HighlightedPathState, type MapFocusRequest, type PersonStats } from "./tree-map";
@@ -44,7 +46,7 @@ import ChangeReviewPanel from "./change-review-panel";
 import { SuggestEditModal, SuggestNewPersonModal, SuggestRelativeModal } from "./suggest-change-modals";
 import WorldBirthMapView from "./world-map";
 import ResearchWorkbench from "./research/research-workbench";
-import { CloseIcon, getDefaultAvatarSrc, ResearchIcon, UiIcon } from "./ui-icon";
+import { CloseIcon, ResearchIcon, UiIcon } from "./ui-icon";
 
 type RelationshipDetails = { hebrewMarriageDate?: string };
 
@@ -164,7 +166,7 @@ function MobileSearchSheet({
         </div>
 
         <div className="mobile-search-input-wrap">
-          <span className="search-icon" aria-hidden="true">🔍</span>
+          <span className="search-icon" aria-hidden="true"><UiIcon name="research" size="xs" /></span>
           <input
             ref={inputRef}
             type="search"
@@ -318,7 +320,7 @@ function MobileMoreSheet({
                   onOpenReviewQueue();
                 }}
               >
-                <span className="mobile-more-icon" aria-hidden="true">📋</span>
+                <span className="mobile-more-icon" aria-hidden="true"><UiIcon name="research" size="sm" /></span>
                 <div className="mobile-more-text">
                   <strong>{t.changes.reviewsBtn}{pendingCount > 0 ? ` (${pendingCount})` : ""}</strong>
                   <small>{t.changes.reviewsTitle}</small>
@@ -653,7 +655,7 @@ function HebrewCalendarPanel({
 
                       <div className="calendar-event-meta-row">
                         <span className="calendar-event-date-chip">
-                          📅 {event.date}
+                          <UiIcon name="calendar" size="xs" /> {event.date}
                         </span>
                         {event.type === "birthday" && age && (
                           <span className="calendar-event-age-chip">
@@ -917,15 +919,21 @@ function ProfileViewPanel({
   const birthCountry = personBirthCountry(person, locale);
   const burialPlace = personBurialPlace(person, locale);
   const story = personLifeStory(person, locale);
+  const personGeneration = usePersonGeneration(person.id);
   const portraitCandidates = useMemo(
-    () => getPortraitCandidates(person),
-    [person.id, person.profileImageUrl, person.gender]
+    () => getRealPortraitCandidates(person),
+    [person.id, person.profileImageUrl]
   );
   const [portraitIdx, setPortraitIdx] = useState(0);
   useEffect(() => {
     setPortraitIdx(0);
-  }, [person.id, person.profileImageUrl, person.gender]);
+  }, [person.id, person.profileImageUrl]);
   const activePortraitUrl = portraitCandidates[portraitIdx];
+  const fallbackCameoUrl = getEraAvatar({
+    gender: person.gender,
+    generation: personGeneration,
+    birthYear: person.birthYear ?? person.birthDate,
+  });
 
   return <div className="overlay" role="dialog" aria-modal="true" aria-labelledby="person-profile-title" onPointerDown={event => { if (event.target === event.currentTarget) onClose(); }}>
     {hasBirthday && <BirthdayBalloons />}
@@ -967,7 +975,7 @@ function ProfileViewPanel({
       {(isPendingNew || (pendingRequests && pendingRequests.length > 0)) && (
         <div className="pending-profile-banner" role="status">
           <span>
-            ⏳{" "}
+            <UiIcon name="hourglass" size="xs" />{" "}
             {isPendingNew
               ? t.changes.pendingBannerNew(pendingRequests?.[0]?.submittedBy ?? "")
               : t.changes.pendingBannerEdit(
@@ -1015,7 +1023,7 @@ function ProfileViewPanel({
             ) : (
               <div className="profile-placeholder-interactive-wrapper">
                 <img
-                  src={getDefaultAvatarSrc(person.gender)}
+                  src={fallbackCameoUrl}
                   alt={t.profile.imageAlt(displayName)}
                   className={`profile-placeholder-img ${person.gender}`}
                   draggable={false}
@@ -1059,19 +1067,19 @@ function ProfileViewPanel({
           <div className="detail-cards-grid">
             {person.hebrewBirthDate && (
               <div className="detail-card-item">
-                <span className="detail-card-icon" aria-hidden="true">✡️</span>
+                <span className="detail-card-icon" aria-hidden="true"><UiIcon name="calendar" size="sm" /></span>
                 <div><span>{t.profile.hebrewBirthDate}</span><strong>{person.hebrewBirthDate}</strong></div>
               </div>
             )}
             {person.birthDate && (
               <div className="detail-card-item">
-                <span className="detail-card-icon" aria-hidden="true">📅</span>
+                <span className="detail-card-icon" aria-hidden="true"><UiIcon name="calendar" size="sm" /></span>
                 <div><span>{t.profile.gregorianBirthDate}</span><strong dir="ltr">{formatBirthDate(person.birthDate)}</strong></div>
               </div>
             )}
             {!person.birthDate && person.birthYear && (
               <div className="detail-card-item">
-                <span className="detail-card-icon" aria-hidden="true">📅</span>
+                <span className="detail-card-icon" aria-hidden="true"><UiIcon name="calendar" size="sm" /></span>
                 <div><span>{t.profile.birthYear}</span><strong>{person.birthYear}</strong></div>
               </div>
             )}
@@ -1095,7 +1103,7 @@ function ProfileViewPanel({
             )}
             {birthCountry && (
               <div className="detail-card-item">
-                <span className="detail-card-icon" aria-hidden="true">📍</span>
+                <span className="detail-card-icon" aria-hidden="true"><UiIcon name="location" size="sm" /></span>
                 <div><span>{t.profile.birthPlace}</span><strong>{birthCountry}</strong></div>
               </div>
             )}
@@ -1264,7 +1272,7 @@ function PersonLivePreview({ person }: { person: { name?: string; nameEn?: strin
         <strong className="live-preview-name">{displayName || t.editor.livePreviewPlaceholder}</strong>
         {(person.birthYear || person.deathYear) && (
           <span className="live-preview-years">
-            📅 {person.birthYear ?? "???"}{person.deathYear ? `–${person.deathYear}` : isDeceased ? "–???" : ""}
+            <UiIcon name="calendar" size="xs" /> {person.birthYear ?? "???"}{person.deathYear ? `–${person.deathYear}` : isDeceased ? "–???" : ""}
           </span>
         )}
       </div>
@@ -1448,7 +1456,7 @@ function PersonFormFields<T extends NewPersonDetails>({
       {/* 2. Birth & Dates */}
       <div className="editor-card">
         <div className="editor-card-header">
-          <span className="editor-card-icon">📅</span>
+          <span className="editor-card-icon"><UiIcon name="calendar" size="sm" /></span>
           <div>
             <h4>{t.editor.sec2Title}</h4>
             <small>{t.editor.sec2Sub}</small>
@@ -1845,7 +1853,7 @@ function AddRelationshipPanel({
               className={`relation-type-card ${type === "child" ? "active" : ""}`}
               onClick={() => setType("child")}
             >
-              <span className="relation-type-icon">👶</span>
+              <span className="relation-type-icon"><UiIcon name="sprout" size="sm" /></span>
               <strong>{t.addRelation.childTitle}</strong>
               <small>{t.addRelation.childSub(sourceDisplayName)}</small>
             </button>
@@ -1905,7 +1913,7 @@ function AddRelationshipPanel({
         {mode === "existing" ? (
           <div className="editor-card">
             <div className="editor-card-header">
-              <span className="editor-card-icon">🔍</span>
+              <span className="editor-card-icon"><UiIcon name="research" size="sm" /></span>
               <div>
                 <h4>{t.addRelation.existingTitle}</h4>
                 <small>{t.addRelation.existingSub}</small>
@@ -2117,6 +2125,7 @@ function FamilyDirectoryView({
             <p>{t.directory.subtitle}</p>
           </div>
           <div className="directory-search-wrap">
+            <span className="search-icon" aria-hidden="true"><UiIcon name="research" size="xs" /></span>
             <input
               className="directory-search"
               placeholder={t.directory.searchPlaceholder}
@@ -2192,8 +2201,8 @@ function FamilyDirectoryView({
                       {roleText && <span className="directory-card-role">{roleText}</span>}
                       <div className="directory-card-chips">
                         {meta && <span className="directory-chip">{meta}</span>}
-                        {birthCountry && <span className="directory-chip">📍 {birthCountry}</span>}
-                        {stats.children > 0 && <span className="directory-chip branch">{t.directory.childrenChip(stats.children, stats.descendants)}</span>}
+                        {birthCountry && <span className="directory-chip"><UiIcon name="location" size="xs" /> {birthCountry}</span>}
+                        {stats.children > 0 && <span className="directory-chip branch"><UiIcon name="sprout" size="xs" /> {t.directory.childrenChip(stats.children, stats.descendants)}</span>}
                       </div>
                       {(partnerNames || parentNames) && (
                         <small className="directory-card-relatives">
@@ -2594,6 +2603,16 @@ export default function HomePage() {
     return dates;
   }, [activeGraph]);
 
+  const generationById = useMemo(() => {
+    const map = new Map<string, number>();
+    if (!activeGraph.people.length) return map;
+    const layout = calculateFamilyLayout(activeGraph);
+    for (const positioned of layout.people) {
+      map.set(positioned.id, Math.max(1, positioned.level + 1));
+    }
+    return map;
+  }, [activeGraph]);
+
   const currentMonthEvents = useMemo(() => monthlyEvents(activeGraph, new Date(), locale), [activeGraph, locale]);
 
   const isDataReady = Boolean(graph && liveGraph);
@@ -2800,7 +2819,7 @@ export default function HomePage() {
               onClick={() => setMobileSearchOpen(true)}
               aria-label={t.topbar.mobileSearchAria}
             >
-              🔍
+              <UiIcon name="research" size="sm" eager />
             </button>
             <button
               type="button"
@@ -2889,8 +2908,9 @@ export default function HomePage() {
       </div>
 
       <div className="toolbar">
-        <div className="search-container" ref={searchContainerRef}>
-          <span className="search-icon" aria-hidden="true">🔍</span>
+        {viewMode !== "directory" && (
+          <div className="search-container" ref={searchContainerRef}>
+            <span className="search-icon" aria-hidden="true"><UiIcon name="research" size="xs" /></span>
           <input
             className="search"
             aria-label={t.search.ariaLabel}
@@ -2935,7 +2955,8 @@ export default function HomePage() {
               {t.search.notFound(trimmedQuery)}
             </div>
           )}
-        </div>
+          </div>
+        )}
 
         <div className="topbar-actions">
           <LanguageToggle />
@@ -2948,7 +2969,7 @@ export default function HomePage() {
                 onClick={() => setReviewQueueOpen(true)}
                 title={t.changes.reviewsTitle}
               >
-                📋 <span className="btn-label">{t.changes.reviewsBtn}</span>
+                <UiIcon name="research" size="xs" /> <span className="btn-label">{t.changes.reviewsBtn}</span>
                 {pendingCount > 0 && <span className="events-badge pending-count-badge">{pendingCount}</span>}
               </button>
               <button type="button" className="button primary" onClick={() => setNewEntityOpen(true)}>
@@ -3248,7 +3269,7 @@ export default function HomePage() {
   }
 
   return (
-    <>
+    <AvatarGenerationProvider generationById={generationById}>
       {mainApp}
       {splashVisible && (
         <LoadingScreen
@@ -3257,6 +3278,6 @@ export default function HomePage() {
           exiting={splashExiting}
         />
       )}
-    </>
+    </AvatarGenerationProvider>
   );
 }

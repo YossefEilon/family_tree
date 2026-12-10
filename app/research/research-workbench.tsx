@@ -8,7 +8,8 @@ import { analyzeDataGaps } from "@/lib/research/gaps";
 import { buildResearchGraphIndex } from "@/lib/research/graph-index";
 import { runGenealogyLinter } from "@/lib/research/linter";
 import { useLanguage } from "../language-provider";
-import { ResearchIcon } from "../ui-icon";
+import { ResearchIcon, UiIcon } from "../ui-icon";
+import { CompletenessRing } from "./completeness-ring";
 import { DemographicsPanel } from "./demographics-panel";
 import { GapsRadar } from "./gaps-radar";
 import { LinterPanel } from "./linter-panel";
@@ -79,29 +80,42 @@ export default function ResearchWorkbench({
           <div className="research-kpi-grid">
             <button
               type="button"
-              className="research-kpi-card"
+              className="research-kpi-card research-kpi-card-row"
               onClick={() => handleChangeSubTab("gaps")}
             >
-              <span className="research-kpi-label">{t.research.kpiCompleteness}</span>
-              <strong className="research-kpi-value indigo">{gapsSummary.completenessPercent}%</strong>
+              <CompletenessRing percentage={gapsSummary.completenessPercent} />
+              <div className="research-kpi-meta">
+                <span className="research-kpi-label">{t.research.kpiCompleteness}</span>
+                <strong className="research-kpi-value indigo">{gapsSummary.completenessPercent}%</strong>
+              </div>
             </button>
 
             <button
               type="button"
-              className="research-kpi-card"
+              className="research-kpi-card research-kpi-card-row"
               onClick={() => handleChangeSubTab("gaps")}
             >
-              <span className="research-kpi-label">{t.research.kpiBrickWalls}</span>
-              <strong className="research-kpi-value gold">{gapsSummary.brickWallCount}</strong>
+              <span className="research-kpi-medallion gold" aria-hidden="true">
+                <UiIcon name="research" size="md" />
+              </span>
+              <div className="research-kpi-meta">
+                <span className="research-kpi-label">{t.research.kpiBrickWalls}</span>
+                <strong className="research-kpi-value gold">{gapsSummary.brickWallCount}</strong>
+              </div>
             </button>
 
             <button
               type="button"
-              className="research-kpi-card"
+              className="research-kpi-card research-kpi-card-row"
               onClick={() => handleChangeSubTab("linter")}
             >
-              <span className="research-kpi-label">{t.research.kpiAnomalies}</span>
-              <strong className="research-kpi-value rose">{linterReport.issues.length}</strong>
+              <span className="research-kpi-medallion rose" aria-hidden="true">
+                <UiIcon name="hourglass" size="md" />
+              </span>
+              <div className="research-kpi-meta">
+                <span className="research-kpi-label">{t.research.kpiAnomalies}</span>
+                <strong className="research-kpi-value rose">{linterReport.issues.length}</strong>
+              </div>
             </button>
           </div>
 

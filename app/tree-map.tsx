@@ -309,13 +309,13 @@ function MapPersonNode({
         style={
           lens !== "default"
             ? { stroke: accentColor, strokeWidth: 2 }
-            : { stroke: "rgba(199, 210, 254, 0.85)", strokeWidth: 2 }
+            : undefined
         }
         cx="39"
         cy="48"
         r="24"
       />
-      <PersonAvatar person={person} variant="svg" />
+      <PersonAvatar person={person} generation={Math.max(1, person.level + 1)} variant="svg" />
 
       <text className="name" x="72" y="38" textAnchor="start" direction="ltr" unicodeBidi="plaintext">
         <title>{fullDisplayName}</title>
@@ -341,8 +341,9 @@ function MapPersonNode({
 
       {lod === "detail" && birthCountry && (
         <g className="studio-country-tag" transform="translate(72, 77)">
-          <text className="meta studio-detail-country" x="0" y="10" textAnchor="start" direction="ltr" unicodeBidi="plaintext">
-            📍 {birthCountry.length > 18 ? `${birthCountry.slice(0, 17)}…` : birthCountry}
+          <image href="/assets/ui/icon-location-pin.webp" x="0" y="0" width="12" height="12" preserveAspectRatio="xMidYMid meet" />
+          <text className="meta studio-detail-country" x="15" y="10" textAnchor="start" direction="ltr" unicodeBidi="plaintext">
+            {birthCountry.length > 18 ? `${birthCountry.slice(0, 17)}…` : birthCountry}
           </text>
         </g>
       )}
@@ -463,6 +464,7 @@ export default function TreeMap({
   const [timelineActive, setTimelineActive] = useState(false);
   const [timelineYear, setTimelineYear] = useState<number>(yearBounds.maxYear);
   const [timelinePlaying, setTimelinePlaying] = useState(false);
+  const [timelineAutoFollow, setTimelineAutoFollow] = useState(true);
   const [pinnedGenerationLevel, setPinnedGenerationLevel] = useState<number | null>(null);
 
   // Real CSS pixel dimensions of the SVG canvas (1:1 screen-pixel coordinate space)
@@ -585,6 +587,19 @@ export default function TreeMap({
     return () => window.clearInterval(interval);
   }, [timelineActive, timelinePlaying, yearBounds.maxYear]);
 
+  // Sync body attribute so global overlays (e.g., PWA install banner) hide during Time Travel
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    if (timelineActive) {
+      document.body.dataset.timeTravel = "true";
+    } else {
+      delete document.body.dataset.timeTravel;
+    }
+    return () => {
+      delete document.body.dataset.timeTravel;
+    };
+  }, [timelineActive]);
+
   // Smooth camera animation helper
   const cancelAnimation = useCallback(() => {
     if (animFrameRef.current !== null) {
@@ -664,14 +679,51 @@ export default function TreeMap({
       setPinnedGenerationLevel(null);
       const cam = computeBoundsCamera(layout.people, svgSize, {
         paddingX: 120,
-        paddingY: 160,
+        paddingY: lens === "countries" ? 210 : 175,
         minScale: ABSOLUTE_MIN_SCALE,
         maxScale: 1.0,
       });
       animateCameraTo({ scale: cam.scale, x: cam.offset.x, y: cam.offset.y }, instant ? 0 : 420);
     },
-    [layout.people, svgSize, animateCameraTo]
+    [layout.people, svgSize, lens, animateCameraTo]
   );
+
+  // Auto-center camera on living generation when Time Travel year changes
+  useEffect(() => {
+    if (!timelineActive || !timelineAutoFollow || layout.people.length === 0 || svgSize.width < 100) return;
+    const livingNodes = layout.people.filter(p => timelineStatusForYear(p, timelineYear) === "alive");
+    const targetNodes =
+      livingNodes.length > 0
+        ? livingNodes
+        : layout.people.filter(p => timelineStatusForYear(p, timelineYear) !== "unborn");
+    if (targetNodes.length === 0) return;
+    const cam = computeBoundsCamera(targetNodes, svgSize, {
+      paddingX: isMobile ? 80 : 140,
+      paddingY: isMobile ? 130 : 170,
+      minScale: 0.22,
+      maxScale: 0.95,
+    });
+    const refCam = targetCameraRef.current ?? cameraRef.current;
+    const movedEnough =
+      Math.abs(cam.scale - refCam.scale) > 0.015 ||
+      Math.abs(cam.offset.x - refCam.x) > 4 ||
+      Math.abs(cam.offset.y - refCam.y) > 4;
+    if (movedEnough) {
+      animateCameraTo({ scale: cam.scale, x: cam.offset.x, y: cam.offset.y }, 240);
+    }
+  }, [timelineActive, timelineYear, timelineAutoFollow, layout.people, svgSize, isMobile, animateCameraTo]);
+
+  // Ensure top row of ancestor cards clears the floating Country Filter bar when Countries lens opens
+  useEffect(() => {
+    if (lens !== "countries" || layout.people.length === 0) return;
+    const minWorldY = Math.min(...layout.people.map(p => p.y - NODE_HEIGHT / 2));
+    const curr = targetCameraRef.current ?? cameraRef.current;
+    const topScreenY = minWorldY * curr.scale + curr.y;
+    const requiredClearance = isMobile ? 156 : 138;
+    if (topScreenY < requiredClearance) {
+      animateCameraTo({ ...curr, y: curr.y + (requiredClearance - topScreenY) }, 320);
+    }
+  }, [lens, layout.people, isMobile, animateCameraTo]);
 
   const focusRoot = useCallback(() => {
     const rootPerson =
@@ -868,6 +920,7 @@ export default function TreeMap({
 
     if (pts.length >= 2 && pinchStart.current) {
       setPinnedGenerationLevel(null);
+      if (timelineActive && timelineAutoFollow) setTimelineAutoFollow(false);
       const distance = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
       const nextScale = clampScale((pinchStart.current.scale * distance) / pinchStart.current.distance, dynamicMinScale);
       const midpoint = clientToSvgPoint((pts[0].x + pts[1].x) / 2, (pts[0].y + pts[1].y) / 2);
@@ -887,6 +940,7 @@ export default function TreeMap({
       if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
         didDrag.current = true;
         setPinnedGenerationLevel(null);
+        if (timelineActive && timelineAutoFollow) setTimelineAutoFollow(false);
         if (!event.currentTarget.hasPointerCapture(event.pointerId)) {
           event.currentTarget.setPointerCapture(event.pointerId);
         }
@@ -923,14 +977,35 @@ export default function TreeMap({
   };
 
   // Minimap interaction: click or drag to move camera
+  const MINIMAP_W = 204;
+  const MINIMAP_H = 112;
+  const MINIMAP_PAD = 8;
+
+  const toMiniX = useCallback(
+    (wx: number) =>
+      MINIMAP_PAD +
+      ((wx - treeBounds.minX) / Math.max(1, treeBounds.width)) * (MINIMAP_W - MINIMAP_PAD * 2),
+    [treeBounds.minX, treeBounds.width]
+  );
+
+  const toMiniY = useCallback(
+    (wy: number) =>
+      MINIMAP_PAD +
+      ((wy - treeBounds.minY) / Math.max(1, treeBounds.height)) * (MINIMAP_H - MINIMAP_PAD * 2),
+    [treeBounds.minY, treeBounds.height]
+  );
+
   const panCameraToMinimapPoint = useCallback(
     (clientX: number, clientY: number, animate: boolean) => {
       setPinnedGenerationLevel(null);
+      if (timelineActive && timelineAutoFollow) setTimelineAutoFollow(false);
       const mini = minimapSvgRef.current;
       if (!mini) return;
       const rect = mini.getBoundingClientRect();
-      const normX = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-      const normY = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
+      const svgX = ((clientX - rect.left) / Math.max(1, rect.width)) * MINIMAP_W;
+      const svgY = ((clientY - rect.top) / Math.max(1, rect.height)) * MINIMAP_H;
+      const normX = Math.max(0, Math.min(1, (svgX - MINIMAP_PAD) / (MINIMAP_W - MINIMAP_PAD * 2)));
+      const normY = Math.max(0, Math.min(1, (svgY - MINIMAP_PAD) / (MINIMAP_H - MINIMAP_PAD * 2)));
       const worldX = treeBounds.minX + normX * treeBounds.width;
       const worldY = treeBounds.minY + normY * treeBounds.height;
       const curr = cameraRef.current;
@@ -945,7 +1020,7 @@ export default function TreeMap({
         setCamera(target);
       }
     },
-    [treeBounds, svgSize.width, svgSize.height, animateCameraTo, cancelAnimation]
+    [treeBounds, svgSize.width, svgSize.height, animateCameraTo, cancelAnimation, timelineActive, timelineAutoFollow]
   );
 
   // Compute active generation: synced to Time Travel year when scrubbing, otherwise pinned or viewport center
@@ -1046,19 +1121,23 @@ export default function TreeMap({
   );
   const inspectorStats = inspectorPerson ? personStats.get(inspectorPerson.id) ?? { children: 0, descendants: 0 } : null;
 
-  // Viewport rectangle in world coordinates for the Minimap
+  // Viewport rectangle in normalized Minimap coordinates
   const minimapViewport = useMemo(() => {
     const vx = -camera.x / camera.scale;
     const vy = -camera.y / camera.scale;
     const vw = svgSize.width / camera.scale;
     const vh = svgSize.height / camera.scale;
+    const x1 = Math.max(2, Math.min(MINIMAP_W - 14, toMiniX(vx)));
+    const y1 = Math.max(2, Math.min(MINIMAP_H - 12, toMiniY(vy)));
+    const x2 = Math.max(x1 + 12, Math.min(MINIMAP_W - 2, toMiniX(vx + vw)));
+    const y2 = Math.max(y1 + 10, Math.min(MINIMAP_H - 2, toMiniY(vy + vh)));
     return {
-      x: Math.max(treeBounds.minX, vx),
-      y: Math.max(treeBounds.minY, vy),
-      w: Math.min(treeBounds.width, vw),
-      h: Math.min(treeBounds.height, vh),
+      x: x1,
+      y: y1,
+      w: x2 - x1,
+      h: y2 - y1,
     };
-  }, [camera, svgSize.width, svgSize.height, treeBounds]);
+  }, [camera, svgSize.width, svgSize.height, toMiniX, toMiniY]);
 
   const zoomPercent = Math.round(camera.scale * 100);
 
@@ -1110,6 +1189,7 @@ export default function TreeMap({
                   if (next) {
                     setTimelineYear(yearBounds.minYear);
                     setTimelinePlaying(true);
+                    setTimelineAutoFollow(true);
                   } else {
                     setTimelinePlaying(false);
                   }
@@ -1117,7 +1197,7 @@ export default function TreeMap({
                 });
               }}
             >
-              <span aria-hidden="true">⏳</span>
+              <UiIcon name="hourglass" size="xs" eager />
               <span>{t.canvas.timeTravelBtn}</span>
             </button>
           </div>
@@ -1501,7 +1581,7 @@ export default function TreeMap({
           {(personBirthCountry(inspectorPerson, locale) || marriageDatesByPerson.get(inspectorPerson.id)) && (
             <div className="studio-inspector-facts">
               {personBirthCountry(inspectorPerson, locale) && (
-                <span className="studio-fact-chip">📍 {personBirthCountry(inspectorPerson, locale)}</span>
+                <span className="studio-fact-chip"><UiIcon name="location" size="xs" /> {personBirthCountry(inspectorPerson, locale)}</span>
               )}
               {marriageDatesByPerson.get(inspectorPerson.id) && (
                 <span className="studio-fact-chip">💍 {marriageDatesByPerson.get(inspectorPerson.id)}</span>
@@ -1630,6 +1710,16 @@ export default function TreeMap({
             }}
             aria-label={t.canvas.timeTravelYearLabel(timelineYear)}
           />
+
+          <button
+            type="button"
+            className={`studio-timeline-follow-btn ${timelineAutoFollow ? "active" : ""}`}
+            aria-pressed={timelineAutoFollow}
+            onClick={() => setTimelineAutoFollow(prev => !prev)}
+          >
+            <span aria-hidden="true">{timelineAutoFollow ? <UiIcon name="focus" size="xs" /> : "✋"}</span>
+            <span>{t.canvas.timeTravelAutoFollow}</span>
+          </button>
 
           <button
             type="button"
@@ -1769,8 +1859,8 @@ export default function TreeMap({
               <svg
                 ref={minimapSvgRef}
                 className="studio-minimap-svg"
-                viewBox={`${treeBounds.minX} ${treeBounds.minY} ${treeBounds.width} ${treeBounds.height}`}
-                preserveAspectRatio="xMidYMid meet"
+                viewBox={`0 0 ${MINIMAP_W} ${MINIMAP_H}`}
+                preserveAspectRatio="none"
                 onPointerDown={e => {
                   minimapDragging.current = true;
                   e.currentTarget.setPointerCapture(e.pointerId);
@@ -1785,25 +1875,40 @@ export default function TreeMap({
               >
                 {layout.people.map(p => {
                   const isSpot = p.id === focusedId || Boolean(highlightedPath?.personIds.has(p.id));
-                  const dotR = Math.max(24, Math.min(90, treeBounds.width / 110));
+                  const cx = toMiniX(p.x);
+                  const cy = toMiniY(p.y);
+                  const fill = isSpot
+                    ? "#f59e0b"
+                    : lens === "default"
+                      ? "#6366f1"
+                      : accentColorForPerson(p);
                   return (
-                    <circle
-                      key={`mm-${p.id}`}
-                      cx={p.x}
-                      cy={p.y}
-                      r={isSpot ? dotR * 1.65 : dotR}
-                      fill={isSpot ? "#f59e0b" : accentColorForPerson(p)}
-                      opacity={isSpot ? 1 : 0.85}
-                    />
+                    <g key={`mm-${p.id}`}>
+                      {isSpot && (
+                        <circle
+                          cx={cx}
+                          cy={cy}
+                          r={6}
+                          fill="rgba(245, 158, 11, 0.25)"
+                        />
+                      )}
+                      <circle
+                        cx={cx}
+                        cy={cy}
+                        r={isSpot ? 3.8 : 2.1}
+                        fill={fill}
+                        opacity={isSpot ? 1 : 0.72}
+                      />
+                    </g>
                   );
                 })}
                 <rect
                   className="studio-minimap-viewport"
                   x={minimapViewport.x}
                   y={minimapViewport.y}
-                  width={Math.max(40, minimapViewport.w)}
-                  height={Math.max(40, minimapViewport.h)}
-                  rx="24"
+                  width={minimapViewport.w}
+                  height={minimapViewport.h}
+                  rx={4}
                 />
               </svg>
             </div>

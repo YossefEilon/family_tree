@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { initialStoriesData, storiesDataSchema } from "./stories-data";
 import { initialStoriesDataEn } from "./stories-data-en";
@@ -7,6 +9,7 @@ import { eissenstatStoryHe, eissenstatStorySchema } from "./eissenstat-story-dat
 import { eissenstatStoryEn } from "./eissenstat-story-data-en";
 import { storyPortraits } from "./stories-portraits";
 import { STORIES_CATALOG, getStoryCatalogEntry, parseStoryId } from "./stories-catalog";
+import { buildAtlasForStory, STORY_STATION_PLACEMENTS } from "./stories-atlas-config";
 
 describe("Family Stories Data", () => {
   it("validates initialStoriesData against storiesDataSchema", () => {
@@ -138,5 +141,41 @@ describe("Stories Catalog", () => {
     expect(getStoryCatalogEntry("podlowski").editable).toBe(false);
     expect(getStoryCatalogEntry("eissenstat").editable).toBe(false);
     expect(getStoryCatalogEntry("elbaz_amzalag").editable).toBe(true);
+  });
+
+  it("links every story catalog coverSrc to an existing static WebP asset", () => {
+    for (const entry of STORIES_CATALOG) {
+      expect(entry.coverSrc).toMatch(/^\/assets\/stories\/.+\.webp$/);
+      const diskPath = path.join(process.cwd(), "public", entry.coverSrc.replace(/^\//, ""));
+      expect(fs.existsSync(diskPath)).toBe(true);
+    }
+  });
+});
+
+describe("Stories Interactive Atlas Config", () => {
+  it("maps every geoStation in all three chronicles to calibrated coordinates and valid stamps", () => {
+    const datasets = [
+      { storyId: "elbaz_amzalag" as const, stations: initialStoriesData.geoStations },
+      { storyId: "podlowski" as const, stations: podlowskiStoryHe.geoStations },
+      { storyId: "eissenstat" as const, stations: eissenstatStoryHe.geoStations },
+    ];
+
+    for (const { storyId, stations } of datasets) {
+      const { stops, routes } = buildAtlasForStory(storyId, stations);
+      expect(stops).toHaveLength(stations.length);
+      expect(routes.length).toBeGreaterThan(0);
+
+      for (const st of stations) {
+        expect(STORY_STATION_PLACEMENTS[storyId][st.id]).toBeDefined();
+      }
+      for (const stop of stops) {
+        expect(stop.x).toBeGreaterThan(0);
+        expect(stop.x).toBeLessThan(100);
+        expect(stop.y).toBeGreaterThan(0);
+        expect(stop.y).toBeLessThan(100);
+        const stampDiskPath = path.join(process.cwd(), "public", stop.stampSrc.replace(/^\//, ""));
+        expect(fs.existsSync(stampDiskPath)).toBe(true);
+      }
+    }
   });
 });
