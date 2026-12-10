@@ -748,13 +748,15 @@ export default function TreeMap({
       // Frame the generation's visible nodes (or densest cluster on wide rows) at a readable scale
       const cam = computeGenerationCamera(targetNodes, svgSize, {
         paddingX: 140,
-        paddingY: 200,
+        paddingY: 180,
         minScale: 0.55,
         maxScale: 0.95,
+        topInset: isMobile ? 48 : 64,
+        bottomInset: isMobile ? 110 : 140,
       });
       animateCameraTo({ scale: cam.scale, x: cam.offset.x, y: cam.offset.y }, 440);
     },
-    [layout.people, timelineActive, timelineYear, svgSize, animateCameraTo]
+    [layout.people, timelineActive, timelineYear, svgSize, isMobile, animateCameraTo]
   );
 
   // Initial camera placement on mount (wait until real SVG dimensions are measured)

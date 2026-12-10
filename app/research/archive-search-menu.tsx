@@ -17,7 +17,21 @@ export function ArchiveSearchMenu({
   ariaLabel,
 }: ArchiveSearchMenuProps) {
   const [open, setOpen] = useState(false);
+  const [flipUp, setFlipUp] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+
+  const handleToggle = () => {
+    setOpen(prev => {
+      const next = !prev;
+      if (next && ref.current && typeof window !== "undefined") {
+        const rect = ref.current.getBoundingClientRect();
+        const spaceBelow = window.innerHeight - rect.bottom;
+        const spaceAbove = rect.top;
+        setFlipUp(spaceBelow < 185 && spaceAbove > spaceBelow);
+      }
+      return next;
+    });
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -51,7 +65,7 @@ export function ArchiveSearchMenu({
         className={`archive-menu-trigger${open ? " open" : ""}`}
         aria-expanded={open}
         aria-haspopup="menu"
-        onClick={() => setOpen(v => !v)}
+        onClick={handleToggle}
       >
         <UiIcon name="research" size="xs" />
         <span>{lang === "he" ? "חפש בארכיונים" : "Search Archives"}</span>
@@ -71,7 +85,7 @@ export function ArchiveSearchMenu({
 
       {open && (
         <div
-          className={`archive-menu-dropdown ${lang === "he" ? "rtl" : "ltr"}`}
+          className={`archive-menu-dropdown ${lang === "he" ? "rtl" : "ltr"}${flipUp ? " flip-up" : ""}`}
           role="menu"
         >
           {items.map(item => (

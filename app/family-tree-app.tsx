@@ -833,7 +833,21 @@ async function copyTextToClipboard(text: string): Promise<boolean> {
   }
 }
 
-function SharePersonButton({ personId }: { personId: string }) {
+function buildPersonSharePayload(person: Person, locale: Locale): { title: string; text: string; url: string } {
+  const url = personShareUrl(person.id, locale);
+  const displayName = locale === "en" && person.nameEn ? person.nameEn : person.name;
+  const years = person.birthYear
+    ? ` (${person.birthYear}${person.deathYear ? `–${person.deathYear}` : ""})`
+    : "";
+  const title = locale === "en" ? `${displayName} — Eilon Family Tree` : `${displayName} — עץ משפחת אילון`;
+  const text =
+    locale === "en"
+      ? `🌳 ${displayName}${years} in the Eilon Family Tree`
+      : `🌳 ${displayName}${years} בעץ משפחת אילון`;
+  return { title, text, url };
+}
+
+function SharePersonButton({ person }: { person: Person }) {
   const { locale, t } = useLanguage();
   const [copied, setCopied] = useState(false);
   const timerRef = useRef<number | null>(null);
@@ -841,16 +855,35 @@ function SharePersonButton({ personId }: { personId: string }) {
     if (timerRef.current !== null) window.clearTimeout(timerRef.current);
   }, []);
   const share = async () => {
-    const ok = await copyTextToClipboard(personShareUrl(personId, locale));
+    const { title, text, url } = buildPersonSharePayload(person, locale);
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      try {
+        await navigator.share({ title, text, url });
+        return;
+      } catch (err) {
+        if (err instanceof DOMException && err.name === "AbortError") {
+          return;
+        }
+        // Fall through to clipboard copy when Web Share fails or is unsupported on desktop
+      }
+    }
+    const ok = await copyTextToClipboard(`${text}\n${url}`);
     if (!ok) return;
     setCopied(true);
     if (timerRef.current !== null) window.clearTimeout(timerRef.current);
-    timerRef.current = window.setTimeout(() => setCopied(false), 2000);
+    timerRef.current = window.setTimeout(() => setCopied(false), 2500);
   };
   return (
-    <button type="button" className="button small-btn" onClick={share}>
-      {copied ? t.profile.copied : t.profile.share}
-    </button>
+    <>
+      <button type="button" className="button small-btn" onClick={share}>
+        {copied ? t.profile.copied : t.profile.share}
+      </button>
+      {copied && (
+        <div className="toast-banner" role="status">
+          <span>{t.profile.copied}</span>
+        </div>
+      )}
+    </>
   );
 }
 
@@ -967,7 +1000,7 @@ function ProfileViewPanel({
               )}
             </>
           )}
-          <SharePersonButton personId={person.id} />
+          <SharePersonButton person={person} />
           <button className="button ghost close-btn" onClick={onClose} aria-label={t.profile.closeAria}><CloseIcon /></button>
         </div>
       </div>

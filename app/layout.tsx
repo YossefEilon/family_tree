@@ -3,11 +3,25 @@ import "./globals.css";
 import { LanguageProvider } from "./language-provider";
 import { PwaProvider } from "./pwa-provider";
 import { PWA_THEME_COLOR } from "@/lib/pwa";
+import { getAppBaseUrl } from "@/lib/og-data";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(getAppBaseUrl()),
   title: "עץ משפחה - אילון",
   description: "עץ משפחה דיגיטלי, נגיש ומאובטח",
   applicationName: "עץ משפחה",
+  openGraph: {
+    title: "משפחת אילון · הסיפור שלנו",
+    description: "עץ משפחה דיגיטלי, נגיש ומאובטח",
+    type: "website",
+    images: [{ url: `${getAppBaseUrl()}/api/og`, width: 1200, height: 630, alt: "משפחת אילון · הסיפור שלנו" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "משפחת אילון · הסיפור שלנו",
+    description: "עץ משפחה דיגיטלי, נגיש ומאובטח",
+    images: [`${getAppBaseUrl()}/api/og`],
+  },
   appleWebApp: { capable: true, title: "עץ משפחה", statusBarStyle: "default" },
   formatDetection: { telephone: false },
   icons: {
@@ -32,8 +46,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body>
         <LanguageProvider>
-          {children}
           <PwaProvider />
+          {children}
         </LanguageProvider>
       </body>
     </html>

@@ -102,7 +102,11 @@ function clamp(value: number, min: number, max: number): number {
 
 type FlatCamera = { z: number; tx: number; ty: number };
 
-const DEFAULT_FLAT_CAM: FlatCamera = { z: 1, tx: 0, ty: 0 };
+const DEFAULT_FLAT_CAM: FlatCamera = {
+  z: 1.22,
+  tx: (SVG_WIDTH * (1 - 1.22)) / 2,
+  ty: (SVG_HEIGHT * (1 - 1.22)) / 2,
+};
 
 function clampFlatCam(z: number, tx: number, ty: number): FlatCamera {
   const clampedZ = clamp(z, 0.85, 5);

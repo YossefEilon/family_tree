@@ -123,6 +123,27 @@ describe("map-utils", () => {
     expect(visibleInViewport.length).toBeGreaterThanOrEqual(3);
   });
 
+  it("centers generation jumps with top/bottom clearance insets so bottom nodes clear toolbars", () => {
+    const viewport = { width: 1280, height: 720 };
+    const genNodes = [
+      { x: 400, y: 2100 },
+      { x: 700, y: 2100 },
+    ];
+    const cam = computeGenerationCamera(genNodes, viewport, {
+      paddingX: 140,
+      paddingY: 180,
+      minScale: 0.55,
+      maxScale: 0.95,
+      topInset: 64,
+      bottomInset: 140,
+    });
+    const avgScreenX = genNodes.reduce((sum, n) => sum + (n.x * cam.scale + cam.offset.x), 0) / genNodes.length;
+    const avgScreenY = genNodes.reduce((sum, n) => sum + (n.y * cam.scale + cam.offset.y), 0) / genNodes.length;
+    expect(avgScreenX).toBeCloseTo(viewport.width / 2, 1);
+    // Usable vertical center = 64 + (720 - 64 - 140) / 2 = 322 (shifted up from 360)
+    expect(avgScreenY).toBeCloseTo(322, 1);
+  });
+
   it("syncs active generation band with Time Travel year", () => {
     const gens = [
       { level: 0, index: 1, y: 100, count: 2, minBirthYear: 1827, maxBirthYear: 1850, medianBirthYear: 1838, personIds: ["1"] },
