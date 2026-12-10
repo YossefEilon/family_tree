@@ -2551,7 +2551,7 @@ export default function HomePage() {
       graph.people[0];
     if (!person) return;
 
-    requestMapFocus({ personId: person.id, openInspector: false });
+    requestMapFocus({ personId: person.id });
     if (urlPersonParam) {
       setSelectedId(person.id);
     }
@@ -2570,7 +2570,7 @@ export default function HomePage() {
         if (urlPersonParam === selectedId) return;
         const person = findPersonInGraph(graph, urlPersonParam);
         if (person) {
-          requestMapFocus({ personId: person.id, openInspector: false });
+          requestMapFocus({ personId: person.id });
           setSelectedId(person.id);
           setExplorerPersonId(person.id);
           lastFocusedPersonParam.current = urlPersonParam;
@@ -2783,11 +2783,11 @@ export default function HomePage() {
       .catch(() => persistGraph(next));
   };
 
-  const focusOnPerson = (personId: string, openInspector = true, clearPerson = false) => {
+  const focusOnPerson = (personId: string, clearPerson = false) => {
     setFilter(null);
     navigateToView("canvas", { clearPerson });
     setExplorerPersonId(personId);
-    requestMapFocus({ personId, openInspector });
+    requestMapFocus({ personId });
   };
 
   const openRelationshipFinder = (fromId?: string | null, toId?: string | null) => {
@@ -2813,16 +2813,15 @@ export default function HomePage() {
       edgeKeys,
       summary: result.summary,
     });
-    requestMapFocus({ pathIds: [...personIds], openInspector: false });
+    requestMapFocus({ pathIds: [...personIds] });
   };
 
   const selectSearchMatch = (personId: string) => {
     setExplorerPersonId(personId);
     if (viewMode === "canvas") {
-      focusOnPerson(personId, true);
-    } else {
-      setSelectedId(personId);
+      focusOnPerson(personId);
     }
+    setSelectedId(personId);
     setQuery("");
   };
 
@@ -3074,7 +3073,7 @@ export default function HomePage() {
         onSelectPerson={id => { setSelectedId(id); setExplorerPersonId(id); }}
         onAddMember={id => (canEdit ? setAddMemberForId(id) : setSuggestRelativeForId(id))}
         onShowCanvas={id => {
-          if (id) focusOnPerson(id, true);
+          if (id) focusOnPerson(id);
           else navigateToView("canvas");
         }}
       />
@@ -3087,7 +3086,7 @@ export default function HomePage() {
         pendingPersonIds={pendingPersonIds}
         onSelectPerson={id => { setSelectedId(id); setExplorerPersonId(id); }}
         onOpenExplorer={id => { setExplorerPersonId(id); navigateToView("explorer"); }}
-        onFocusOnMap={id => focusOnPerson(id, true)}
+        onFocusOnMap={id => focusOnPerson(id)}
       />
     )}
 
@@ -3096,7 +3095,7 @@ export default function HomePage() {
         graph={graph}
         onSelectPerson={id => { setSelectedId(id); setExplorerPersonId(id); }}
         onOpenExplorer={id => { setExplorerPersonId(id); navigateToView("explorer"); }}
-        onFocusOnMap={id => focusOnPerson(id, true)}
+        onFocusOnMap={id => focusOnPerson(id)}
       />
     )}
 
@@ -3104,7 +3103,7 @@ export default function HomePage() {
       <ResearchWorkbench
         graph={graph}
         onSelectPerson={id => { setSelectedId(id); setExplorerPersonId(id); }}
-        onFocusOnMap={id => focusOnPerson(id, true)}
+        onFocusOnMap={id => focusOnPerson(id)}
         onSuggestEdit={person => setSuggestEditPerson(person)}
         onShowPathOnMap={showRelationshipPathOnMap}
       />
@@ -3114,7 +3113,6 @@ export default function HomePage() {
       <TreeMap
         graph={graph}
         personStats={personStats}
-        marriageDatesByPerson={marriageDatesByPerson}
         selectedId={selectedId}
         focusRequest={mapFocusRequest}
         filter={filter}
@@ -3156,8 +3154,12 @@ export default function HomePage() {
         isPendingNew={pendingNewPersonIds.has(selected.id)}
         onClose={() => setSelectedId(null)}
         onDelete={deletePerson}
-        onSelectRelative={id => { setSelectedId(id); setExplorerPersonId(id); }}
-        onFocusOnMap={() => { focusOnPerson(selected.id, true, true); setSelectedId(null); }}
+        onSelectRelative={id => {
+          setSelectedId(id);
+          setExplorerPersonId(id);
+          if (viewMode === "canvas") requestMapFocus({ personId: id });
+        }}
+        onFocusOnMap={() => { focusOnPerson(selected.id, true); setSelectedId(null); }}
         onOpenInExplorer={() => { setExplorerPersonId(selected.id); navigateToView("explorer", { clearPerson: true }); setSelectedId(null); }}
         onAddRelative={() => { const id = selected.id; setSelectedId(null); setAddMemberForId(id); }}
         onSuggestEdit={() => { const person = selected; setSelectedId(null); setSuggestEditPerson(person); }}

@@ -324,7 +324,7 @@ export const translations = {
       lineageSiblings: "אחים",
       lineageChildren: "ילדים",
       lineageHint: "לחצו על קרוב משפחה למעבר מהיר במפה",
-      quickHintDesktop: "💡 לחצו על אדם לפרטים מהירים · לחיצה כפולה לכרטיס מלא",
+      quickHintDesktop: "💡 לחצו על אדם לפתיחת הכרטיס המלא",
     },
     explorer: {
       empty: "אין אנשים להצגה עדיין.",
@@ -1257,7 +1257,7 @@ export const translations = {
       lineageSiblings: "Siblings",
       lineageChildren: "Children",
       lineageHint: "Click any relative to glide directly to them",
-      quickHintDesktop: "💡 Click a person to preview · Double-click for full profile",
+      quickHintDesktop: "💡 Click a person to open their full profile",
     },
     explorer: {
       empty: "No people to display yet.",

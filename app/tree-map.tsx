@@ -43,7 +43,6 @@ import {
   type TimelineStatus,
 } from "@/lib/map-utils";
 import { useLanguage } from "./language-provider";
-import { relativesOf } from "./mobile-tree";
 import { PersonAvatar } from "./person-avatar";
 import { CloseIcon, FitAllIcon, UiIcon } from "./ui-icon";
 import { EraParallaxBackdrop } from "./era-parallax-backdrop";
@@ -68,7 +67,6 @@ export type MapFocusRequest = {
   personId?: string;
   fitAll?: boolean;
   pathIds?: string[];
-  openInspector?: boolean;
   nonce: number;
 };
 
@@ -77,7 +75,6 @@ type CameraState = { scale: number; x: number; y: number };
 type TreeMapProps = {
   graph: FamilyGraph;
   personStats: Map<string, PersonStats>;
-  marriageDatesByPerson: Map<string, string>;
   selectedId: string | null;
   focusRequest: MapFocusRequest | null;
   filter: string | null;
@@ -124,7 +121,6 @@ type MapNodeProps = {
   canEdit: boolean;
   pendingKind?: "new" | "edit";
   onSelect: () => void;
-  onDoubleClick: () => void;
   onHoverStart: () => void;
   onHoverEnd: () => void;
   onToggleCollapse: () => void;
@@ -149,7 +145,6 @@ function MapPersonNode({
   canEdit,
   pendingKind,
   onSelect,
-  onDoubleClick,
   onHoverStart,
   onHoverEnd,
   onToggleCollapse,
@@ -211,7 +206,6 @@ function MapPersonNode({
         className={cardClasses}
         transform={`translate(${person.x - NODE_WIDTH / 2},${person.y - NODE_HEIGHT / 2})`}
         onClick={onSelect}
-        onDoubleClick={e => { e.stopPropagation(); onDoubleClick(); }}
         onPointerEnter={onHoverStart}
         onPointerLeave={onHoverEnd}
         role="button"
@@ -281,7 +275,6 @@ function MapPersonNode({
       className={cardClasses}
       transform={`translate(${person.x - NODE_WIDTH / 2},${person.y - NODE_HEIGHT / 2})`}
       onClick={onSelect}
-      onDoubleClick={e => { e.stopPropagation(); onDoubleClick(); }}
       onPointerEnter={onHoverStart}
       onPointerLeave={onHoverEnd}
       role="button"
@@ -421,7 +414,6 @@ function MapPersonNode({
 export default function TreeMap({
   graph,
   personStats,
-  marriageDatesByPerson,
   selectedId,
   focusRequest,
   filter,
@@ -453,9 +445,8 @@ export default function TreeMap({
   const [zenMode, setZenMode] = useState(false);
   const [displayMenuOpen, setDisplayMenuOpen] = useState(false);
 
-  // Interactive focus & inspector states
+  // Interactive focus states
   const [focusedId, setFocusedId] = useState<string | null>(null);
-  const [inspectorId, setInspectorId] = useState<string | null>(null);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [collapsedIds, setCollapsedIds] = useState<Set<string>>(() => new Set());
 
@@ -652,7 +643,7 @@ export default function TreeMap({
   useEffect(() => () => cancelAnimation(), [cancelAnimation]);
 
   const focusNode = useCallback(
-    (personId: string, options?: { openInspector?: boolean; targetScale?: number; instant?: boolean }) => {
+    (personId: string, options?: { targetScale?: number; instant?: boolean }) => {
       const positioned = layout.people.find(p => p.id === personId);
       if (!positioned) return;
       setPinnedGenerationLevel(null);
@@ -667,9 +658,6 @@ export default function TreeMap({
       );
       setFocusedId(personId);
       onFocusChange?.(personId);
-      if (options?.openInspector) {
-        setInspectorId(personId);
-      }
     },
     [layout.people, svgSize.width, svgSize.height, isMobile, animateCameraTo, onFocusChange]
   );
@@ -732,7 +720,7 @@ export default function TreeMap({
     if (!rootPerson) return;
     if (filter) onSetFilter(null);
     if (collapsedIds.size > 0) setCollapsedIds(new Set());
-    focusNode(rootPerson.id, { openInspector: false, targetScale: isMobile ? 0.85 : 0.95 });
+    focusNode(rootPerson.id, { targetScale: isMobile ? 0.85 : 0.95 });
   }, [graph.people, layout.people, filter, onSetFilter, collapsedIds.size, focusNode, isMobile]);
 
   const jumpToGeneration = useCallback(
@@ -793,7 +781,6 @@ export default function TreeMap({
           maxScale: 1.05,
         });
         animateCameraTo({ scale: cam.scale, x: cam.offset.x, y: cam.offset.y }, 460);
-        setInspectorId(null);
       }
       return;
     }
@@ -801,7 +788,7 @@ export default function TreeMap({
       if (!layout.people.some(p => p.id === focusRequest.personId) && collapsedIds.size > 0) {
         setCollapsedIds(new Set());
       }
-      focusNode(focusRequest.personId, { openInspector: focusRequest.openInspector ?? false });
+      focusNode(focusRequest.personId);
     }
   }, [focusRequest, layout.people, svgSize, collapsedIds.size, focusNode, fitTreeToScreen, animateCameraTo]);
 
@@ -886,13 +873,12 @@ export default function TreeMap({
         setTimelineActive(prev => !prev);
       } else if (event.key === "Escape") {
         setDisplayMenuOpen(false);
-        if (inspectorId) setInspectorId(null);
-        else if (focusedId) setFocusedId(null);
+        if (focusedId) setFocusedId(null);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [selectedId, zoomByFactor, fitTreeToScreen, focusRoot, inspectorId, focusedId]);
+  }, [selectedId, zoomByFactor, fitTreeToScreen, focusRoot, focusedId]);
 
   // Pointer pan + pinch-zoom + double-tap
   const handlePointerDown = (event: React.PointerEvent<SVGSVGElement>) => {
@@ -1091,8 +1077,8 @@ export default function TreeMap({
   const handleNodeSelect = (personId: string) => {
     if (didDrag.current) return;
     setFocusedId(personId);
-    setInspectorId(personId);
     onFocusChange?.(personId);
+    onOpenFullProfile(personId);
     // Gentle camera glide if the node is near/outside the edges or zoomed too far out to read comfortably
     const positioned = layout.people.find(p => p.id === personId);
     if (positioned) {
@@ -1116,12 +1102,6 @@ export default function TreeMap({
   };
 
   const filterPerson = filter ? graph.people.find(p => p.id === filter) : null;
-  const inspectorPerson = inspectorId ? graph.people.find(p => p.id === inspectorId) ?? null : null;
-  const inspectorRelatives = useMemo(
-    () => (inspectorPerson ? relativesOf(graph, inspectorPerson.id) : null),
-    [graph, inspectorPerson]
-  );
-  const inspectorStats = inspectorPerson ? personStats.get(inspectorPerson.id) ?? { children: 0, descendants: 0 } : null;
 
   // Viewport rectangle in normalized Minimap coordinates
   const minimapViewport = useMemo(() => {
@@ -1406,7 +1386,6 @@ export default function TreeMap({
         onPointerCancel={handlePointerUp}
         onClick={e => {
           if (e.target === svgRef.current && !didDrag.current) {
-            setInspectorId(null);
             setFocusedId(null);
             setDisplayMenuOpen(false);
           }
@@ -1537,7 +1516,6 @@ export default function TreeMap({
                       : undefined
                 }
                 onSelect={() => handleNodeSelect(person.id)}
-                onDoubleClick={() => onOpenFullProfile(person.id)}
                 onHoverStart={() => { if (!isMobile) setHoveredId(person.id); }}
                 onHoverEnd={() => { if (!isMobile) setHoveredId(curr => (curr === person.id ? null : curr)); }}
                 onToggleCollapse={() => toggleCollapse(person.id)}
@@ -1547,135 +1525,6 @@ export default function TreeMap({
           })}
         </g>
       </svg>
-
-      {/* Non-Blocking Floating Quick-Inspect Card */}
-      {inspectorPerson && inspectorRelatives && inspectorStats && !zenMode && (
-        <aside className="studio-inspector" aria-label={personName(inspectorPerson, locale)}>
-          <div className="studio-inspector-head">
-            <PersonAvatar person={inspectorPerson} size="small" />
-            <div className="studio-inspector-title">
-              <strong>{personName(inspectorPerson, locale)}</strong>
-              <small>
-                {[
-                  personPreviousLastName(inspectorPerson, locale)
-                    ? t.canvas.maidenPrefix(personPreviousLastName(inspectorPerson, locale)!)
-                    : null,
-                  personRole(inspectorPerson, locale),
-                  inspectorPerson.birthYear
-                    ? `${inspectorPerson.birthYear}${inspectorPerson.deathYear ? `–${inspectorPerson.deathYear}` : ""}`
-                    : null,
-                  ageLabel(inspectorPerson, new Date(), locale),
-                ]
-                  .filter(Boolean)
-                  .join(" · ")}
-              </small>
-            </div>
-            <button
-              type="button"
-              className="studio-inspector-close"
-              onClick={() => setInspectorId(null)}
-              aria-label={t.canvas.quickInspectClose}
-            >
-              <CloseIcon />
-            </button>
-          </div>
-
-          {(personBirthCountry(inspectorPerson, locale) || marriageDatesByPerson.get(inspectorPerson.id)) && (
-            <div className="studio-inspector-facts">
-              {personBirthCountry(inspectorPerson, locale) && (
-                <span className="studio-fact-chip"><UiIcon name="location" size="xs" /> {personBirthCountry(inspectorPerson, locale)}</span>
-              )}
-              {marriageDatesByPerson.get(inspectorPerson.id) && (
-                <span className="studio-fact-chip">💍 {marriageDatesByPerson.get(inspectorPerson.id)}</span>
-              )}
-            </div>
-          )}
-
-          {/* Primary & Quick Actions */}
-          <div className="studio-inspector-actions">
-            <button
-              type="button"
-              className="button primary studio-inspector-primary"
-              onClick={() => onOpenFullProfile(inspectorPerson.id)}
-            >
-              {t.canvas.openFullProfile}
-            </button>
-            <div className="studio-inspector-secondary">
-              <button
-                type="button"
-                className="button ghost small-btn"
-                onClick={() => {
-                  onSetFilter(inspectorPerson.id);
-                  setInspectorId(null);
-                }}
-              >
-                🌿 {t.canvas.isolateBranch}
-              </button>
-              <button
-                type="button"
-                className="button ghost small-btn"
-                onClick={() => onOpenRelationshipFinder(inspectorPerson.id)}
-              >
-                🔗 {t.canvas.findRelation}
-              </button>
-              {inspectorStats.children > 0 && (
-                <button
-                  type="button"
-                  className="button ghost small-btn"
-                  onClick={() => toggleCollapse(inspectorPerson.id)}
-                >
-                  {collapsedIds.has(inspectorPerson.id) ? `＋ ${t.canvas.expandSubtree}` : `− ${t.canvas.collapseSubtree}`}
-                </button>
-              )}
-              {canEdit && (
-                <button
-                  type="button"
-                  className="button ghost small-btn"
-                  onClick={() => onAddMember(inspectorPerson.id)}
-                >
-                  {t.canvas.cardAddRelation}
-                </button>
-              )}
-            </div>
-          </div>
-
-          {/* Tappable Family Jump-Chips */}
-          {(inspectorRelatives.parents.length > 0 ||
-            inspectorRelatives.partners.length > 0 ||
-            inspectorRelatives.children.length > 0 ||
-            inspectorRelatives.siblings.length > 0) && (
-            <div className="studio-inspector-relatives">
-              <span className="studio-rel-hint">{t.canvas.lineageHint}</span>
-              {(
-                [
-                  { label: t.canvas.lineageParents, list: inspectorRelatives.parents },
-                  { label: t.canvas.lineageSpouse, list: inspectorRelatives.partners },
-                  { label: t.canvas.lineageChildren, list: inspectorRelatives.children },
-                  { label: t.canvas.lineageSiblings, list: inspectorRelatives.siblings },
-                ] as const
-              )
-                .filter(group => group.list.length > 0)
-                .map(group => (
-                  <div key={group.label} className="studio-rel-group">
-                    <span className="studio-rel-label">{group.label}</span>
-                    <div className="studio-rel-chips">
-                      {group.list.map(rel => (
-                        <button
-                          key={rel.id}
-                          type="button"
-                          className="studio-rel-chip"
-                          onClick={() => focusNode(rel.id, { openInspector: true })}
-                        >
-                          {personName(rel, locale)}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-            </div>
-          )}
-        </aside>
-      )}
 
       {/* Chronological Time-Travel Scrubber */}
       {timelineActive && !zenMode && (
