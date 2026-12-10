@@ -3903,7 +3903,11 @@ img.mobile-avatar { object-fit: cover; object-position: center; }
 .stories-content-wrap {
   width: min(1220px, calc(100% - 32px));
   margin: 0 auto;
-  padding: 24px 0 80px;
+  padding: 28px 0 80px;
+}
+
+.whitespace-nowrap {
+  white-space: nowrap;
 }
 
 /* Hero Section */
@@ -3999,6 +4003,7 @@ img.mobile-avatar { object-fit: cover; object-position: center; }
 .flow-nav {
   position: sticky;
   top: 72px;
+  scroll-margin-top: 84px;
   z-index: 30;
   display: flex;
   align-items: center;
@@ -8069,6 +8074,13 @@ body:not([data-time-travel="true"]):has(.pwa-install) .app-shell {
   margin-bottom: 10px;
 }
 
+.route-stop-unit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
 .route-stop-pill {
   font-size: 0.78rem;
   font-weight: 600;
@@ -9354,6 +9366,8 @@ body:not([data-time-travel="true"]):has(.pwa-install) .app-shell {
 
 .member-foot-cta {
   color: #b86b28;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .member-foot-cta-slate {
@@ -9435,7 +9449,7 @@ body:not([data-time-travel="true"]):has(.pwa-install) .app-shell {
 }
 
 .story-modal-portrait-wrap {
-  text-align: center;
+  text-align: start;
   margin-bottom: 16px;
 }
 

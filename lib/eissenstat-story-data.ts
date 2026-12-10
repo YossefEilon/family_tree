@@ -312,7 +312,7 @@ export const eissenstatStoryHe: EissenstatStoryData = {
     "timeline": [
       {
         "year": "1942",
-        "label": "פריז → איטיי",
+        "label": "פריז ← איטיי",
         "desc": "ז׳קלין (6.5) ופלורנס (18 חודשים) נשלחות ברכבת לחבל פואטו."
       },
       {

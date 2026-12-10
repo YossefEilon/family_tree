@@ -6,6 +6,7 @@ import { withLocaleParam, type Locale } from "@/lib/i18n";
 import { PERSON_STORIES_CATALOG } from "@/lib/person-stories";
 import { STORIES_CATALOG, type StoryId } from "@/lib/stories-catalog";
 import { useLanguage } from "../../language-provider";
+import { renderBidiText } from "./render-links";
 
 interface StorySwitcherProps {
   locale: Locale;
@@ -85,14 +86,14 @@ export function StorySwitcher({ locale, activeStory, onSelectStory }: StorySwitc
 
               <div className="story-switcher-body">
                 <div className="story-switcher-top">
-                  <span className="story-switcher-eyebrow">{entry.eyebrow[locale]}</span>
+                  <span className="story-switcher-eyebrow">{renderBidiText(entry.eyebrow[locale])}</span>
                 </div>
-                <strong>{entry.title[locale]}</strong>
-                <small>{entry.subtitle[locale]}</small>
+                <strong>{renderBidiText(entry.title[locale])}</strong>
+                <small>{renderBidiText(entry.subtitle[locale])}</small>
                 <div className="story-switcher-chips">
                   {entry.metaChips[locale].map((chip) => (
                     <span key={chip} className="story-meta-chip">
-                      {chip}
+                      {renderBidiText(chip)}
                     </span>
                   ))}
                 </div>

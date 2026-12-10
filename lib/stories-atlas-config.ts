@@ -51,8 +51,8 @@ export const STORY_STATION_PLACEMENTS: Record<StoryId, Record<string, StationPla
     kiryat_ata: { x: 85.0, y: 69.5, region: "israel" },
   },
   podlowski: {
-    lyszkowice_tomaszow: { x: 73.5, y: 36.0, region: "poland" },
-    belchatow: { x: 72.0, y: 35.0, region: "poland" },
+    lyszkowice_tomaszow: { x: 74.8, y: 33.8, region: "poland" },
+    belchatow: { x: 71.2, y: 36.8, region: "poland" },
     vilnius_japan: { x: 78.5, y: 27.5, region: "poland" },
     new_york_milwaukee: { x: 15.0, y: 52.0, region: "rochester" },
     holon_israel: { x: 85.6, y: 72.2, region: "israel" },
