@@ -10,6 +10,53 @@ import MobileBottomNav from "../../../mobile-nav";
 import { StoriesHeader } from "../../components/stories-header";
 import { StorySectionFooter, StoryTabBar, type StoryTabItem } from "../../components/story-tab-bar";
 import type { ReadingScale } from "../../components/chapter-reader";
+import { PersonStorySuggestModal } from "./person-story-suggest-modal";
+
+const ARABIC_RUN_RE = /([\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]+(?:\s+[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]+)*)/g;
+const LATIN_RUN_RE =
+  /([A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ0-9\-_]*(?:[./'’][A-Za-zÀ-ÖØ-öø-ÿ0-9\-_]+)*(?:[ \u00A0]+(?:\/[ \u00A0]+)?[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ0-9\-_]*(?:[./'’][A-Za-zÀ-ÖØ-öø-ÿ0-9\-_]+)*)*)/g;
+
+function renderLatinIsolated(text: string, keyPrefix: string): React.ReactNode {
+  if (!/[A-Za-zÀ-ÖØ-öø-ÿ]/.test(text)) {
+    return text;
+  }
+  const parts = text.split(LATIN_RUN_RE);
+  return parts.map((part, idx) =>
+    idx % 2 === 1 ? (
+      <bdi key={`${keyPrefix}-bdi-${idx}`} dir="ltr">
+        {part}
+      </bdi>
+    ) : (
+      <React.Fragment key={`${keyPrefix}-txt-${idx}`}>{part}</React.Fragment>
+    )
+  );
+}
+
+function renderRichText(text: string, isRtl = true): React.ReactNode {
+  const hasArabic = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(text);
+  const hasLatin = isRtl && /[A-Za-zÀ-ÖØ-öø-ÿ]/.test(text);
+
+  if (!hasArabic && !hasLatin) {
+    return text;
+  }
+
+  if (!hasArabic) {
+    return renderLatinIsolated(text, "rt");
+  }
+
+  const parts = text.split(ARABIC_RUN_RE);
+  return parts.map((part, idx) =>
+    idx % 2 === 1 ? (
+      <span key={`ar-${idx}`} lang="ar" dir="rtl" className="font-arabic">
+        {part}
+      </span>
+    ) : (
+      <React.Fragment key={`seg-${idx}`}>
+        {isRtl ? renderLatinIsolated(part, `seg-${idx}`) : part}
+      </React.Fragment>
+    )
+  );
+}
 
 const READING_SCALE_KEY = "family_stories_reading_scale";
 
@@ -40,9 +87,13 @@ export default function PersonStoryClient({ slug }: PersonStoryClientProps) {
   const isFallbackHebrew = isEn && !hasPersonStoryTranslation(slug, "en");
   const contentDir = isFallbackHebrew ? "rtl" : dir;
   const contentLocale = isFallbackHebrew ? "he" : locale;
+  const isContentRtl = contentDir === "rtl";
+  const rt = (text: string) => renderRichText(text, isContentRtl);
 
   const [activeTab, setActiveTab] = useState<PersonStoryTab>("story");
   const [readingScale, setReadingScale] = useState<ReadingScale>("md");
+  const [suggestOpen, setSuggestOpen] = useState(false);
+  const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -182,6 +233,15 @@ export default function PersonStoryClient({ slug }: PersonStoryClientProps) {
               <span aria-hidden="true">🌳</span>
               <span>{isEn ? "View in Family Tree" : "צפייה בעץ המשפחה"}</span>
             </Link>
+
+            <button
+              type="button"
+              className="person-story-pill-link person-story-pill-suggest"
+              onClick={() => setSuggestOpen(true)}
+            >
+              <span aria-hidden="true">+</span>
+              <span>{isEn ? "Suggest Correction / Info" : "הצע תיקון / מידע"}</span>
+            </button>
           </div>
 
           <div
@@ -230,10 +290,23 @@ export default function PersonStoryClient({ slug }: PersonStoryClientProps) {
             />
             <div className="person-story-hero-scrim" aria-hidden="true" />
             <div className="person-story-hero-content">
-              <span className="person-story-hero-badge">{story.hero.badge}</span>
-              <h1>{story.hero.name}</h1>
-              <p className="person-story-hero-dates">{story.hero.dates}</p>
-              <p className="person-story-hero-role">{story.hero.role}</p>
+              <div className="person-story-hero-top-row">
+                {story.hero.portraitSrc && (
+                  <div className="person-story-hero-portrait">
+                    <img
+                      src={story.hero.portraitSrc}
+                      alt={story.hero.portraitAlt ?? story.hero.name}
+                      loading="eager"
+                    />
+                  </div>
+                )}
+                <div className="person-story-hero-title-col">
+                  <span className="person-story-hero-badge">{story.hero.badge}</span>
+                  <h1>{story.hero.name}</h1>
+                  <p className="person-story-hero-dates">{rt(story.hero.dates)}</p>
+                </div>
+              </div>
+              <p className="person-story-hero-role">{rt(story.hero.role)}</p>
 
               {story.hero.stats.length > 0 && (
                 <div className="person-story-hero-stats">
@@ -247,7 +320,7 @@ export default function PersonStoryClient({ slug }: PersonStoryClientProps) {
               )}
             </div>
           </div>
-          <p className="person-story-hero-caption">{story.hero.imageCaption}</p>
+          <p className="person-story-hero-caption">{rt(story.hero.imageCaption)}</p>
         </section>
 
         {/* Sticky Section Tabs */}
@@ -267,8 +340,8 @@ export default function PersonStoryClient({ slug }: PersonStoryClientProps) {
                 <div key={fact.label} className="person-story-fact">
                   <dt>{fact.label}</dt>
                   <dd>
-                    {fact.value}
-                    {fact.note && <small>{fact.note}</small>}
+                    {rt(fact.value)}
+                    {fact.note && <small>{rt(fact.note)}</small>}
                   </dd>
                 </div>
               ))}
@@ -285,24 +358,36 @@ export default function PersonStoryClient({ slug }: PersonStoryClientProps) {
                   if (block.type === "paragraph") {
                     return (
                       <p key={idx}>
-                        {block.text}
+                        {rt(block.text)}
                         {block.unverifiedPrefix && (
                           <>
                             {" "}
-                            <span className="person-story-unv">{block.unverifiedPrefix}</span>
-                            {block.unverifiedSegment ? ` ${block.unverifiedSegment}` : ""}
+                            <span
+                              className="person-story-unv"
+                              title={block.unverifiedTooltip}
+                              aria-label={
+                                block.unverifiedTooltip
+                                  ? `${block.unverifiedPrefix}: ${block.unverifiedTooltip}`
+                                  : undefined
+                              }
+                            >
+                              {block.unverifiedPrefix}
+                            </span>
+                            {block.unverifiedSegment
+                              ? <> {rt(block.unverifiedSegment)}</>
+                              : ""}
                           </>
                         )}
-                        {block.afterUnverified ? ` ${block.afterUnverified}` : ""}
+                        {block.afterUnverified ? <> {rt(block.afterUnverified)}</> : ""}
                       </p>
                     );
                   }
                   if (block.type === "quote") {
                     return (
                       <blockquote key={idx} className="person-story-quote">
-                        <p>{block.text}</p>
+                        <p>{rt(block.text)}</p>
                         <footer className="person-story-quote-who">
-                          {block.attribution}
+                          {rt(block.attribution)}
                           {block.unverifiedNote && (
                             <span className="person-story-unv">{block.unverifiedNote}</span>
                           )}
@@ -313,14 +398,14 @@ export default function PersonStoryClient({ slug }: PersonStoryClientProps) {
                   return (
                     <figure key={idx} className="person-story-photo">
                       <img src={block.src} alt={block.alt} loading="lazy" />
-                      <figcaption>{block.caption}</figcaption>
+                      <figcaption>{rt(block.caption)}</figcaption>
                     </figure>
                   );
                 })}
               </div>
 
               {story.narrative.footnote && (
-                <p className="person-story-footnote">{story.narrative.footnote}</p>
+                <p className="person-story-footnote">{rt(story.narrative.footnote)}</p>
               )}
             </article>
           </div>
@@ -337,11 +422,11 @@ export default function PersonStoryClient({ slug }: PersonStoryClientProps) {
               <ol className="person-story-timeline">
                 {story.timeline.events.map((ev, idx) => (
                   <li key={`${ev.year}-${idx}`}>
-                    <span className="person-story-yr">{ev.year}</span>
+                    <span className="person-story-yr">{rt(ev.year)}</span>
                     <span className="person-story-dot" aria-hidden="true" />
                     <div className="person-story-ev">
-                      <strong>{ev.title}</strong>
-                      <span>{ev.detail}</span>
+                      <strong>{rt(ev.title)}</strong>
+                      <span>{rt(ev.detail)}</span>
                     </div>
                   </li>
                 ))}
@@ -353,7 +438,7 @@ export default function PersonStoryClient({ slug }: PersonStoryClientProps) {
                 {story.family.heading}
                 <span className="person-story-rule" aria-hidden="true" />
               </h2>
-              <p className="person-story-intro">{story.family.intro}</p>
+              <p className="person-story-intro">{rt(story.family.intro)}</p>
               <ul className="person-story-family-list">
                 {story.family.members.map((member) => (
                   <li key={member.name}>
@@ -363,16 +448,16 @@ export default function PersonStoryClient({ slug }: PersonStoryClientProps) {
                           href={buildHref("/", { person: member.personId })}
                           className="person-story-member-link"
                         >
-                          {member.name}
+                          {rt(member.name)}
                         </Link>
                       ) : (
-                        <strong>{member.name}</strong>
+                        <strong>{rt(member.name)}</strong>
                       )}
                       {member.dates && (
-                        <span className="person-story-member-dates">({member.dates})</span>
+                        <span className="person-story-member-dates">({rt(member.dates)})</span>
                       )}
                     </div>
-                    <p>{member.note}</p>
+                    <p>{rt(member.note)}</p>
                   </li>
                 ))}
               </ul>
@@ -384,7 +469,7 @@ export default function PersonStoryClient({ slug }: PersonStoryClientProps) {
                     alt={story.family.photo.alt}
                     loading="lazy"
                   />
-                  <figcaption>{story.family.photo.caption}</figcaption>
+                  <figcaption>{rt(story.family.photo.caption)}</figcaption>
                 </figure>
               )}
             </section>
@@ -424,15 +509,15 @@ export default function PersonStoryClient({ slug }: PersonStoryClientProps) {
                     {story.findings.rows.map((row, idx) => (
                       <tr key={`${row.topic}-${idx}`}>
                         <td className="f-topic">
-                          <strong>{row.topic}</strong>
+                          <strong>{rt(row.topic)}</strong>
                         </td>
-                        <td className="f-detail">{row.detail}</td>
+                        <td className="f-detail">{rt(row.detail)}</td>
                         <td className="f-grade">
                           <span className={`person-story-chip chip-${row.grade}`}>
                             {row.gradeLabel}
                           </span>
                         </td>
-                        <td className="f-src">{row.source}</td>
+                        <td className="f-src">{rt(row.source)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -443,16 +528,16 @@ export default function PersonStoryClient({ slug }: PersonStoryClientProps) {
             {story.deepDives.map((dive) => (
               <section key={dive.id} id={dive.id} className="person-story-card">
                 <h2 className="person-story-heading">
-                  {dive.heading}
+                  {rt(dive.heading)}
                   <span className="person-story-rule" aria-hidden="true" />
                 </h2>
-                {dive.intro && <p className="person-story-intro">{dive.intro}</p>}
+                {dive.intro && <p className="person-story-intro">{rt(dive.intro)}</p>}
 
                 {dive.bullets && dive.bullets.length > 0 && (
                   <ul className="person-story-clean-list">
                     {dive.bullets.map((b, idx) => (
                       <li key={idx}>
-                        <strong>{b.bold}</strong> {b.text}
+                        <strong>{rt(b.bold)}</strong> {rt(b.text)}
                       </li>
                     ))}
                   </ul>
@@ -461,16 +546,16 @@ export default function PersonStoryClient({ slug }: PersonStoryClientProps) {
                 {dive.quotes &&
                   dive.quotes.map((q, idx) => (
                     <blockquote key={idx} className="person-story-quote">
-                      <p>{q.text}</p>
+                      <p>{rt(q.text)}</p>
                       <footer className="person-story-quote-who">
-                        {q.attribution}
+                        {rt(q.attribution)}
                         {q.unverifiedBadge && (
                           <>
                             {" "}
                             <span className="person-story-unv">{q.unverifiedBadge}</span>
                           </>
                         )}
-                        {q.afterBadgeNote ? ` ${q.afterBadgeNote}` : ""}
+                        {q.afterBadgeNote ? <> {rt(q.afterBadgeNote)}</> : ""}
                       </footer>
                     </blockquote>
                   ))}
@@ -478,7 +563,7 @@ export default function PersonStoryClient({ slug }: PersonStoryClientProps) {
                 {dive.closingParagraphs &&
                   dive.closingParagraphs.map((para, idx) => (
                     <p key={idx} className="person-story-closing-p">
-                      {para}
+                      {rt(para)}
                     </p>
                   ))}
               </section>
@@ -497,7 +582,7 @@ export default function PersonStoryClient({ slug }: PersonStoryClientProps) {
               <ul className="person-story-open-list">
                 {story.openQuestions.items.map((item, idx) => (
                   <li key={idx}>
-                    <strong>{item.title}</strong> — {item.detail}
+                    <strong>{rt(item.title)}</strong> — {rt(item.detail)}
                   </li>
                 ))}
               </ul>
@@ -505,7 +590,7 @@ export default function PersonStoryClient({ slug }: PersonStoryClientProps) {
               <h3 className="person-story-subheading">{story.openQuestions.nextStepsHeading}</h3>
               <ul className="person-story-clean-list">
                 {story.openQuestions.nextSteps.map((step, idx) => (
-                  <li key={idx}>{step}</li>
+                  <li key={idx}>{rt(step)}</li>
                 ))}
               </ul>
             </section>
@@ -525,12 +610,12 @@ export default function PersonStoryClient({ slug }: PersonStoryClientProps) {
                   <li key={idx}>
                     {item.url ? (
                       <a href={item.url} target="_blank" rel="noopener noreferrer">
-                        {item.title}
+                        {rt(item.title)}
                       </a>
                     ) : (
-                      <strong>{item.title}</strong>
+                      <strong>{rt(item.title)}</strong>
                     )}{" "}
-                    <span className="person-story-source-note">— {item.note}</span>
+                    <span className="person-story-source-note">— {rt(item.note)}</span>
                     {item.extraLinks && item.extraLinks.length > 0 && (
                       <span className="person-story-source-extra">
                         {item.extraLinks.map((extra) => (
@@ -538,10 +623,10 @@ export default function PersonStoryClient({ slug }: PersonStoryClientProps) {
                             {" "}
                             ·{" "}
                             <a href={extra.url} target="_blank" rel="noopener noreferrer">
-                              {extra.label}
+                              {rt(extra.label)}
                             </a>
                             {extra.note ? (
-                              <span className="person-story-source-note"> — {extra.note}</span>
+                              <span className="person-story-source-note"> — {rt(extra.note)}</span>
                             ) : null}
                           </span>
                         ))}
@@ -552,7 +637,7 @@ export default function PersonStoryClient({ slug }: PersonStoryClientProps) {
               </ol>
             </section>
 
-            <footer className="person-story-footer-note">{story.footerNote}</footer>
+            <footer className="person-story-footer-note">{rt(story.footerNote)}</footer>
           </div>
         )}
 
@@ -564,6 +649,26 @@ export default function PersonStoryClient({ slug }: PersonStoryClientProps) {
           theme={story.theme}
         />
       </main>
+
+      <PersonStorySuggestModal
+        open={suggestOpen}
+        slug={story.slug}
+        personId={story.personId}
+        personName={story.hero.name}
+        locale={locale}
+        onClose={() => setSuggestOpen(false)}
+        onSubmitted={() => {
+          setSuggestOpen(false);
+          setToastMsg(
+            isEn
+              ? "Thank you! Your suggestion was sent for review."
+              : "תודה! ההצעה נשלחה לבדיקת מנהלי העץ."
+          );
+          setTimeout(() => setToastMsg(null), 4000);
+        }}
+      />
+
+      {toastMsg && <div className="stories-toast">{toastMsg}</div>}
 
       <MobileBottomNav active="stories" />
     </div>

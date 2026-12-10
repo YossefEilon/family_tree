@@ -11,6 +11,8 @@ export const bentzionElbazStoryEn: PersonStoryData = personStoryDataSchema.parse
       "Aerial view of the old town of Ghardaïa in the M'zab Valley, Algeria — dense sand-colored houses rising around the mosque minaret",
     imageCaption:
       "Ghardaïa, his birthplace in the M'zab Valley of the Algerian Sahara. Photo: Zoom Algérie (© ASA).",
+    portraitSrc: "/images/portraits/1a6bd34c-547f-468f-9562-79ebaf8f6a5c.webp",
+    portraitAlt: "Portrait of Ben-Zion Elbaz",
     badge: "Personal Biography · Ghardaïa · Aflou · Kiryat Ata",
     name: "Ben-Zion Elbaz",
     dates: "January 25, 1892, Ghardaïa, Algeria — December 31, 1974, Bnei Brak, Israel",
@@ -19,24 +21,24 @@ export const bentzionElbazStoryEn: PersonStoryData = personStoryDataSchema.parse
       { value: "82", label: "Years of Life (1892–1974)" },
       { value: "6", label: "Children" },
       { value: "1957", label: "Aliyah to Israel" },
-      { value: "8", label: "Documented Sources" },
+      { value: "9", label: "Documented Sources" },
     ],
   },
   facts: [
     {
       label: "Birth",
-      value: "January 25, 1892, Ghardaïa",
-      note: "Date and place verified in Geneanet; the Hebrew date 25 Tevet 5652 is from family tradition only and remains unverified",
+      value: "January 25, 1892 (25 Tevet 5652 — direct conversion from the Gregorian date)",
+      note: "Gregorian birth date and place (Ghardaïa) verified in Geneanet",
     },
     {
       label: "Parents",
-      value: "Yosef Elbaz (1844–1927) & Gamra Elbaz",
-      note: "From the family tree; no independent online record found",
+      value: "Yosef Elbaz (1844–1927) & Gamora (Gamra) Elbaz",
+      note: 'Documented in "Vayikach Amram", p. 148 (by his brother-in-law Rabbi Amram ben Peretz Sabban; National Library of Israel) and the family tree',
     },
     {
       label: "Spouse",
       value: "Najma (née Zenou)",
-      note: "Passed away 21 Av 5742 (August 11, 1982) and is buried beside him at the Bnei Brak Cemetery. The BillionGraves transcription (August 1, 2010) contains a year transcription error; final confirmation awaits the cemetery registry. See the name analysis under Research & Evidence.",
+      note: "Passed away 21 Av 5742 (August 10, 1982) and is buried beside him at the Bnei Brak Cemetery. The BillionGraves transcription (August 1, 2010) contains a year transcription error; final confirmation awaits the cemetery registry. See the name analysis under Research & Evidence.",
     },
     {
       label: "Role",
@@ -58,21 +60,22 @@ export const bentzionElbazStoryEn: PersonStoryData = personStoryDataSchema.parse
       value: "Bnei Brak Cemetery, Hazon Ish Street",
       note: "Also known as the Ponevezh Cemetery; double plot — Najma is buried beside him. Exact block and plot numbers are not published.",
     },
+    {
+      label: "Children",
+      value: "6 children — Eliyahu, Gabi (Levana), Miriam, Louise (Saada), Judith, and Elazar",
+      note: "Four daughters and two sons (per Bituah Leumi and the family tree)",
+    },
   ],
   narrative: {
     heading: "Life Story",
     blocks: [
       {
         type: "paragraph",
-        text: "Ben-Zion Elbaz was born on January 25, 1892, in Ghardaïa, a desert oasis in southern Algeria home to an ancient and vibrant Jewish community.",
-        unverifiedPrefix: "Unverified",
-        unverifiedSegment: "He was the son of Yosef and Gamra Elbaz.",
-        afterUnverified:
-          "Together with his wife Najma (née Zenou), he moved north to Aflou, a town in the Atlas Mountains, where he and his family were among the founders of the Jewish community.",
+        text: "Ben-Zion Elbaz was born on January 25, 1892 (25 Tevet 5652), in Ghardaïa, a desert oasis in southern Algeria home to an ancient and vibrant Jewish community. He was the son of Yosef and Gamora (Gamra) Elbaz. Together with his wife Najma (née Zenou), he moved north to Aflou, a town in the Atlas Mountains, where he and his family were among the founders of the Jewish community.",
       },
       {
         type: "paragraph",
-        text: 'In Aflou, Ben-Zion served for many years as the head of the Jewish community — an official leader recognized by the authorities and titled "Al-Caïd" (Arabic: قائد, "commander" — a local notable who exercised administrative and judicial functions under French rule). He was deeply respected and beloved: his granddaughter Yehudit recalled that even Muslim neighbors in dispute accepted his arbitration because of his integrity, and remembered him as a man with a warm sense of humor. He also owned a café named "Bordeaux," where he poured mahia — traditional fig brandy — for trusted friends.',
+        text: 'In Aflou, Ben-Zion served for many years as the head of the Jewish community — an official leader recognized by the authorities and titled "Al-Caïd" (Arabic: القائد, "commander" — a local notable who exercised administrative and judicial functions under French rule). He was deeply respected and beloved: his granddaughter Yehudit recalled that even Muslim neighbors in dispute accepted his arbitration because of his integrity, and remembered him as a man with a warm sense of humor. He also owned a café named "Bordeaux," where he poured mahia — traditional fig brandy — for trusted friends.',
       },
       {
         type: "quote",
@@ -88,16 +91,15 @@ export const bentzionElbazStoryEn: PersonStoryData = personStoryDataSchema.parse
         type: "photo",
         src: "/assets/person-stories/bentzion-elbaz/aflou-street.jpg",
         alt: "Early 20th-century black-and-white street photograph of Aflou: low stone buildings, mosque minaret, and café sign",
-        caption:
-          "A street in Aflou, archival photograph (Nostalgia collection, tenes.info). No photograph of Ben-Zion himself has been found.",
+        caption: "A street in Aflou, archival photograph (Nostalgia collection, tenes.info).",
       },
       {
         type: "paragraph",
-        text: 'In October–November 1956, father and son intensified their fundraising to purchase arms to aid the IDF during the Sinai Campaign. On Sunday evening, November 25, 1956, near the 7:00 PM curfew, an Arab nationalist entered the family shop and opened fire on both of them. Eliyahu, aged 33, was killed by two shots; Ben-Zion was unharmed — he dropped to the floor, and the gunman assumed both were dead and fled. At home, about 200 meters from the shop, the family heard the gunshots, and his granddaughter Yehudit remembered her grandfather crying out "Shema Yisrael" again and again. Eliyahu\'s wife Anna, then nine months pregnant in Tiaret, could not attend the funeral; eighteen days later she gave birth to a son named Eliyahu (also René) after his father. Eliyahu was buried in the Jewish cemetery of Aflou, and in 2020 the State of Israel officially recognized him as a Martyr of the State (Harug Malchut) after a long campaign by his daughter Yehudit.',
+        text: 'In October–November 1956, father and son intensified their fundraising to purchase arms to aid the IDF during the Sinai Campaign. On Sunday evening, November 25, 1956, near the 7:00 PM curfew, an Arab nationalist entered the family shop and opened fire on both of them. Eliyahu, aged 33, was killed by two shots; Ben-Zion was unharmed — he dropped to the floor, and the gunman assumed both were dead and fled. At home, about 200 meters from the shop, the family heard the gunshots, and his granddaughter Yehudit remembered her grandfather crying out "Shema Yisrael" again and again. Eliyahu\'s wife Anna, then nine months pregnant in Tiaret, could not attend the funeral; eighteen days later she gave birth to a son named Eliyahu-René (René — "reborn") after his father. Eliyahu was buried in the Jewish cemetery of Aflou, and in 2020 the State of Israel officially recognized him as a Martyr of the State (Harug Malchut) after a long campaign by his daughter Yehudit.',
       },
       {
         type: "paragraph",
-        text: "About six months after the murder, the family immigrated to Israel: the youngest son, Elazar, went ahead alone at his father's urging, followed by Ben-Zion and Najma together with their daughter-in-law Anna and her children. They settled in Kfar Ata — later Kiryat Ata — where Ben-Zion's brother already lived. Ben-Zion passed away on December 31, 1974 (17 Tevet 5735), and was buried in the Bnei Brak Cemetery on Hazon Ish Street (also known as the Ponevezh Cemetery), with his wife Najma laid to rest beside him. Their son Elazar later became the Chief Rabbi of Giv'at Shmuel and passed down the customs of the Aflou community to the next generation.",
+        text: "About six months after the murder, the family immigrated to Israel: the youngest son, Elazar, went ahead alone at his father's urging, followed by Ben-Zion and Najma together with their daughter-in-law Anna and her children. They settled in Kfar Ata — later Kiryat Ata — where Ben-Zion's brother Mordechai Elbaz already lived (he had made Aliyah in 1948; his son Yaakov married Ben-Zion's daughter Miriam). Ben-Zion passed away on December 31, 1974 (17 Tevet 5735), and was buried in the Bnei Brak Cemetery on Hazon Ish Street (also known as the Ponevezh Cemetery), with his wife Najma laid to rest beside him. Their son Elazar later became the Chief Rabbi of Giv'at Shmuel and passed down the customs of the Aflou community to the next generation.",
       },
     ],
     footnote:
@@ -109,7 +111,7 @@ export const bentzionElbazStoryEn: PersonStoryData = personStoryDataSchema.parse
       {
         year: "1892",
         title: "Born in Ghardaïa",
-        detail: "January 25, 1892, in the M'zab Valley of southern Algeria.",
+        detail: "January 25, 1892 (25 Tevet 5652), in the M'zab Valley of southern Algeria.",
       },
       {
         year: "1923",
@@ -139,7 +141,7 @@ export const bentzionElbazStoryEn: PersonStoryData = personStoryDataSchema.parse
         year: "1957",
         title: "Aliyah to Israel",
         detail:
-          "About six months after the murder, the family made Aliyah and settled in Kfar Ata (Kiryat Ata), near Ben-Zion's brother.",
+          "About six months after the murder, the family made Aliyah and settled in Kfar Ata (Kiryat Ata), near Ben-Zion's brother Mordechai Elbaz.",
       },
       {
         year: "1974",
@@ -158,26 +160,31 @@ export const bentzionElbazStoryEn: PersonStoryData = personStoryDataSchema.parse
   family: {
     heading: "Family",
     intro:
-      'Ben-Zion and Najma had six children. The National Insurance Institute (Bituah Leumi) records that Eliyahu had "one brother and four sisters" — four daughters in all. The family tree initially listed only three daughters; the fourth was Judith, who died very young before 1950 and after whom granddaughter Yehudit was named (per Yehudit Itzkovitz\'s ANU testimony). The daughters\' names and dates below come from the family tree and testimony, with no additional independent online record located.',
+      'Ben-Zion and Najma had six children. The National Insurance Institute (Bituah Leumi) records that Eliyahu had "one brother and four sisters" — four daughters in all. The family tree initially listed only three daughters; the fourth was Judith, who died very young before 1950 and after whom granddaughter Yehudit was named (per Yehudit Itzkovitz\'s ANU testimony).',
     members: [
       {
         name: "Eliyahu Elbaz",
         dates: "1923–1956",
         note: "Eldest son. Served in the French army, worked with his father in the shop and in Zionist activism, was murdered in the Aflou attack, and was recognized as a Martyr of the State in 2020.",
+        personId: "a7b8534c-3aa2-46ff-871e-c23188b33393",
       },
       {
-        name: "Levana (Gabi) Salem",
+        name: "Gabi (Gamra Levana) Salem",
         dates: "b. 1925",
-        note: "From the family tree.",
+        note: "Named after her grandmother Gamora (Gamra) Elbaz. From the family tree.",
+        personId: "0a0bd9cc-b580-4e81-98b4-028dd12dd957",
       },
       {
         name: "Miriam Elbaz",
-        note: "From the family tree.",
+        dates: "d. 2009",
+        note: "Married her cousin Yaakov Elbaz (son of Ben-Zion's brother Mordechai) in Kiryat Ata. Passed away on July 18, 2009, and is buried at Har HaMenuchot, Jerusalem.",
+        personId: "1783884446224",
       },
       {
         name: "Louise (Saada) Elbaz",
-        dates: "d. 1957",
-        note: "From the family tree.",
+        dates: "d. 1954 or 1957 — see Research & Evidence",
+        note: "Open discrepancy between the family tree date (5 Adar I 5717 / February 6, 1957) and the decipherment of her mother's headstone (5 Adar 5714 / 1954).",
+        personId: "caecd87a-f36b-4061-ba73-2cdd1b0683b4",
       },
       {
         name: "Judith Elbaz",
@@ -186,7 +193,8 @@ export const bentzionElbazStoryEn: PersonStoryData = personStoryDataSchema.parse
       {
         name: "Rabbi Elazar Elbaz",
         dates: "1936–2021",
-        note: "Immigrated alone in his youth, served as Rabbi of Giv'at Shmuel from 1967 and Chief Rabbi of the city from 1974; passed away 27 Tishrei 5782.",
+        note: "Immigrated alone in his youth, served as Rabbi of Giv'at Shmuel from 1967 and Chief Rabbi of the city from 1974; passed away 27 Tishrei 5782 (October 3, 2021).",
+        personId: "elazar-elbaz-1936",
       },
     ],
     photo: {
@@ -209,10 +217,19 @@ export const bentzionElbazStoryEn: PersonStoryData = personStoryDataSchema.parse
     rows: [
       {
         topic: "Birth",
-        detail: 'January 25, 1892, Ghardaïa — matches the Geneanet entry ("Monday, January 25, 1892")',
+        detail:
+          'January 25, 1892 (25 Tevet 5652 — direct conversion from the Gregorian date), Ghardaïa — verified in Geneanet ("Monday, January 25, 1892")',
         grade: "ok",
         gradeLabel: "Verified",
         source: "Geneanet, Algerian Jewish Families tree",
+      },
+      {
+        topic: "Parents",
+        detail:
+          'Yosef Elbaz (1844–1927) & Gamora (Gamra) Elbaz — documented in "Vayikach Amram", p. 148, by his brother-in-law Rabbi Amram ben Peretz Sabban, and in the family tree',
+        grade: "ok",
+        gradeLabel: "Verified",
+        source: '"Vayikach Amram", p. 148 (National Library of Israel); Family Tree',
       },
       {
         topic: "Head of Aflou Community",
@@ -262,10 +279,10 @@ export const bentzionElbazStoryEn: PersonStoryData = personStoryDataSchema.parse
       {
         topic: "Brother in Kiryat Ata",
         detail:
-          "Ben-Zion's brother already lived in Kiryat Ata before the family arrived; possibly Mordechai from the family tree — unverified",
-        grade: "lead",
-        gradeLabel: "Lead",
-        source: "ANU testimony (unnamed)",
+          "Mordechai Elbaz — Ben-Zion's brother, who made Aliyah in 1948, settled in Kiryat Ata, and is buried there (his son Yaakov married Ben-Zion's daughter Miriam). Cross-verified between ANU testimony and the family tree",
+        grade: "ok",
+        gradeLabel: "Verified",
+        source: "ANU testimony; Family Tree (Mordechai Elbaz record)",
       },
       {
         topic: "Wife's Name",
@@ -301,7 +318,7 @@ export const bentzionElbazStoryEn: PersonStoryData = personStoryDataSchema.parse
       {
         topic: "Najma's Burial & Death Date",
         detail:
-          'Najma is buried beside her husband in a double plot at the same cemetery (consecutive records). She died 21 Av 5742 (August 11, 1982), per family tradition: the day 21 Av matches the headstone, whereas the BillionGraves year (August 1, 2010 / 5770) is a transcription error that does not fit the Hebrew letters on the stone ("Passed 21 Menachem Av" with a year matching 5742). Final confirmation awaits the cemetery registry',
+          'Najma is buried beside her husband in a double plot at the same cemetery (consecutive records). She died 21 Av 5742 (August 10, 1982), per family tradition: the day 21 Av matches the headstone, whereas the BillionGraves year (August 1, 2010 / 5770) is a transcription error that does not fit the Hebrew letters on the stone ("Passed 21 Menachem Av" with a year matching 5742). Final confirmation awaits the cemetery registry',
         grade: "prob",
         gradeLabel: "Probable",
         source: "Family knowledge; headstone photo decipherment; BillionGraves, record #21058600",
@@ -309,7 +326,7 @@ export const bentzionElbazStoryEn: PersonStoryData = personStoryDataSchema.parse
       {
         topic: "Najma's Headstone Inscription",
         detail:
-          'The stone memorializes her son Eliyahu: "In eternal memory of her son Eliyahu, killed for being a Jew by Arabs, aged 34, on 21 Kislev 5717, HY"D" — matching November 25, 1956. It also mentions her daughter: "Her daughter Saada who passed away 5 Adar 5714" — reading the year as 5714 (1954) conflicts with family information (1957) and requires a sharper photo',
+          'The stone memorializes her son Eliyahu: "In eternal memory of her son Eliyahu, killed for being a Jew by Arabs, aged 34, on 21 Kislev 5717, HY"D". There is no real contradiction between 21 Kislev (on the headstone) and eve of 22 Kislev (on Bituah Leumi): Nov. 25, 1956 was Sunday 21 Kislev, and since the attack occurred near 7:00 PM (after sunset), in the Hebrew calendar it was already the eve of 22 Kislev. It also mentions her daughter: "Her daughter Saada who passed away 5 Adar 5714" — reading the year as 5714 (1954) conflicts with family information (5 Adar I 5717 / Feb. 6, 1957) and requires a sharper photo',
         grade: "lead",
         gradeLabel: "Lead",
         source: "Headstone photo decipherment (BillionGraves, record #21058600) — low-res angled thumbnail",
@@ -358,18 +375,18 @@ export const bentzionElbazStoryEn: PersonStoryData = personStoryDataSchema.parse
         {
           text: '"In eternal memory of her son Eliyahu, killed for being a Jew by Arabs, aged 34, on 21 Kislev 5717, may God avenge his blood."',
           attribution:
-            "— Memorial to son Eliyahu on his mother's headstone. The date 21 Kislev 5717 matches the exact day of the murder, November 25, 1956",
+            "— Memorial to son Eliyahu on his mother's headstone. 21 Kislev 5717 corresponds to Sunday, November 25, 1956 (and because the attack occurred near 7:00 PM after sunset, Bituah Leumi records the eve of 22 Kislev)",
         },
         {
           text: '"Her daughter Saada who passed away on 5 Adar 5714."',
           attribution: "— Memorial to daughter Saada.",
           unverifiedBadge: "Needs verification",
           afterBadgeNote:
-            "Reading the year as 5714 (1954) comes from a blurry image and conflicts with family tradition placing Saada's passing in 1957 — a sharp photograph is needed to decide",
+            "Reading the year as 5714 (1954) comes from a blurry image and conflicts with family tradition placing Saada's passing on 5 Adar I 5717 (Feb. 6, 1957) — a sharp photograph is needed to decide",
         },
       ],
       closingParagraphs: [
-        'At the top of the stone, the inscription reads "Passed 21 Menachem Av" followed by a Hebrew year consistent with 5742 — supporting the conclusion that she passed away on 21 Av 5742 (August 11, 1982).',
+        'At the top of the stone, the inscription reads "Passed 21 Menachem Av" followed by a Hebrew year consistent with 5742 — supporting the conclusion that she passed away on 21 Av 5742 (August 10, 1982).',
       ],
     },
   ],
@@ -384,12 +401,12 @@ export const bentzionElbazStoryEn: PersonStoryData = personStoryDataSchema.parse
       {
         title: "Final confirmation of Najma's passing date",
         detail:
-          "Determined from family knowledge and headstone reading as 21 Av 5742 (August 11, 1982), while the BillionGraves transcription (August 1, 2010) is a year error. Final confirmation awaits the cemetery registry.",
+          "Determined from family knowledge and headstone reading as 21 Av 5742 (August 10, 1982), while the BillionGraves transcription (August 1, 2010) is a year error. Final confirmation awaits the cemetery registry.",
       },
       {
         title: "Saada's year of passing",
         detail:
-          'The headstone appears to read "5 Adar 5714" (1954), whereas family records say 1957; a sharp photo of the stone is needed.',
+          'The headstone appears to read "5 Adar 5714" (1954), whereas family records say 5 Adar I 5717 (February 6, 1957); a sharp photo of the stone is needed.',
       },
       {
         title: "Identity of the assassin",
@@ -410,19 +427,20 @@ export const bentzionElbazStoryEn: PersonStoryData = personStoryDataSchema.parse
         detail: "As community head, and the exact year he moved from Ghardaïa to Aflou.",
       },
       {
-        title: "Records of parents and brother",
-        detail: "(Yosef, Gamra, Mordechai) and the daughters' exact dates — currently documented only in the family tree.",
+        title: "Supplementary archival records for extended family",
+        detail:
+          'Yosef and Gamora (Gamra) Elbaz are documented in "Vayikach Amram" (p. 148), while exact birth/death dates for his brother Mordechai and most daughters remain unverified online.',
       },
       {
-        title: "Photograph, eulogy, or writings",
+        title: "Eulogy or writings",
         detail:
-          "Of Ben-Zion — none found online. Yehudit's ANU video testimony mentions photos of Grandmother Najma in her distinctive headscarf — worth reviewing.",
+          "Of Ben-Zion — none found online (a personal portrait is preserved in the family tree and displayed on this page). Yehudit's ANU video testimony mentions photos of Grandmother Najma in her distinctive headscarf — worth reviewing.",
       },
     ],
     nextStepsHeading: "Suggested Next Steps",
     nextSteps: [
-      "Contact the Chevra Kadisha / Bnei Brak Cemetery administration to locate the couple's exact block and plot and confirm Najma's passing date (21 Av 5742 / 1982) in the official registry; a clear straight-on photo of her headstone will also settle Saada's year (5714 vs. 1957).",
-      "Request Eliyahu's 2020 Martyr of the State recognition file from the state archives — family affidavits inside may preserve details about his parents.",
+      "Contact the Chevra Kadisha / Bnei Brak Cemetery administration to locate the couple's exact block and plot and confirm Najma's passing date (21 Av 5742 / August 10, 1982) in the official registry; a clear straight-on photo of her headstone will also settle Saada's year (5714 vs. 1957).",
+      "Request Eliyahu's 2020 Martyr of the State recognition file from the state archives — family affidavits inside may preserve additional details.",
       'Consult Eli Salem\'s book "Minhagei Ghardaïa" (2022), pp. 430–435 — cited by Wikipedia as a source on the family.',
       'Check the printed volume behind JewishGen\'s "Rabbis of Algeria" index (Marciano, "Malkhei Yeshurun", 2000).',
       "Search ANOM (French Overseas Archives) civil registries for Ghardaïa and Aflou.",
@@ -444,7 +462,7 @@ export const bentzionElbazStoryEn: PersonStoryData = personStoryDataSchema.parse
           {
             label: "Najma Elbaz record (21058600)",
             url: "https://billiongraves.com/grave/%D7%A0%D7%92%27%D7%9E%D7%94-%D7%90%D7%9C%D7%91%D7%96/21058600",
-            note: "Buried beside him; the transcribed date (1.8.2010) is a year error — per family knowledge and headstone decipherment she died 21 Av 5742 (August 11, 1982).",
+            note: "Buried beside him; the transcribed date (1.8.2010) is a year error — per family knowledge and headstone decipherment she died 21 Av 5742 (August 10, 1982).",
           },
         ],
       },
@@ -457,6 +475,11 @@ export const bentzionElbazStoryEn: PersonStoryData = personStoryDataSchema.parse
         title: 'Hebrew Wikipedia — "Elazar Elbaz"',
         url: "https://he.wikipedia.org/wiki/%D7%90%D7%9C%D7%A2%D7%96%D7%A8_%D7%90%D7%9C%D7%91%D7%96",
         note: 'Secondary source; also cites Maariv, 4.12.1956, "A Jew Murdered in the Atlas Mountains."',
+      },
+      {
+        title: '"Vayikach Amram", p. 148 (Rabbi Amram ben Peretz Sabban) — National Library of Israel',
+        url: "https://www.nli.org.il/he/books/NNL_ALEPH990031588880205171/NLI",
+        note: "Printed source by Ben-Zion's brother-in-law documenting his parents Yosef and Gamora (Gamra) Elbaz.",
       },
       {
         title: "Geneanet — Bentzion Elbaz entry",
@@ -482,10 +505,10 @@ export const bentzionElbazStoryEn: PersonStoryData = personStoryDataSchema.parse
       {
         title: "Family Tree — Ben-Zion Elbaz profile",
         url: "https://family-tree-kappa-wine.vercel.app/world?person=1a6bd34c-547f-468f-9562-79ebaf8f6a5c",
-        note: "Source of family details: parents, brother, daughters' names and dates.",
+        note: "Source of family details: brother Mordechai, daughters' names, and dates for Miriam and Elazar.",
       },
     ],
   },
   footerNote:
-    'This page was compiled from research conducted on December 10, 2026, and updated with the same day\'s findings on Najma Elbaz (the couple\'s BillionGraves headstone records and decipherment of Najma\'s inscription). Items marked "Unverified," "Lead," or "Not Found" are presented transparently so future generations know what is certain and what remains to be verified.',
+    'This page was compiled from research conducted on December 10, 2026, and updated with the same day\'s findings on Najma Elbaz (the couple\'s BillionGraves headstone records and decipherment of Najma\'s inscription) as well as "Vayikach Amram" and the family tree. Items marked "Unverified," "Lead," or "Not Found" are presented transparently so future generations know what is certain and what remains to be verified.',
 });

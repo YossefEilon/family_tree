@@ -7469,6 +7469,7 @@ body:not([data-time-travel="true"]):has(.pwa-install) .app-shell {
 /* Upgraded Camera & Display Dock */
 .map-studio .studio-dock {
   z-index: 9;
+  left: 4.25rem;
   background: var(--studio-hud-bg);
   border-color: var(--studio-hud-border);
   box-shadow: var(--studio-hud-shadow);
@@ -13271,9 +13272,9 @@ body[data-time-travel="true"] .pwa-install {
   inset: 0;
   background: linear-gradient(
     to top,
-    rgba(24, 15, 6, 0.92) 0%,
-    rgba(24, 15, 6, 0.52) 52%,
-    rgba(24, 15, 6, 0.18) 100%
+    rgba(20, 12, 4, 0.94) 0%,
+    rgba(20, 12, 4, 0.68) 54%,
+    rgba(20, 12, 4, 0.28) 100%
   );
 }
 
@@ -13409,13 +13410,25 @@ body[data-time-travel="true"] .pwa-install {
 /* Fact Strip */
 .person-story-facts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1px;
   background: var(--ps-line);
   border: 1px solid var(--ps-line);
   border-radius: 18px;
   overflow: hidden;
   margin: 0;
+}
+
+@media (max-width: 900px) {
+  .person-story-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .person-story-facts {
+    grid-template-columns: 1fr;
+  }
 }
 
 .person-story-fact {
@@ -13465,6 +13478,12 @@ body[data-time-travel="true"] .pwa-install {
   padding: 1px 7px;
   white-space: nowrap;
   vertical-align: middle;
+}
+
+.person-story-unv[title] {
+  cursor: help;
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
 }
 
 .person-story-quote {
@@ -14175,5 +14194,81 @@ body[data-time-travel="true"] .pwa-install {
   .person-stories-index-empty {
     background: #262019;
     border-color: #463a2b;
+  }
+}
+
+/* Arabic script inline rendering, hero portrait, and suggest-info pill */
+.font-arabic {
+  font-family: var(--font-noto-sans-arabic), "Noto Sans Arabic", "Tahoma", "Arial", sans-serif;
+  unicode-bidi: isolate;
+  font-weight: 600;
+}
+
+.person-story-hero-top-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 6px;
+}
+
+.person-story-hero-portrait {
+  flex: 0 0 auto;
+  width: 88px;
+  height: 88px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2px solid rgba(253, 248, 236, 0.55);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  background: #23180e;
+}
+
+.person-story-hero-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.person-story-hero-title-col {
+  min-width: 0;
+  flex: 1;
+}
+
+.person-story-pill-suggest {
+  background: #8a4b16;
+  border-color: #8a4b16;
+  color: #fdf8ec;
+  cursor: pointer;
+}
+
+.person-story-pill-suggest:hover {
+  background: #6f3a0e;
+  border-color: #6f3a0e;
+  color: #ffffff;
+}
+
+@media (max-width: 640px) {
+  .person-story-hero-top-row {
+    gap: 12px;
+  }
+
+  .person-story-hero-portrait {
+    width: 68px;
+    height: 68px;
+    border-radius: 16px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .person-story-pill-suggest {
+    background: #e0a458;
+    border-color: #e0a458;
+    color: #1c1712;
+  }
+
+  .person-story-pill-suggest:hover {
+    background: #f0bc77;
+    border-color: #f0bc77;
+    color: #1c1712;
   }
 }

@@ -38,8 +38,8 @@ const PERSON_STORIES_REGISTRY: readonly RegisteredPersonStory[] = [
         en: 'Head of the Jewish Community of Aflou ("Al-Caïd") & Underground Zionist',
       },
       metaChips: {
-        he: ["סיפור חיים מלא", "15 ממצאי מחקר", "8 מקורות"],
-        en: ["Full Biography", "15 Findings", "8 Sources"],
+        he: ["סיפור חיים מלא", "16 ממצאי מחקר", "9 מקורות"],
+        en: ["Full Biography", "16 Findings", "9 Sources"],
       },
       relatedFamilyStoryId: bentzionElbazStoryHe.relatedFamilyStoryId,
     },
@@ -59,7 +59,7 @@ const PERSON_STORIES_REGISTRY: readonly RegisteredPersonStory[] = [
         en: najmaElbazStoryHe.hero.imageAlt,
       },
       eyebrow: {
-        he: "גרדאייא · אפלו · 1982 · בני ברק",
+        he: "גרדאיה · אפלו · 1982 · בני ברק",
         en: "Ghardaïa · Aflou · 1982 · Bnei Brak (עברית)",
       },
       title: {

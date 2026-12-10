@@ -89,6 +89,7 @@ export default function ChangeReviewPanel({
       case "update_person": return t.changes.actionUpdatePerson;
       case "add_relationship": return t.changes.actionAddRelationship;
       case "delete_person": return t.changes.actionDeletePerson;
+      case "suggest_biography_note": return t.changes.actionSuggestBiographyNote;
     }
   };
 
@@ -206,6 +207,15 @@ export default function ChangeReviewPanel({
                           </span>
                         </div>
                       ))}
+                    </div>
+                  )}
+
+                  {req.action === "suggest_biography_note" && req.payload.biographyNote && (
+                    <div className="review-summary-box">
+                      <p className="review-summary-heading">
+                        📜 <strong>{req.payload.biographyNote.topic}</strong> ({req.payload.biographyNote.slug})
+                      </p>
+                      <p style={{ margin: "4px 0 0" }}>{req.payload.biographyNote.details}</p>
                     </div>
                   )}
 
