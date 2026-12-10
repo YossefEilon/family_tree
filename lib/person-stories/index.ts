@@ -2,6 +2,10 @@ import type { Locale } from "../i18n";
 import { bentzionElbazStoryHe } from "./bentzion-elbaz";
 import { bentzionElbazStoryEn } from "./bentzion-elbaz-en";
 import { najmaElbazStoryHe } from "./najma-elbaz";
+import { paulEissenstatStoryHe } from "./paul-eissenstat";
+import { paulEissenstatStoryEn } from "./paul-eissenstat-en";
+import { zalmanPudlowskiStoryHe } from "./zalman-pudlowski";
+import { zalmanPudlowskiStoryEn } from "./zalman-pudlowski-en";
 import type { PersonStoryCatalogEntry, PersonStoryData } from "./types";
 
 export * from "./types";
@@ -78,6 +82,72 @@ const PERSON_STORIES_REGISTRY: readonly RegisteredPersonStory[] = [
     },
     stories: {
       he: najmaElbazStoryHe,
+    },
+  },
+  {
+    catalog: {
+      slug: paulEissenstatStoryHe.slug,
+      personId: paulEissenstatStoryHe.personId,
+      theme: paulEissenstatStoryHe.theme,
+      coverSrc: paulEissenstatStoryHe.hero.imageSrc,
+      coverAlt: {
+        he: paulEissenstatStoryHe.hero.imageAlt,
+        en: paulEissenstatStoryEn.hero.imageAlt,
+      },
+      eyebrow: {
+        he: "1924–2023 · רוצ׳סטר, ניו יורק",
+        en: "1924–2023 · Rochester, New York",
+      },
+      title: {
+        he: paulEissenstatStoryHe.hero.name,
+        en: paulEissenstatStoryEn.hero.name,
+      },
+      subtitle: {
+        he: "99 שנות חיים ברוצ׳סטר, 70 שנות נישואין, חיל האוויר האמריקאי והתנדבות קהילתית",
+        en: "99 Years in Rochester, 70 Years of Marriage, WWII Air Corps & Quiet Volunteering",
+      },
+      metaChips: {
+        he: ["סיפור חיים מלא", "10 ממצאי מחקר", "6 מקורות"],
+        en: ["Full Biography", "10 Findings", "6 Sources"],
+      },
+      relatedFamilyStoryId: paulEissenstatStoryHe.relatedFamilyStoryId,
+    },
+    stories: {
+      he: paulEissenstatStoryHe,
+      en: paulEissenstatStoryEn,
+    },
+  },
+  {
+    catalog: {
+      slug: zalmanPudlowskiStoryHe.slug,
+      personId: zalmanPudlowskiStoryHe.personId,
+      theme: zalmanPudlowskiStoryHe.theme,
+      coverSrc: zalmanPudlowskiStoryHe.hero.imageSrc,
+      coverAlt: {
+        he: zalmanPudlowskiStoryHe.hero.imageAlt,
+        en: zalmanPudlowskiStoryEn.hero.imageAlt,
+      },
+      eyebrow: {
+        he: "~1893–~1970 · בלחטוב · וילנה · יפן · ניו יורק",
+        en: "c. 1893–1970 · Bełchatów · Vilna · Japan · New York",
+      },
+      title: {
+        he: zalmanPudlowskiStoryHe.hero.name,
+        en: zalmanPudlowskiStoryEn.hero.name,
+      },
+      subtitle: {
+        he: 'מנהיג הבונד ופועלי הטקסטיל בבלחטוב, "הבאר של זלמן" ואשרת סוגיהארה #1981',
+        en: 'Bund & Textile Union Leader in Bełchatów, "Zalman\'s Well" & Sugihara Visa #1981',
+      },
+      metaChips: {
+        he: ["סיפור חיים מלא", "אשרה #1981", "11 מקורות"],
+        en: ["Full Biography", "Visa #1981", "11 Sources"],
+      },
+      relatedFamilyStoryId: zalmanPudlowskiStoryHe.relatedFamilyStoryId,
+    },
+    stories: {
+      he: zalmanPudlowskiStoryHe,
+      en: zalmanPudlowskiStoryEn,
     },
   },
 ];

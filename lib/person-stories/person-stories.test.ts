@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   PERSON_STORIES_CATALOG,
@@ -13,7 +15,7 @@ import {
 describe("person-stories registry", () => {
   it("validates all registered stories (Hebrew required, English when present) against personStoryDataSchema", () => {
     const slugs = getAllPersonStorySlugs();
-    expect(slugs.length).toBeGreaterThanOrEqual(2);
+    expect(slugs.length).toBeGreaterThanOrEqual(4);
 
     for (const slug of slugs) {
       const he = getPersonStoryBySlug(slug, "he");
@@ -34,10 +36,39 @@ describe("person-stories registry", () => {
     expect(new Set(personIds).size).toBe(personIds.length);
   });
 
-  it("looks up Ben-Zion Elbaz and Najma Elbaz by personId and slug", () => {
+  it("links every person story coverSrc to an existing public asset", () => {
+    for (const entry of PERSON_STORIES_CATALOG) {
+      const diskPath = path.join(process.cwd(), "public", entry.coverSrc.replace(/^\//, ""));
+      expect(fs.existsSync(diskPath)).toBe(true);
+    }
+  });
+
+  it("looks up all registered person stories by personId and slug", () => {
     const cases = [
-      { personId: "1a6bd34c-547f-468f-9562-79ebaf8f6a5c", slug: "bentzion-elbaz", hasEn: true },
-      { personId: "60c70add-70a8-4f2f-a193-b255a0a042d4", slug: "najma-elbaz", hasEn: false },
+      {
+        personId: "1a6bd34c-547f-468f-9562-79ebaf8f6a5c",
+        slug: "bentzion-elbaz",
+        hasEn: true,
+        familyStoryId: "elbaz_amzalag",
+      },
+      {
+        personId: "60c70add-70a8-4f2f-a193-b255a0a042d4",
+        slug: "najma-elbaz",
+        hasEn: false,
+        familyStoryId: "elbaz_amzalag",
+      },
+      {
+        personId: "eissenstat-paul-1924",
+        slug: "paul-eissenstat",
+        hasEn: true,
+        familyStoryId: "eissenstat",
+      },
+      {
+        personId: "pudlowski-zalman",
+        slug: "zalman-pudlowski",
+        hasEn: true,
+        familyStoryId: "podlowski",
+      },
     ];
 
     for (const c of cases) {
@@ -50,7 +81,7 @@ describe("person-stories registry", () => {
       expect(byId).not.toBeNull();
       expect(bySlug).toEqual(byId);
       expect(byId?.slug).toBe(c.slug);
-      expect(byId?.relatedFamilyStoryId).toBe("elbaz_amzalag");
+      expect(byId?.relatedFamilyStoryId).toBe(c.familyStoryId);
     }
 
     expect(hasPersonFullStory("non-existent-id")).toBe(false);
