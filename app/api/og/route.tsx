@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 import sharp from "sharp";
-import { toVisualRtl } from "@/lib/bidi";
+import { toVisualRtl, toVisualRtlLines } from "@/lib/bidi";
 import {
   computeOgStats,
   findOgPerson,
@@ -16,10 +16,11 @@ export const runtime = "nodejs";
 
 const OG_WIDTH = 1200;
 const OG_HEIGHT = 630;
-const CACHE_CONTROL = "public, max-age=86400, s-maxage=86400";
+const CACHE_CONTROL = "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800";
 
 let cachedRegularFont: Buffer | null = null;
 let cachedBoldFont: Buffer | null = null;
+let cachedBgDataUrl: string | null | undefined;
 
 function getFonts(): { regular: Buffer; bold: Buffer } {
   if (!cachedRegularFont) {
@@ -33,6 +34,22 @@ function getFonts(): { regular: Buffer; bold: Buffer } {
     );
   }
   return { regular: cachedRegularFont, bold: cachedBoldFont };
+}
+
+function getCardBgDataUrl(): string | null {
+  if (cachedBgDataUrl !== undefined) return cachedBgDataUrl;
+  const bgPath = resolvePublicFile("/images/og/og-card-bg.jpg");
+  if (!bgPath) {
+    cachedBgDataUrl = null;
+    return null;
+  }
+  try {
+    const buf = fs.readFileSync(bgPath);
+    cachedBgDataUrl = `data:image/jpeg;base64,${buf.toString("base64")}`;
+  } catch {
+    cachedBgDataUrl = null;
+  }
+  return cachedBgDataUrl;
 }
 
 function resolvePublicFile(publicPath: string): string | null {
@@ -108,30 +125,48 @@ function truncateText(text: string, maxLen: number): string {
   return `${trimmed.slice(0, maxLen - 1).trimEnd()}…`;
 }
 
-function CardShell({ children }: { children: React.ReactNode }) {
+function CardShell({
+  bgDataUrl,
+  children,
+}: {
+  bgDataUrl: string | null;
+  children: React.ReactNode;
+}) {
   return (
     <div
       style={{
-        width: "100%",
-        height: "100%",
+        width: `${OG_WIDTH}px`,
+        height: `${OG_HEIGHT}px`,
         display: "flex",
-        background: "linear-gradient(135deg, #F5F3FF 0%, #EEF2FF 100%)",
-        padding: 28,
+        position: "relative",
+        backgroundColor: "#F5F3FF",
         fontFamily: "Heebo",
+        overflow: "hidden",
       }}
     >
+      {bgDataUrl ? (
+        <img
+          src={bgDataUrl}
+          width={OG_WIDTH}
+          height={OG_HEIGHT}
+          style={{
+            position: "absolute",
+            inset: 0,
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+          }}
+        />
+      ) : null}
       <div
         style={{
+          position: "relative",
           width: "100%",
           height: "100%",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          borderRadius: 28,
-          border: "4px solid #F59E0B",
-          background: "rgba(255, 255, 255, 0.78)",
-          boxShadow: "0 20px 50px rgba(79, 70, 229, 0.12)",
-          padding: "42px 52px",
+          padding: "56px 86px",
         }}
       >
         {children}
@@ -204,6 +239,7 @@ export async function GET(request: Request) {
   const storyParam = searchParams.get("story")?.trim() || null;
 
   const { regular, bold } = getFonts();
+  const bgDataUrl = getCardBgDataUrl();
   const treeDataUrl = await loadPublicImageDataUrl("/assets/ui/eilon-tree.webp", {
     width: 240,
     height: 240,
@@ -224,9 +260,11 @@ export async function GET(request: Request) {
         loadPublicImageDataUrl(story.stampSrc, { width: 120, height: 120, fit: "contain" }),
       ]);
 
+      const storyTitleLines = toVisualRtlLines(story.entry.title.he, 24, 2);
+
       const image = new ImageResponse(
         (
-          <CardShell>
+          <CardShell bgDataUrl={bgDataUrl}>
             <div
               style={{
                 display: "flex",
@@ -244,7 +282,7 @@ export async function GET(request: Request) {
                   alignItems: "flex-end",
                   justifyContent: "center",
                   flex: 1,
-                  gap: 18,
+                  gap: 16,
                 }}
               >
                 <div
@@ -252,7 +290,7 @@ export async function GET(request: Request) {
                     display: "flex",
                     alignItems: "center",
                     background: "#EEF2FF",
-                    border: "2px solid #F59E0B",
+                    border: "1.5px solid #A5B4FC",
                     borderRadius: 999,
                     padding: "8px 22px",
                     fontSize: 22,
@@ -265,20 +303,32 @@ export async function GET(request: Request) {
                 <div
                   style={{
                     display: "flex",
-                    fontSize: 52,
-                    fontWeight: 700,
-                    color: "#4F46E5",
-                    lineHeight: 1.15,
+                    flexDirection: "column",
+                    alignItems: "flex-end",
+                    gap: 4,
                   }}
                 >
-                  {toVisualRtl(truncateText(story.entry.title.he, 36))}
+                  {storyTitleLines.map((line, i) => (
+                    <div
+                      key={i}
+                      style={{
+                        display: "flex",
+                        fontSize: 50,
+                        fontWeight: 700,
+                        color: "#1E1B4B",
+                        lineHeight: 1.15,
+                      }}
+                    >
+                      {line}
+                    </div>
+                  ))}
                 </div>
                 <div
                   style={{
                     display: "flex",
-                    fontSize: 28,
+                    fontSize: 27,
                     fontWeight: 400,
-                    color: "#312E81",
+                    color: "#4338CA",
                     lineHeight: 1.3,
                   }}
                 >
@@ -290,19 +340,19 @@ export async function GET(request: Request) {
                 style={{
                   display: "flex",
                   position: "relative",
-                  width: 340,
-                  height: 340,
+                  width: 310,
+                  height: 310,
                   flexShrink: 0,
                 }}
               >
                 {coverDataUrl ? (
                   <img
                     src={coverDataUrl}
-                    width={340}
-                    height={340}
+                    width={310}
+                    height={310}
                     style={{
                       borderRadius: 24,
-                      border: "5px solid #F59E0B",
+                      border: "5px solid #D97706",
                       objectFit: "cover",
                     }}
                   />
@@ -310,14 +360,14 @@ export async function GET(request: Request) {
                 {stampDataUrl ? (
                   <img
                     src={stampDataUrl}
-                    width={104}
-                    height={104}
+                    width={96}
+                    height={96}
                     style={{
                       position: "absolute",
-                      bottom: -16,
-                      left: -16,
+                      bottom: -14,
+                      left: -14,
                       borderRadius: 999,
-                      border: "3px solid #F59E0B",
+                      border: "3px solid #D97706",
                       background: "#F5F3FF",
                       objectFit: "contain",
                     }}
@@ -361,20 +411,62 @@ export async function GET(request: Request) {
       const yearsText = formatPersonYearsHe(person);
       const birthplaceText = person.birthCountry?.trim() || "";
       const roleText = person.role?.trim() || "";
+      const titleLines = toVisualRtlLines(person.name, 22, 2);
+      const subtitleText = [yearsText, birthplaceText ? truncateText(birthplaceText, 28) : ""]
+        .filter(Boolean)
+        .join("  •  ");
 
       const image = new ImageResponse(
         (
-          <CardShell>
+          <CardShell bgDataUrl={bgDataUrl}>
             <div
               style={{
                 display: "flex",
                 flexDirection: "row",
                 alignItems: "center",
                 justifyContent: "space-between",
-                gap: 48,
+                gap: 44,
                 flex: 1,
               }}
             >
+              {/* Left Side: Circular Medallion Portrait */}
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  width: 300,
+                  height: 300,
+                  borderRadius: 999,
+                  border: "6px solid #D97706",
+                  background: "#EEF2FF",
+                  boxShadow: "0 18px 42px rgba(79, 70, 229, 0.18)",
+                  overflow: "hidden",
+                  flexShrink: 0,
+                }}
+              >
+                {avatarDataUrl ? (
+                  <img
+                    src={avatarDataUrl}
+                    width={288}
+                    height={288}
+                    style={{ borderRadius: 999, objectFit: "cover" }}
+                  />
+                ) : (
+                  <div
+                    style={{
+                      display: "flex",
+                      fontSize: 72,
+                      fontWeight: 700,
+                      color: "#4F46E5",
+                    }}
+                  >
+                    {toVisualRtl(person.name.slice(0, 1) || "א")}
+                  </div>
+                )}
+              </div>
+
+              {/* Right Side: RTL Typography Block */}
               <div
                 style={{
                   display: "flex",
@@ -382,7 +474,6 @@ export async function GET(request: Request) {
                   alignItems: "flex-end",
                   justifyContent: "center",
                   flex: 1,
-                  gap: 16,
                 }}
               >
                 <div
@@ -390,6 +481,7 @@ export async function GET(request: Request) {
                     display: "flex",
                     alignItems: "center",
                     gap: 12,
+                    marginBottom: 18,
                   }}
                 >
                   {roleText ? (
@@ -397,7 +489,7 @@ export async function GET(request: Request) {
                       style={{
                         display: "flex",
                         background: "#FEF3C7",
-                        border: "2px solid #F59E0B",
+                        border: "1.5px solid #F59E0B",
                         borderRadius: 999,
                         padding: "6px 18px",
                         fontSize: 22,
@@ -411,80 +503,66 @@ export async function GET(request: Request) {
                   <div
                     style={{
                       display: "flex",
-                      background: "#4F46E5",
+                      background: "#EEF2FF",
+                      border: "1.5px solid #A5B4FC",
                       borderRadius: 999,
-                      padding: "6px 22px",
-                      fontSize: 24,
+                      padding: "8px 22px",
+                      fontSize: 22,
                       fontWeight: 700,
-                      color: "#FFFFFF",
+                      color: "#4F46E5",
                     }}
                   >
-                    {toVisualRtl(`דור ${generation}`)}
+                    {toVisualRtl(`דור ${generation} בעץ המשפחה`)}
                   </div>
                 </div>
 
                 <div
                   style={{
                     display: "flex",
-                    fontSize: 60,
-                    fontWeight: 700,
-                    color: "#4F46E5",
-                    lineHeight: 1.12,
+                    flexDirection: "column",
+                    alignItems: "flex-end",
+                    gap: 4,
+                    marginBottom: 16,
                   }}
                 >
-                  {toVisualRtl(truncateText(person.name, 28))}
+                  {titleLines.map((line, i) => (
+                    <div
+                      key={i}
+                      style={{
+                        display: "flex",
+                        fontSize: 60,
+                        fontWeight: 700,
+                        color: "#1E1B4B",
+                        lineHeight: 1.12,
+                      }}
+                    >
+                      {line}
+                    </div>
+                  ))}
                 </div>
 
-                {yearsText ? (
+                {subtitleText ? (
                   <div
                     style={{
                       display: "flex",
-                      fontSize: 32,
-                      fontWeight: 700,
-                      color: "#312E81",
-                    }}
-                  >
-                    {toVisualRtl(yearsText)}
-                  </div>
-                ) : null}
-
-                {birthplaceText ? (
-                  <div
-                    style={{
-                      display: "flex",
-                      fontSize: 28,
+                      fontSize: 29,
                       fontWeight: 400,
                       color: "#4338CA",
+                      marginBottom: 24,
                     }}
                   >
-                    {toVisualRtl(`ארץ לידה: ${truncateText(birthplaceText, 30)}`)}
+                    {toVisualRtl(subtitleText)}
                   </div>
                 ) : null}
-              </div>
 
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  width: 300,
-                  height: 300,
-                  borderRadius: 999,
-                  border: "7px solid #F59E0B",
-                  background: "#EEF2FF",
-                  boxShadow: "0 14px 34px rgba(79, 70, 229, 0.18)",
-                  overflow: "hidden",
-                  flexShrink: 0,
-                }}
-              >
-                {avatarDataUrl ? (
-                  <img
-                    src={avatarDataUrl}
-                    width={286}
-                    height={286}
-                    style={{ borderRadius: 999, objectFit: "cover" }}
-                  />
-                ) : null}
+                <div
+                  style={{
+                    width: 180,
+                    height: 3,
+                    backgroundColor: "#F59E0B",
+                    borderRadius: 2,
+                  }}
+                />
               </div>
             </div>
 
@@ -508,7 +586,7 @@ export async function GET(request: Request) {
 
   return new ImageResponse(
     (
-      <CardShell>
+      <CardShell bgDataUrl={bgDataUrl}>
         <div
           style={{
             display: "flex",
@@ -516,7 +594,7 @@ export async function GET(request: Request) {
             alignItems: "center",
             justifyContent: "center",
             flex: 1,
-            gap: 22,
+            gap: 20,
           }}
         >
           {treeDataUrl ? (
@@ -525,18 +603,18 @@ export async function GET(request: Request) {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                width: 196,
-                height: 196,
+                width: 184,
+                height: 184,
                 borderRadius: 999,
-                border: "5px solid #F59E0B",
+                border: "5px solid #D97706",
                 background: "#FFFFFF",
                 boxShadow: "0 14px 36px rgba(79, 70, 229, 0.14)",
               }}
             >
               <img
                 src={treeDataUrl}
-                width={156}
-                height={156}
+                width={148}
+                height={148}
                 style={{ objectFit: "contain" }}
               />
             </div>
@@ -545,9 +623,9 @@ export async function GET(request: Request) {
           <div
             style={{
               display: "flex",
-              fontSize: 60,
+              fontSize: 58,
               fontWeight: 700,
-              color: "#4F46E5",
+              color: "#1E1B4B",
               lineHeight: 1.15,
             }}
           >

@@ -868,7 +868,14 @@ function SharePersonButton({ person }: { person: Person }) {
       }
     }
     const ok = await copyTextToClipboard(`${text}\n${url}`);
-    if (!ok) return;
+    if (!ok) {
+      window.open(
+        `https://wa.me/?text=${encodeURIComponent(`${text}\n${url}`)}`,
+        "_blank",
+        "noopener,noreferrer"
+      );
+      return;
+    }
     setCopied(true);
     if (timerRef.current !== null) window.clearTimeout(timerRef.current);
     timerRef.current = window.setTimeout(() => setCopied(false), 2500);

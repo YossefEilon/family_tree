@@ -32,6 +32,7 @@ export async function buildTreeMetadata(searchParams: PageSearchParams): Promise
         [years, birthplace, `דור ${generation} במשפחת אילון`].filter(Boolean).join(" · ") ||
         "פרופיל אישי בעץ משפחת אילון";
       const imageUrl = `${baseUrl}/api/og?person=${encodeURIComponent(person.id)}`;
+      const pageUrl = `${baseUrl}/?person=${encodeURIComponent(person.id)}`;
 
       return {
         title,
@@ -39,6 +40,9 @@ export async function buildTreeMetadata(searchParams: PageSearchParams): Promise
         openGraph: {
           title,
           description,
+          url: pageUrl,
+          siteName: "משפחת אילון",
+          locale: "he_IL",
           type: "profile",
           images: [{ url: imageUrl, width: 1200, height: 630, alt: person.name }],
         },
@@ -63,6 +67,9 @@ export async function buildTreeMetadata(searchParams: PageSearchParams): Promise
     openGraph: {
       title,
       description,
+      url: baseUrl,
+      siteName: "משפחת אילון",
+      locale: "he_IL",
       type: "website",
       images: [{ url: imageUrl, width: 1200, height: 630, alt: title }],
     },
@@ -87,6 +94,7 @@ export async function buildStoriesMetadata(searchParams: PageSearchParams): Prom
     const description = `${entry.eyebrow.he} · ${entry.subtitle.he}`;
     const queryId = storyParam || "elbaz";
     const imageUrl = `${baseUrl}/api/og?story=${encodeURIComponent(queryId)}`;
+    const pageUrl = `${baseUrl}/stories?story=${encodeURIComponent(queryId)}`;
 
     return {
       title,
@@ -94,6 +102,9 @@ export async function buildStoriesMetadata(searchParams: PageSearchParams): Prom
       openGraph: {
         title,
         description,
+        url: pageUrl,
+        siteName: "משפחת אילון",
+        locale: "he_IL",
         type: "article",
         images: [{ url: imageUrl, width: 1200, height: 630, alt: entry.title.he }],
       },
@@ -116,6 +127,9 @@ export async function buildStoriesMetadata(searchParams: PageSearchParams): Prom
     openGraph: {
       title,
       description,
+      url: `${baseUrl}/stories`,
+      siteName: "משפחת אילון",
+      locale: "he_IL",
       type: "article",
       images: [{ url: imageUrl, width: 1200, height: 630, alt: title }],
     },

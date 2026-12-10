@@ -13,6 +13,8 @@ export const metadata: Metadata = {
   openGraph: {
     title: "משפחת אילון · הסיפור שלנו",
     description: "עץ משפחה דיגיטלי, נגיש ומאובטח",
+    siteName: "משפחת אילון",
+    locale: "he_IL",
     type: "website",
     images: [{ url: `${getAppBaseUrl()}/api/og`, width: 1200, height: 630, alt: "משפחת אילון · הסיפור שלנו" }],
   },

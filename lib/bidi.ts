@@ -23,3 +23,57 @@ export function toVisualRtl(text: string): string {
   const reordered = bidi.getReorderedString(isolated, embeddingLevels);
   return reordered.replace(BIDI_CONTROL_CHARS, "");
 }
+
+/**
+ * Splits a long Hebrew string into wrapped lines BEFORE visual BiDi reordering
+ * so lines wrap in natural reading order instead of reversing line sequence.
+ */
+export function toVisualRtlLines(
+  text: string,
+  maxCharsPerLine = 26,
+  maxLines = 2
+): string[] {
+  const words = text.trim().split(/\s+/).filter(Boolean);
+  if (words.length === 0) return [];
+
+  const lines: string[] = [];
+  let current = "";
+  let truncated = false;
+
+  for (let i = 0; i < words.length; i++) {
+    const word = words[i];
+    const candidate = current ? `${current} ${word}` : word;
+    if (candidate.length <= maxCharsPerLine) {
+      current = candidate;
+    } else if (!current) {
+      lines.push(word.slice(0, maxCharsPerLine));
+      if (lines.length === maxLines) {
+        truncated = i < words.length - 1 || word.length > maxCharsPerLine;
+        break;
+      }
+    } else {
+      lines.push(current);
+      if (lines.length === maxLines) {
+        truncated = true;
+        current = "";
+        break;
+      }
+      current = word;
+    }
+  }
+
+  if (current && lines.length < maxLines) {
+    lines.push(current);
+  }
+
+  if (truncated && lines.length > 0) {
+    const lastIdx = lines.length - 1;
+    const last = lines[lastIdx];
+    lines[lastIdx] =
+      last.length >= maxCharsPerLine
+        ? `${last.slice(0, Math.max(1, maxCharsPerLine - 1)).trimEnd()}…`
+        : `${last}…`;
+  }
+
+  return lines.map((line) => toVisualRtl(line));
+}
