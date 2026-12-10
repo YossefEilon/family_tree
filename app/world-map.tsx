@@ -486,15 +486,52 @@ export default function WorldBirthMapView({
     return map;
   }, [data.flows, flatBase]);
 
-  // Globe projection & path generator (only used when projectionMode === "globe")
+  // Base globe projection & geometry memoized on rotation ONLY so zooming runs via GPU transform with zero re-projection
   const globeProj = useMemo(() => {
     const proj = geoOrthographic()
-      .scale(246 * zoom)
+      .scale(246)
       .translate([SVG_WIDTH / 2, SVG_HEIGHT / 2])
       .rotate(rotation)
       .clipAngle(90);
     return { projection: proj, pathGen: geoPath(proj) };
-  }, [rotation, zoom]);
+  }, [rotation]);
+
+  const globeBase = useMemo(() => {
+    if (projectionMode !== "globe") {
+      return { graticuleD: "", countries: [] as Array<{ iso: string; idx: number; d: string }> };
+    }
+    return {
+      graticuleD: globeProj.pathGen(graticule) ?? "",
+      countries: worldFeatures.map((feat, idx) => ({
+        iso: padIso(feat.id),
+        idx,
+        d: globeProj.pathGen(feat as unknown as GeoPermissibleObjects) ?? "",
+      })),
+    };
+  }, [globeProj, worldFeatures, graticule, projectionMode]);
+
+  const animateGlobeZoomBy = (factor: number) => {
+    const baseTarget = wheelAnimRef.current !== null ? targetGlobeZoomRef.current : zoomRef.current;
+    const nextTarget = clamp(baseTarget * factor, MIN_GLOBE_ZOOM, MAX_GLOBE_ZOOM);
+    targetGlobeZoomRef.current = nextTarget;
+    if (wheelAnimRef.current !== null) return;
+
+    const stepGlobe = () => {
+      const cur = zoomRef.current;
+      const tgt = targetGlobeZoomRef.current;
+      if (Math.abs(tgt - cur) / Math.max(cur, 0.01) < 0.002) {
+        zoomRef.current = tgt;
+        setZoom(tgt);
+        wheelAnimRef.current = null;
+        return;
+      }
+      const next = Math.exp(Math.log(cur) + (Math.log(tgt) - Math.log(cur)) * 0.28);
+      zoomRef.current = next;
+      setZoom(next);
+      wheelAnimRef.current = requestAnimationFrame(stepGlobe);
+    };
+    wheelAnimRef.current = requestAnimationFrame(stepGlobe);
+  };
 
   const maxCountryCount = data.countries[0]?.count ?? 1;
 
@@ -519,27 +556,7 @@ export default function WorldBirthMapView({
         return;
       }
 
-      // Smooth wheel zoom for 3D Globe
-      const nextTarget = clamp(targetGlobeZoomRef.current * factor, MIN_GLOBE_ZOOM, MAX_GLOBE_ZOOM);
-      targetGlobeZoomRef.current = nextTarget;
-      if (wheelAnimRef.current !== null) return;
-
-      const stepGlobe = () => {
-        const cur = zoomRef.current;
-        const tgt = targetGlobeZoomRef.current;
-        const diff = tgt - cur;
-        if (Math.abs(diff) < 0.002) {
-          zoomRef.current = tgt;
-          setZoom(tgt);
-          wheelAnimRef.current = null;
-          return;
-        }
-        const next = cur + diff * 0.26;
-        zoomRef.current = next;
-        setZoom(next);
-        wheelAnimRef.current = requestAnimationFrame(stepGlobe);
-      };
-      wheelAnimRef.current = requestAnimationFrame(stepGlobe);
+      animateGlobeZoomBy(factor);
     };
 
     svgEl.addEventListener("wheel", handleWheel, { passive: false });
@@ -931,12 +948,14 @@ export default function WorldBirthMapView({
 
             {/* Sphere Ocean Background */}
             {projectionMode === "globe" ? (
-              <path
-                d={globeProj.pathGen({ type: "Sphere" }) ?? ""}
+              <circle
+                cx={SVG_WIDTH / 2}
+                cy={SVG_HEIGHT / 2}
+                r={246 * zoom}
                 fill={locationMode === "burial" ? "url(#world-ocean-burial)" : "url(#world-ocean-birth)"}
                 stroke="#c7d2fe"
                 strokeWidth={1.5}
-                filter="url(#world-globe-shadow)"
+                filter={zoom <= 1.45 ? "url(#world-globe-shadow)" : undefined}
               />
             ) : (
               <rect
@@ -949,17 +968,17 @@ export default function WorldBirthMapView({
               />
             )}
 
-            {/* Map Layers (GPU-transformed <g> in Flat mode, direct orthographic in Globe mode) */}
+            {/* Map Layers (GPU-transformed <g> in both Flat and Globe modes for smooth zoom) */}
             <g
               transform={
                 projectionMode === "flat"
                   ? `translate(${flatCam.tx}, ${flatCam.ty}) scale(${flatCam.z})`
-                  : undefined
+                  : `translate(${SVG_WIDTH / 2}, ${SVG_HEIGHT / 2}) scale(${zoom}) translate(${-SVG_WIDTH / 2}, ${-SVG_HEIGHT / 2})`
               }
             >
               {/* Graticule Grid */}
               <path
-                d={projectionMode === "flat" ? flatBase.graticuleD : (globeProj.pathGen(graticule) ?? "")}
+                d={projectionMode === "flat" ? flatBase.graticuleD : globeBase.graticuleD}
                 fill="none"
                 stroke="rgba(99, 102, 241, 0.14)"
                 strokeWidth={0.7}
@@ -970,11 +989,7 @@ export default function WorldBirthMapView({
               <g className="world-countries-layer">
                 {(projectionMode === "flat"
                   ? flatBase.countries
-                  : worldFeatures.map((feat, idx) => ({
-                      iso: padIso(feat.id),
-                      idx,
-                      d: globeProj.pathGen(feat as unknown as GeoPermissibleObjects) ?? "",
-                    }))
+                  : globeBase.countries
                 ).map(({ iso, idx, d }) => {
                   if (!d) return null;
                   const stat = data.countryByIso.get(iso);
@@ -1041,7 +1056,8 @@ export default function WorldBirthMapView({
               {/* Custom Heritage Indigo & Antique Gold Pins (collision-resolved & z-sorted) */}
               <g className="world-markers-layer">
                 {(() => {
-                  const markerInvScale = projectionMode === "flat" ? 1 / Math.pow(flatCam.z, 0.78) : 1;
+                  const activeZoom = projectionMode === "flat" ? flatCam.z : zoom;
+                  const markerInvScale = 1 / Math.pow(Math.max(activeZoom, 0.75), 0.78);
                   const placed = data.countries
                     .map(stat => {
                       if (!markerIsVisible(stat.country.coords)) return null;
@@ -1274,11 +1290,7 @@ export default function WorldBirthMapView({
                 if (projectionMode === "flat") {
                   zoomFlatAroundPoint(SVG_WIDTH / 2, SVG_HEIGHT / 2, 1.32, true);
                 } else {
-                  setZoom(z => {
-                    const next = clamp(Number((z * GLOBE_ZOOM_BUTTON_FACTOR).toFixed(2)), MIN_GLOBE_ZOOM, MAX_GLOBE_ZOOM);
-                    targetGlobeZoomRef.current = next;
-                    return next;
-                  });
+                  animateGlobeZoomBy(GLOBE_ZOOM_BUTTON_FACTOR);
                 }
               }}
               aria-label={t.world.zoomIn}
@@ -1293,11 +1305,7 @@ export default function WorldBirthMapView({
                 if (projectionMode === "flat") {
                   zoomFlatAroundPoint(SVG_WIDTH / 2, SVG_HEIGHT / 2, 1 / 1.32, true);
                 } else {
-                  setZoom(z => {
-                    const next = clamp(Number((z / GLOBE_ZOOM_BUTTON_FACTOR).toFixed(2)), MIN_GLOBE_ZOOM, MAX_GLOBE_ZOOM);
-                    targetGlobeZoomRef.current = next;
-                    return next;
-                  });
+                  animateGlobeZoomBy(1 / GLOBE_ZOOM_BUTTON_FACTOR);
                 }
               }}
               aria-label={t.world.zoomOut}
