@@ -9,6 +9,7 @@ import {
 } from "@/lib/podlowski-story-data";
 import { podlowskiStoryEn } from "@/lib/podlowski-story-data-en";
 import { withLocaleParam, type Locale } from "@/lib/i18n";
+import { matchesSearchQuery } from "@/lib/search";
 import { ChapterReader, type ReadingScale } from "./components/chapter-reader";
 import { GeoAtlas } from "./components/geo-atlas";
 import { inferHeritageStampRegion } from "./components/story-chapter-ornament";
@@ -52,15 +53,10 @@ export default function PodlowskiStoryView({
 
   const filteredFigures = story.figures.filter((f) => {
     const matchesStatus = statusFilter === "all" || f.statusType === statusFilter;
-    const q = figureSearch.trim().toLowerCase();
-    const matchesQuery =
-      !q ||
-      f.name.toLowerCase().includes(q) ||
-      (f.maidenName && f.maidenName.toLowerCase().includes(q)) ||
-      f.dates.toLowerCase().includes(q) ||
-      f.origin.toLowerCase().includes(q) ||
-      f.statusLabel.toLowerCase().includes(q) ||
-      f.bio.toLowerCase().includes(q);
+    const matchesQuery = matchesSearchQuery(
+      [f.name, f.maidenName, f.dates, f.origin, f.statusLabel, f.bio].filter(Boolean).join(" "),
+      figureSearch
+    );
     return matchesStatus && matchesQuery;
   });
 

@@ -1,22 +1,13 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { normalizeHebrewPersonName, type FamilyGraph, type Person } from "@/lib/domain";
-import { personName, personPreviousLastName, personSearchText } from "@/lib/i18n";
+import { type FamilyGraph, type Person } from "@/lib/domain";
+import { personName, personPreviousLastName } from "@/lib/i18n";
 import { findRelationship, type RelationshipResult } from "@/lib/relationship";
+import { scorePersonSearch } from "@/lib/search";
 import { useLanguage } from "./language-provider";
 import { Avatar, personMeta } from "./mobile-tree";
 import { UiIcon } from "./ui-icon";
-
-function matchesPersonQuery(person: Person, rawQuery: string): boolean {
-  const q = rawQuery.trim();
-  if (!q) return true;
-  const hay = personSearchText(person);
-  if (hay.toLowerCase().includes(q.toLowerCase())) return true;
-  const normQ = normalizeHebrewPersonName(q);
-  if (!normQ) return false;
-  return normalizeHebrewPersonName(hay).includes(normQ);
-}
 
 function PersonPickerField({
   label,
@@ -47,14 +38,19 @@ function PersonPickerField({
   );
 
   const filtered = useMemo(() => {
-    const matches = people.filter(person => matchesPersonQuery(person, query));
-    return matches
+    const trimmed = query.trim();
+    const scored = people
+      .map(person => ({ person, score: trimmed ? scorePersonSearch(person, trimmed) : 1 }))
+      .filter(entry => entry.score > 0);
+    return scored
       .sort((a, b) => {
-        if (a.id === otherSelectedId) return 1;
-        if (b.id === otherSelectedId) return -1;
-        return personName(a, locale).localeCompare(personName(b, locale), locale);
+        if (a.person.id === otherSelectedId) return 1;
+        if (b.person.id === otherSelectedId) return -1;
+        if (trimmed && b.score !== a.score) return b.score - a.score;
+        return personName(a.person, locale).localeCompare(personName(b.person, locale), locale);
       })
-      .slice(0, 12);
+      .slice(0, 12)
+      .map(entry => entry.person);
   }, [people, query, otherSelectedId, locale]);
 
   useEffect(() => {

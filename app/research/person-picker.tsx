@@ -1,22 +1,13 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { normalizeHebrewPersonName, type Person } from "@/lib/domain";
-import { personName, personSearchText } from "@/lib/i18n";
+import { type Person } from "@/lib/domain";
+import { personName } from "@/lib/i18n";
+import { scorePersonSearch } from "@/lib/search";
 import { useLanguage } from "../language-provider";
 import { personMeta } from "../mobile-tree";
 import { PersonAvatar } from "../person-avatar";
 import { CloseIcon } from "../ui-icon";
-
-function matchesQuery(person: Person, rawQuery: string): boolean {
-  const q = rawQuery.trim();
-  if (!q) return true;
-  const hay = personSearchText(person);
-  if (hay.toLowerCase().includes(q.toLowerCase())) return true;
-  const normQ = normalizeHebrewPersonName(q);
-  if (!normQ) return false;
-  return normalizeHebrewPersonName(hay).includes(normQ);
-}
 
 export interface ResearchPersonPickerProps {
   label: string;
@@ -47,14 +38,18 @@ export function ResearchPersonPicker({
   );
 
   const filtered = useMemo(() => {
+    const trimmed = query.trim();
     return people
-      .filter(p => matchesQuery(p, query))
+      .map(p => ({ person: p, score: trimmed ? scorePersonSearch(p, trimmed) : 1 }))
+      .filter(entry => entry.score > 0)
       .sort((a, b) => {
-        if (a.id === excludeId) return 1;
-        if (b.id === excludeId) return -1;
-        return personName(a, locale).localeCompare(personName(b, locale), locale);
+        if (a.person.id === excludeId) return 1;
+        if (b.person.id === excludeId) return -1;
+        if (trimmed && b.score !== a.score) return b.score - a.score;
+        return personName(a.person, locale).localeCompare(personName(b.person, locale), locale);
       })
-      .slice(0, 14);
+      .slice(0, 14)
+      .map(entry => entry.person);
   }, [people, query, excludeId, locale]);
 
   useEffect(() => {

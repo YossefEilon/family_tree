@@ -13,7 +13,8 @@ import {
 import { feature } from "topojson-client";
 import worldAtlas from "world-atlas/countries-110m.json";
 import type { FamilyGraph, Person } from "@/lib/domain";
-import { personName, personRole } from "@/lib/i18n";
+import { personName, personRole, personSearchText } from "@/lib/i18n";
+import { matchesSearchQuery } from "@/lib/search";
 import {
   buildWorldMapData,
   countryDisplayName,
@@ -727,7 +728,7 @@ export default function WorldBirthMapView({
 
   const filteredCountryPeople = useMemo(() => {
     if (!selectedCountry) return [];
-    const q = countrySearch.trim().toLowerCase();
+    const q = countrySearch.trim();
     const list = selectedCountry.people.filter(item => {
       if (selectedPlaceFilter && item.rawLocation !== selectedPlaceFilter) return false;
       if (locationMode === "birth") {
@@ -736,14 +737,14 @@ export default function WorldBirthMapView({
         if (countryLivingFilter === "deceased" && !deceased) return false;
       }
       if (!q) return true;
-      const name = personName(item.person, locale).toLowerCase();
-      const role = (personRole(item.person, locale) ?? "").toLowerCase();
-      return (
-        name.includes(q) ||
-        role.includes(q) ||
-        item.rawLocation.toLowerCase().includes(q) ||
-        String(item.person.birthYear ?? "").includes(q)
-      );
+      const haystack = [
+        personSearchText(item.person),
+        item.rawLocation,
+        String(item.person.birthYear ?? ""),
+      ]
+        .filter(Boolean)
+        .join(" ");
+      return matchesSearchQuery(haystack, q);
     });
 
     return [...list].sort((a, b) => {

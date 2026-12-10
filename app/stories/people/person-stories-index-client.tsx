@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { withLocaleParam } from "@/lib/i18n";
+import { matchesSearchQuery } from "@/lib/search";
 import { PERSON_STORIES_CATALOG } from "@/lib/person-stories";
 import { getStoryCatalogEntry, type StoryId } from "@/lib/stories-catalog";
 import { useLanguage } from "../../language-provider";
@@ -48,10 +49,8 @@ export default function PersonStoriesIndexClient() {
         entry.eyebrow.en,
         ...entry.metaChips.he,
         ...entry.metaChips.en,
-      ]
-        .join(" ")
-        .toLowerCase();
-      return haystack.includes(q);
+      ].join(" ");
+      return matchesSearchQuery(haystack, query);
     });
   }, [query, dynastyFilter]);
 

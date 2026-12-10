@@ -24,11 +24,11 @@ import {
   personName,
   personPreviousLastName,
   personRole,
-  personSearchText,
   translations,
   withLocaleParam,
   type Locale,
 } from "@/lib/i18n";
+import { matchesPersonSearch, searchPeople } from "@/lib/search";
 import { renderTextWithLinks } from "@/lib/linkify";
 import { getPersonStoryCatalogByPersonId } from "@/lib/person-stories";
 import type { RelationshipResult } from "@/lib/relationship";
@@ -146,10 +146,7 @@ function MobileSearchSheet({
   const trimmed = sheetQuery.trim();
   const results = useMemo(() => {
     if (!trimmed) return [];
-    const lower = trimmed.toLowerCase();
-    return graph.people
-      .filter(p => personSearchText(p).toLowerCase().includes(lower))
-      .slice(0, 20);
+    return searchPeople(graph.people, trimmed, 20);
   }, [graph.people, trimmed]);
 
   const quickSuggestions = useMemo(() => {
@@ -1894,8 +1891,7 @@ function AddRelationshipPanel({
   const existingPeople = useMemo(() => {
     const candidates = people.filter(person => person.id !== source.id);
     if (!existingFilter.trim()) return candidates;
-    const q = existingFilter.trim().toLowerCase();
-    return candidates.filter(p => personSearchText(p).toLowerCase().includes(q));
+    return searchPeople(candidates, existingFilter);
   }, [people, source.id, existingFilter]);
 
   const selectedTargetPerson = useMemo(() => people.find(p => p.id === targetId), [people, targetId]);
@@ -2176,14 +2172,14 @@ function FamilyDirectoryView({
   const deceasedCount = graph.people.length - aliveCount;
 
   const filteredPeople = useMemo(() => {
-    const q = dirSearch.trim().toLowerCase();
+    const q = dirSearch.trim();
     return graph.people
       .filter(person => {
         if (dirFilter === "birthday" && !isBirthdayInCurrentHebrewMonth(person)) return false;
         if (dirFilter === "alive" && (!person.isAlive || person.deathYear !== undefined)) return false;
         if (dirFilter === "deceased" && person.isAlive && person.deathYear === undefined) return false;
         if (q) {
-          if (!personSearchText(person).toLowerCase().includes(q)) return false;
+          if (!matchesPersonSearch(person, q)) return false;
         }
         return true;
       })
@@ -2721,11 +2717,8 @@ export default function HomePage() {
   if (graph && liveGraph) {
   const selected = graph.people.find(p => p.id === selectedId);
   const trimmedQuery = query.trim();
-  const lowerQuery = trimmedQuery.toLowerCase();
   const matches = trimmedQuery.length >= 1
-    ? graph.people
-        .filter(p => personSearchText(p).toLowerCase().includes(lowerQuery))
-        .slice(0, 8)
+    ? searchPeople(graph.people, trimmedQuery, 8)
     : [];
 
   const savePerson = (person: Person) => {

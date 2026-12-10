@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from "react";
 import type { Person } from "@/lib/domain";
-import { personBirthCountry, personName, personSearchText } from "@/lib/i18n";
+import { personBirthCountry, personName } from "@/lib/i18n";
+import { matchesPersonSearch } from "@/lib/search";
 import type { DataGapsSummary, DataGapType } from "@/lib/research/gaps";
 import { useLanguage } from "../language-provider";
 import { PersonAvatar } from "../person-avatar";
@@ -56,13 +57,13 @@ export function GapsRadar({
 
   const baseFilteredRecords = useMemo(() => {
     const base = onlyBrickWalls ? summary.brickWalls : summary.allRecords;
-    const q = searchQuery.trim().toLowerCase();
+    const q = searchQuery.trim();
 
     return base.filter(record => {
       if (genFilter !== "all" && record.generation !== Number(genFilter)) return false;
       if (surnameFilter !== "all" && record.surnameHe !== surnameFilter) return false;
       if (birthplaceFilter !== "all" && record.birthplaceHe !== birthplaceFilter) return false;
-      if (q && !personSearchText(record.person).toLowerCase().includes(q)) return false;
+      if (q && !matchesPersonSearch(record.person, q)) return false;
       return true;
     });
   }, [summary, onlyBrickWalls, genFilter, surnameFilter, birthplaceFilter, searchQuery]);

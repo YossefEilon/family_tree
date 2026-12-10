@@ -10,6 +10,7 @@ import type {
 } from "@/lib/stories-data";
 import { storyPortraits } from "@/lib/stories-portraits";
 import { withLocaleParam, type Locale } from "@/lib/i18n";
+import { matchesSearchQuery } from "@/lib/search";
 import { useLanguage } from "../../language-provider";
 import { UiIcon } from "../../ui-icon";
 import { ChapterReader, type ReadingScale } from "./chapter-reader";
@@ -115,14 +116,10 @@ export function ElbazAmzalagView({
 
   const filteredRoster = data.peopleRoster.filter((p) => {
     const matchesBranch = branchFilter === "all" || p.branch === branchFilter;
-    const q = rosterSearch.trim().toLowerCase();
-    const matchesQuery =
-      !q ||
-      p.name.toLowerCase().includes(q) ||
-      p.dates.toLowerCase().includes(q) ||
-      p.burial.toLowerCase().includes(q) ||
-      p.bio.toLowerCase().includes(q) ||
-      p.rel.toLowerCase().includes(q);
+    const matchesQuery = matchesSearchQuery(
+      [p.name, p.dates, p.burial, p.bio, p.rel].filter(Boolean).join(" "),
+      rosterSearch
+    );
     return matchesBranch && matchesQuery;
   });
 

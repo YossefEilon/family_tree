@@ -9,6 +9,7 @@ import {
 } from "@/lib/eissenstat-story-data";
 import { eissenstatStoryEn } from "@/lib/eissenstat-story-data-en";
 import { withLocaleParam, type Locale } from "@/lib/i18n";
+import { matchesSearchQuery } from "@/lib/search";
 import { ChapterReader, type ReadingScale } from "./components/chapter-reader";
 import { GeoAtlas } from "./components/geo-atlas";
 import { inferHeritageStampRegion } from "./components/story-chapter-ornament";
@@ -72,14 +73,10 @@ export default function EissenstatStoryView({
 
   const filteredFigures = story.figures.filter((f) => {
     const matchesGroup = groupFilter === "all" || f.group === groupFilter;
-    const q = figureSearch.trim().toLowerCase();
-    const matchesQuery =
-      !q ||
-      f.name.toLowerCase().includes(q) ||
-      f.dates.toLowerCase().includes(q) ||
-      f.rel.toLowerCase().includes(q) ||
-      f.bio.toLowerCase().includes(q) ||
-      f.certLabel.toLowerCase().includes(q);
+    const matchesQuery = matchesSearchQuery(
+      [f.name, f.dates, f.rel, f.bio, f.certLabel].filter(Boolean).join(" "),
+      figureSearch
+    );
     return matchesGroup && matchesQuery;
   });
 
