@@ -96,7 +96,7 @@ export const STORIES_CATALOG: readonly StoryCatalogEntry[] = [
 ] as const;
 
 export function parseStoryId(value: string | null | undefined): StoryId {
-  if (value === "podlowski") return "podlowski";
+  if (value === "podlowski" || value === "pudlowski") return "podlowski";
   if (value === "eissenstat") return "eissenstat";
   return "elbaz_amzalag";
 }

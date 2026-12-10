@@ -1,5 +1,13 @@
 import type { Metadata, Viewport } from "next";
+import { Noto_Sans_Arabic } from "next/font/google";
 import "./globals.css";
+
+const notoSansArabic = Noto_Sans_Arabic({
+  subsets: ["arabic"],
+  weight: ["400", "600", "700"],
+  variable: "--font-noto-sans-arabic",
+  display: "swap",
+});
 import { LanguageProvider } from "./language-provider";
 import { PwaProvider } from "./pwa-provider";
 import { PWA_THEME_COLOR } from "@/lib/pwa";
@@ -42,7 +50,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="he" dir="rtl" suppressHydrationWarning>
+    <html lang="he" dir="rtl" className={notoSansArabic.variable} suppressHydrationWarning>
       <head>
         <link rel="preload" as="image" href="/assets/ui/eilon-tree-loader.gif" />
       </head>

@@ -3,7 +3,7 @@
 import React, { useEffect, useRef } from "react";
 import type { Locale } from "@/lib/i18n";
 import type { StoryHighlight } from "@/lib/stories-data";
-import { renderWithLinks } from "./render-links";
+import { renderBidiText, renderWithLinks } from "./render-links";
 import { UiIcon } from "../../ui-icon";
 import {
   StoryChapterDivider,
@@ -161,8 +161,8 @@ export function ChapterReader({
             >
               <span className="chapter-btn-num">{String(i + 1).padStart(2, "0")}</span>
               <span className="chapter-btn-copy">
-                <small>{ch.era}</small>
-                <strong>{ch.title}</strong>
+                <small>{renderBidiText(ch.era)}</small>
+                <strong>{renderBidiText(ch.title)}</strong>
               </span>
             </button>
           ))}
@@ -204,8 +204,8 @@ export function ChapterReader({
         {/* Stage top toolbar: meta + font-size + edit actions */}
         <div className="chapter-stage-toolbar">
           <div className="stage-meta">
-            <span className="stage-era">{current.era}</span>
-            <span className="stage-loc"><UiIcon name="location" size="xs" /> {current.loc}</span>
+            <span className="stage-era">{renderBidiText(current.era)}</span>
+            <span className="stage-loc"><UiIcon name="location" size="xs" /> {renderBidiText(current.loc)}</span>
           </div>
 
           <div className="chapter-stage-tools">
@@ -264,12 +264,12 @@ export function ChapterReader({
           </div>
         </div>
 
-        <h3 className="chapter-stage-heading">{current.title}</h3>
+        <h3 className="chapter-stage-heading">{renderBidiText(current.title)}</h3>
 
         {current.emphasis && (
           <div className="podlowski-emphasis-box">
-            <span className="podlowski-emphasis-num">{current.emphasis.numeral}</span>
-            <p>{current.emphasis.caption}</p>
+            <span className="podlowski-emphasis-num" dir="ltr">{current.emphasis.numeral}</span>
+            <p>{renderBidiText(current.emphasis.caption)}</p>
           </div>
         )}
 
@@ -284,7 +284,7 @@ export function ChapterReader({
         {current.image && (
           <figure className="podlowski-figure podlowski-inline-figure">
             <img src={current.image.src} alt={current.image.alt} className="podlowski-img" />
-            <figcaption>{current.image.caption}</figcaption>
+            <figcaption>{renderBidiText(current.image.caption)}</figcaption>
           </figure>
         )}
 
@@ -316,7 +316,7 @@ export function ChapterReader({
           <div className="stage-highlights">
             {current.highlights.map((h, hIdx) => (
               <div key={hIdx} className="hi-box">
-                <span>{h.label}</span>
+                <span>{renderBidiText(h.label)}</span>
                 <strong>{renderWithLinks(h.val)}</strong>
               </div>
             ))}
@@ -332,7 +332,7 @@ export function ChapterReader({
             onClick={() => handleSelect(safeIdx - 1)}
           >
             <span className="stage-nav-dir">{prevLabel}</span>
-            {prevChapter && <strong className="stage-nav-title">{prevChapter.title}</strong>}
+            {prevChapter && <strong className="stage-nav-title">{renderBidiText(prevChapter.title)}</strong>}
           </button>
 
           <span className="stage-nav-counter">
@@ -346,7 +346,7 @@ export function ChapterReader({
             onClick={() => handleSelect(safeIdx + 1)}
           >
             <span className="stage-nav-dir">{nextLabel}</span>
-            {nextChapter && <strong className="stage-nav-title">{nextChapter.title}</strong>}
+            {nextChapter && <strong className="stage-nav-title">{renderBidiText(nextChapter.title)}</strong>}
           </button>
         </nav>
       </article>

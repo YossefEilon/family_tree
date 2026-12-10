@@ -1,0 +1,84 @@
+import { describe, expect, it } from "vitest";
+import {
+  PERSON_STORIES_CATALOG,
+  getAllPersonStorySlugs,
+  getPersonStoryBySlug,
+  getPersonStoryCatalogByPersonId,
+  getPersonStoryCatalogBySlug,
+  hasPersonFullStory,
+  hasPersonStoryTranslation,
+  personStoryDataSchema,
+} from "./index";
+
+describe("person-stories registry", () => {
+  it("validates all registered stories (Hebrew required, English when present) against personStoryDataSchema", () => {
+    const slugs = getAllPersonStorySlugs();
+    expect(slugs.length).toBeGreaterThanOrEqual(2);
+
+    for (const slug of slugs) {
+      const he = getPersonStoryBySlug(slug, "he");
+      expect(he).not.toBeNull();
+      expect(() => personStoryDataSchema.parse(he)).not.toThrow();
+
+      // English falls back to Hebrew when no English translation exists yet
+      const enOrFallback = getPersonStoryBySlug(slug, "en");
+      expect(enOrFallback).not.toBeNull();
+      expect(() => personStoryDataSchema.parse(enOrFallback)).not.toThrow();
+    }
+  });
+
+  it("ensures unique slugs and personIds across the catalog", () => {
+    const slugs = PERSON_STORIES_CATALOG.map((entry) => entry.slug);
+    const personIds = PERSON_STORIES_CATALOG.map((entry) => entry.personId);
+    expect(new Set(slugs).size).toBe(slugs.length);
+    expect(new Set(personIds).size).toBe(personIds.length);
+  });
+
+  it("looks up Ben-Zion Elbaz and Najma Elbaz by personId and slug", () => {
+    const cases = [
+      { personId: "1a6bd34c-547f-468f-9562-79ebaf8f6a5c", slug: "bentzion-elbaz", hasEn: true },
+      { personId: "60c70add-70a8-4f2f-a193-b255a0a042d4", slug: "najma-elbaz", hasEn: false },
+    ];
+
+    for (const c of cases) {
+      expect(hasPersonFullStory(c.personId)).toBe(true);
+      expect(hasPersonStoryTranslation(c.slug, "he")).toBe(true);
+      expect(hasPersonStoryTranslation(c.slug, "en")).toBe(c.hasEn);
+
+      const byId = getPersonStoryCatalogByPersonId(c.personId);
+      const bySlug = getPersonStoryCatalogBySlug(c.slug);
+      expect(byId).not.toBeNull();
+      expect(bySlug).toEqual(byId);
+      expect(byId?.slug).toBe(c.slug);
+      expect(byId?.relatedFamilyStoryId).toBe("elbaz_amzalag");
+    }
+
+    expect(hasPersonFullStory("non-existent-id")).toBe(false);
+    expect(getPersonStoryBySlug("unknown-slug", "he")).toBeNull();
+  });
+
+  it("maintains structural parity between Hebrew and English versions where English exists", () => {
+    for (const slug of getAllPersonStorySlugs()) {
+      if (!hasPersonStoryTranslation(slug, "en")) continue;
+
+      const he = getPersonStoryBySlug(slug, "he")!;
+      const en = getPersonStoryBySlug(slug, "en")!;
+
+      expect(en.slug).toBe(he.slug);
+      expect(en.personId).toBe(he.personId);
+      expect(en.theme).toBe(he.theme);
+      expect(en.relatedFamilyStoryId).toBe(he.relatedFamilyStoryId);
+      expect(en.hero.stats.length).toBe(he.hero.stats.length);
+      expect(en.facts.length).toBe(he.facts.length);
+      expect(en.narrative.blocks.length).toBe(he.narrative.blocks.length);
+      expect(en.timeline.events.length).toBe(he.timeline.events.length);
+      expect(en.family.members.length).toBe(he.family.members.length);
+      expect(en.findings.legend.length).toBe(he.findings.legend.length);
+      expect(en.findings.rows.length).toBe(he.findings.rows.length);
+      expect(en.deepDives.length).toBe(he.deepDives.length);
+      expect(en.openQuestions.items.length).toBe(he.openQuestions.items.length);
+      expect(en.openQuestions.nextSteps.length).toBe(he.openQuestions.nextSteps.length);
+      expect(en.sources.items.length).toBe(he.sources.items.length);
+    }
+  });
+});

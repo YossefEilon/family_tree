@@ -13,6 +13,7 @@ export const changeActionSchema = z.enum([
   "update_person",
   "add_relationship",
   "delete_person",
+  "suggest_biography_note",
 ]);
 
 export const changeStatusSchema = z.enum([
@@ -30,10 +31,17 @@ export const personPatchSchema = personSchema
   })
   .partial();
 
+export const biographyNotePayloadSchema = z.object({
+  slug: z.string().min(1),
+  topic: z.string().min(1),
+  details: z.string().min(1).max(1000),
+});
+
 export const changePayloadSchema = z.object({
   person: personSchema.optional(),
   patch: personPatchSchema.optional(),
   relationships: z.array(relationshipSchema).optional(),
+  biographyNote: biographyNotePayloadSchema.optional(),
 });
 
 export const changeBeforeSchema = z.object({
@@ -58,7 +66,7 @@ export const changeRequestSchema = z.object({
 });
 
 export const submitChangeRequestInputSchema = z.object({
-  action: z.enum(["create_person", "update_person", "add_relationship"]),
+  action: z.enum(["create_person", "update_person", "add_relationship", "suggest_biography_note"]),
   targetId: z.string().min(1).optional(),
   submittedBy: z.string().trim().min(1, "יש להזין את שמך").max(80),
   note: z.string().trim().max(500).optional(),
@@ -308,6 +316,16 @@ export function applyChangeRequest(
     };
   }
 
+  if (request.action === "suggest_biography_note") {
+    return {
+      graph: graphSchema.parse({
+        people,
+        relationships: dedupeRelationships(relationships),
+      }),
+      before: {},
+    };
+  }
+
   if (request.action === "delete_person") {
     if (!request.targetId) throw new Error("Missing targetId for delete_person");
     const existingPerson = people.find(person => person.id === request.targetId);
@@ -380,6 +398,11 @@ export function revertChangeRequest(
     relationships = relationships.filter(
       link => !toRemove.some(created => sameRelationship(link, created)),
     );
+  } else if (request.action === "suggest_biography_note") {
+    return graphSchema.parse({
+      people,
+      relationships: dedupeRelationships(relationships),
+    });
   } else if (request.action === "delete_person") {
     if (!before.person) throw new Error("Missing deleted person snapshot for revert");
     const restored = personSchema.parse(before.person);

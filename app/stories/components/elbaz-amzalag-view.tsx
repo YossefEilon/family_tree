@@ -16,7 +16,7 @@ import { ChapterReader, type ReadingScale } from "./chapter-reader";
 import { GeoAtlas } from "./geo-atlas";
 import { inferHeritageStampRegion } from "./story-chapter-ornament";
 import { StoryModal } from "./story-modal";
-import { renderWithLinks } from "./render-links";
+import { renderBidiText, renderWithLinks } from "./render-links";
 import { StoryTabBar, StorySectionFooter, type StoryTabItem } from "./story-tab-bar";
 
 export type ElbazTab = "overview" | "elbaz" | "amzalag" | "atlas" | "generations";
@@ -142,26 +142,26 @@ export function ElbazAmzalagView({
       <section className="story-hero">
         <div className="hero-grid">
           <div>
-            <span className="hero-badge">{data.heroBadge}</span>
-            <h1>{data.title}</h1>
-            <p>{data.subtitle}</p>
+            <span className="hero-badge">{renderBidiText(data.heroBadge)}</span>
+            <h1>{renderBidiText(data.title)}</h1>
+            <p>{renderBidiText(data.subtitle)}</p>
           </div>
           <div className="hero-stats" aria-label={data.title}>
             <div className="story-stat-box">
-              <b>{data.stats.generations}</b>
-              <span>{data.stats.generationsDesc}</span>
+              <b>{renderBidiText(data.stats.generations)}</b>
+              <span>{renderBidiText(data.stats.generationsDesc)}</span>
             </div>
             <div className="story-stat-box">
-              <b>{data.stats.branches}</b>
-              <span>{data.stats.branchesDesc}</span>
+              <b>{renderBidiText(data.stats.branches)}</b>
+              <span>{renderBidiText(data.stats.branchesDesc)}</span>
             </div>
             <div className="story-stat-box">
-              <b>{data.stats.aliyahWaves}</b>
-              <span>{data.stats.aliyahWavesDesc}</span>
+              <b dir="ltr">{data.stats.aliyahWaves}</b>
+              <span>{renderBidiText(data.stats.aliyahWavesDesc)}</span>
             </div>
             <div className="story-stat-box">
-              <b>{data.stats.figuresCount}</b>
-              <span>{data.stats.figuresCountDesc}</span>
+              <b>{renderBidiText(data.stats.figuresCount)}</b>
+              <span>{renderBidiText(data.stats.figuresCountDesc)}</span>
             </div>
             {canEdit && (
               <div className="hero-stats-edit-row">
@@ -227,7 +227,7 @@ export function ElbazAmzalagView({
                 <span className="wing-tag">
                   {isEn ? "Historic Point of Union" : "נקודת האיחוד ההיסטורית"}
                 </span>
-                <h2>{isEn ? "Yitzhak Eilon (Amzallag) & Livnat Elbaz" : "יצחק אילון (אמזלג) & לבנת אלבז"}</h2>
+                <h2>{isEn ? "Yitzhak Eilon (Amzallag) & Livnat Elbaz" : "יצחק אילון (אמזלג) ולבנת אלבז"}</h2>
                 <span className="union-date">
                   {isEn ? "Married 23 Elul 5741 (1981)" : "נישאו בכ״ג באלול תשמ״א (1981)"}
                 </span>
@@ -295,8 +295,8 @@ export function ElbazAmzalagView({
                   <img src={storyPortraits[item.key]} alt={isEn ? item.enName : item.heName} />
                 )}
                 <div>
-                  <strong>{isEn ? item.enName : item.heName}</strong>
-                  <span>{isEn ? item.enSub : item.heSub}</span>
+                  <strong>{renderBidiText(isEn ? item.enName : item.heName)}</strong>
+                  <span>{renderBidiText(isEn ? item.enSub : item.heSub)}</span>
                   <em>{isEn ? "View profile" : "לתעודת דמות"}</em>
                 </div>
               </button>
@@ -312,8 +312,8 @@ export function ElbazAmzalagView({
               <div className="etymology-grid">
                 {data.etymologies.map((ety, i) => (
                   <div key={i} className="ety-card">
-                    <h4>{ety.title}</h4>
-                    <p>{ety.desc}</p>
+                    <h4>{renderBidiText(ety.title)}</h4>
+                    <p>{renderBidiText(ety.desc)}</p>
                   </div>
                 ))}
               </div>
@@ -493,11 +493,11 @@ export function ElbazAmzalagView({
 
             {activeChain && (
               <div>
-                <h4 className="chain-active-title">{activeChain.title}</h4>
+                <h4 className="chain-active-title">{renderBidiText(activeChain.title)}</h4>
                 <div className="chain-flow">
                   {activeChain.nodes.map((node, nIdx) => (
                     <div key={nIdx} className="chain-node">
-                      <small>{node.gen}</small>
+                      <small>{renderBidiText(node.gen)}</small>
                       <strong>{renderWithLinks(node.name)}</strong>
                       <span>{renderWithLinks(node.info)}</span>
                     </div>
@@ -615,14 +615,22 @@ export function ElbazAmzalagView({
                 >
                   <div>
                     <div className="member-top">
-                      <h4>{p.name}</h4>
-                      <span className="wing-tag member-branch-tag">{p.branchLabel}</span>
+                      <h4>{renderBidiText(p.name)}</h4>
+                      <span className="wing-tag member-branch-tag">{renderBidiText(p.branchLabel)}</span>
                     </div>
-                    <div className="member-dates">{p.dates}</div>
+                    <div className="member-dates">{renderBidiText(p.dates)}</div>
                     <p className="member-bio">{renderWithLinks(p.bio)}</p>
                   </div>
                   <div className="member-foot">
-                    <span><UiIcon name="location" size="xs" /> {renderWithLinks(p.burial)}</span>
+                    <span>
+                      {p.burial === "יבדל״א" ? (
+                        <>{renderBidiText(p.burial)}</>
+                      ) : (
+                        <>
+                          <UiIcon name="location" size="xs" /> {renderWithLinks(p.burial)}
+                        </>
+                      )}
+                    </span>
                     <strong className="member-foot-cta">
                       {isEn ? "Full Profile →" : "לכרטיס המלא ←"}
                     </strong>
@@ -662,7 +670,7 @@ export function ElbazAmzalagView({
               </div>
             )}
 
-            <p className="story-modal-dates">{selectedPerson.dates}</p>
+            <p className="story-modal-dates">{renderBidiText(selectedPerson.dates)}</p>
             <p className="story-modal-bio">{renderWithLinks(selectedPerson.bio)}</p>
 
             <div className="story-modal-info-box">

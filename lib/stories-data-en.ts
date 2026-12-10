@@ -311,7 +311,7 @@ export const initialStoriesDataEn: StoriesData = {
         { gen: "Gen 1 (~1815, Demnate)", name: "Rabbi Moshe Elbaz", info: "Patriarch of the dynasty in Demnate, Morocco" },
         { gen: "Gen 1 (~1865, Morocco)", name: "Moshe Amzallag (the Elder)", info: "Father of Yosef Amzallag (reconstructed from eldest grandson's name)" },
         { gen: "Gen 3 (Morocco)", name: "Moshe Elbaz", info: "Eldest son of Kabbalist Rabbi Yosef Elbaz from his first wife in Morocco (named after Rabbi Moshe of Demnate)" },
-        { gen: "Gen 3 (1925–2016)", name: "Moshe (Maurice) Amzallag z\"l", info: "Son of Yosef & Rachel Amzallag, father of Yitzhak Eilon" },
+        { gen: "Gen 3 (1925–2016)", name: "Moshe (Maurice) Amzallag\u00A0z\"l", info: "Son of Yosef & Rachel Amzallag, father of Yitzhak Eilon" },
         { gen: "Gen 4", name: "Moshe-Yishai Elbaz", info: "Son of Rabbi Avraham Elbaz, carrying the name Moshe into the 4th generation" },
         { gen: "Gen 6 (b. 2017)", name: "Asaf Moshe Eilon", info: "Eldest son of Yosef Haim Eilon, great-grandson of Moshe Amzallag" },
         { gen: "Gen 6", name: "Itai Moshe Hadad · Gad Moshe Davidesco", info: "Additional great-grandsons bearing the name Moshe" },
@@ -522,7 +522,7 @@ export const initialStoriesDataEn: StoriesData = {
     },
     {
       key: "moshe_m",
-      name: "Moshe (Maurice) Amzallag z\"l",
+      name: "Moshe (Maurice) Amzallag\u00A0z\"l",
       branch: "amzalag",
       branchLabel: "Amzallag Dynasty · Gen 3",
       dates: "8 Tevet 5686 (Dec 25, 1925) – 22 Tevet 5776 (Jan 3, 2016)",

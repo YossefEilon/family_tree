@@ -15,6 +15,7 @@ import {
   personPreviousLastName,
   personRole,
 } from "@/lib/i18n";
+import { hasPersonFullStory } from "@/lib/person-stories";
 import {
   calculateFamilyLayout,
   edgePath,
@@ -154,7 +155,7 @@ function MapPersonNode({
   const isDeceased = !person.isAlive || person.deathYear !== undefined;
   const fullDisplayName = personName(person, locale);
   const hasBirthdayThisMonth = !isDeceased && isBirthdayInCurrentHebrewMonth(person);
-  const hasStory = Boolean(person.lifeStory?.trim() || person.lifeStoryEn?.trim());
+  const hasStory = Boolean(person.lifeStory?.trim() || person.lifeStoryEn?.trim() || hasPersonFullStory(person.id));
   const birthCountry = personBirthCountry(person, locale);
   const roleText = personRole(person, locale);
   const prevLast = personPreviousLastName(person, locale);
@@ -1052,7 +1053,7 @@ export default function TreeMap({
         case "generations":
           return GENERATION_PALETTE[person.level % GENERATION_PALETTE.length];
         case "stories": {
-          const hasStory = Boolean(person.lifeStory?.trim() || person.lifeStoryEn?.trim());
+          const hasStory = Boolean(person.lifeStory?.trim() || person.lifeStoryEn?.trim() || hasPersonFullStory(person.id));
           const bday = !isDeceased && isBirthdayInCurrentHebrewMonth(person);
           if (bday) return "#ec4899";
           if (hasStory) return "#6366f1";
@@ -1480,7 +1481,7 @@ export default function TreeMap({
             if (lens === "countries" && selectedCountry !== null) {
               lensDimmed = personBirthCountry(person, locale) !== selectedCountry;
             } else if (lens === "stories") {
-              const hasStory = Boolean(person.lifeStory?.trim() || person.lifeStoryEn?.trim());
+              const hasStory = Boolean(person.lifeStory?.trim() || person.lifeStoryEn?.trim() || hasPersonFullStory(person.id));
               const isDeceased = !person.isAlive || person.deathYear !== undefined;
               const bday = !isDeceased && isBirthdayInCurrentHebrewMonth(person);
               lensDimmed = !hasStory && !bday;

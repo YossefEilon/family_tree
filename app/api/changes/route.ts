@@ -71,6 +71,9 @@ export async function POST(request: Request) {
   if (action === "add_relationship" && (!payload.relationships || payload.relationships.length === 0)) {
     return NextResponse.json({ error: "חסרים פרטי הקשר המשפחתי" }, { status: 400 });
   }
+  if (action === "suggest_biography_note" && (!targetId || (!note?.trim() && !payload.biographyNote?.details?.trim()))) {
+    return NextResponse.json({ error: "יש להזין פרטי הצעה לביוגרפיה" }, { status: 400 });
+  }
 
   const changeRequest: ChangeRequest = {
     id: randomUUID(),

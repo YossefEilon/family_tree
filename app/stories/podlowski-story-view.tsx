@@ -13,7 +13,7 @@ import { ChapterReader, type ReadingScale } from "./components/chapter-reader";
 import { GeoAtlas } from "./components/geo-atlas";
 import { inferHeritageStampRegion } from "./components/story-chapter-ornament";
 import { StoryModal } from "./components/story-modal";
-import { renderWithLinks } from "./components/render-links";
+import { renderBidiText, renderWithLinks } from "./components/render-links";
 import { StoryTabBar, StorySectionFooter, type StoryTabItem } from "./components/story-tab-bar";
 
 export type PodlowskiTab = "overview" | "chapters" | "memorial" | "atlas" | "directory";
@@ -83,26 +83,26 @@ export default function PodlowskiStoryView({
       <section className="story-hero podlowski-hero">
         <div className="hero-grid">
           <div>
-            <span className="hero-badge">{story.heroBadge}</span>
-            <h1>{story.title}</h1>
-            <p>{story.subtitle}</p>
+            <span className="hero-badge">{renderBidiText(story.heroBadge)}</span>
+            <h1>{renderBidiText(story.title)}</h1>
+            <p>{renderBidiText(story.subtitle)}</p>
           </div>
           <div className="hero-stats" aria-label={story.title}>
             <div className="story-stat-box">
-              <b>{story.stats.generations}</b>
-              <span>{story.stats.generationsDesc}</span>
+              <b>{renderBidiText(story.stats.generations)}</b>
+              <span>{renderBidiText(story.stats.generationsDesc)}</span>
             </div>
             <div className="story-stat-box">
-              <b>{story.stats.children}</b>
-              <span>{story.stats.childrenDesc}</span>
+              <b>{renderBidiText(story.stats.children)}</b>
+              <span>{renderBidiText(story.stats.childrenDesc)}</span>
             </div>
             <div className="story-stat-box podlowski-stat-rust">
-              <b>{story.stats.victims}</b>
-              <span>{story.stats.victimsDesc}</span>
+              <b>{renderBidiText(story.stats.victims)}</b>
+              <span>{renderBidiText(story.stats.victimsDesc)}</span>
             </div>
             <div className="story-stat-box">
-              <b>{story.stats.sources}</b>
-              <span>{story.stats.sourcesDesc}</span>
+              <b>{renderBidiText(story.stats.sources)}</b>
+              <span>{renderBidiText(story.stats.sourcesDesc)}</span>
             </div>
           </div>
         </div>
@@ -186,12 +186,12 @@ export default function PodlowskiStoryView({
                               ? "Ger Hasidism"
                               : "חסידות גור"}
                       </span>
-                      <h4>{stream.title}</h4>
-                      <p>{stream.desc}</p>
+                      <h4>{renderBidiText(stream.title)}</h4>
+                      <p>{renderBidiText(stream.desc)}</p>
                     </div>
                     <ul className="podlowski-member-pills">
                       {stream.members.map((m, idx) => (
-                        <li key={idx}>{m}</li>
+                        <li key={idx}>{renderBidiText(m)}</li>
                       ))}
                     </ul>
                   </article>
@@ -225,6 +225,7 @@ export default function PodlowskiStoryView({
               <svg
                 className="podlowski-viz-svg"
                 viewBox="0 0 760 400"
+                direction="ltr"
                 role="img"
                 aria-label={
                   isEn
@@ -548,19 +549,19 @@ export default function PodlowskiStoryView({
           {/* Dark Memorial Band */}
           <div className="podlowski-memorial-band">
             <span className="wing-tag podlowski-memorial-tag">
-              {isEn ? "🕯️ In Memoriam · 1941–1944" : "🕯️ לזכרם · 1941–1944"}
+              {isEn ? "🕯️ In Memoriam · 1941–1944" : renderBidiText("🕯️ לזכרם · 1941–1944")}
             </span>
             <h2>{isEn ? "The Memorial Wall — Pages of Testimony from Holon" : "קיר הזיכרון — דפי העד מחולון"}</h2>
-            <p className="podlowski-memorial-intro">{story.victimsIntro}</p>
+            <p className="podlowski-memorial-intro">{renderBidiText(story.victimsIntro)}</p>
 
             <ul className="podlowski-memorial-grid">
               {story.victims.map((v) => (
                 <li key={v.id} className="podlowski-victim-card">
-                  <span className="victim-name">{v.name}</span>
-                  <span className="victim-meta">{v.meta}</span>
-                  <p>{v.desc}</p>
+                  <span className="victim-name">{renderBidiText(v.name)}</span>
+                  <span className="victim-meta">{renderBidiText(v.meta)}</span>
+                  <p>{renderBidiText(v.desc)}</p>
                   <a href={v.sourceUrl} target="_blank" rel="noopener noreferrer">
-                    {v.sourceLabel} ↗
+                    {renderBidiText(v.sourceLabel)} ↗
                   </a>
                 </li>
               ))}
@@ -609,21 +610,25 @@ export default function PodlowskiStoryView({
               {visibleRoutes.map((route) => (
                 <article key={route.id} className="podlowski-route-card">
                   <div className="podlowski-route-head">
-                    <strong>{route.name}</strong>
-                    <span className="podlowski-route-years">{route.years}</span>
+                    <strong>{renderBidiText(route.name)}</strong>
+                    <span className="podlowski-route-years">{renderBidiText(route.years)}</span>
                   </div>
                   <div className="podlowski-route-stops">
                     {route.stops.map((stop, idx) => (
-                      <React.Fragment key={stop}>
-                        <span className={`route-stop-pill ${stop.includes("#1981") ? "is-visa" : ""}`}>{stop}</span>
-                        {idx < route.stops.length - 1 && (
-                          <span className="route-arrow">{isEn ? "→" : "←"}</span>
+                      <span key={stop} className="route-stop-unit">
+                        {idx > 0 && (
+                          <span className="route-arrow" aria-hidden="true">
+                            {isEn ? "→" : "←"}
+                          </span>
                         )}
-                      </React.Fragment>
+                        <span className={`route-stop-pill ${stop.includes("#1981") ? "is-visa" : ""}`}>
+                          {renderBidiText(stop)}
+                        </span>
+                      </span>
                     ))}
                   </div>
-                  <p className="podlowski-route-summary">{route.summary}</p>
-                  {route.note && <small className="podlowski-route-note">{route.note}</small>}
+                  <p className="podlowski-route-summary">{renderBidiText(route.summary)}</p>
+                  {route.note && <small className="podlowski-route-note">{renderBidiText(route.note)}</small>}
                 </article>
               ))}
             </div>
@@ -741,21 +746,21 @@ export default function PodlowskiStoryView({
                   <div>
                     <div className="member-top">
                       <h4>
-                        {fig.name}
-                        {fig.maidenName ? <small className="member-maiden-name">({fig.maidenName})</small> : null}
+                        {renderBidiText(fig.name)}
+                        {fig.maidenName ? <small className="member-maiden-name">({renderBidiText(fig.maidenName)})</small> : null}
                       </h4>
                       <span className={`wing-tag member-branch-tag podlowski-status-${fig.statusType}`}>
-                        {fig.statusLabel}
+                        {renderBidiText(fig.statusLabel)}
                       </span>
                     </div>
                     <div className="member-dates">
-                      {fig.dates} · {fig.origin}
+                      {renderBidiText(fig.dates)} · {renderBidiText(fig.origin)}
                     </div>
-                    <p className="member-bio">{fig.bio}</p>
+                    <p className="member-bio">{renderBidiText(fig.bio)}</p>
                   </div>
                   <div className="member-foot">
-                    <span>📄 {fig.sourceLabel}</span>
-                    <strong className="member-foot-cta-slate">
+                    <span>📄 {renderBidiText(fig.sourceLabel)}</span>
+                    <strong className="member-foot-cta member-foot-cta-slate">
                       {isEn ? "Full Profile →" : "לכרטיס המלא ←"}
                     </strong>
                   </div>
@@ -780,9 +785,9 @@ export default function PodlowskiStoryView({
                   {story.openLeads.map((lead, idx) => (
                     <tr key={idx}>
                       <td>
-                        <strong>{lead.item}</strong>
+                        <strong>{renderBidiText(lead.item)}</strong>
                       </td>
-                      <td>{lead.status}</td>
+                      <td>{renderBidiText(lead.status)}</td>
                       <td>{renderWithLinks(lead.source)}</td>
                     </tr>
                   ))}
@@ -797,14 +802,14 @@ export default function PodlowskiStoryView({
             <ol className="podlowski-sources-list">
               {story.sources.map((src) => (
                 <li key={src.id}>
-                  <span>{src.title}: </span>
+                  <span>{renderBidiText(src.title)}: </span>
                   <a href={src.url} target="_blank" rel="noopener noreferrer">
-                    {src.linkLabel} ↗
+                    {renderBidiText(src.linkLabel)} ↗
                   </a>
                 </li>
               ))}
             </ol>
-            <p className="podlowski-footnote">{story.colophon}</p>
+            <p className="podlowski-footnote">{renderBidiText(story.colophon)}</p>
           </div>
         </section>
       )}
@@ -833,13 +838,13 @@ export default function PodlowskiStoryView({
         {selectedFigure && (
           <>
             <p className="story-modal-dates story-modal-dates-slate">
-              {selectedFigure.dates} · {selectedFigure.origin}
+              {renderBidiText(selectedFigure.dates)} · {renderBidiText(selectedFigure.origin)}
             </p>
-            <p className="story-modal-bio">{selectedFigure.bio}</p>
+            <p className="story-modal-bio">{renderBidiText(selectedFigure.bio)}</p>
 
             <div className="story-modal-info-box">
               <strong>{isEn ? "Family Relations:" : "קשרי משפחה:"}</strong>
-              <span>{selectedFigure.rel}</span>
+              <span>{renderBidiText(selectedFigure.rel)}</span>
             </div>
 
             <div className="podlowski-modal-sources">

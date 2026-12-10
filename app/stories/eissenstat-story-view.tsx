@@ -13,6 +13,7 @@ import { ChapterReader, type ReadingScale } from "./components/chapter-reader";
 import { GeoAtlas } from "./components/geo-atlas";
 import { inferHeritageStampRegion } from "./components/story-chapter-ornament";
 import { StoryModal } from "./components/story-modal";
+import { renderBidiText } from "./components/render-links";
 import { StoryTabBar, StorySectionFooter, type StoryTabItem } from "./components/story-tab-bar";
 
 export type EissenstatTab = "overview" | "chapters" | "memorial" | "atlas" | "directory";
@@ -90,7 +91,7 @@ export default function EissenstatStoryView({
     { id: "chapters", icon: "📖", full: isEn ? "Story Chapters" : "פרקי הסיפור", short: isEn ? "Chapters" : "פרקים", badge: story.chapters.length },
     { id: "memorial", icon: "🕯️", full: isEn ? "Iteuil & 39 Burials" : "איטיי ו־39 הקברים", short: isEn ? "Memorial" : "זיכרון", badge: story.yahrzeits.length },
     { id: "atlas", icon: "🗺️", full: isEn ? "Geographic Atlas" : "אטלס תחנות", short: isEn ? "Atlas" : "אטלס", badge: story.geoStations.length },
-    { id: "directory", icon: "📚", full: isEn ? "11 Branches & 81 Sources" : "11 הענפים ו־81 מקורות", short: isEn ? "Index" : "אלפון", badge: story.figures.length },
+    { id: "directory", icon: "📚", full: isEn ? "11 Branches, 70 Figures & 81 Sources" : "11 הענפים, 70 דמויות ו־81 מקורות", short: isEn ? "Index" : "אלפון", badge: story.figures.length },
   ];
 
   return (
@@ -99,26 +100,26 @@ export default function EissenstatStoryView({
       <section className="story-hero eissenstat-hero">
         <div className="hero-grid">
           <div>
-            <span className="hero-badge">{story.heroBadge}</span>
-            <h1>{story.title}</h1>
-            <p>{story.subtitle}</p>
+            <span className="hero-badge">{renderBidiText(story.heroBadge)}</span>
+            <h1>{renderBidiText(story.title)}</h1>
+            <p>{renderBidiText(story.subtitle)}</p>
           </div>
           <div className="hero-stats" aria-label={story.title}>
             <div className="story-stat-box eissenstat-stat-gold">
-              <b>{story.stats.marriageYears}</b>
-              <span>{story.stats.marriageYearsDesc}</span>
+              <b>{renderBidiText(story.stats.marriageYears)}</b>
+              <span>{renderBidiText(story.stats.marriageYearsDesc)}</span>
             </div>
             <div className="story-stat-box">
-              <b>{story.stats.people}</b>
-              <span>{story.stats.peopleDesc}</span>
+              <b>{renderBidiText(story.stats.people)}</b>
+              <span>{renderBidiText(story.stats.peopleDesc)}</span>
             </div>
             <div className="story-stat-box eissenstat-stat-gold">
-              <b>{story.stats.longevity}</b>
-              <span>{story.stats.longevityDesc}</span>
+              <b>{renderBidiText(story.stats.longevity)}</b>
+              <span>{renderBidiText(story.stats.longevityDesc)}</span>
             </div>
             <div className="story-stat-box">
-              <b>{story.stats.sources}</b>
-              <span>{story.stats.sourcesDesc}</span>
+              <b>{renderBidiText(story.stats.sources)}</b>
+              <span>{renderBidiText(story.stats.sourcesDesc)}</span>
             </div>
           </div>
         </div>
@@ -228,7 +229,7 @@ export default function EissenstatStoryView({
               <svg
                 className="podlowski-viz-svg"
                 viewBox="0 0 720 430"
-                direction="ltr"
+                direction={isEn ? "ltr" : "rtl"}
                 role="img"
                 aria-label={
                   isEn
@@ -692,14 +693,14 @@ export default function EissenstatStoryView({
           {/* Dark Evergreen Memorial Band */}
           <div className="podlowski-memorial-band eissenstat-memorial-band">
             <span className="wing-tag eissenstat-memorial-tag">
-              {isEn ? "🕯️ Iteuil, France (1942–1976) & 39 Rochester Burials" : "🕯️ איטיי, צרפת (1942–1976) ו־39 קברים ברוצ׳סטר"}
+              {isEn ? "🕯️ Iteuil, France (1942–1976) & 39 Rochester Burials" : renderBidiText("🕯️ איטיי, צרפת (1942–1976) ו־39 קברים ברוצ׳סטר")}
             </span>
-            <h2>{story.iteuil.title}</h2>
-            <p className="podlowski-memorial-intro">{story.iteuil.intro}</p>
+            <h2>{renderBidiText(story.iteuil.title)}</h2>
+            <p className="podlowski-memorial-intro">{renderBidiText(story.iteuil.intro)}</p>
 
             <div className="eissenstat-iteuil-body">
               {story.iteuil.storyParagraphs.map((para, idx) => (
-                <p key={idx}>{para}</p>
+                <p key={idx}>{renderBidiText(para)}</p>
               ))}
             </div>
 
@@ -707,25 +708,25 @@ export default function EissenstatStoryView({
             <div className="eissenstat-timeline-grid">
               {story.iteuil.timeline.map((step) => (
                 <div key={step.year} className="eissenstat-timeline-card">
-                  <span className="eissenstat-timeline-year">{step.year}</span>
-                  <strong>{step.label}</strong>
-                  <p>{step.desc}</p>
+                  <span className="eissenstat-timeline-year" dir="ltr">{step.year}</span>
+                  <strong>{renderBidiText(step.label)}</strong>
+                  <p>{renderBidiText(step.desc)}</p>
                 </div>
               ))}
             </div>
 
             <figure className="eissenstat-band-figure">
               <img src={story.iteuil.image.src} alt={story.iteuil.image.alt} className="podlowski-img" />
-              <figcaption>{story.iteuil.image.caption}</figcaption>
+              <figcaption>{renderBidiText(story.iteuil.image.caption)}</figcaption>
             </figure>
 
             <blockquote className="eissenstat-band-quote">
-              <p>{story.iteuil.quote}</p>
+              <p>{renderBidiText(story.iteuil.quote)}</p>
               {!isEn && <p className="eissenstat-band-quote-en" dir="ltr">{story.iteuil.quoteOriginal}</p>}
               <cite>
-                {story.iteuil.quoteCite} ·{" "}
+                {renderBidiText(story.iteuil.quoteCite)} ·{" "}
                 <a href={story.iteuil.sourceUrl} target="_blank" rel="noopener noreferrer">
-                  {story.iteuil.sourceLabel} ↗
+                  {renderBidiText(story.iteuil.sourceLabel)} ↗
                 </a>
               </cite>
             </blockquote>
@@ -737,16 +738,16 @@ export default function EissenstatStoryView({
                   ? "39 Burials Across Three Rochester Cemeteries & Verified Yahrzeit Calendar"
                   : "39 קברים בשלושה בתי עלמין ברוצ׳סטר ולוח היארצייט המאומת"}
               </h3>
-              <p className="podlowski-memorial-intro">{story.mountHopeSummary}</p>
+              <p className="podlowski-memorial-intro">{renderBidiText(story.mountHopeSummary)}</p>
 
               <ul className="podlowski-memorial-grid">
                 {story.yahrzeits.map((y) => (
                   <li key={y.id} className="podlowski-victim-card eissenstat-yahrzeit-card">
-                    <span className="eissenstat-yahrzeit-heb">{y.hebrewDate}</span>
-                    <span className="victim-name">{y.name}</span>
-                    <span className="victim-meta">{y.gregorianDate} · {y.plot}</span>
+                    <span className="eissenstat-yahrzeit-heb">{renderBidiText(y.hebrewDate)}</span>
+                    <span className="victim-name">{renderBidiText(y.name)}</span>
+                    <span className="victim-meta">{renderBidiText(y.gregorianDate)} · {renderBidiText(y.plot)}</span>
                     <a href={y.sourceUrl} target="_blank" rel="noopener noreferrer">
-                      {y.sourceLabel} ↗
+                      {renderBidiText(y.sourceLabel)} ↗
                     </a>
                   </li>
                 ))}
@@ -759,25 +760,25 @@ export default function EissenstatStoryView({
             <h3>
               {isEn
                 ? "Seven Documented Addresses in Rochester's Ward 8 (1931–1946)"
-                : "שבע הכתובות המתועדות ברובע 8 של רוצ׳סטר (1931–1946)"}
+                : renderBidiText("שבע הכתובות המתועדות ברובע 8 של רוצ׳סטר (1931–1946)")}
             </h3>
             <p className="podlowski-subdesc">
               {isEn
                 ? "All seven homes and workshops stood within walking distance around St. Paul, Clinton Ave. North, and Joseph Ave."
-                : "כל שבעת הבתים ובתי המלאכה שכנו במרחק הליכה קצר זה מזה סביב צירי St. Paul, Clinton Ave. North ו־Joseph Ave."}
+                : renderBidiText("כל שבעת הבתים ובתי המלאכה שכנו במרחק הליכה קצר זה מזה סביב צירי St. Paul, Clinton Ave. North ו־Joseph Ave.")}
             </p>
             <div className="eissenstat-address-grid">
               {story.addresses.map((addr) => (
                 <article key={addr.id} className="eissenstat-address-card">
                   <div className="eissenstat-address-head">
                     <span className="eissenstat-addr-badge" dir="ltr">{addr.address}</span>
-                    <span className="eissenstat-addr-years">{addr.years}</span>
+                    <span className="eissenstat-addr-years" dir="ltr">{addr.years}</span>
                   </div>
-                  <strong>{addr.residents}</strong>
-                  <span className="eissenstat-addr-occ">{addr.occupation}</span>
-                  <p>{addr.details}</p>
+                  <strong>{renderBidiText(addr.residents)}</strong>
+                  <span className="eissenstat-addr-occ">{renderBidiText(addr.occupation)}</span>
+                  <p>{renderBidiText(addr.details)}</p>
                   <a href={addr.sourceUrl} target="_blank" rel="noopener noreferrer" className="eissenstat-inline-link">
-                    📄 {addr.sourceLabel} ↗
+                    📄 {renderBidiText(addr.sourceLabel)} ↗
                   </a>
                 </article>
               ))}
@@ -831,11 +832,11 @@ export default function EissenstatStoryView({
                 <tbody>
                   {story.subBranches.map((sb) => (
                     <tr key={sb.id}>
-                      <td><strong>{sb.name}</strong></td>
-                      <td>{`${sb.total} (${sb.historical} / ${sb.living})`}</td>
-                      <td>{sb.years}</td>
-                      <td>{sb.summary}</td>
-                      <td>{sb.cemeteries}</td>
+                      <td><strong>{renderBidiText(sb.name)}</strong></td>
+                      <td dir="ltr" className="whitespace-nowrap">{`${sb.total} (${sb.historical} / ${sb.living})`}</td>
+                      <td dir="ltr" className="whitespace-nowrap">{sb.years}</td>
+                      <td>{renderBidiText(sb.summary)}</td>
+                      <td>{renderBidiText(sb.cemeteries)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -922,21 +923,21 @@ export default function EissenstatStoryView({
                 >
                   <div>
                     <div className="member-top">
-                      <h4>{fig.name}</h4>
+                      <h4>{renderBidiText(fig.name)}</h4>
                       <span className={`wing-tag member-branch-tag eissenstat-cert-${fig.certLevel}`}>
-                        {fig.certLabel}
+                        {renderBidiText(fig.certLabel)}
                       </span>
                     </div>
                     <div className="member-dates">
-                      {fig.dates} · {fig.rel}
+                      {renderBidiText(fig.dates)} · {renderBidiText(fig.rel)}
                     </div>
-                    <p className="member-bio">{fig.bio}</p>
+                    <p className="member-bio">{renderBidiText(fig.bio)}</p>
                   </div>
                   <div className="member-foot">
                     <span>
                       📄 {fig.links.length} {isEn ? (fig.links.length === 1 ? "source" : "sources") : "מקורות"}
                     </span>
-                    <strong className="member-foot-cta-emerald">
+                    <strong className="member-foot-cta member-foot-cta-emerald">
                       {isEn ? "Full Profile →" : "לכרטיס המלא ←"}
                     </strong>
                   </div>
@@ -966,15 +967,15 @@ export default function EissenstatStoryView({
                 <tbody>
                   {story.discrepancies.map((d, idx) => (
                     <tr key={idx}>
-                      <td><strong>{d.topic}</strong></td>
-                      <td>{d.primaryRecord}</td>
-                      <td>{d.treeGap}</td>
+                      <td><strong>{renderBidiText(d.topic)}</strong></td>
+                      <td>{renderBidiText(d.primaryRecord)}</td>
+                      <td>{renderBidiText(d.treeGap)}</td>
                       <td>
                         <span className={`eissenstat-status-pill eissenstat-cert-${d.statusType}`}>
-                          {d.statusLabel}
+                          {renderBidiText(d.statusLabel)}
                         </span>
                       </td>
-                      <td>{d.nextStep}</td>
+                      <td>{renderBidiText(d.nextStep)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -993,7 +994,7 @@ export default function EissenstatStoryView({
               {archiveSources.map((src) => (
                 <li key={src.id} value={src.id}>
                   <a href={src.url} target="_blank" rel="noopener noreferrer">
-                    {src.title} ↗
+                    {renderBidiText(src.title)} ↗
                   </a>{" "}
                   <span className="eissenstat-src-host" dir="ltr">({src.host})</span>
                 </li>
@@ -1003,20 +1004,20 @@ export default function EissenstatStoryView({
             <h4 className="eissenstat-sub-sources-head">
               {isEn
                 ? `Supplementary Shtetl Historical Sources (${archiveSources.length + 1}–${story.sources.length})`
-                : `מקורות היסטוריים משלימים על עיירות המוצא (${archiveSources.length + 1}–${story.sources.length})`}
+                : renderBidiText(`מקורות היסטוריים משלימים על עיירות המוצא (${archiveSources.length + 1}–${story.sources.length})`)}
             </h4>
             <ol className="podlowski-sources-list" start={archiveSources.length + 1}>
               {shtetlSources.map((src) => (
                 <li key={src.id} value={src.id}>
                   <a href={src.url} target="_blank" rel="noopener noreferrer">
-                    {src.title} ↗
+                    {renderBidiText(src.title)} ↗
                   </a>{" "}
                   <span className="eissenstat-src-host" dir="ltr">({src.host})</span>
                 </li>
               ))}
             </ol>
 
-            <p className="podlowski-footnote">{story.colophon}</p>
+            <p className="podlowski-footnote">{renderBidiText(story.colophon)}</p>
           </div>
         </section>
       )}
@@ -1041,13 +1042,13 @@ export default function EissenstatStoryView({
         {selectedFigure && (
           <>
             <p className="story-modal-dates story-modal-dates-emerald">
-              {selectedFigure.dates} · {selectedFigure.rel}
+              {renderBidiText(selectedFigure.dates)} · {renderBidiText(selectedFigure.rel)}
             </p>
-            <p className="story-modal-bio">{selectedFigure.bio}</p>
+            <p className="story-modal-bio">{renderBidiText(selectedFigure.bio)}</p>
 
             <div className="story-modal-info-box">
               <strong>{isEn ? "Generation Group:" : "קבוצת דור:"}</strong>
-              <span>{selectedFigure.groupLabel}</span>
+              <span>{renderBidiText(selectedFigure.groupLabel)}</span>
             </div>
 
             {selectedFigure.links.length > 0 && (
