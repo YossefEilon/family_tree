@@ -1,6 +1,12 @@
 import type { Locale } from "../i18n";
 import { bentzionElbazStoryHe } from "./bentzion-elbaz";
 import { bentzionElbazStoryEn } from "./bentzion-elbaz-en";
+import { bernardEissenstatStoryHe } from "./bernard-eissenstat";
+import { bernardEissenstatStoryEn } from "./bernard-eissenstat-en";
+import { eliyahuElbazStoryHe } from "./eliyahu-elbaz";
+import { eliyahuElbazStoryEn } from "./eliyahu-elbaz-en";
+import { hershMendelPudlowskiStoryHe } from "./hersh-mendel-pudlowski";
+import { hershMendelPudlowskiStoryEn } from "./hersh-mendel-pudlowski-en";
 import { najmaElbazStoryHe } from "./najma-elbaz";
 import { paulEissenstatStoryHe } from "./paul-eissenstat";
 import { paulEissenstatStoryEn } from "./paul-eissenstat-en";
@@ -86,6 +92,39 @@ const PERSON_STORIES_REGISTRY: readonly RegisteredPersonStory[] = [
   },
   {
     catalog: {
+      slug: eliyahuElbazStoryHe.slug,
+      personId: eliyahuElbazStoryHe.personId,
+      theme: eliyahuElbazStoryHe.theme,
+      coverSrc: eliyahuElbazStoryHe.hero.imageSrc,
+      coverAlt: {
+        he: eliyahuElbazStoryHe.hero.imageAlt,
+        en: eliyahuElbazStoryEn.hero.imageAlt,
+      },
+      eyebrow: {
+        he: "1923–1956 · אפלו, אלג׳יריה · הרוג מלכות",
+        en: "1923–1956 · Aflou, Algeria · Harug Malchut",
+      },
+      title: {
+        he: eliyahuElbazStoryHe.hero.name,
+        en: eliyahuElbazStoryEn.hero.name,
+      },
+      subtitle: {
+        he: "פעילות ציונית חשאית למען צה״ל באפלו, בנו אליהו־רנה והכרתו כהרוג מלכות (2020)",
+        en: "Clandestine Zionist Activity in Aflou, His Son Eliyahu-René & Harug Malchut Recognition (2020)",
+      },
+      metaChips: {
+        he: ["סיפור חיים מלא", "הרוג מלכות (2020)", "3 מקורות"],
+        en: ["Full Biography", "Harug Malchut (2020)", "3 Sources"],
+      },
+      relatedFamilyStoryId: eliyahuElbazStoryHe.relatedFamilyStoryId,
+    },
+    stories: {
+      he: eliyahuElbazStoryHe,
+      en: eliyahuElbazStoryEn,
+    },
+  },
+  {
+    catalog: {
       slug: paulEissenstatStoryHe.slug,
       personId: paulEissenstatStoryHe.personId,
       theme: paulEissenstatStoryHe.theme,
@@ -119,6 +158,39 @@ const PERSON_STORIES_REGISTRY: readonly RegisteredPersonStory[] = [
   },
   {
     catalog: {
+      slug: bernardEissenstatStoryHe.slug,
+      personId: bernardEissenstatStoryHe.personId,
+      theme: bernardEissenstatStoryHe.theme,
+      coverSrc: bernardEissenstatStoryHe.hero.imageSrc,
+      coverAlt: {
+        he: bernardEissenstatStoryHe.hero.imageAlt,
+        en: bernardEissenstatStoryEn.hero.imageAlt,
+      },
+      eyebrow: {
+        he: "1927–2024 · רוצ׳סטר · סטילווטר · טקסס",
+        en: "1927–2024 · Rochester · Stillwater · Texas",
+      },
+      title: {
+        he: bernardEissenstatStoryHe.hero.name,
+        en: bernardEissenstatStoryEn.hero.name,
+      },
+      subtitle: {
+        he: "פרופסור אמריטוס להיסטוריה ב־OSU, ותיק חיל הרגלים ואב יחידני מסור לארבעה בנים",
+        en: "Professor Emeritus of History at OSU, Army Infantry Veteran & Devoted Single Father of Four",
+      },
+      metaChips: {
+        he: ["סיפור חיים מלא", "8 ממצאי מחקר", "4 מקורות"],
+        en: ["Full Biography", "8 Findings", "4 Sources"],
+      },
+      relatedFamilyStoryId: bernardEissenstatStoryHe.relatedFamilyStoryId,
+    },
+    stories: {
+      he: bernardEissenstatStoryHe,
+      en: bernardEissenstatStoryEn,
+    },
+  },
+  {
+    catalog: {
       slug: zalmanPudlowskiStoryHe.slug,
       personId: zalmanPudlowskiStoryHe.personId,
       theme: zalmanPudlowskiStoryHe.theme,
@@ -148,6 +220,39 @@ const PERSON_STORIES_REGISTRY: readonly RegisteredPersonStory[] = [
     stories: {
       he: zalmanPudlowskiStoryHe,
       en: zalmanPudlowskiStoryEn,
+    },
+  },
+  {
+    catalog: {
+      slug: hershMendelPudlowskiStoryHe.slug,
+      personId: hershMendelPudlowskiStoryHe.personId,
+      theme: hershMendelPudlowskiStoryHe.theme,
+      coverSrc: hershMendelPudlowskiStoryHe.hero.imageSrc,
+      coverAlt: {
+        he: hershMendelPudlowskiStoryHe.hero.imageAlt,
+        en: hershMendelPudlowskiStoryEn.hero.imageAlt,
+      },
+      eyebrow: {
+        he: "1920–2008 · בלחטוב · סיביר · ניו יורק · ישראל",
+        en: "1920–2008 · Bełchatów · Siberia · New York · Israel",
+      },
+      title: {
+        he: hershMendelPudlowskiStoryHe.hero.name,
+        en: hershMendelPudlowskiStoryEn.hero.name,
+      },
+      subtitle: {
+        he: "הפרצה בגדר המחנה בבלחטוב (1939), הצבא הפולני, גלות סיביר ומכתבי הזיכרון",
+        en: "The 1939 Bełchatów Fence Breakout, Polish Army, Siberian Exile & Letters of Remembrance",
+      },
+      metaChips: {
+        he: ["סיפור חיים מלא", "8 ממצאי מחקר", "6 מקורות"],
+        en: ["Full Biography", "8 Findings", "6 Sources"],
+      },
+      relatedFamilyStoryId: hershMendelPudlowskiStoryHe.relatedFamilyStoryId,
+    },
+    stories: {
+      he: hershMendelPudlowskiStoryHe,
+      en: hershMendelPudlowskiStoryEn,
     },
   },
 ];

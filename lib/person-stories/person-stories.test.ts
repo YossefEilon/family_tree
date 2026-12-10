@@ -15,7 +15,7 @@ import {
 describe("person-stories registry", () => {
   it("validates all registered stories (Hebrew required, English when present) against personStoryDataSchema", () => {
     const slugs = getAllPersonStorySlugs();
-    expect(slugs.length).toBeGreaterThanOrEqual(4);
+    expect(slugs.length).toBeGreaterThanOrEqual(7);
 
     for (const slug of slugs) {
       const he = getPersonStoryBySlug(slug, "he");
@@ -58,14 +58,32 @@ describe("person-stories registry", () => {
         familyStoryId: "elbaz_amzalag",
       },
       {
+        personId: "a7b8534c-3aa2-46ff-871e-c23188b33393",
+        slug: "eliyahu-elbaz",
+        hasEn: true,
+        familyStoryId: "elbaz_amzalag",
+      },
+      {
         personId: "eissenstat-paul-1924",
         slug: "paul-eissenstat",
         hasEn: true,
         familyStoryId: "eissenstat",
       },
       {
+        personId: "eissenstat-bernard-1927",
+        slug: "bernard-eissenstat",
+        hasEn: true,
+        familyStoryId: "eissenstat",
+      },
+      {
         personId: "pudlowski-zalman",
         slug: "zalman-pudlowski",
+        hasEn: true,
+        familyStoryId: "podlowski",
+      },
+      {
+        personId: "pudlowski-hersh-mendel-1920",
+        slug: "hersh-mendel-pudlowski",
         hasEn: true,
         familyStoryId: "podlowski",
       },

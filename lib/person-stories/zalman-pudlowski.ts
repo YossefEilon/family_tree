@@ -229,6 +229,7 @@ export const zalmanPudlowskiStoryHe: PersonStoryData = personStoryDataSchema.par
         name: "הרש מנדל (מנדל) פודלובסקי",
         dates: "1920–14.07.2008",
         note: "בנו הבכור. סייע בארגון הבריחה ממחנה המעצר בספטמבר 1939, שרד דרך הצבא הפולני וסיביר, השתקע בניו יורק ונקבר בישראל.",
+        personId: "pudlowski-hersh-mendel-1920",
       },
       {
         name: "רבקה (ריבצ׳ה) פודלובסקי",

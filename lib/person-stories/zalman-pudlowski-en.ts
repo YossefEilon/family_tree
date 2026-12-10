@@ -229,6 +229,7 @@ export const zalmanPudlowskiStoryEn: PersonStoryData = personStoryDataSchema.par
         name: "Hersh Mendel (Mendel) Pudlowski",
         dates: "1920 – July 14, 2008",
         note: "Eldest son. Helped organize their escape from the detention camp in September 1939, survived via the Polish Army and Siberia, settled in New York, and was buried in Israel.",
+        personId: "pudlowski-hersh-mendel-1920",
       },
       {
         name: "Rivka (Rivtche) Pudlowski",
