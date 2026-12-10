@@ -50,6 +50,8 @@ const DEFAULT_ROTATION: [number, number, number] = [-22, -30, 0];
 const MIN_GLOBE_ZOOM = 0.75;
 const MAX_GLOBE_ZOOM = 30;
 const GLOBE_ZOOM_BUTTON_FACTOR = 1.32;
+const MIN_FLAT_ZOOM = 0.85;
+const MAX_FLAT_ZOOM = 30;
 
 function padIso(id: string | number | undefined): string {
   if (id === undefined || id === null) return "";
@@ -109,7 +111,7 @@ const DEFAULT_FLAT_CAM: FlatCamera = {
 };
 
 function clampFlatCam(z: number, tx: number, ty: number): FlatCamera {
-  const clampedZ = clamp(z, 0.85, 5);
+  const clampedZ = clamp(z, MIN_FLAT_ZOOM, MAX_FLAT_ZOOM);
   const padX = 140;
   const padY = 100;
   const minTx = Math.min(SVG_WIDTH * (1 - clampedZ) - padX, SVG_WIDTH * (1 - clampedZ) / 2 - padX);
@@ -322,7 +324,7 @@ export default function WorldBirthMapView({
 
   const zoomFlatAroundPoint = (svgX: number, svgY: number, factor: number, smooth = true) => {
     const base = smooth ? targetFlatCamRef.current : flatCamRef.current;
-    const nextZ = clamp(base.z * factor, 0.85, 5);
+    const nextZ = clamp(base.z * factor, MIN_FLAT_ZOOM, MAX_FLAT_ZOOM);
     const ratio = nextZ / base.z;
     const nextCam = clampFlatCam(
       nextZ,
@@ -612,7 +614,7 @@ export default function WorldBirthMapView({
           const cur = flatCamRef.current;
           const prevPt = clientToSvgCoords(e.currentTarget, prevMidX, prevMidY);
           const nextPt = clientToSvgCoords(e.currentTarget, midX, midY);
-          const nextZ = clamp(cur.z * factor, 0.85, 5);
+          const nextZ = clamp(cur.z * factor, MIN_FLAT_ZOOM, MAX_FLAT_ZOOM);
           const ratio = nextZ / cur.z;
           const nextCam = clampFlatCam(
             nextZ,
