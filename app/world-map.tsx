@@ -48,7 +48,7 @@ const SVG_WIDTH = 860;
 const SVG_HEIGHT = 560;
 const DEFAULT_ROTATION: [number, number, number] = [-22, -30, 0];
 const MIN_GLOBE_ZOOM = 0.75;
-const MAX_GLOBE_ZOOM = 12;
+const MAX_GLOBE_ZOOM = 30;
 const GLOBE_ZOOM_BUTTON_FACTOR = 1.32;
 
 function padIso(id: string | number | undefined): string {

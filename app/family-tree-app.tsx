@@ -1279,18 +1279,28 @@ function PersonLivePreview({ person }: { person: { name?: string; nameEn?: strin
   const { locale, t } = useLanguage();
   const displayName = (locale === "en" && person.nameEn?.trim()) ? person.nameEn.trim() : person.name?.trim();
   const displayRole = (locale === "en" && person.roleEn?.trim()) ? person.roleEn.trim() : person.role?.trim();
-  const initial = displayName?.charAt(0) || "?";
   const isDeceased = person.isAlive === false || person.deathYear !== undefined;
   const gender = person.gender ?? "neutral";
+  const [imgFailed, setImgFailed] = useState(false);
+
+  useEffect(() => {
+    setImgFailed(false);
+  }, [person.profileImageUrl]);
+
+  const fallbackCameo = getEraAvatar({ gender, birthYear: person.birthYear });
+  const previewSrc = person.profileImageUrl && !imgFailed ? person.profileImageUrl : fallbackCameo;
 
   return (
     <div className={`editor-live-preview ${gender} ${isDeceased ? "deceased" : ""}`}>
       <div className="live-preview-avatar">
-        {person.profileImageUrl ? (
-          <img src={person.profileImageUrl} alt="" className="live-preview-img" />
-        ) : (
-          <span className={`live-preview-initial ${gender}`}>{initial}</span>
-        )}
+        <img
+          src={previewSrc}
+          alt=""
+          className="live-preview-img"
+          onError={() => {
+            if (!imgFailed && person.profileImageUrl) setImgFailed(true);
+          }}
+        />
       </div>
       <div className="live-preview-info">
         <div className="live-preview-badges">

@@ -1371,6 +1371,7 @@ button { cursor: pointer; }
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
+  object-position: center;
   border: 2px solid #ffffff;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
@@ -1933,7 +1934,7 @@ button { cursor: pointer; }
 .profile-img-btn img {
   display: block;
   object-fit: cover;
-  object-position: top;
+  object-position: center;
   transition: transform 0.2s, filter 0.2s;
 }
 
@@ -3112,7 +3113,7 @@ button { cursor: pointer; }
 
 .mobile-avatar.male { background: linear-gradient(135deg, #4f83cc, #75a9e9); }
 .mobile-avatar.female { background: linear-gradient(135deg, #df7096, #f2a9bf); }
-img.mobile-avatar { object-fit: cover; object-position: top; }
+img.mobile-avatar { object-fit: cover; object-position: center; }
 
 .mobile-relatives {
   background: #ffffff;

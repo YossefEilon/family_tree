@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ageLabel, findPersonInGraph, monthlyEvents, type Person } from "./domain";
+import { ageLabel, findPersonInGraph, monthlyEvents, personSchema, type Person } from "./domain";
 
 const person = (fields: Partial<Person> = {}): Person => ({
   id: "person", familyId: "default", name: "אדם", birthYear: 2021,
@@ -83,5 +83,19 @@ describe("findPersonInGraph", () => {
     expect(findPersonInGraph(testGraph, "999999")).toBeUndefined();
     expect(findPersonInGraph(testGraph, "")).toBeUndefined();
     expect(findPersonInGraph(testGraph, null)).toBeUndefined();
+  });
+});
+
+describe("personSchema.profileImageUrl", () => {
+  it("accepts static root-relative portrait paths, https URLs, and data URIs", () => {
+    expect(personSchema.safeParse(person({ profileImageUrl: "/images/portraits/2.webp" })).success).toBe(true);
+    expect(personSchema.safeParse(person({ profileImageUrl: "https://example.com/photo.webp" })).success).toBe(true);
+    expect(personSchema.safeParse(person({ profileImageUrl: "data:image/webp;base64,UklGRh4AAABXRUJQ" })).success).toBe(true);
+  });
+
+  it("rejects protocol-relative URLs and directory traversal paths", () => {
+    expect(personSchema.safeParse(person({ profileImageUrl: "//evil.example/a.webp" })).success).toBe(false);
+    expect(personSchema.safeParse(person({ profileImageUrl: "/images/../secret.webp" })).success).toBe(false);
+    expect(personSchema.safeParse(person({ profileImageUrl: "javascript:alert(1)" })).success).toBe(false);
   });
 });

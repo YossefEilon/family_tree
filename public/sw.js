@@ -1,5 +1,5 @@
 /* Service worker for the Family Tree PWA (Chrome on Android install support). */
-const VERSION = "v5";
+const VERSION = "v6";
 const STATIC_CACHE = `family-tree-static-${VERSION}`;
 const PAGE_CACHE = `family-tree-pages-${VERSION}`;
 const DATA_CACHE = `family-tree-data-${VERSION}`;
@@ -105,6 +105,7 @@ self.addEventListener("fetch", (event) => {
   if (
     url.pathname.startsWith("/_next/static/") ||
     url.pathname.startsWith("/pwa-icon/") ||
+    url.pathname.startsWith("/images/portraits/") ||
     url.pathname.startsWith("/assets/ui/") ||
     url.pathname.startsWith("/assets/avatars/") ||
     url.pathname.startsWith("/assets/parallax/") ||

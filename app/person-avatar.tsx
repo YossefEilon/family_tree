@@ -90,7 +90,7 @@ export function PersonAvatar({
         width="44"
         height="44"
         clipPath={clipPath}
-        preserveAspectRatio={isCameo ? "xMidYMid meet" : "xMidYMin slice"}
+        preserveAspectRatio={isCameo ? "xMidYMid meet" : "xMidYMid slice"}
         onError={() => {
           if (activeSrc) {
             setCandidateIndex(idx => idx + 1);
