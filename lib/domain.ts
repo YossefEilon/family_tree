@@ -45,6 +45,7 @@ export const personSchema = z.object({
   lifeStory: z.string().optional(), lifeStoryEn: z.string().optional(),
   profileImageUrl: z.string().refine(value => {
     if (value.startsWith("data:image/")) return /^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(value);
+    if (value.startsWith("/") && !value.startsWith("//")) return !value.includes("..");
     try { return new URL(value).protocol === "https:" || new URL(value).protocol === "http:"; } catch { return false; }
   }, "Invalid profile image URL").optional(),
 });

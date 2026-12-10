@@ -11,6 +11,7 @@ import { eissenstatStoryEn } from "@/lib/eissenstat-story-data-en";
 import { withLocaleParam, type Locale } from "@/lib/i18n";
 import { ChapterReader, type ReadingScale } from "./components/chapter-reader";
 import { GeoAtlas } from "./components/geo-atlas";
+import { inferHeritageStampRegion } from "./components/story-chapter-ornament";
 import { StoryModal } from "./components/story-modal";
 import { StoryTabBar, StorySectionFooter, type StoryTabItem } from "./components/story-tab-bar";
 
@@ -674,6 +675,9 @@ export default function EissenstatStoryView({
             prevLabel={isEn ? "← Previous" : "→ פרק קודם"}
             nextLabel={isEn ? "Next →" : "פרק הבא ←"}
             theme="emerald"
+            coverImageSrc="/assets/stories/cover-eissenstat-rochester.webp"
+            coverAlt={isEn ? "The Eissenstat Family of Rochester" : "משפחת אייזנשטט מרוצ׳סטר"}
+            getStampRegion={(ch) => inferHeritageStampRegion(`${ch.loc} ${ch.title}`, "rochester")}
             memorialCta={{
               label: isEn ? "🕯️ Open Iteuil Rescue & 39 Rochester Burials →" : "🕯️ לסיפור איטיי ו־39 הקברים ברוצ׳סטר ←",
               onClick: () => onChangeTab("memorial"),
@@ -787,6 +791,7 @@ export default function EissenstatStoryView({
         <section className="story-tab-panel">
           <GeoAtlas
             locale={locale}
+            storyId="eissenstat"
             stations={story.geoStations}
             activeIndex={geoIdx}
             onSelectIndex={setGeoIdx}

@@ -4,6 +4,12 @@ import React, { useEffect, useRef } from "react";
 import type { Locale } from "@/lib/i18n";
 import type { StoryHighlight } from "@/lib/stories-data";
 import { renderWithLinks } from "./render-links";
+import { UiIcon } from "../../ui-icon";
+import {
+  StoryChapterDivider,
+  StoryChapterStamp,
+  type HeritageStampRegion,
+} from "./story-chapter-ornament";
 
 export type ReadingScale = "sm" | "md" | "lg";
 
@@ -40,6 +46,9 @@ interface ChapterReaderProps {
   prevLabel: string;
   nextLabel: string;
   theme?: "warm" | "slate" | "emerald";
+  coverImageSrc?: string;
+  coverAlt?: string;
+  getStampRegion?: (chapter: ReadableChapter, index: number) => HeritageStampRegion;
   memorialCta?: {
     label: string;
     onClick: () => void;
@@ -65,6 +74,9 @@ export function ChapterReader({
   prevLabel,
   nextLabel,
   theme = "warm",
+  coverImageSrc,
+  coverAlt = "",
+  getStampRegion,
   memorialCta,
   editControls,
 }: ChapterReaderProps) {
@@ -72,6 +84,7 @@ export function ChapterReader({
   const stageRef = useRef<HTMLDivElement | null>(null);
   const safeIdx = Math.min(Math.max(activeIndex, 0), Math.max(chapters.length - 1, 0));
   const current = chapters[safeIdx];
+  const activeStampRegion = current && getStampRegion ? getStampRegion(current, safeIdx) : undefined;
   const prevChapter = safeIdx > 0 ? chapters[safeIdx - 1] : null;
   const nextChapter = safeIdx < chapters.length - 1 ? chapters[safeIdx + 1] : null;
   const progressPct = chapters.length > 0 ? ((safeIdx + 1) / chapters.length) * 100 : 0;
@@ -166,11 +179,33 @@ export function ChapterReader({
           <div className="chapter-progress-fill" style={{ width: `${progressPct}%` }} />
         </div>
 
+        {(coverImageSrc || activeStampRegion) && (
+          <div className="chapter-stage-hero">
+            {coverImageSrc && (
+              <div className="chapter-stage-cover">
+                <img
+                  src={coverImageSrc}
+                  alt={coverAlt}
+                  className="chapter-stage-cover-img"
+                  draggable={false}
+                />
+                <div className="chapter-stage-cover-scrim" aria-hidden="true" />
+              </div>
+            )}
+            {activeStampRegion && (
+              <StoryChapterStamp
+                region={activeStampRegion}
+                className={coverImageSrc ? "chapter-stage-stamp-floating" : "chapter-stage-stamp-inline"}
+              />
+            )}
+          </div>
+        )}
+
         {/* Stage top toolbar: meta + font-size + edit actions */}
         <div className="chapter-stage-toolbar">
           <div className="stage-meta">
             <span className="stage-era">{current.era}</span>
-            <span className="stage-loc">📍 {current.loc}</span>
+            <span className="stage-loc"><UiIcon name="location" size="xs" /> {current.loc}</span>
           </div>
 
           <div className="chapter-stage-tools">
@@ -251,6 +286,10 @@ export function ChapterReader({
             <img src={current.image.src} alt={current.image.alt} className="podlowski-img" />
             <figcaption>{current.image.caption}</figcaption>
           </figure>
+        )}
+
+        {(current.quote || (current.highlights && current.highlights.length > 0)) && (
+          <StoryChapterDivider />
         )}
 
         {current.quote && (

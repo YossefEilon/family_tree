@@ -27,7 +27,7 @@ import {
 } from "@/lib/world-geo";
 import { useLanguage } from "./language-provider";
 import { PersonAvatar } from "./person-avatar";
-import { CloseIcon, ResetViewIcon } from "./ui-icon";
+import { CloseIcon, ResetViewIcon, UiIcon } from "./ui-icon";
 
 type ProjectionMode = "globe" | "flat";
 type SideTab = "insights" | "country";
@@ -47,6 +47,11 @@ type WorldFeatureCollection = {
 const SVG_WIDTH = 860;
 const SVG_HEIGHT = 560;
 const DEFAULT_ROTATION: [number, number, number] = [-22, -30, 0];
+const MIN_GLOBE_ZOOM = 0.75;
+const MAX_GLOBE_ZOOM = 30;
+const GLOBE_ZOOM_BUTTON_FACTOR = 1.32;
+const MIN_FLAT_ZOOM = 0.85;
+const MAX_FLAT_ZOOM = 30;
 
 function padIso(id: string | number | undefined): string {
   if (id === undefined || id === null) return "";
@@ -99,10 +104,14 @@ function clamp(value: number, min: number, max: number): number {
 
 type FlatCamera = { z: number; tx: number; ty: number };
 
-const DEFAULT_FLAT_CAM: FlatCamera = { z: 1, tx: 0, ty: 0 };
+const DEFAULT_FLAT_CAM: FlatCamera = {
+  z: 1.22,
+  tx: (SVG_WIDTH * (1 - 1.22)) / 2,
+  ty: (SVG_HEIGHT * (1 - 1.22)) / 2,
+};
 
 function clampFlatCam(z: number, tx: number, ty: number): FlatCamera {
-  const clampedZ = clamp(z, 0.85, 5);
+  const clampedZ = clamp(z, MIN_FLAT_ZOOM, MAX_FLAT_ZOOM);
   const padX = 140;
   const padY = 100;
   const minTx = Math.min(SVG_WIDTH * (1 - clampedZ) - padX, SVG_WIDTH * (1 - clampedZ) / 2 - padX);
@@ -315,7 +324,7 @@ export default function WorldBirthMapView({
 
   const zoomFlatAroundPoint = (svgX: number, svgY: number, factor: number, smooth = true) => {
     const base = smooth ? targetFlatCamRef.current : flatCamRef.current;
-    const nextZ = clamp(base.z * factor, 0.85, 5);
+    const nextZ = clamp(base.z * factor, MIN_FLAT_ZOOM, MAX_FLAT_ZOOM);
     const ratio = nextZ / base.z;
     const nextCam = clampFlatCam(
       nextZ,
@@ -443,9 +452,13 @@ export default function WorldBirthMapView({
 
   // Precompute 2D flat map geometry ONCE so zoom/pan runs via GPU transform with zero re-projection
   const flatBase = useMemo(() => {
-    const proj = geoNaturalEarth1()
-      .scale(152)
-      .translate([SVG_WIDTH / 2, SVG_HEIGHT / 2 + 18]);
+    const proj = geoNaturalEarth1().fitExtent(
+      [
+        [14, 14],
+        [SVG_WIDTH - 14, SVG_HEIGHT - 14],
+      ],
+      { type: "Sphere" } as GeoPermissibleObjects
+    );
     const path = geoPath(proj);
     const countries = worldFeatures
       .map((feat, idx) => ({
@@ -473,15 +486,52 @@ export default function WorldBirthMapView({
     return map;
   }, [data.flows, flatBase]);
 
-  // Globe projection & path generator (only used when projectionMode === "globe")
+  // Base globe projection & geometry memoized on rotation ONLY so zooming runs via GPU transform with zero re-projection
   const globeProj = useMemo(() => {
     const proj = geoOrthographic()
-      .scale(230 * zoom)
+      .scale(246)
       .translate([SVG_WIDTH / 2, SVG_HEIGHT / 2])
       .rotate(rotation)
       .clipAngle(90);
     return { projection: proj, pathGen: geoPath(proj) };
-  }, [rotation, zoom]);
+  }, [rotation]);
+
+  const globeBase = useMemo(() => {
+    if (projectionMode !== "globe") {
+      return { graticuleD: "", countries: [] as Array<{ iso: string; idx: number; d: string }> };
+    }
+    return {
+      graticuleD: globeProj.pathGen(graticule) ?? "",
+      countries: worldFeatures.map((feat, idx) => ({
+        iso: padIso(feat.id),
+        idx,
+        d: globeProj.pathGen(feat as unknown as GeoPermissibleObjects) ?? "",
+      })),
+    };
+  }, [globeProj, worldFeatures, graticule, projectionMode]);
+
+  const animateGlobeZoomBy = (factor: number) => {
+    const baseTarget = wheelAnimRef.current !== null ? targetGlobeZoomRef.current : zoomRef.current;
+    const nextTarget = clamp(baseTarget * factor, MIN_GLOBE_ZOOM, MAX_GLOBE_ZOOM);
+    targetGlobeZoomRef.current = nextTarget;
+    if (wheelAnimRef.current !== null) return;
+
+    const stepGlobe = () => {
+      const cur = zoomRef.current;
+      const tgt = targetGlobeZoomRef.current;
+      if (Math.abs(tgt - cur) / Math.max(cur, 0.01) < 0.002) {
+        zoomRef.current = tgt;
+        setZoom(tgt);
+        wheelAnimRef.current = null;
+        return;
+      }
+      const next = Math.exp(Math.log(cur) + (Math.log(tgt) - Math.log(cur)) * 0.28);
+      zoomRef.current = next;
+      setZoom(next);
+      wheelAnimRef.current = requestAnimationFrame(stepGlobe);
+    };
+    wheelAnimRef.current = requestAnimationFrame(stepGlobe);
+  };
 
   const maxCountryCount = data.countries[0]?.count ?? 1;
 
@@ -506,27 +556,7 @@ export default function WorldBirthMapView({
         return;
       }
 
-      // Smooth wheel zoom for 3D Globe
-      const nextTarget = clamp(targetGlobeZoomRef.current * factor, 0.75, 4);
-      targetGlobeZoomRef.current = nextTarget;
-      if (wheelAnimRef.current !== null) return;
-
-      const stepGlobe = () => {
-        const cur = zoomRef.current;
-        const tgt = targetGlobeZoomRef.current;
-        const diff = tgt - cur;
-        if (Math.abs(diff) < 0.002) {
-          zoomRef.current = tgt;
-          setZoom(tgt);
-          wheelAnimRef.current = null;
-          return;
-        }
-        const next = cur + diff * 0.26;
-        zoomRef.current = next;
-        setZoom(next);
-        wheelAnimRef.current = requestAnimationFrame(stepGlobe);
-      };
-      wheelAnimRef.current = requestAnimationFrame(stepGlobe);
+      animateGlobeZoomBy(factor);
     };
 
     svgEl.addEventListener("wheel", handleWheel, { passive: false });
@@ -601,7 +631,7 @@ export default function WorldBirthMapView({
           const cur = flatCamRef.current;
           const prevPt = clientToSvgCoords(e.currentTarget, prevMidX, prevMidY);
           const nextPt = clientToSvgCoords(e.currentTarget, midX, midY);
-          const nextZ = clamp(cur.z * factor, 0.85, 5);
+          const nextZ = clamp(cur.z * factor, MIN_FLAT_ZOOM, MAX_FLAT_ZOOM);
           const ratio = nextZ / cur.z;
           const nextCam = clampFlatCam(
             nextZ,
@@ -610,7 +640,7 @@ export default function WorldBirthMapView({
           );
           setFlatCamImmediate(nextCam);
         } else {
-          const nextZoom = clamp(zoomRef.current * factor, 0.75, 4);
+          const nextZoom = clamp(zoomRef.current * factor, MIN_GLOBE_ZOOM, MAX_GLOBE_ZOOM);
           zoomRef.current = nextZoom;
           targetGlobeZoomRef.current = nextZoom;
           setZoom(nextZoom);
@@ -775,7 +805,7 @@ export default function WorldBirthMapView({
               className={`world-seg-btn ${locationMode === "birth" ? "active" : ""}`}
               onClick={() => handleSwitchMode("birth")}
             >
-              👶 <span>{t.world.modeBirth}</span>
+              <UiIcon name="sprout" size="xs" eager /> <span>{t.world.modeBirth}</span>
             </button>
             <button
               type="button"
@@ -826,7 +856,7 @@ export default function WorldBirthMapView({
                 });
               }}
             >
-              ⏳ <span>{t.world.toggleTimeline}</span>
+              <UiIcon name="hourglass" size="xs" eager /> <span>{t.world.toggleTimeline}</span>
             </button>
           </div>
         </div>
@@ -918,12 +948,14 @@ export default function WorldBirthMapView({
 
             {/* Sphere Ocean Background */}
             {projectionMode === "globe" ? (
-              <path
-                d={globeProj.pathGen({ type: "Sphere" }) ?? ""}
+              <circle
+                cx={SVG_WIDTH / 2}
+                cy={SVG_HEIGHT / 2}
+                r={246 * zoom}
                 fill={locationMode === "burial" ? "url(#world-ocean-burial)" : "url(#world-ocean-birth)"}
                 stroke="#c7d2fe"
                 strokeWidth={1.5}
-                filter="url(#world-globe-shadow)"
+                filter={zoom <= 1.45 ? "url(#world-globe-shadow)" : undefined}
               />
             ) : (
               <rect
@@ -936,17 +968,17 @@ export default function WorldBirthMapView({
               />
             )}
 
-            {/* Map Layers (GPU-transformed <g> in Flat mode, direct orthographic in Globe mode) */}
+            {/* Map Layers (GPU-transformed <g> in both Flat and Globe modes for smooth zoom) */}
             <g
               transform={
                 projectionMode === "flat"
                   ? `translate(${flatCam.tx}, ${flatCam.ty}) scale(${flatCam.z})`
-                  : undefined
+                  : `translate(${SVG_WIDTH / 2}, ${SVG_HEIGHT / 2}) scale(${zoom}) translate(${-SVG_WIDTH / 2}, ${-SVG_HEIGHT / 2})`
               }
             >
               {/* Graticule Grid */}
               <path
-                d={projectionMode === "flat" ? flatBase.graticuleD : (globeProj.pathGen(graticule) ?? "")}
+                d={projectionMode === "flat" ? flatBase.graticuleD : globeBase.graticuleD}
                 fill="none"
                 stroke="rgba(99, 102, 241, 0.14)"
                 strokeWidth={0.7}
@@ -957,11 +989,7 @@ export default function WorldBirthMapView({
               <g className="world-countries-layer">
                 {(projectionMode === "flat"
                   ? flatBase.countries
-                  : worldFeatures.map((feat, idx) => ({
-                      iso: padIso(feat.id),
-                      idx,
-                      d: globeProj.pathGen(feat as unknown as GeoPermissibleObjects) ?? "",
-                    }))
+                  : globeBase.countries
                 ).map(({ iso, idx, d }) => {
                   if (!d) return null;
                   const stat = data.countryByIso.get(iso);
@@ -1025,68 +1053,133 @@ export default function WorldBirthMapView({
                 </g>
               )}
 
-              {/* Custom Heritage Indigo & Antique Gold Pins */}
+              {/* Custom Heritage Indigo & Antique Gold Pins (collision-resolved & z-sorted) */}
               <g className="world-markers-layer">
-                {data.countries.map(stat => {
-                  if (!markerIsVisible(stat.country.coords)) return null;
-                  const pt =
-                    projectionMode === "flat"
-                      ? flatBase.projection(stat.country.coords)
-                      : globeProj.projection(stat.country.coords);
-                  if (!pt) return null;
-                  const [cx, cy] = pt;
-                  const isSelected = selectedIso === stat.country.iso;
-                  const isHovered = hoveredIso === stat.country.iso;
-                  const radius = clamp(9.5 + Math.sqrt(stat.count) * 2.4, 10.5, 22);
-                  const markerInvScale = projectionMode === "flat" ? 1 / Math.pow(flatCam.z, 0.78) : 1;
-                  return (
-                    <g
-                      key={stat.country.iso}
-                      transform={`translate(${cx}, ${cy}) scale(${markerInvScale})`}
-                      className={`world-marker ${isSelected ? "selected" : ""}`}
-                      style={{ transition: "none" }}
-                      onMouseEnter={() => setHoveredIso(stat.country.iso)}
-                      onMouseLeave={() => { if (hoveredIso === stat.country.iso) setHoveredIso(null); }}
-                      onClick={e => {
-                        e.stopPropagation();
-                        if (!dragStateRef.current.moved) handleSelectCountry(stat.country.iso);
-                      }}
-                    >
-                      {(isSelected || isHovered) && (
-                        <circle
-                          r={radius + 5.5}
-                          fill="rgba(245, 158, 11, 0.16)"
-                          stroke="#f59e0b"
-                          strokeWidth={1.6}
-                          className="world-marker-halo"
-                        />
-                      )}
-                      <circle
-                        r={isHovered || isSelected ? radius + 1.8 : radius}
-                        fill={isSelected ? "#4338ca" : "#4f46e5"}
-                        stroke="#f59e0b"
-                        strokeWidth={isSelected ? 2.6 : 2}
-                        filter="url(#world-pin-shadow)"
-                      />
-                      <circle
-                        r={Math.max(4, (isHovered || isSelected ? radius + 1.8 : radius) - 2.4)}
-                        fill="none"
-                        stroke="rgba(238, 242, 255, 0.35)"
-                        strokeWidth={0.8}
-                      />
-                      <text
-                        textAnchor="middle"
-                        dominantBaseline="central"
-                        fill="#ffffff"
-                        fontSize={radius >= 16 ? 11.5 : 10}
-                        fontWeight={800}
-                        style={{ pointerEvents: "none" }}
-                      >
-                        {stat.count}
-                      </text>
-                    </g>
-                  );
-                })}
+                {(() => {
+                  const activeZoom = projectionMode === "flat" ? flatCam.z : zoom;
+                  const markerInvScale = 1 / Math.pow(Math.max(activeZoom, 0.75), 0.78);
+                  const placed = data.countries
+                    .map(stat => {
+                      if (!markerIsVisible(stat.country.coords)) return null;
+                      const pt =
+                        projectionMode === "flat"
+                          ? flatBase.projection(stat.country.coords)
+                          : globeProj.projection(stat.country.coords);
+                      if (!pt) return null;
+                      const radius = clamp(9.5 + Math.sqrt(stat.count) * 2.4, 10.5, 22);
+                      return {
+                        stat,
+                        origX: pt[0],
+                        origY: pt[1],
+                        x: pt[0],
+                        y: pt[1],
+                        radius,
+                      };
+                    })
+                    .filter((item): item is NonNullable<typeof item> => item !== null)
+                    .sort((a, b) => b.stat.count - a.stat.count);
+
+                  // Light iterative collision separation so dense Mediterranean/European bubbles don't overlap Israel (204)
+                  for (let pass = 0; pass < 5; pass += 1) {
+                    for (let i = 0; i < placed.length; i += 1) {
+                      for (let j = i + 1; j < placed.length; j += 1) {
+                        const a = placed[i];
+                        const b = placed[j];
+                        const minDist = (a.radius + b.radius + 2.5) * markerInvScale;
+                        const dx = b.x - a.x;
+                        const dy = b.y - a.y;
+                        const dist = Math.hypot(dx, dy);
+                        if (dist < minDist) {
+                          const angle = dist > 0.01 ? Math.atan2(dy, dx) : (j * 2.39996);
+                          const overlap = minDist - dist;
+                          const ux = Math.cos(angle);
+                          const uy = Math.sin(angle);
+                          // Keep higher-count anchor pins steady; push smaller pins outward
+                          const aShare = i === 0 ? 0.05 : 0.15;
+                          const bShare = 1 - aShare;
+                          a.x -= ux * overlap * aShare;
+                          a.y -= uy * overlap * aShare;
+                          b.x += ux * overlap * bShare;
+                          b.y += uy * overlap * bShare;
+                        }
+                      }
+                    }
+                  }
+
+                  // Render smallest first, largest on top, selected/hovered always in front
+                  const renderOrder = [...placed].sort((a, b) => {
+                    const aHover = hoveredIso === a.stat.country.iso ? 2 : selectedIso === a.stat.country.iso ? 1 : 0;
+                    const bHover = hoveredIso === b.stat.country.iso ? 2 : selectedIso === b.stat.country.iso ? 1 : 0;
+                    if (aHover !== bHover) return aHover - bHover;
+                    return a.stat.count - b.stat.count;
+                  });
+
+                  return renderOrder.map(({ stat, origX, origY, x, y, radius }) => {
+                    const isSelected = selectedIso === stat.country.iso;
+                    const isHovered = hoveredIso === stat.country.iso;
+                    const wasDisplaced = Math.hypot(x - origX, y - origY) > 4 * markerInvScale;
+                    return (
+                      <g key={stat.country.iso}>
+                        {wasDisplaced && (
+                          <line
+                            x1={origX}
+                            y1={origY}
+                            x2={x}
+                            y2={y}
+                            stroke="rgba(79, 70, 229, 0.32)"
+                            strokeWidth={1 * markerInvScale}
+                            strokeDasharray={`${2 * markerInvScale} ${2 * markerInvScale}`}
+                            style={{ pointerEvents: "none" }}
+                          />
+                        )}
+                        <g
+                          transform={`translate(${x}, ${y}) scale(${markerInvScale})`}
+                          className={`world-marker ${isSelected ? "selected" : ""}`}
+                          style={{ transition: "none" }}
+                          onMouseEnter={() => setHoveredIso(stat.country.iso)}
+                          onMouseLeave={() => { if (hoveredIso === stat.country.iso) setHoveredIso(null); }}
+                          onClick={e => {
+                            e.stopPropagation();
+                            if (!dragStateRef.current.moved) handleSelectCountry(stat.country.iso);
+                          }}
+                        >
+                          {(isSelected || isHovered) && (
+                            <circle
+                              r={radius + 5.5}
+                              fill="rgba(245, 158, 11, 0.16)"
+                              stroke="#f59e0b"
+                              strokeWidth={1.6}
+                              className="world-marker-halo"
+                            />
+                          )}
+                          <circle
+                            r={isHovered || isSelected ? radius + 1.8 : radius}
+                            fill={isSelected ? "#4338ca" : "#4f46e5"}
+                            stroke="#f59e0b"
+                            strokeWidth={isSelected ? 2.6 : 2}
+                            filter="url(#world-pin-shadow)"
+                          />
+                          <circle
+                            r={Math.max(4, (isHovered || isSelected ? radius + 1.8 : radius) - 2.4)}
+                            fill="none"
+                            stroke="rgba(238, 242, 255, 0.35)"
+                            strokeWidth={0.8}
+                          />
+                          <text
+                            textAnchor="middle"
+                            dominantBaseline="central"
+                            fill="#ffffff"
+                            fontSize={radius >= 16 ? 11.5 : 10}
+                            fontWeight={800}
+                            style={{ pointerEvents: "none" }}
+                          >
+                            {stat.count}
+                          </text>
+                        </g>
+                      </g>
+                    );
+                  });
+                })()}
               </g>
             </g>
           </svg>
@@ -1197,11 +1290,7 @@ export default function WorldBirthMapView({
                 if (projectionMode === "flat") {
                   zoomFlatAroundPoint(SVG_WIDTH / 2, SVG_HEIGHT / 2, 1.32, true);
                 } else {
-                  setZoom(z => {
-                    const next = clamp(Number((z + 0.25).toFixed(2)), 0.75, 4);
-                    targetGlobeZoomRef.current = next;
-                    return next;
-                  });
+                  animateGlobeZoomBy(GLOBE_ZOOM_BUTTON_FACTOR);
                 }
               }}
               aria-label={t.world.zoomIn}
@@ -1216,11 +1305,7 @@ export default function WorldBirthMapView({
                 if (projectionMode === "flat") {
                   zoomFlatAroundPoint(SVG_WIDTH / 2, SVG_HEIGHT / 2, 1 / 1.32, true);
                 } else {
-                  setZoom(z => {
-                    const next = clamp(Number((z - 0.25).toFixed(2)), 0.75, 4);
-                    targetGlobeZoomRef.current = next;
-                    return next;
-                  });
+                  animateGlobeZoomBy(1 / GLOBE_ZOOM_BUTTON_FACTOR);
                 }
               }}
               aria-label={t.world.zoomOut}
@@ -1235,7 +1320,7 @@ export default function WorldBirthMapView({
               aria-label={t.world.focusFamily}
               title={t.world.focusFamily}
             >
-              🎯
+              <UiIcon name="focus" size="xs" />
             </button>
             <button
               type="button"
@@ -1329,7 +1414,7 @@ export default function WorldBirthMapView({
             className={`world-panel-tab ${activeTab === "country" ? "active" : ""}`}
             onClick={() => setActiveTab("country")}
           >
-            📍{" "}
+            <UiIcon name="location" size="xs" />{" "}
             <span>
               {selectedCountry
                 ? `${selectedCountry.country.flag} ${countryDisplayName(selectedCountry.country, locale)}`
@@ -1605,7 +1690,7 @@ export default function WorldBirthMapView({
                   )}
                   {selectedCountry.earliestYear !== undefined && selectedCountry.latestYear !== undefined && (
                     <span className="world-stat-pill years">
-                      📅 {t.world.yearSpan(selectedCountry.earliestYear, selectedCountry.latestYear)}
+                      <UiIcon name="calendar" size="xs" /> {t.world.yearSpan(selectedCountry.earliestYear, selectedCountry.latestYear)}
                     </span>
                   )}
                 </div>
@@ -1725,7 +1810,7 @@ export default function WorldBirthMapView({
                               .join(" · ")}
                           </small>
                           {rawLocation && rawLocation !== countryDisplayName(selectedCountry.country, locale) && (
-                            <span className="world-person-subplace">📍 {rawLocation}</span>
+                            <span className="world-person-subplace"><UiIcon name="location" size="xs" /> {rawLocation}</span>
                           )}
                         </div>
                       </button>

@@ -35,8 +35,10 @@ import { useLanguage } from "./language-provider";
 import { BirthDateFields, HebrewDateFields, ProfileImageField } from "./person-form-fields";
 import { LanguageToggle } from "./language-toggle";
 import MobileFamilyTree, { personMeta, relativesOf } from "./mobile-tree";
-import { PersonAvatar } from "./person-avatar";
-import { getPortraitCandidates } from "@/lib/portraits";
+import { AvatarGenerationProvider, PersonAvatar, usePersonGeneration } from "./person-avatar";
+import { getEraAvatar } from "@/lib/getEraAvatar";
+import { calculateFamilyLayout } from "@/lib/layout";
+import { getRealPortraitCandidates } from "@/lib/portraits";
 import MobileBottomNav from "./mobile-nav";
 import RelationshipFinderModal from "./relationship-finder";
 import TreeMap, { type HighlightedPathState, type MapFocusRequest, type PersonStats } from "./tree-map";
@@ -44,7 +46,7 @@ import ChangeReviewPanel from "./change-review-panel";
 import { SuggestEditModal, SuggestNewPersonModal, SuggestRelativeModal } from "./suggest-change-modals";
 import WorldBirthMapView from "./world-map";
 import ResearchWorkbench from "./research/research-workbench";
-import { CloseIcon, getDefaultAvatarSrc, ResearchIcon, UiIcon } from "./ui-icon";
+import { CloseIcon, ResearchIcon, UiIcon } from "./ui-icon";
 
 type RelationshipDetails = { hebrewMarriageDate?: string };
 
@@ -164,7 +166,7 @@ function MobileSearchSheet({
         </div>
 
         <div className="mobile-search-input-wrap">
-          <span className="search-icon" aria-hidden="true">🔍</span>
+          <span className="search-icon" aria-hidden="true"><UiIcon name="research" size="xs" /></span>
           <input
             ref={inputRef}
             type="search"
@@ -318,7 +320,7 @@ function MobileMoreSheet({
                   onOpenReviewQueue();
                 }}
               >
-                <span className="mobile-more-icon" aria-hidden="true">📋</span>
+                <span className="mobile-more-icon" aria-hidden="true"><UiIcon name="research" size="sm" /></span>
                 <div className="mobile-more-text">
                   <strong>{t.changes.reviewsBtn}{pendingCount > 0 ? ` (${pendingCount})` : ""}</strong>
                   <small>{t.changes.reviewsTitle}</small>
@@ -653,7 +655,7 @@ function HebrewCalendarPanel({
 
                       <div className="calendar-event-meta-row">
                         <span className="calendar-event-date-chip">
-                          📅 {event.date}
+                          <UiIcon name="calendar" size="xs" /> {event.date}
                         </span>
                         {event.type === "birthday" && age && (
                           <span className="calendar-event-age-chip">
@@ -831,7 +833,21 @@ async function copyTextToClipboard(text: string): Promise<boolean> {
   }
 }
 
-function SharePersonButton({ personId }: { personId: string }) {
+function buildPersonSharePayload(person: Person, locale: Locale): { title: string; text: string; url: string } {
+  const url = personShareUrl(person.id, locale);
+  const displayName = locale === "en" && person.nameEn ? person.nameEn : person.name;
+  const years = person.birthYear
+    ? ` (${person.birthYear}${person.deathYear ? `–${person.deathYear}` : ""})`
+    : "";
+  const title = locale === "en" ? `${displayName} — Eilon Family Tree` : `${displayName} — עץ משפחת אילון`;
+  const text =
+    locale === "en"
+      ? `🌳 ${displayName}${years} in the Eilon Family Tree`
+      : `🌳 ${displayName}${years} בעץ משפחת אילון`;
+  return { title, text, url };
+}
+
+function SharePersonButton({ person }: { person: Person }) {
   const { locale, t } = useLanguage();
   const [copied, setCopied] = useState(false);
   const timerRef = useRef<number | null>(null);
@@ -839,16 +855,35 @@ function SharePersonButton({ personId }: { personId: string }) {
     if (timerRef.current !== null) window.clearTimeout(timerRef.current);
   }, []);
   const share = async () => {
-    const ok = await copyTextToClipboard(personShareUrl(personId, locale));
+    const { title, text, url } = buildPersonSharePayload(person, locale);
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      try {
+        await navigator.share({ title, text, url });
+        return;
+      } catch (err) {
+        if (err instanceof DOMException && err.name === "AbortError") {
+          return;
+        }
+        // Fall through to clipboard copy when Web Share fails or is unsupported on desktop
+      }
+    }
+    const ok = await copyTextToClipboard(`${text}\n${url}`);
     if (!ok) return;
     setCopied(true);
     if (timerRef.current !== null) window.clearTimeout(timerRef.current);
-    timerRef.current = window.setTimeout(() => setCopied(false), 2000);
+    timerRef.current = window.setTimeout(() => setCopied(false), 2500);
   };
   return (
-    <button type="button" className="button small-btn" onClick={share}>
-      {copied ? t.profile.copied : t.profile.share}
-    </button>
+    <>
+      <button type="button" className="button small-btn" onClick={share}>
+        {copied ? t.profile.copied : t.profile.share}
+      </button>
+      {copied && (
+        <div className="toast-banner" role="status">
+          <span>{t.profile.copied}</span>
+        </div>
+      )}
+    </>
   );
 }
 
@@ -917,15 +952,21 @@ function ProfileViewPanel({
   const birthCountry = personBirthCountry(person, locale);
   const burialPlace = personBurialPlace(person, locale);
   const story = personLifeStory(person, locale);
+  const personGeneration = usePersonGeneration(person.id);
   const portraitCandidates = useMemo(
-    () => getPortraitCandidates(person),
-    [person.id, person.profileImageUrl, person.gender]
+    () => getRealPortraitCandidates(person),
+    [person.id, person.profileImageUrl]
   );
   const [portraitIdx, setPortraitIdx] = useState(0);
   useEffect(() => {
     setPortraitIdx(0);
-  }, [person.id, person.profileImageUrl, person.gender]);
+  }, [person.id, person.profileImageUrl]);
   const activePortraitUrl = portraitCandidates[portraitIdx];
+  const fallbackCameoUrl = getEraAvatar({
+    gender: person.gender,
+    generation: personGeneration,
+    birthYear: person.birthYear ?? person.birthDate,
+  });
 
   return <div className="overlay" role="dialog" aria-modal="true" aria-labelledby="person-profile-title" onPointerDown={event => { if (event.target === event.currentTarget) onClose(); }}>
     {hasBirthday && <BirthdayBalloons />}
@@ -959,7 +1000,7 @@ function ProfileViewPanel({
               )}
             </>
           )}
-          <SharePersonButton personId={person.id} />
+          <SharePersonButton person={person} />
           <button className="button ghost close-btn" onClick={onClose} aria-label={t.profile.closeAria}><CloseIcon /></button>
         </div>
       </div>
@@ -967,7 +1008,7 @@ function ProfileViewPanel({
       {(isPendingNew || (pendingRequests && pendingRequests.length > 0)) && (
         <div className="pending-profile-banner" role="status">
           <span>
-            ⏳{" "}
+            <UiIcon name="hourglass" size="xs" />{" "}
             {isPendingNew
               ? t.changes.pendingBannerNew(pendingRequests?.[0]?.submittedBy ?? "")
               : t.changes.pendingBannerEdit(
@@ -1015,7 +1056,7 @@ function ProfileViewPanel({
             ) : (
               <div className="profile-placeholder-interactive-wrapper">
                 <img
-                  src={getDefaultAvatarSrc(person.gender)}
+                  src={fallbackCameoUrl}
                   alt={t.profile.imageAlt(displayName)}
                   className={`profile-placeholder-img ${person.gender}`}
                   draggable={false}
@@ -1059,19 +1100,19 @@ function ProfileViewPanel({
           <div className="detail-cards-grid">
             {person.hebrewBirthDate && (
               <div className="detail-card-item">
-                <span className="detail-card-icon" aria-hidden="true">✡️</span>
+                <span className="detail-card-icon" aria-hidden="true"><UiIcon name="calendar" size="sm" /></span>
                 <div><span>{t.profile.hebrewBirthDate}</span><strong>{person.hebrewBirthDate}</strong></div>
               </div>
             )}
             {person.birthDate && (
               <div className="detail-card-item">
-                <span className="detail-card-icon" aria-hidden="true">📅</span>
+                <span className="detail-card-icon" aria-hidden="true"><UiIcon name="calendar" size="sm" /></span>
                 <div><span>{t.profile.gregorianBirthDate}</span><strong dir="ltr">{formatBirthDate(person.birthDate)}</strong></div>
               </div>
             )}
             {!person.birthDate && person.birthYear && (
               <div className="detail-card-item">
-                <span className="detail-card-icon" aria-hidden="true">📅</span>
+                <span className="detail-card-icon" aria-hidden="true"><UiIcon name="calendar" size="sm" /></span>
                 <div><span>{t.profile.birthYear}</span><strong>{person.birthYear}</strong></div>
               </div>
             )}
@@ -1095,7 +1136,7 @@ function ProfileViewPanel({
             )}
             {birthCountry && (
               <div className="detail-card-item">
-                <span className="detail-card-icon" aria-hidden="true">📍</span>
+                <span className="detail-card-icon" aria-hidden="true"><UiIcon name="location" size="sm" /></span>
                 <div><span>{t.profile.birthPlace}</span><strong>{birthCountry}</strong></div>
               </div>
             )}
@@ -1238,18 +1279,28 @@ function PersonLivePreview({ person }: { person: { name?: string; nameEn?: strin
   const { locale, t } = useLanguage();
   const displayName = (locale === "en" && person.nameEn?.trim()) ? person.nameEn.trim() : person.name?.trim();
   const displayRole = (locale === "en" && person.roleEn?.trim()) ? person.roleEn.trim() : person.role?.trim();
-  const initial = displayName?.charAt(0) || "?";
   const isDeceased = person.isAlive === false || person.deathYear !== undefined;
   const gender = person.gender ?? "neutral";
+  const [imgFailed, setImgFailed] = useState(false);
+
+  useEffect(() => {
+    setImgFailed(false);
+  }, [person.profileImageUrl]);
+
+  const fallbackCameo = getEraAvatar({ gender, birthYear: person.birthYear });
+  const previewSrc = person.profileImageUrl && !imgFailed ? person.profileImageUrl : fallbackCameo;
 
   return (
     <div className={`editor-live-preview ${gender} ${isDeceased ? "deceased" : ""}`}>
       <div className="live-preview-avatar">
-        {person.profileImageUrl ? (
-          <img src={person.profileImageUrl} alt="" className="live-preview-img" />
-        ) : (
-          <span className={`live-preview-initial ${gender}`}>{initial}</span>
-        )}
+        <img
+          src={previewSrc}
+          alt=""
+          className="live-preview-img"
+          onError={() => {
+            if (!imgFailed && person.profileImageUrl) setImgFailed(true);
+          }}
+        />
       </div>
       <div className="live-preview-info">
         <div className="live-preview-badges">
@@ -1264,7 +1315,7 @@ function PersonLivePreview({ person }: { person: { name?: string; nameEn?: strin
         <strong className="live-preview-name">{displayName || t.editor.livePreviewPlaceholder}</strong>
         {(person.birthYear || person.deathYear) && (
           <span className="live-preview-years">
-            📅 {person.birthYear ?? "???"}{person.deathYear ? `–${person.deathYear}` : isDeceased ? "–???" : ""}
+            <UiIcon name="calendar" size="xs" /> {person.birthYear ?? "???"}{person.deathYear ? `–${person.deathYear}` : isDeceased ? "–???" : ""}
           </span>
         )}
       </div>
@@ -1448,7 +1499,7 @@ function PersonFormFields<T extends NewPersonDetails>({
       {/* 2. Birth & Dates */}
       <div className="editor-card">
         <div className="editor-card-header">
-          <span className="editor-card-icon">📅</span>
+          <span className="editor-card-icon"><UiIcon name="calendar" size="sm" /></span>
           <div>
             <h4>{t.editor.sec2Title}</h4>
             <small>{t.editor.sec2Sub}</small>
@@ -1845,7 +1896,7 @@ function AddRelationshipPanel({
               className={`relation-type-card ${type === "child" ? "active" : ""}`}
               onClick={() => setType("child")}
             >
-              <span className="relation-type-icon">👶</span>
+              <span className="relation-type-icon"><UiIcon name="sprout" size="sm" /></span>
               <strong>{t.addRelation.childTitle}</strong>
               <small>{t.addRelation.childSub(sourceDisplayName)}</small>
             </button>
@@ -1905,7 +1956,7 @@ function AddRelationshipPanel({
         {mode === "existing" ? (
           <div className="editor-card">
             <div className="editor-card-header">
-              <span className="editor-card-icon">🔍</span>
+              <span className="editor-card-icon"><UiIcon name="research" size="sm" /></span>
               <div>
                 <h4>{t.addRelation.existingTitle}</h4>
                 <small>{t.addRelation.existingSub}</small>
@@ -2117,6 +2168,7 @@ function FamilyDirectoryView({
             <p>{t.directory.subtitle}</p>
           </div>
           <div className="directory-search-wrap">
+            <span className="search-icon" aria-hidden="true"><UiIcon name="research" size="xs" /></span>
             <input
               className="directory-search"
               placeholder={t.directory.searchPlaceholder}
@@ -2192,8 +2244,8 @@ function FamilyDirectoryView({
                       {roleText && <span className="directory-card-role">{roleText}</span>}
                       <div className="directory-card-chips">
                         {meta && <span className="directory-chip">{meta}</span>}
-                        {birthCountry && <span className="directory-chip">📍 {birthCountry}</span>}
-                        {stats.children > 0 && <span className="directory-chip branch">{t.directory.childrenChip(stats.children, stats.descendants)}</span>}
+                        {birthCountry && <span className="directory-chip"><UiIcon name="location" size="xs" /> {birthCountry}</span>}
+                        {stats.children > 0 && <span className="directory-chip branch"><UiIcon name="sprout" size="xs" /> {t.directory.childrenChip(stats.children, stats.descendants)}</span>}
                       </div>
                       {(partnerNames || parentNames) && (
                         <small className="directory-card-relatives">
@@ -2509,7 +2561,7 @@ export default function HomePage() {
       graph.people[0];
     if (!person) return;
 
-    requestMapFocus({ personId: person.id, openInspector: false });
+    requestMapFocus({ personId: person.id });
     if (urlPersonParam) {
       setSelectedId(person.id);
     }
@@ -2528,7 +2580,7 @@ export default function HomePage() {
         if (urlPersonParam === selectedId) return;
         const person = findPersonInGraph(graph, urlPersonParam);
         if (person) {
-          requestMapFocus({ personId: person.id, openInspector: false });
+          requestMapFocus({ personId: person.id });
           setSelectedId(person.id);
           setExplorerPersonId(person.id);
           lastFocusedPersonParam.current = urlPersonParam;
@@ -2592,6 +2644,16 @@ export default function HomePage() {
       if (!dates.has(relationship.targetId)) dates.set(relationship.targetId, relationship.hebrewMarriageDate);
     }
     return dates;
+  }, [activeGraph]);
+
+  const generationById = useMemo(() => {
+    const map = new Map<string, number>();
+    if (!activeGraph.people.length) return map;
+    const layout = calculateFamilyLayout(activeGraph);
+    for (const positioned of layout.people) {
+      map.set(positioned.id, Math.max(1, positioned.level + 1));
+    }
+    return map;
   }, [activeGraph]);
 
   const currentMonthEvents = useMemo(() => monthlyEvents(activeGraph, new Date(), locale), [activeGraph, locale]);
@@ -2731,11 +2793,11 @@ export default function HomePage() {
       .catch(() => persistGraph(next));
   };
 
-  const focusOnPerson = (personId: string, openInspector = true, clearPerson = false) => {
+  const focusOnPerson = (personId: string, clearPerson = false) => {
     setFilter(null);
     navigateToView("canvas", { clearPerson });
     setExplorerPersonId(personId);
-    requestMapFocus({ personId, openInspector });
+    requestMapFocus({ personId });
   };
 
   const openRelationshipFinder = (fromId?: string | null, toId?: string | null) => {
@@ -2761,16 +2823,15 @@ export default function HomePage() {
       edgeKeys,
       summary: result.summary,
     });
-    requestMapFocus({ pathIds: [...personIds], openInspector: false });
+    requestMapFocus({ pathIds: [...personIds] });
   };
 
   const selectSearchMatch = (personId: string) => {
     setExplorerPersonId(personId);
     if (viewMode === "canvas") {
-      focusOnPerson(personId, true);
-    } else {
-      setSelectedId(personId);
+      focusOnPerson(personId);
     }
+    setSelectedId(personId);
     setQuery("");
   };
 
@@ -2800,7 +2861,7 @@ export default function HomePage() {
               onClick={() => setMobileSearchOpen(true)}
               aria-label={t.topbar.mobileSearchAria}
             >
-              🔍
+              <UiIcon name="research" size="sm" eager />
             </button>
             <button
               type="button"
@@ -2889,8 +2950,9 @@ export default function HomePage() {
       </div>
 
       <div className="toolbar">
-        <div className="search-container" ref={searchContainerRef}>
-          <span className="search-icon" aria-hidden="true">🔍</span>
+        {viewMode !== "directory" && (
+          <div className="search-container" ref={searchContainerRef}>
+            <span className="search-icon" aria-hidden="true"><UiIcon name="research" size="xs" /></span>
           <input
             className="search"
             aria-label={t.search.ariaLabel}
@@ -2935,7 +2997,8 @@ export default function HomePage() {
               {t.search.notFound(trimmedQuery)}
             </div>
           )}
-        </div>
+          </div>
+        )}
 
         <div className="topbar-actions">
           <LanguageToggle />
@@ -2948,7 +3011,7 @@ export default function HomePage() {
                 onClick={() => setReviewQueueOpen(true)}
                 title={t.changes.reviewsTitle}
               >
-                📋 <span className="btn-label">{t.changes.reviewsBtn}</span>
+                <UiIcon name="research" size="xs" /> <span className="btn-label">{t.changes.reviewsBtn}</span>
                 {pendingCount > 0 && <span className="events-badge pending-count-badge">{pendingCount}</span>}
               </button>
               <button type="button" className="button primary" onClick={() => setNewEntityOpen(true)}>
@@ -3020,7 +3083,7 @@ export default function HomePage() {
         onSelectPerson={id => { setSelectedId(id); setExplorerPersonId(id); }}
         onAddMember={id => (canEdit ? setAddMemberForId(id) : setSuggestRelativeForId(id))}
         onShowCanvas={id => {
-          if (id) focusOnPerson(id, true);
+          if (id) focusOnPerson(id);
           else navigateToView("canvas");
         }}
       />
@@ -3033,7 +3096,7 @@ export default function HomePage() {
         pendingPersonIds={pendingPersonIds}
         onSelectPerson={id => { setSelectedId(id); setExplorerPersonId(id); }}
         onOpenExplorer={id => { setExplorerPersonId(id); navigateToView("explorer"); }}
-        onFocusOnMap={id => focusOnPerson(id, true)}
+        onFocusOnMap={id => focusOnPerson(id)}
       />
     )}
 
@@ -3042,7 +3105,7 @@ export default function HomePage() {
         graph={graph}
         onSelectPerson={id => { setSelectedId(id); setExplorerPersonId(id); }}
         onOpenExplorer={id => { setExplorerPersonId(id); navigateToView("explorer"); }}
-        onFocusOnMap={id => focusOnPerson(id, true)}
+        onFocusOnMap={id => focusOnPerson(id)}
       />
     )}
 
@@ -3050,7 +3113,7 @@ export default function HomePage() {
       <ResearchWorkbench
         graph={graph}
         onSelectPerson={id => { setSelectedId(id); setExplorerPersonId(id); }}
-        onFocusOnMap={id => focusOnPerson(id, true)}
+        onFocusOnMap={id => focusOnPerson(id)}
         onSuggestEdit={person => setSuggestEditPerson(person)}
         onShowPathOnMap={showRelationshipPathOnMap}
       />
@@ -3060,7 +3123,6 @@ export default function HomePage() {
       <TreeMap
         graph={graph}
         personStats={personStats}
-        marriageDatesByPerson={marriageDatesByPerson}
         selectedId={selectedId}
         focusRequest={mapFocusRequest}
         filter={filter}
@@ -3102,8 +3164,12 @@ export default function HomePage() {
         isPendingNew={pendingNewPersonIds.has(selected.id)}
         onClose={() => setSelectedId(null)}
         onDelete={deletePerson}
-        onSelectRelative={id => { setSelectedId(id); setExplorerPersonId(id); }}
-        onFocusOnMap={() => { focusOnPerson(selected.id, true, true); setSelectedId(null); }}
+        onSelectRelative={id => {
+          setSelectedId(id);
+          setExplorerPersonId(id);
+          if (viewMode === "canvas") requestMapFocus({ personId: id });
+        }}
+        onFocusOnMap={() => { focusOnPerson(selected.id, true); setSelectedId(null); }}
         onOpenInExplorer={() => { setExplorerPersonId(selected.id); navigateToView("explorer", { clearPerson: true }); setSelectedId(null); }}
         onAddRelative={() => { const id = selected.id; setSelectedId(null); setAddMemberForId(id); }}
         onSuggestEdit={() => { const person = selected; setSelectedId(null); setSuggestEditPerson(person); }}
@@ -3248,7 +3314,7 @@ export default function HomePage() {
   }
 
   return (
-    <>
+    <AvatarGenerationProvider generationById={generationById}>
       {mainApp}
       {splashVisible && (
         <LoadingScreen
@@ -3257,6 +3323,6 @@ export default function HomePage() {
           exiting={splashExiting}
         />
       )}
-    </>
+    </AvatarGenerationProvider>
   );
 }

@@ -6,6 +6,7 @@ import { diffPersonFields, type ChangeRequest } from "@/lib/changes";
 import { reviewChangeRequest } from "@/lib/google-sheet";
 import { personName } from "@/lib/i18n";
 import { useLanguage } from "./language-provider";
+import { UiIcon } from "./ui-icon";
 
 function formatTimestamp(iso: string, locale: "he" | "en"): string {
   try {
@@ -214,7 +215,7 @@ export default function ChangeReviewPanel({
                       <div className="review-chips">
                         {req.payload.person.birthYear && <span>{t.changes.fieldLabels.birthYear}: {req.payload.person.birthYear}</span>}
                         {req.payload.person.hebrewBirthDate && <span>{req.payload.person.hebrewBirthDate}</span>}
-                        {req.payload.person.birthCountry && <span>📍 {req.payload.person.birthCountry}</span>}
+                        {req.payload.person.birthCountry && <span><UiIcon name="location" size="xs" /> {req.payload.person.birthCountry}</span>}
                       </div>
                     </div>
                   )}

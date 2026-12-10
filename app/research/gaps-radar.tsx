@@ -6,7 +6,7 @@ import { personBirthCountry, personName, personSearchText } from "@/lib/i18n";
 import type { DataGapsSummary, DataGapType } from "@/lib/research/gaps";
 import { useLanguage } from "../language-provider";
 import { PersonAvatar } from "../person-avatar";
-import { ExternalLinkIcon } from "../ui-icon";
+import { ArchiveSearchMenu } from "./archive-search-menu";
 
 export interface GapsRadarProps {
   summary: DataGapsSummary;
@@ -206,7 +206,7 @@ export function GapsRadar({
                     className="research-person-identity"
                     onClick={() => onSelectPerson(record.person.id)}
                   >
-                    <PersonAvatar person={record.person} size="small" />
+                    <PersonAvatar person={record.person} generation={record.generation} size="small" />
                     <div className="research-person-identity-text">
                       <strong>{name}</strong>
                       <small>
@@ -263,44 +263,11 @@ export function GapsRadar({
                     </button>
                   </div>
 
-                  <div className="research-external-links" aria-label={t.research.gaps.externalSearchLabel}>
-                    <a
-                      href={record.searchLinks.myHeritage}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="research-ext-link"
-                      title="MyHeritage"
-                    >
-                      MyHeritage <ExternalLinkIcon />
-                    </a>
-                    <a
-                      href={record.searchLinks.jewishGen}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="research-ext-link"
-                      title="JewishGen"
-                    >
-                      JewishGen <ExternalLinkIcon />
-                    </a>
-                    <a
-                      href={record.searchLinks.geni}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="research-ext-link"
-                      title="Geni"
-                    >
-                      Geni <ExternalLinkIcon />
-                    </a>
-                    <a
-                      href={record.searchLinks.billionGraves}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="research-ext-link"
-                      title="BillionGraves"
-                    >
-                      BillionGraves <ExternalLinkIcon />
-                    </a>
-                  </div>
+                  <ArchiveSearchMenu
+                    links={record.searchLinks}
+                    lang={locale}
+                    ariaLabel={t.research.gaps.externalSearchLabel}
+                  />
                 </div>
               </article>
             );

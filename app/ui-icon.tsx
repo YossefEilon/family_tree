@@ -1,4 +1,4 @@
-import { normalizeGender } from "@/lib/portraits";
+import { getEraAvatar } from "@/lib/getEraAvatar";
 
 export type UiIconName =
   | "tree"
@@ -7,7 +7,13 @@ export type UiIconName =
   | "world"
   | "stories"
   | "memorial"
-  | "birthday";
+  | "birthday"
+  | "hourglass"
+  | "calendar"
+  | "location"
+  | "sprout"
+  | "focus"
+  | "research";
 
 export type UiIconSize = "xs" | "sm" | "md" | "lg" | "hero";
 
@@ -19,14 +25,21 @@ const UI_ICON_PATHS: Record<UiIconName, string> = {
   stories: "/assets/ui/icon-stories.webp",
   memorial: "/assets/ui/icon-memorial.webp",
   birthday: "/assets/ui/icon-birthday.webp",
+  hourglass: "/assets/ui/icon-hourglass.webp",
+  calendar: "/assets/ui/icon-calendar.webp",
+  location: "/assets/ui/icon-location-pin.webp",
+  sprout: "/assets/ui/icon-family-sprout.webp",
+  focus: "/assets/ui/icon-focus-target.webp",
+  research: "/assets/ui/icon-research-loupe.webp",
 };
 
-/** Returns the default heritage cameo WebP path for a person without a custom photo. */
-export function getDefaultAvatarSrc(gender?: string | null): string {
-  const normalized = normalizeGender(gender);
-  if (normalized === "male") return "/assets/ui/avatar-ancestor-male.webp";
-  if (normalized === "female") return "/assets/ui/avatar-ancestor-female.webp";
-  return "/assets/ui/eilon-tree.webp";
+/** Returns the era- and gender-matched heritage cameo WebP path for a person without a custom photo. */
+export function getDefaultAvatarSrc(
+  gender?: string | null,
+  generation?: number | null,
+  birthYear?: number | string | null
+): string {
+  return getEraAvatar({ gender, generation, birthYear });
 }
 
 /** Branded botanical WebP icon replacing inconsistent OS emojis in chrome and badges. */
@@ -116,22 +129,9 @@ export function ResetViewIcon({ className = "" }: { className?: string }) {
   );
 }
 
-/** Heritage magnifying-glass + compass/star icon in indigo (#4F46E5) and antique gold (#F59E0B). */
+/** Heritage magnifying-glass icon for the Research tab and cards. */
 export function ResearchIcon({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width="18"
-      height="18"
-      fill="none"
-      aria-hidden="true"
-      className={`research-icon-svg${className ? ` ${className}` : ""}`}
-    >
-      <circle cx="10.5" cy="10.5" r="6.5" stroke="#4F46E5" strokeWidth="2.1" fill="#EEF2FF" />
-      <path d="M15.4 15.4L20.5 20.5" stroke="#4F46E5" strokeWidth="2.3" strokeLinecap="round" />
-      <path d="M10.5 7.2L11.4 9.6L13.8 10.5L11.4 11.4L10.5 13.8L9.6 11.4L7.2 10.5L9.6 9.6Z" fill="#F59E0B" />
-    </svg>
-  );
+  return <UiIcon name="research" size="sm" eager className={className} />;
 }
 
 export function ExternalLinkIcon({ className = "" }: { className?: string }) {

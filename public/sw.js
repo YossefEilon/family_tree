@@ -1,5 +1,5 @@
 /* Service worker for the Family Tree PWA (Chrome on Android install support). */
-const VERSION = "v3";
+const VERSION = "v6";
 const STATIC_CACHE = `family-tree-static-${VERSION}`;
 const PAGE_CACHE = `family-tree-pages-${VERSION}`;
 const DATA_CACHE = `family-tree-data-${VERSION}`;
@@ -18,8 +18,20 @@ const PRECACHE_URLS = [
   "/assets/ui/icon-stories.webp",
   "/assets/ui/icon-memorial.webp",
   "/assets/ui/icon-birthday.webp",
-  "/assets/ui/avatar-ancestor-female.webp",
-  "/assets/ui/avatar-ancestor-male.webp",
+  "/assets/ui/icon-hourglass.webp",
+  "/assets/ui/icon-calendar.webp",
+  "/assets/ui/icon-location-pin.webp",
+  "/assets/ui/icon-family-sprout.webp",
+  "/assets/ui/icon-focus-target.webp",
+  "/assets/ui/icon-research-loupe.webp",
+  "/assets/avatars/avatar-era1-female.webp",
+  "/assets/avatars/avatar-era1-male.webp",
+  "/assets/avatars/avatar-era2-female.webp",
+  "/assets/avatars/avatar-era2-male.webp",
+  "/assets/avatars/avatar-era3-female.webp",
+  "/assets/avatars/avatar-era3-male.webp",
+  "/assets/avatars/avatar-era4-female.webp",
+  "/assets/avatars/avatar-era4-male.webp",
   "/assets/ui/bg-heritage-backdrop.webp",
 ];
 
@@ -93,7 +105,9 @@ self.addEventListener("fetch", (event) => {
   if (
     url.pathname.startsWith("/_next/static/") ||
     url.pathname.startsWith("/pwa-icon/") ||
+    url.pathname.startsWith("/images/portraits/") ||
     url.pathname.startsWith("/assets/ui/") ||
+    url.pathname.startsWith("/assets/avatars/") ||
     url.pathname.startsWith("/assets/parallax/") ||
     url.pathname.startsWith("/icons/")
   ) {

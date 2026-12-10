@@ -11,6 +11,7 @@ import { podlowskiStoryEn } from "@/lib/podlowski-story-data-en";
 import { withLocaleParam, type Locale } from "@/lib/i18n";
 import { ChapterReader, type ReadingScale } from "./components/chapter-reader";
 import { GeoAtlas } from "./components/geo-atlas";
+import { inferHeritageStampRegion } from "./components/story-chapter-ornament";
 import { StoryModal } from "./components/story-modal";
 import { renderWithLinks } from "./components/render-links";
 import { StoryTabBar, StorySectionFooter, type StoryTabItem } from "./components/story-tab-bar";
@@ -530,6 +531,9 @@ export default function PodlowskiStoryView({
             prevLabel={isEn ? "← Previous" : "→ פרק קודם"}
             nextLabel={isEn ? "Next →" : "פרק הבא ←"}
             theme="slate"
+            coverImageSrc="/assets/stories/cover-podolowski-belchatow.webp"
+            coverAlt={isEn ? "The Pudlowski Family of Bełchatów" : "משפחת פודלובסקי מבלחטוב"}
+            getStampRegion={(ch) => inferHeritageStampRegion(`${ch.loc} ${ch.title}`, "poland")}
             memorialCta={{
               label: isEn ? "🕯️ Open Full Memorial Wall (9 Victims) →" : "🕯️ לקיר הזיכרון המלא (9 הנספים) ←",
               onClick: () => onChangeTab("memorial"),
@@ -634,6 +638,7 @@ export default function PodlowskiStoryView({
         <section className="story-tab-panel">
           <GeoAtlas
             locale={locale}
+            storyId="podlowski"
             stations={story.geoStations}
             activeIndex={geoIdx}
             onSelectIndex={setGeoIdx}

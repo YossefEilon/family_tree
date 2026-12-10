@@ -71,11 +71,11 @@ export function PwaProvider() {
   };
 
   return (
-    <div className="pwa-install" role="dialog" aria-live="polite" aria-label={t.pwa.ariaLabel}>
-      <img className="pwa-install-icon" src="/icons/icon-192.png" alt="" width={40} height={40} />
+    <div className="pwa-install" role="region" aria-live="polite" aria-label={t.pwa.ariaLabel}>
+      <img className="pwa-install-icon" src="/icons/icon-192.png" alt="" width={24} height={24} />
       <div className="pwa-install-text">
         <strong>{t.pwa.title}</strong>
-        <span>{t.pwa.subtitle}</span>
+        <span className="pwa-install-subtitle">{t.pwa.subtitle}</span>
       </div>
       <button type="button" className="pwa-install-accept" onClick={() => void install()}>{t.pwa.install}</button>
       <button type="button" className="pwa-install-dismiss" onClick={dismiss} aria-label={t.pwa.dismissAria}><CloseIcon /></button>

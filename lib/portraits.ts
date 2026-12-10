@@ -1,7 +1,15 @@
 import type { Person } from "./domain";
+import { getEraAvatar } from "./getEraAvatar";
 import unifiedPortraitIds from "./unified-portraits.json";
 
 const UNIFIED_SET = new Set<string>(unifiedPortraitIds as string[]);
+
+export type PortraitPersonInput = Pick<Person, "id" | "profileImageUrl"> & {
+  gender?: string | null;
+  birthYear?: number | string | null;
+  birthDate?: string | null;
+  generation?: number | null;
+};
 
 export function sanitizePortraitId(personId: string): string {
   return personId.replace(/[^a-zA-Z0-9._-]/g, "_");
@@ -22,21 +30,23 @@ export function normalizeGender(gender?: string | null): Person["gender"] {
   return "neutral";
 }
 
-export function getCameoAvatarUrl(gender?: string | null): string | undefined {
+export function getCameoAvatarUrl(
+  gender?: string | null,
+  generation?: number | null,
+  birthYear?: number | string | null
+): string | undefined {
   const normalized = normalizeGender(gender);
-  if (normalized === "male") return "/assets/ui/avatar-ancestor-male.webp";
-  if (normalized === "female") return "/assets/ui/avatar-ancestor-female.webp";
-  return undefined;
+  if (normalized === "neutral") return undefined;
+  return getEraAvatar({ gender: normalized, generation, birthYear });
 }
 
 /**
- * Returns ordered candidate image URLs for a person's portrait:
+ * Returns ordered real portrait image URLs for a person (excluding cameo fallbacks):
  * 1. Pre-generated offline unified WebP portrait (if present in manifest)
  * 2. Original profileImageUrl from the family graph
- * 3. Phase 1 cameo ancestor avatar (if gender is male/female)
  */
-export function getPortraitCandidates(
-  person: Pick<Person, "id" | "profileImageUrl"> & { gender?: string | null },
+export function getRealPortraitCandidates(
+  person: Pick<Person, "id" | "profileImageUrl">,
   manifestIds: ReadonlySet<string> = UNIFIED_SET
 ): string[] {
   const candidates: string[] = [];
@@ -47,7 +57,21 @@ export function getPortraitCandidates(
   if (person.profileImageUrl?.trim()) {
     candidates.push(person.profileImageUrl.trim());
   }
-  const cameo = getCameoAvatarUrl(person.gender);
+  return candidates;
+}
+
+/**
+ * Returns ordered candidate image URLs for a person's portrait:
+ * 1. Pre-generated offline unified WebP portrait (if present in manifest)
+ * 2. Original profileImageUrl from the family graph
+ * 3. Era-matched cameo ancestor avatar (if gender is male/female)
+ */
+export function getPortraitCandidates(
+  person: PortraitPersonInput,
+  manifestIds: ReadonlySet<string> = UNIFIED_SET
+): string[] {
+  const candidates = getRealPortraitCandidates(person, manifestIds);
+  const cameo = getCameoAvatarUrl(person.gender, person.generation, person.birthYear ?? person.birthDate);
   if (cameo) {
     candidates.push(cameo);
   }

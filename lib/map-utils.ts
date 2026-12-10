@@ -308,10 +308,21 @@ export function computeTreeBounds(
   };
 }
 
+export interface CameraInsetOptions {
+  paddingX?: number;
+  paddingY?: number;
+  minScale?: number;
+  maxScale?: number;
+  topInset?: number;
+  bottomInset?: number;
+  leftInset?: number;
+  rightInset?: number;
+}
+
 export function computeBoundsCamera(
   nodes: Array<{ x: number; y: number }>,
   viewport: Pick<LayoutResult, "width" | "height">,
-  options?: { paddingX?: number; paddingY?: number; minScale?: number; maxScale?: number }
+  options?: CameraInsetOptions
 ): { scale: number; offset: { x: number; y: number } } {
   if (nodes.length === 0) {
     return { scale: 1, offset: { x: 0, y: 0 } };
@@ -320,6 +331,13 @@ export function computeBoundsCamera(
   const padY = options?.paddingY ?? 140;
   const minScale = options?.minScale ?? 0.04;
   const maxScale = options?.maxScale ?? 1.1;
+  const topInset = options?.topInset ?? 0;
+  const bottomInset = options?.bottomInset ?? 0;
+  const leftInset = options?.leftInset ?? 0;
+  const rightInset = options?.rightInset ?? 0;
+
+  const usableW = Math.max(200, viewport.width - leftInset - rightInset);
+  const usableH = Math.max(200, viewport.height - topInset - bottomInset);
 
   const minX = Math.min(...nodes.map(n => n.x - NODE_WIDTH / 2));
   const maxX = Math.max(...nodes.map(n => n.x + NODE_WIDTH / 2));
@@ -327,15 +345,17 @@ export function computeBoundsCamera(
   const maxY = Math.max(...nodes.map(n => n.y + NODE_HEIGHT / 2));
   const boxW = Math.max(NODE_WIDTH, maxX - minX) + padX;
   const boxH = Math.max(NODE_HEIGHT, maxY - minY) + padY;
-  const nextScale = Math.max(minScale, Math.min(maxScale, Math.min(viewport.width / boxW, viewport.height / boxH)));
+  const nextScale = Math.max(minScale, Math.min(maxScale, Math.min(usableW / boxW, usableH / boxH)));
   const centerX = (minX + maxX) / 2;
   const centerY = (minY + maxY) / 2;
+  const targetScreenX = leftInset + usableW / 2;
+  const targetScreenY = topInset + usableH / 2;
 
   return {
     scale: nextScale,
     offset: {
-      x: viewport.width / 2 - nextScale * centerX,
-      y: viewport.height / 2 - nextScale * centerY,
+      x: targetScreenX - nextScale * centerX,
+      y: targetScreenY - nextScale * centerY,
     },
   };
 }
@@ -347,7 +367,7 @@ export function computeBoundsCamera(
 export function computeGenerationCamera(
   nodes: Array<{ x: number; y: number }>,
   viewport: Pick<LayoutResult, "width" | "height">,
-  options?: { paddingX?: number; paddingY?: number; minScale?: number; maxScale?: number }
+  options?: CameraInsetOptions
 ): { scale: number; offset: { x: number; y: number } } {
   if (nodes.length === 0) {
     return { scale: 1, offset: { x: 0, y: 0 } };
@@ -356,22 +376,25 @@ export function computeGenerationCamera(
   const padY = options?.paddingY ?? 200;
   const minScale = options?.minScale ?? 0.55;
   const maxScale = options?.maxScale ?? 0.95;
+  const leftInset = options?.leftInset ?? 0;
+  const rightInset = options?.rightInset ?? 0;
+  const usableW = Math.max(200, viewport.width - leftInset - rightInset);
 
   const minX = Math.min(...nodes.map(n => n.x - NODE_WIDTH / 2));
   const maxX = Math.max(...nodes.map(n => n.x + NODE_WIDTH / 2));
   const boxW = Math.max(NODE_WIDTH, maxX - minX) + padX;
-  const fitScaleX = viewport.width / boxW;
+  const fitScaleX = usableW / boxW;
 
   // If the entire generation fits at a readable scale, frame all of its nodes directly.
   if (fitScaleX >= minScale || nodes.length === 1) {
-    return computeBoundsCamera(nodes, viewport, { paddingX: padX, paddingY: padY, minScale, maxScale });
+    return computeBoundsCamera(nodes, viewport, { ...options, paddingX: padX, paddingY: padY, minScale, maxScale });
   }
 
   // Otherwise the generation is wider than the viewport at minScale: find the densest
   // horizontal cluster of nodes that fits within one readable viewport width so we never
   // center on an empty gap between distant subtrees.
   const sorted = [...nodes].sort((a, b) => a.x - b.x);
-  const maxWindowWorldWidth = Math.max(NODE_WIDTH, viewport.width / minScale - padX);
+  const maxWindowWorldWidth = Math.max(NODE_WIDTH, usableW / minScale - padX);
   const medianX = sorted[Math.floor(sorted.length / 2)].x;
 
   let bestStart = 0;
@@ -398,5 +421,5 @@ export function computeGenerationCamera(
   }
 
   const clusterNodes = sorted.slice(bestStart, bestEnd + 1);
-  return computeBoundsCamera(clusterNodes, viewport, { paddingX: padX, paddingY: padY, minScale, maxScale });
+  return computeBoundsCamera(clusterNodes, viewport, { ...options, paddingX: padX, paddingY: padY, minScale, maxScale });
 }
