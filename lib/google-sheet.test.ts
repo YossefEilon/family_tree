@@ -85,6 +85,29 @@ describe("parseGoogleSheetGraph", () => {
     expect(graph.people[0].burialPlaceEn).toBeUndefined();
     expect(graph.people[0].lifeStoryEn).toBe("Life story in English");
   });
+
+  it("parses string and boolean isAlive values from plain-text sheet cells", () => {
+    const graph = parseGoogleSheetGraph({
+      nodes: [
+        { id: "p-str-false", name: "נפטר מחרוזת", isAlive: "false" },
+        { id: "p-str-FALSE", name: "נפטר גדולות", isAlive: " FALSE " },
+        { id: "p-str-true", name: "חי מחרוזת", isAlive: "true" },
+        { id: "p-bool-false", name: "נפטר בוליאני", isAlive: false },
+        { id: "p-bool-true", name: "חי בוליאני", isAlive: true },
+        { id: "p-empty-alive", name: "ריק ללא פטירה", isAlive: "" },
+        { id: "p-empty-dead", name: "ריק עם פטירה", isAlive: "", death: "1942" },
+      ],
+      links: [],
+    });
+    const byId = new Map(graph.people.map(person => [person.id, person]));
+    expect(byId.get("p-str-false")?.isAlive).toBe(false);
+    expect(byId.get("p-str-FALSE")?.isAlive).toBe(false);
+    expect(byId.get("p-str-true")?.isAlive).toBe(true);
+    expect(byId.get("p-bool-false")?.isAlive).toBe(false);
+    expect(byId.get("p-bool-true")?.isAlive).toBe(true);
+    expect(byId.get("p-empty-alive")?.isAlive).toBe(true);
+    expect(byId.get("p-empty-dead")?.isAlive).toBe(false);
+  });
 });
 
 describe("parseGoogleSheetChangeRequests", () => {

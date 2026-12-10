@@ -59,8 +59,21 @@ function significantDatesFrom(value: unknown): Person["significantDates"] {
   }
 }
 
+function isAliveFrom(value: unknown, hasDeath: boolean): boolean {
+  if (typeof value === "boolean") return value;
+  if (typeof value === "string") {
+    const normalized = value.trim().toLowerCase();
+    if (normalized === "false" || normalized === "0" || normalized === "no") return false;
+    if (normalized === "true" || normalized === "1" || normalized === "yes") return true;
+    if (normalized === "") return !hasDeath;
+  }
+  if (value === undefined || value === null) return !hasDeath;
+  return Boolean(value);
+}
+
 function toPerson(raw: SheetPerson): Person {
   const birthDate = birthDateFrom(raw.birthDate ?? raw.birth);
+  const deathYear = yearFrom(raw.deathYear ?? raw.death);
   return {
     id: String(raw.id), familyId: String(raw.familyId ?? "default"), name: String(raw.name ?? ""),
     nameEn: String(raw.nameEn ?? "") || undefined,
@@ -69,9 +82,9 @@ function toPerson(raw: SheetPerson): Person {
     role: String(raw.role ?? "") || undefined,
     roleEn: String(raw.roleEn ?? "") || undefined,
     birthDate, birthYear: yearFrom(raw.birthYear ?? birthDate ?? raw.birth), hebrewBirthDate: String(raw.hebrewBirthDate ?? "") || undefined,
-    deathYear: yearFrom(raw.deathYear ?? raw.death), hebrewDeathDate: String(raw.hebrewDeathDate ?? "") || undefined,
+    deathYear, hebrewDeathDate: String(raw.hebrewDeathDate ?? "") || undefined,
     significantDates: significantDatesFrom(raw.significantDates),
-    isAlive: raw.isAlive === undefined ? !raw.death : Boolean(raw.isAlive),
+    isAlive: isAliveFrom(raw.isAlive, Boolean(raw.death || deathYear !== undefined)),
     gender: normalizeGender(typeof raw.gender === "string" ? raw.gender : undefined),
     birthCountry: String(raw.birthCountry ?? "") || undefined,
     birthCountryEn: String(raw.birthCountryEn ?? "") || undefined,
