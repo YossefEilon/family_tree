@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { ageLabel, childrenOf, isBirthdayInCurrentHebrewMonth, spouses, type FamilyGraph, type Person } from "@/lib/domain";
 import {
   personBirthCountry,
@@ -8,9 +9,11 @@ import {
   personName,
   personPreviousLastName,
   personRole,
+  withLocaleParam,
   type Locale,
 } from "@/lib/i18n";
 import { renderTextWithLinks } from "@/lib/linkify";
+import { getPersonStoryCatalogByPersonId } from "@/lib/person-stories";
 import { useLanguage } from "./language-provider";
 import { PersonAvatar } from "./person-avatar";
 import { UiIcon } from "./ui-icon";
@@ -402,6 +405,25 @@ export default function MobileFamilyTree({ graph, initialId, canEdit, pendingPer
               </p>
             </div>
           )}
+
+          {(() => {
+            const fullStory = getPersonStoryCatalogByPersonId(focus.id);
+            if (!fullStory) return null;
+            const params = new URLSearchParams();
+            withLocaleParam(params, locale);
+            const search = params.toString();
+            const href = {
+              pathname: `/stories/people/${fullStory.slug}`,
+              search: search ? `?${search}` : "",
+            };
+            return (
+              <div onClick={e => e.stopPropagation()}>
+                <Link href={href} className="mobile-full-story-cta">
+                  {t.explorer.fullStoryCta}
+                </Link>
+              </div>
+            );
+          })()}
 
           <div className="mobile-focus-actions" onClick={e => e.stopPropagation()}>
             <button

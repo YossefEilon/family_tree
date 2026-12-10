@@ -7,6 +7,11 @@ import {
   getAppBaseUrl,
   getOgGraph,
 } from "./og-data";
+import {
+  PERSON_STORIES_CATALOG,
+  getPersonStoryBySlug,
+  getPersonStoryCatalogBySlug,
+} from "./person-stories";
 
 export type PageSearchParams = Promise<{ [key: string]: string | string[] | undefined }>;
 
@@ -132,6 +137,79 @@ export async function buildStoriesMetadata(searchParams: PageSearchParams): Prom
       locale: "he_IL",
       type: "article",
       images: [{ url: imageUrl, width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [imageUrl],
+    },
+  };
+}
+
+export function buildPersonStoryMetadata(slug: string): Metadata {
+  const baseUrl = getAppBaseUrl();
+  const catalog = getPersonStoryCatalogBySlug(slug);
+  const story = getPersonStoryBySlug(slug, "he");
+
+  if (!catalog || !story) {
+    return {
+      title: "סיפור חיים — משפחת אילון",
+      description: "ביוגרפיה אישית מתוך כרוניקות משפחת אילון",
+    };
+  }
+
+  const title = `${story.hero.name} — סיפור חיים · משפחת אילון`;
+  const description = `${story.hero.dates} · ${story.hero.role}`;
+  const imageUrl = story.hero.imageSrc.startsWith("http")
+    ? story.hero.imageSrc
+    : `${baseUrl}${story.hero.imageSrc}`;
+  const pageUrl = `${baseUrl}/stories/people/${encodeURIComponent(slug)}`;
+
+  return {
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      url: pageUrl,
+      siteName: "משפחת אילון",
+      locale: "he_IL",
+      type: "article",
+      images: [{ url: imageUrl, alt: story.hero.imageAlt }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [imageUrl],
+    },
+  };
+}
+
+export function buildPersonStoriesIndexMetadata(): Metadata {
+  const baseUrl = getAppBaseUrl();
+  const count = PERSON_STORIES_CATALOG.length;
+  const title = "סיפורי חיים אישיים — משפחת אילון";
+  const description = `ספריית ביוגרפיות אישיות מתועדות במשפחת אילון (${count} ${count === 1 ? "ביוגרפיה" : "ביוגרפיות"})`;
+  const firstCover = PERSON_STORIES_CATALOG[0]?.coverSrc;
+  const imageUrl = firstCover
+    ? firstCover.startsWith("http")
+      ? firstCover
+      : `${baseUrl}${firstCover}`
+    : `${baseUrl}/api/og?story=elbaz`;
+
+  return {
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      url: `${baseUrl}/stories/people`,
+      siteName: "משפחת אילון",
+      locale: "he_IL",
+      type: "website",
+      images: [{ url: imageUrl, alt: title }],
     },
     twitter: {
       card: "summary_large_image",

@@ -30,6 +30,7 @@ import {
   type Locale,
 } from "@/lib/i18n";
 import { renderTextWithLinks } from "@/lib/linkify";
+import { getPersonStoryCatalogByPersonId } from "@/lib/person-stories";
 import type { RelationshipResult } from "@/lib/relationship";
 import { useLanguage } from "./language-provider";
 import { BirthDateFields, HebrewDateFields, ProfileImageField } from "./person-form-fields";
@@ -1238,19 +1239,48 @@ function ProfileViewPanel({
           </section>
         )}
 
-        {(isDeceased || story.text) && (
-          <section className="story-section">
-            <h4>{t.profile.lifeStoryHeading}</h4>
-            {story.isFallbackHebrew && t.profile.lifeStoryFallbackNote && (
-              <span className="story-fallback-note">{t.profile.lifeStoryFallbackNote}</span>
-            )}
-            <p dir={story.isFallbackHebrew ? "rtl" : undefined}>
-              {story.text
-                ? renderTextWithLinks(story.text)
-                : t.profile.lifeStoryEmpty}
-            </p>
-          </section>
-        )}
+        {(() => {
+          const fullStory = getPersonStoryCatalogByPersonId(person.id);
+          if (!isDeceased && !story.text && !fullStory) return null;
+          const fullStoryHref = fullStory
+            ? (() => {
+                const params = new URLSearchParams();
+                withLocaleParam(params, locale);
+                const search = params.toString();
+                return {
+                  pathname: `/stories/people/${fullStory.slug}`,
+                  search: search ? `?${search}` : "",
+                };
+              })()
+            : null;
+          return (
+            <section className="story-section">
+              <h4>{t.profile.lifeStoryHeading}</h4>
+              {story.isFallbackHebrew && t.profile.lifeStoryFallbackNote && (
+                <span className="story-fallback-note">{t.profile.lifeStoryFallbackNote}</span>
+              )}
+              {(story.text || !fullStory) && (
+                <p dir={story.isFallbackHebrew ? "rtl" : undefined}>
+                  {story.text
+                    ? renderTextWithLinks(story.text)
+                    : t.profile.lifeStoryEmpty}
+                </p>
+              )}
+              {fullStory && fullStoryHref && (
+                <Link href={fullStoryHref} className="profile-full-story-cta">
+                  <div className="profile-full-story-cta-copy">
+                    <span className="profile-full-story-badge">📜 {t.profile.fullStoryBadge}</span>
+                    <strong>{t.profile.fullStoryCta}</strong>
+                    <span className="profile-full-story-sub">{t.profile.fullStorySubtext}</span>
+                  </div>
+                  <span className="profile-full-story-arrow" aria-hidden="true">
+                    {t.profile.relArrow}
+                  </span>
+                </Link>
+              )}
+            </section>
+          );
+        })()}
 
         <div className="profile-action-grid">
           <button className="button primary" onClick={onFocusOnMap}>{t.profile.focusOnMap}</button>
