@@ -131,5 +131,60 @@
       "lib/person-stories/eliyahu-elbaz-en.ts",
       "lib/person-stories/najma-elbaz.ts"
     ]
+  },
+  {
+    "id": "chg-2026-12-11-yosef-elbaz-research",
+    "date": "2026-12-11",
+    "type": "story_update",
+    "title": "הוספת סיפור החיים של המקובל רבי יוסף אלבאז ועדכון ממצאי מחקר ועקרון אימות עדויות משפחה",
+    "summary": "נוסף עמוד סיפור חיים מלא בעברית ובאנגלית למקובל רבי יוסף אלבאז (1844–1927) כולל איור שער ייעודי, עוגן בכללי הפרויקט וכספת המחקר שעדות ישירה של בני משפחה שקולה בחוזקה למקור רשמי (ok), אושרה ההשערה asm-elbaz-005 לאחר הפרכת הסתירה המדומה מול דדה והרב שלמה יעיש נגר, שולבו כתובת גרדאיה תרע״א (KET 800), סדר פסח ומילה (תוניס תרצ״ב), ואימות תאריך הפטירה ט׳ בתשרי תרפ״ח (5.10.1927), ועודכנו 8 רשומות ב־Google Sheet.",
+    "personIds": [
+      "60756090-6629-4f88-a2d9-5ef24f4c0953",
+      "36107051-6bd9-4023-8519-476a39bce9e2",
+      "74a0f66c-10b9-4e9d-8e45-37ef034d68c6",
+      "shalom-elbaz-sr",
+      "saada-chelouche-elbaz",
+      "rabbi-yosef-chelouche",
+      "abraham-elbaz-rabbi",
+      "5f2fbe9d-b876-419a-b0f3-2ae43feee45e"
+    ],
+    "storySlugs": [
+      "yosef-elbaz",
+      "bentzion-elbaz"
+    ],
+    "assumptionIds": [
+      "asm-elbaz-005",
+      "asm-elbaz-008",
+      "asm-elbaz-009",
+      "asm-elbaz-010"
+    ],
+    "sourceIds": [
+      "src-elbaz-nli-ghardaia-piyyutim",
+      "src-elbaz-ketubah-ghardaia-1911",
+      "src-elbaz-yahrzeit-calendars-1927",
+      "src-elbaz-otzar-hatorah-pesach-piyyut",
+      "src-elbaz-chelouche-dada-najar",
+      "src-elbaz-vayikach-amram-nli",
+      "src-elbaz-gdocs-yosef-report-2026"
+    ],
+    "affectedFiles": [
+      "AGENTS.md",
+      ".cursor/rules/family-tree-agent.mdc",
+      "research/README.md",
+      "lib/person-stories/yosef-elbaz.ts",
+      "lib/person-stories/yosef-elbaz-en.ts",
+      "lib/person-stories/index.ts",
+      "lib/person-stories/person-stories.test.ts",
+      "lib/person-stories/bentzion-elbaz.ts",
+      "lib/person-stories/bentzion-elbaz-en.ts",
+      "lib/stories-data.ts",
+      "lib/stories-data-en.ts",
+      "research/dossiers/yosef-elbaz-deep-research.md",
+      "research/dossiers/elbaz-aflou-ghardaia.md",
+      "research/sources.json",
+      "research/assumptions.json",
+      "research/changelog.json",
+      "public/assets/person-stories/yosef-elbaz/demnate-jerusalem-hero.jpg"
+    ]
   }
 ]

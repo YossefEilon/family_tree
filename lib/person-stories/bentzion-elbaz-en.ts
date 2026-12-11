@@ -247,7 +247,7 @@ export const bentzionElbazStoryEn: PersonStoryData = personStoryDataSchema.parse
     intro:
       "Research was conducted December 10–11, 2026, across Hebrew, French, and English sources (including Algerian Jewish press, full transcripts of two Rabbi Assouline videos, and Alsace-Lorraine oral history archives). Each fact is graded by source strength:",
     legend: [
-      { grade: "ok", label: "Verified", description: "Official/primary source or two independent sources" },
+      { grade: "ok", label: "Verified", description: "Official/primary source, direct family testimony, or two independent sources" },
       { grade: "prob", label: "Probable", description: "Single reliable source or strong chronological overlap" },
       { grade: "lead", label: "Lead", description: "Requires archival confirmation" },
       { grade: "nf", label: "Not Found", description: "No reliable source located" },
@@ -264,10 +264,10 @@ export const bentzionElbazStoryEn: PersonStoryData = personStoryDataSchema.parse
       {
         topic: "Parents & Demnate Roots",
         detail:
-          'The Kabbalist Rabbi Yosef Elbaz (1844–1927, born in Demnate, Morocco, son of Rabbi Moshe "Yashan") & Gamora Elbaz. Rabbi Yosef moved to Jerusalem, lived two years with his brother Rabbi Shalom in the Old City, left handwritten marginalia, and is buried on the Mount of Olives',
+          'The Kabbalist Rabbi Yosef Elbaz (1844 – 9 Tishrei 5688 / Oct 5, 1927, born in Demnate, Morocco, son of Rabbi Moshe "Yashan") & Gamora Elbaz. Signed as witness on a 1910–1911 Ghardaïa Ketubah (KET 800), authored "Seder Pesach u-Milah" (reprinted Tunis 1931–1932 by his sons), moved to his brother Rabbi Shalom in Jerusalem\'s Old City, and is buried on the Mount of Olives',
         grade: "ok",
         gradeLabel: "Verified",
-        source: '"Vayikach Amram" p. 148; Rabbi Elazar Elbaz interview (Rabbi Assouline channel)',
+        source: 'Rabbi Elazar Elbaz interview; "Vayikach Amram" p. 148; NLI (KET 800, 1931–1932); Moroccan Halacha & Torat HaChachamim',
       },
       {
         topic: "Brother Rabbi Avraham Elbaz",
@@ -358,10 +358,10 @@ export const bentzionElbazStoryEn: PersonStoryData = personStoryDataSchema.parse
       {
         topic: "Kinship with the Chelouche Family",
         detail:
-          'Per Rabbi Elazar\'s testimony and "Vayikach Amram" p. 148, his uncle Rabbi Shalom Elbaz\'s daughter Saada married Rabbi Yosef Chelouche (Chief Rabbi of Jerusalem\'s Maghrebi community), mother of Rabbis David & Avraham Chelouche and grandmother of Chief Rabbi Mordechai Eliyahu\'s wife (awaits archival confirmation of her maiden name)',
-        grade: "lead",
-        gradeLabel: "Lead",
-        source: 'Rabbi Elazar interview; "Vayikach Amram" p. 148',
+          'Per Rabbi Elazar Elbaz\'s first-hand testimony (having visited their home) and "Vayikach Amram" p. 148, his uncle Rabbi Shalom Elbaz\'s daughter Saada married Rabbi Yosef Chelouche (Chief Rabbi of Jerusalem\'s Maghrebi community), mother of Rabbis David & Avraham Chelouche and grandmother of Chief Rabbi Mordechai Eliyahu\'s wife. The apparent Wikipedia confusion over "Dada" & "Rabbi Shlomo Yaish Najar" was also resolved (they were Rabbi Yosef Chelouche\'s younger sister and brother-in-law)',
+        grade: "ok",
+        gradeLabel: "Verified",
+        source: 'Rabbi Elazar interview; "Vayikach Amram" p. 148; TaShma, Kikar HaShabbat & MyTzadik',
       },
       {
         topic: "Disambiguation — Grandson Rabbi Ben-Zion Elbaz",

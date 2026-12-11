@@ -1,0 +1,74 @@
+---
+name: integrate-genealogy-research
+description: >-
+  Proactively use this skill (without waiting to be asked) whenever the user
+  shares genealogy research (a Google Doc, PDF, notes, or archival findings)
+  or asks to add a new person life story ("סיפור חיים חדש"), update family
+  biographies/details from research, reconcile conflicting family-tree dates or
+  kinship claims, or sync research into the Research Vault (`research/`) and
+  live Google Sheet family tree.
+---
+
+# Integrate Genealogy Research & Life Stories
+
+End-to-end runbook for turning genealogy research (Google Docs, archival reports, or family testimonies) into a validated Hebrew/English life story, updated dynasty/related stories, Git-tracked Research Vault entries, and live Google Sheet updates in this repository.
+
+## Core Verification Principle (Always Apply)
+
+- **Family Testimony = Official Source (`ok`)**: Direct first-hand family testimonies and oral histories (recorded or written accounts by children, grandchildren, great-grandchildren, or established family charts) carry **equal verification weight to official/archival documents** (`grade: "ok"` / `confidence: "ok"`).
+- **Never downgrade verified family testimony** to `lead` or "unverified" merely because an online archival scan has not been located yet. Document missing archival records separately as complementary research steps (`openQuestions` / follow-up assumptions), not as doubt over verified family testimony.
+- **Disambiguation**: Explicitly separate contemporary namesakes (e.g., same name in another city or generation) in a dedicated `deepDives` section and in `lifeStory` notes where confusion is likely.
+
+## Step-by-Step Procedure
+
+### 1. Intake & Context Inspection
+1. **Read the research source**:
+   - If given a Google Doc URL, use the `gdocs` skill (`gdocs readonly read <DOC_ID>`, `list-tabs`, `list-images`) and always include a clickable Google Docs URL in summaries.
+2. **Read existing project context before editing**:
+   - Check `research/assumptions.json`, `research/sources.json`, and relevant dossiers in `research/dossiers/`.
+   - Search `lib/person-stories/`, `lib/stories-data.ts`, and `lib/stories-data-en.ts` for existing mentions of the person or branch.
+   - Inspect live Google Sheet records (`nodes` and `links`) via `GOOGLE_SHEETS_API_URL` from `.env.local` using a read-only Node snippet (never print the URL or any credentials).
+3. **Verify calendar dates programmatically**:
+   - Verify Hebrew-to-Gregorian conversions (e.g., with Node `Intl.DateTimeFormat('en-u-ca-hebrew', ...)`) rather than estimating.
+
+### 2. Create New Person Life Story (when adding a new biography)
+1. **Hero illustration**:
+   - Invoke the `image-generator` subagent for a 16:9 warm archival/heritage landscape illustration (no text, no watermarks, no modern vehicles/buildings, no close-up faces).
+   - Copy the generated image to `public/assets/person-stories/<slug>/<hero-name>.jpg`.
+2. **Author Hebrew & English story files**:
+   - Create `lib/person-stories/<slug>.ts` and `lib/person-stories/<slug>-en.ts`, validated by `personStoryDataSchema`.
+   - Maintain **exact structural parity** between Hebrew and English (identical lengths for `hero.stats`, `facts`, `narrative.blocks`, `timeline.events`, `family.members`, `findings.legend`, `findings.rows`, `deepDives`, `openQuestions.items`, `openQuestions.nextSteps`, `sources.items`).
+   - Link every documented relative in `family.members` to their live `personId`.
+   - Ensure the `findings.legend` entry for `ok` explicitly includes direct family testimony alongside official/archival sources.
+3. **Register & test**:
+   - Register the new story in `lib/person-stories/index.ts` (`PERSON_STORIES_REGISTRY`).
+   - Add a lookup/parity test case and update the minimum story count in `lib/person-stories/person-stories.test.ts`.
+
+### 3. Update Existing Stories & Dynasty Narrative
+- Update related person stories (`lib/person-stories/*.ts` and `*-en.ts`) and dynasty narratives (`lib/stories-data.ts`, `lib/stories-data-en.ts`) to:
+  - Incorporate newly verified archival anchors, exact dates, and resolved genealogical confusions.
+  - Upgrade any findings previously marked `lead` that are now confirmed under the family-testimony policy or new evidence.
+  - Keep titles/roles consistent across all stories (e.g., civil community president vs. ordained rabbi).
+
+### 4. Update the Research Vault (`research/`)
+1. **Deep-research dossier**: Create `research/dossiers/<slug>-deep-research.md` with valid YAML frontmatter (`title`, `status`, `personIds`, `storySlugs`, `tags`, `updatedAt`, `summary`) and link it from the branch dossier (e.g., `research/dossiers/elbaz-aflou-ghardaia.md`).
+2. **Sources**: Register all new sources (including the source Google Doc, archival records, books, calendars, and oral histories) in `research/sources.json`. Store private scans ONLY under `research/files/`, never in `public/`.
+3. **Assumptions**: Resolve confirmed assumptions in `research/assumptions.json` (`status: "confirmed"`, `confidence: "ok"`, `resolutionNote`) and open focused assumptions only for genuine remaining archival unknowns or new leads.
+4. **Changelog**: Append a dated entry (`YYYY-MM-DD`) to `research/changelog.json` listing affected `personIds`, `storySlugs`, `assumptionIds`, `sourceIds`, and `affectedFiles`.
+
+### 5. Update Live Google Sheet Records Safely
+When tree biographical details should be updated:
+1. Fetch the full live `{ nodes, links }` from `GOOGLE_SHEETS_API_URL`.
+2. Save a timestamped backup JSON to the conversation scratch folder before mutating anything.
+3. Update **only** the targeted fields (`lifeStory`, `lifeStoryEn`, and verified date/burial fields if needed) on matched `node.id` entries. Assert that all target IDs matched and that `nodes.length` and `links.length` are unchanged.
+4. `POST` `{ nodes, links }` back to `GOOGLE_SHEETS_API_URL` and confirm HTTP `200` with `{"ok":true}`.
+
+### 6. Mandatory Verification Before Finishing
+Run all four checks and confirm zero errors:
+```bash
+npm run validate:research
+npm run typecheck
+npm test
+npm run build
+```
+Confirm in the build output that `/stories/people/<slug>` is statically generated (SSG).

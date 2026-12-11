@@ -22,8 +22,10 @@ This repository maintains a private, Git-tracked genealogy Research Vault under 
 
 **Whenever you perform genealogy research, edit `lib/person-stories/`, update family tree facts/dates/relationships, add archival scans or citations, or open/resolve a hypothesis, you MUST:**
 
+0. **Proactively use the workspace skill**: Automatically load and follow `.agents/skills/integrate-genealogy-research/SKILL.md` (without waiting for the user to ask) whenever integrating a research report/Google Doc, adding a new life story, or updating biographies and Google Sheet records.
 1. **Read existing research first**: Check `research/assumptions.json`, `research/sources.json`, and relevant files in `research/dossiers/` before drawing conclusions or editing stories.
 2. **Track assumptions**: Add new working hypotheses or update existing ones (`status`, `confidence`, `evidenceFor`, `evidenceAgainst`, `nextSteps`, `updatedAt`, `resolutionNote`) in `research/assumptions.json`.
+   - **Family Testimony Verification Policy**: Direct first-hand family testimonies and oral histories (e.g., recorded or written testimonies by children, grandchildren, or established family charts) carry **equal verification weight to official/archival sources** (`confidence: "ok"`). Complementary archival searches may be noted for enrichment without downgrading verified family testimony.
 3. **Register sources & private scans**: Add new citations or archival files to `research/sources.json`. Store private scanned documents/media ONLY under `research/files/` (NEVER in `public/`), and reference them via relative `filePath`.
 4. **Update dossiers**: Add or update branch/person research notes in `research/dossiers/*.md` (using `research/dossiers/_template.md` for new dossiers).
 5. **Log research changes**: Append a dated entry to `research/changelog.json` recording what changed, why, which `personIds` / `storySlugs` / `assumptionIds` / `sourceIds` were affected, and which files were modified.

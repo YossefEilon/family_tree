@@ -70,7 +70,7 @@
       "36107051-6bd9-4023-8519-476a39bce9e2",
       "a7b8534c-3aa2-46ff-871e-c23188b33393"
     ],
-    "storySlugs": ["bentzion-elbaz", "eliyahu-elbaz"],
+    "storySlugs": ["yosef-elbaz", "bentzion-elbaz", "eliyahu-elbaz"],
     "notes": "מכריע סופית: 'לא היה רב. הוא היה ראש קהילה. כן. באפלו.' מפרט את סמכויות בן־ציון, מוצא רבי יוסף בדימנאת (בן רבי משה ישן), עלייתו לעיר העתיקה אצל אחיו רבי שלום וקבורתו בהר הזיתים, קשר משפחת שלוש, תולדות רבי אברהם אלבז (אפלו, שטרסבורג, נווה יעקב, הר המנוחות) וזיכרון בבא סאלי מרצח אליהו.",
     "tags": ["elbaz", "oral-history", "youtube", "demnate", "aflou"]
   },
@@ -102,8 +102,8 @@
       "a7b8534c-3aa2-46ff-871e-c23188b33393",
       "abraham-elbaz-rabbi"
     ],
-    "storySlugs": ["bentzion-elbaz", "eliyahu-elbaz"],
-    "notes": "שתי עדויות חיצוניות בלתי תלויות של יוצאי אפלו המאשרות את רצח אליהו ('אחיינו של הרב אברהם אלבז') בחנותו לאחר מלחמת סיני ואת תפקידו של רבי אברהם אלבז כרב אפלו ומייסד קהילת שטרסבורג־מיינאו ב־1962 (כולל alstbg.htm ו־3actes.htm).",
+    "storySlugs": ["yosef-elbaz", "bentzion-elbaz", "eliyahu-elbaz"],
+    "notes": "שתי עדויות חיצוניות בלתי תלויות של יוצאי אפלו המאשרות את רצח אליהו ('אחיינו של הרב אברהם אלבז') בחנותו לאחר מלחמת סיני ואת תפקידו של רבי אברהם אלבז כרב אפלו ומייסד קהילת שטרסבורג־מיינאו ב־1962 (כולל alstbg.htm ו־3actes.htm). בנוסף, רישאר סלאם מכנה את הרב אברהם 'דודי' (oncle).",
     "tags": ["elbaz", "alsace", "strasbourg", "aflou", "oral-history"]
   },
   {
@@ -120,17 +120,109 @@
   },
   {
     "id": "src-elbaz-nli-ghardaia-piyyutim",
-    "title": "סדר ליל א׳ של פסח ופיוטים ובקשות של מילה (מנהג גרדאיה, דפוס תוניס — 'שנית ע\"י בני יוסף אלבאז')",
+    "title": "סדר פסח ומילה כמנהג ק\"ק גרדאייא (תוניס, דפוס ציון וזאן ובניו, תרצ\"ב / 1931–1932 — 'שנית ע\"י בני יוסף אלבאז')",
     "kind": "book",
-    "archive": "הספרייה הלאומית (NLI)",
+    "archive": "הספרייה הלאומית (NLI — אוצר ההגדות 3435)",
+    "date": "1931–1932",
     "url": "https://www.nli.org.il/he/books/NNL_ALEPH990013724000205171/NLI",
     "personIds": [
       "60756090-6629-4f88-a2d9-5ef24f4c0953",
-      "1a6bd34c-547f-468f-9562-79ebaf8f6a5c"
+      "1a6bd34c-547f-468f-9562-79ebaf8f6a5c",
+      "abraham-elbaz-rabbi",
+      "5f2fbe9d-b876-419a-b0f3-2ae43feee45e"
     ],
-    "storySlugs": ["bentzion-elbaz"],
-    "notes": "ממצא ביבליוגרפי ראוי לבדיקה פיזית של שער הספר בספרייה הלאומית כדי לוודא אם 'בני יוסף אלבאז' הם בניו של המקובל רבי יוסף אלבז (1844–1927).",
-    "tags": ["elbaz", "ghardaia", "nli", "book"]
+    "storySlugs": ["yosef-elbaz", "bentzion-elbaz"],
+    "notes": "31 עמ׳, 14 ס״מ, מיקרופילם 131 F 2000, נסרק במיזם '450 שנה לספר העברי'. מיוחס ישירות לרבי יוסף אלבאז בלוח 'תורת החכמים' ובמאמר 'אוצר התורה'. המילה 'שנית' מוכיחה מהדורה ראשונה קדומה.",
+    "tags": ["elbaz", "ghardaia", "nli", "book", "tunis"]
+  },
+  {
+    "id": "src-elbaz-ketubah-ghardaia-1911",
+    "title": "כתובה מקורית מגרדאיה, תרע\"א (1910–1911) — חתימת 'עד: יוסף אלבאז' (אוסף מכון בן־צבי KET 800)",
+    "kind": "archive_record",
+    "archive": "מכון בן־צבי / הספרייה הלאומית (מיזם כתיב)",
+    "date": "1910–1911",
+    "url": "https://www.nli.org.il/he/manuscripts/NNL_YBZ990003021620205171/NLI",
+    "personIds": ["60756090-6629-4f88-a2d9-5ef24f4c0953"],
+    "storySlugs": ["yosef-elbaz", "bentzion-elbaz"],
+    "notes": "כתובה 24.5×17 ס״מ עם תנאי מונוגמיה מפורש וחותמות מראש. העדים: 'יוסף אלבאז' ו'יוסף בן יתאח שקרון'. דרושה השוואה פלאוגרפית בסריקה מול כתב יד רבי יוסף בשל ריבוי ענפי אלבז בגרדאיה.",
+    "tags": ["elbaz", "ghardaia", "ketubah", "ben-zvi", "primary-source"]
+  },
+  {
+    "id": "src-elbaz-yahrzeit-calendars-1927",
+    "title": "לוחות יאהרצייט רבניים (Moroccan Halacha ולוח 'תורת החכמים' דרשו) — ט׳ בתשרי תרפ\"ח (1927), ירושלים",
+    "kind": "web",
+    "archive": "מכון מגן אבות (Moroccan Halacha) / דרשו (תורת החכמים, פרשת האזינו)",
+    "date": "1927",
+    "url": "https://moroccanhalacha.com/tzadikim",
+    "personIds": ["60756090-6629-4f88-a2d9-5ef24f4c0953"],
+    "storySlugs": ["yosef-elbaz", "bentzion-elbaz"],
+    "notes": "שני לוחות יאהרצייט בלתי תלויים המאשרים את תחנות חייו (דמנאת, גרדאייא, ירושלים), את חיבורו 'סדר פסח ומילה' ואת פטירתו בט׳ בתשרי תרפ״ח (סתיו 1927 / 5.10.1927).",
+    "tags": ["elbaz", "yahrzeit", "demnate", "jerusalem"]
+  },
+  {
+    "id": "src-elbaz-otzar-hatorah-pesach-piyyut",
+    "title": "מאמר פורום 'אוצר התורה' — ציטוט הפיוט 'זמרו שם יוצר הרים' מתוך סדר פסח ומילה (רבי יוסף אלבאז)",
+    "kind": "web",
+    "archive": "פורום אוצר התורה",
+    "url": "https://forum-otzar-hatorah.co.il/articles/%D7%A1%D7%93%D7%A8-%D7%9C%D7%99%D7%9C-%D7%94%D7%A1%D7%93%D7%A8-%D7%9C%D7%9E%D7%A0%D7%94%D7%92-%D7%99%D7%94%D7%93%D7%95%D7%AA-%D7%AA%D7%95%D7%A0%D7%99%D7%A1-%D7%92%D7%A8%D7%91%D7%94-%D7%95%D7%91%D7%A0%D7%95%D7%A1%D7%A3-%D7%A2%D7%9C-%D7%94-%D7%91%D7%A1%D7%99%D7%A1%D7%94.966/",
+    "personIds": ["60756090-6629-4f88-a2d9-5ef24f4c0953"],
+    "storySlugs": ["yosef-elbaz"],
+    "notes": "מייחס במפורש את 'סדר פסח ומילה' לרבי יוסף אלבאז ומצטט את פיוט 11 הבתים הכולל את מנהג הכוס החמישית על הלל הגדול ושיר השירים בגרדאיה.",
+    "tags": ["elbaz", "piyyut", "ghardaia", "pesach"]
+  },
+  {
+    "id": "src-elbaz-chelouche-dada-najar",
+    "title": "מקורות ביוגרפיים על משפחת שלוש (תא שמע, כיכר השבת, MyTzadik) — אימות דדה והרב שלמה יעיש נגר",
+    "kind": "web",
+    "archive": "תא שמע / כיכר השבת / MyTzadik",
+    "url": "https://tashma.co.il/rabanan/928",
+    "personIds": [
+      "saada-chelouche-elbaz",
+      "rabbi-yosef-chelouche",
+      "shalom-elbaz-sr"
+    ],
+    "storySlugs": ["yosef-elbaz", "bentzion-elbaz"],
+    "notes": "שלושה מקורות עצמאיים המאמתים כי דדה (דדא) היא אחותו הצעירה של הרב יוסף יצחק שלוש והרב שלמה יעיש נגר הוא בעלה (גיסו), ובכך מסירים את הסתירה המדומה מול ייחוס הרבנית סעדה שלוש כבת רבי שלום אלבאז.",
+    "tags": ["elbaz", "chelouche", "jerusalem", "disambiguation"]
+  },
+  {
+    "id": "src-elbaz-vayikach-amram-nli",
+    "title": "ספר 'ויקח עמרם' (רבי עמראן בן פרץ צבאן, מהדורת תשנ\"ח) ו'מסורת יהוד מזאב' — הספרייה הלאומית",
+    "kind": "book",
+    "archive": "הספרייה הלאומית (NLI)",
+    "date": "1998",
+    "url": "https://www.nli.org.il/he/books/NNL_ALEPH990031588880205171/NLI",
+    "personIds": [
+      "60756090-6629-4f88-a2d9-5ef24f4c0953",
+      "36107051-6bd9-4023-8519-476a39bce9e2",
+      "7b1824e6-d733-45d8-9ebc-853acbdf273f",
+      "16414753-7297-44c3-8e30-e7e0243033a5",
+      "eliyahu-ben-amran-tzaban"
+    ],
+    "storySlugs": ["yosef-elbaz", "bentzion-elbaz"],
+    "notes": "בעמ׳ 148 מתועד תרשים משפחת רבי משה ישן, רבי יוסף, רבי שלום, ילדי רבי יוסף וסעדה שלוש. נדרשת בדיקה פיזית של ההקדמות וההערות בשני הכרכים (990031588880205171 ו־990031589190205171).",
+    "tags": ["elbaz", "sabban", "ghardaia", "book", "nli"]
+  },
+  {
+    "id": "src-elbaz-gdocs-yosef-report-2026",
+    "title": "דוח מחקר ביוגרפי, גנאלוגי וארכיוני: המקובל רבי יוסף אלבאז (1844–1927) — מסמך המקור (Google Docs)",
+    "kind": "other",
+    "archive": "Google Docs (מחקר פנימי)",
+    "date": "2026-12-11",
+    "url": "https://docs.google.com/document/d/1UhXjfJTIWt1crAGI1l0wKLyr36Gavg9O5Tcu9KM8GNc/edit",
+    "personIds": [
+      "60756090-6629-4f88-a2d9-5ef24f4c0953",
+      "36107051-6bd9-4023-8519-476a39bce9e2",
+      "74a0f66c-10b9-4e9d-8e45-37ef034d68c6",
+      "shalom-elbaz-sr",
+      "saada-chelouche-elbaz",
+      "rabbi-yosef-chelouche",
+      "1a6bd34c-547f-468f-9562-79ebaf8f6a5c",
+      "abraham-elbaz-rabbi"
+    ],
+    "storySlugs": ["yosef-elbaz", "bentzion-elbaz"],
+    "notes": "דוח המחקר המלא ששולב בסיפור החיים החדש (yosef-elbaz), בתיק research/dossiers/yosef-elbaz-deep-research.md ובעץ המשפחה ב־Google Sheet.",
+    "tags": ["elbaz", "deep-research", "report", "demnate", "jerusalem"]
   },
   {
     "id": "src-elbaz-anom-franom-01402",

@@ -12,6 +12,8 @@ import { paulEissenstatStoryHe } from "./paul-eissenstat";
 import { paulEissenstatStoryEn } from "./paul-eissenstat-en";
 import { zalmanPudlowskiStoryHe } from "./zalman-pudlowski";
 import { zalmanPudlowskiStoryEn } from "./zalman-pudlowski-en";
+import { yosefElbazStoryHe } from "./yosef-elbaz";
+import { yosefElbazStoryEn } from "./yosef-elbaz-en";
 import type { PersonStoryCatalogEntry, PersonStoryData } from "./types";
 
 export * from "./types";
@@ -25,6 +27,39 @@ interface RegisteredPersonStory {
 }
 
 const PERSON_STORIES_REGISTRY: readonly RegisteredPersonStory[] = [
+  {
+    catalog: {
+      slug: yosefElbazStoryHe.slug,
+      personId: yosefElbazStoryHe.personId,
+      theme: yosefElbazStoryHe.theme,
+      coverSrc: yosefElbazStoryHe.hero.imageSrc,
+      coverAlt: {
+        he: yosefElbazStoryHe.hero.imageAlt,
+        en: yosefElbazStoryEn.hero.imageAlt,
+      },
+      eyebrow: {
+        he: "1844–1927 · דימנאת · גרדאיה · ירושלים",
+        en: "1844–1927 · Demnate · Ghardaïa · Jerusalem",
+      },
+      title: {
+        he: yosefElbazStoryHe.hero.name,
+        en: yosefElbazStoryEn.hero.name,
+      },
+      subtitle: {
+        he: 'מקובל ומחבר "סדר פסח ומילה" בגרדאיה, עלייה לעיר העתיקה והר הזיתים',
+        en: 'Kabbalist & Author of "Seder Pesach u-Milah" in Ghardaïa, Old City Aliyah & Mount of Olives',
+      },
+      metaChips: {
+        he: ["סיפור חיים מלא", "13 ממצאי מחקר", "12 מקורות"],
+        en: ["Full Biography", "13 Findings", "12 Sources"],
+      },
+      relatedFamilyStoryId: yosefElbazStoryHe.relatedFamilyStoryId,
+    },
+    stories: {
+      he: yosefElbazStoryHe,
+      en: yosefElbazStoryEn,
+    },
+  },
   {
     catalog: {
       slug: bentzionElbazStoryHe.slug,
