@@ -214,7 +214,12 @@ export function hebrewMonthOf(dateValue: string | undefined): string | undefined
   return hebrewMonths.find(month => normalized.includes(normalizeHebrewDate(month)));
 }
 
+export function isPersonDeceased(person: Person): boolean {
+  return !person.isAlive || person.deathYear !== undefined || person.hebrewDeathDate !== undefined;
+}
+
 export function isBirthdayInCurrentHebrewMonth(person: Person, date = new Date()): boolean {
+  if (isPersonDeceased(person)) return false;
   const birthMonth = hebrewMonthOf(person.hebrewBirthDate);
   return Boolean(birthMonth && birthMonth === currentHebrewMonth(date));
 }
@@ -231,7 +236,7 @@ export function monthlyEvents(graph: FamilyGraph, date = new Date(), locale: "he
   for (const person of graph.people) {
     // A deceased person has no birthday in the events list — only their
     // memorial day. A recorded Hebrew death date alone marks them deceased.
-    const isDeceased = !person.isAlive || person.deathYear !== undefined || person.hebrewDeathDate !== undefined;
+    const isDeceased = isPersonDeceased(person);
     const pName = displayName(person);
     if (!isDeceased && person.hebrewBirthDate && hebrewMonthOf(person.hebrewBirthDate) === month) events.push({ id: `birthday-${person.id}`, type: "birthday", label: `${birthdayPrefix} — ${pName}`, date: person.hebrewBirthDate, personIds: [person.id] });
     if (person.hebrewDeathDate && hebrewMonthOf(person.hebrewDeathDate) === month) events.push({ id: `memorial-${person.id}`, type: "memorial", label: `${memorialPrefix} — ${pName}`, date: person.hebrewDeathDate, personIds: [person.id] });

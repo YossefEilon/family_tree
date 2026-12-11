@@ -5,13 +5,16 @@ import { currentHebrewMonth, demoGraph, descendants, hebrewMonthOf, isBirthdayIn
 describe("family graph domain", () => {
   it("finds descendants without looping", () => expect([...descendants(demoGraph, "1")]).toEqual(expect.arrayContaining(["1", "2", "3", "4", "5"])));
   it("finds spouses in both directions", () => { expect(spouses(demoGraph, "10")).toEqual(new Set(["1"])); });
-  it("recognizes Hebrew birthday months", () => {
+  it("recognizes Hebrew birthday months for living people only", () => {
     const date = new Date(2025, 7, 23);
     const month = currentHebrewMonth(date);
-    const person = { ...demoGraph.people[0], hebrewBirthDate: `י״ב ב${month} תש״ל` };
-    expect(hebrewMonthOf(person.hebrewBirthDate)).toBe(month);
-    expect(isBirthdayInCurrentHebrewMonth(person, date)).toBe(true);
-    expect(isBirthdayInCurrentHebrewMonth({ ...person, hebrewBirthDate: "י״ב בתשרי תש״ל" }, date)).toBe(false);
+    const livingPerson = { ...demoGraph.people[2], hebrewBirthDate: `י״ב ב${month} תש״ל` };
+    expect(hebrewMonthOf(livingPerson.hebrewBirthDate)).toBe(month);
+    expect(isBirthdayInCurrentHebrewMonth(livingPerson, date)).toBe(true);
+    expect(isBirthdayInCurrentHebrewMonth({ ...livingPerson, hebrewBirthDate: "י״ב בתשרי תש״ל" }, date)).toBe(false);
+    expect(isBirthdayInCurrentHebrewMonth({ ...livingPerson, isAlive: false }, date)).toBe(false);
+    expect(isBirthdayInCurrentHebrewMonth({ ...livingPerson, deathYear: 2020 }, date)).toBe(false);
+    expect(isBirthdayInCurrentHebrewMonth({ ...livingPerson, hebrewDeathDate: "ג׳ באב תש״פ" }, date)).toBe(false);
   });
 });
 describe("deterministic layout", () => {
