@@ -12,7 +12,7 @@ export const paulEissenstatStoryEn: PersonStoryData = personStoryDataSchema.pars
     imageCaption:
       "Period-style illustration: a view from a sunlit study filled with history books toward autumn trails and the University of Rochester.",
     badge: "Personal Biography · Rochester, New York, USA",
-    name: "Paul (Pinchas) Eissenstat",
+    name: "Pinchas (Paul) Eissenstat",
     dates: "January 8, 1924 (2 Shevat 5684) – August 3, 2023 (16 Av 5783), Rochester, NY",
     role: "Son of Belarusian immigrants who lived all 99 years of his life in Rochester, New York. He left high school early to serve in the U.S. Army Air Corps during World War II, earned a B.S. from the University of Rochester while working full-time and raising four sons, shared 70 years of marriage with Judith (Judy) Gordon, and devoted decades to quiet community volunteering.",
     stats: [
@@ -307,7 +307,7 @@ export const paulEissenstatStoryEn: PersonStoryData = personStoryDataSchema.pars
         },
         {
           bold: "Hebrew birth date (2 Shevat 5684):",
-          text: "Derived from Tuesday, January 8, 1924 (assuming birth before sunset). Recommended update to Paul's hebrewBirthDate field in the family tree database.",
+          text: "Derived from Tuesday, January 8, 1924 (assuming birth before sunset).",
         },
       ],
     },
@@ -328,14 +328,13 @@ export const paulEissenstatStoryEn: PersonStoryData = personStoryDataSchema.pars
       {
         title: "Completing the remaining 4 grandchildren in the database",
         detail:
-          "His obituary lists 10 grandchildren (6 are currently linked in the database via Rick and Michael) — adding the children of David and Howard will complete the branch.",
+          "His obituary lists 10 grandchildren: the 6 grandchildren currently linked in the tree are the children of Michael and Rick, while the 4 missing grandchildren are the children of David (Professor Emeritus at Penn State, married to Brenda) and Howard (Professor of History at St. Lawrence University, married to Yasmin).",
       },
     ],
     nextStepsHeading: "Next Steps for Verification",
     nextSteps: [
       "Check the 1950 U.S. Census and NARA WWII enlistment records to document his employer and military service details.",
       "Reach out to his sons (Michael, Rick, David, and Howard) for career history, family photographs, and the names of the remaining four grandchildren.",
-      "Update the hebrewBirthDate field (2 Shevat 5684) on record eissenstat-paul-1924 in the family tree database.",
     ],
   },
   sources: {

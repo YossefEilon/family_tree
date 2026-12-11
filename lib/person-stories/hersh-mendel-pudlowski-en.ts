@@ -232,14 +232,14 @@ export const hershMendelPudlowskiStoryEn: PersonStoryData = personStoryDataSchem
       },
       {
         topic: 'Forverts Letter (c. 1950)',
-        detail: '3-page letter to the "My New Home America" contest, preserved in Yad Vashem & EHRI catalog (O.22/5595116)',
+        detail: 'Mecker Collection, signature O.22 / 5595116, official description: "Letter written by the Holocaust survivor Hersh Pudlowski in New York to the New York Forverts editorial board on his new home in the United States" (3 pages)',
         grade: "ok",
         gradeLabel: "Verified",
-        source: "Yad Vashem Archives / EHRI (O.22/5595116)",
+        source: "Yad Vashem Archives / EHRI (Mecker Collection, O.22 / 5595116)",
       },
       {
         topic: "Memoir Article (August 1980)",
-        detail: 'Published in Belchatower Bulletin (pp. 98–101) answering daughter Rachel\'s question "Where are our cousins?"',
+        detail: 'His August 1980 article is titled "A recollection of the People\'s School of Belchatow" (original p. 25 / JewishGen pp. 98–101), answering daughter Rachel\'s question "Where are our cousins?"',
         grade: "ok",
         gradeLabel: "Verified",
         source: "Belchatower Bulletin, August 1980 (JewishGen)",
@@ -269,21 +269,17 @@ export const hershMendelPudlowskiStoryEn: PersonStoryData = personStoryDataSchem
     },
     {
       id: "yad-vashem-forverts-letter",
-      heading: 'The Forverts Letter in Yad Vashem Archives (O.22/5595116)',
+      heading: 'The Forverts Letter in Yad Vashem Archives (Mecker Collection, O.22 / 5595116)',
       intro:
-        'The 3-page letter Mendel wrote around 1950 for the Forverts "My New Home America" contest is cataloged and preserved in the Yad Vashem Archives and EHRI portal under file O.22/5595116.',
+        'The 3-page letter Mendel wrote around 1950 is preserved in the Mecker Collection at Yad Vashem Archives and cataloged on EHRI under signature O.22 / 5595116, with the official description: "Letter written by the Holocaust survivor Hersh Pudlowski in New York to the New York Forverts editorial board on his new home in the United States."',
     },
     {
-      id: "spelling-and-db-note",
-      heading: "Original Surname Spelling & Database Correction Note",
+      id: "spelling-note",
+      heading: "Original Surname Spelling",
       bullets: [
         {
           bold: "Original spelling:",
           text: "According to his daughter Rachel Eissenstat (December 7, 2026), the original Polish spelling is Pudłowski and the Yiddish spelling is פּוּדלאָווסקי.",
-        },
-        {
-          bold: "Update record pudlowski-hersh-mendel-1920:",
-          text: "Ensure isAlive is set to false in the family tree database to match his verified death date (July 14, 2008 / 11 Tammuz 5768).",
         },
       ],
     },
@@ -311,7 +307,7 @@ export const hershMendelPudlowskiStoryEn: PersonStoryData = personStoryDataSchem
     nextSteps: [
       "Request a digital scan of file O.22/5595116 ('My New Home America' letter to Forverts) from the Yad Vashem Archives.",
       "Search DP records (ITS Arolsen / JDC) and U.S. ship manifests (1946–1950) for his exact 1920 birth date and immigration route to New York.",
-      "Check family archives for the thank-you correspondence with Chiune Sugihara's son and update isAlive: false on record pudlowski-hersh-mendel-1920.",
+      "Check family archives for the thank-you correspondence with Chiune Sugihara's son.",
     ],
   },
   sources: {
@@ -325,7 +321,7 @@ export const hershMendelPudlowskiStoryEn: PersonStoryData = personStoryDataSchem
       {
         title: "Belchatower Bulletin (August 1980) — pp. 98–101",
         url: "https://www.jewishgen.org/yizkor/Belchatow2/bel2_098.html",
-        note: 'Mendel Pudlowski\'s personal memoir answering his daughter Rachel\'s question: "Where are our cousins?".',
+        note: 'Mendel Pudlowski\'s personal memoir ("A recollection of the People\'s School of Belchatow," original p. 25) answering his daughter Rachel\'s question: "Where are our cousins?".',
       },
       {
         title: "Belchatower Bulletin (1980) — Full Table of Contents",
@@ -333,9 +329,9 @@ export const hershMendelPudlowskiStoryEn: PersonStoryData = personStoryDataSchem
         note: "JewishGen · Complete table of contents of the Bełchatów landsleit journal.",
       },
       {
-        title: 'Yad Vashem Archives / EHRI — File O.22/5595116 ("My New Home America")',
-        url: "https://portal.ehri-project.eu/keywords/ehri_terms-843?dlid=hun%3Fdlid%3Dhun&page=35&holder=%D7%90%D7%A8%D7%9B%D7%99%D7%95%D7%9F+%D7%99%D7%93+%D7%95%D7%A9%D7%9D+%2F+Yad+Vashem+Archives&lang=eng&sort=id",
-        note: "Catalog entry for the 3-page letter Mendel Pudlowski wrote to Forverts around 1950.",
+        title: "Yad Vashem Archives / EHRI — Mecker Collection, Signature O.22 / 5595116",
+        url: "https://portal.ehri-project.eu/keywords/ehri_terms-904?dlid=sh?dlid=sh&page=147&sort=score",
+        note: 'Direct EHRI record link for the 3-page letter written by Hersh Pudlowski in New York to the Forverts editorial board ("Letter written by the Holocaust survivor Hersh Pudlowski...").',
       },
       {
         title: "Direct Family Testimony of Daughter Rachel (Rochelle) Eissenstat (Dec 7, 2026)",

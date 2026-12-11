@@ -19,7 +19,7 @@ export const bernardEissenstatStoryEn: PersonStoryData = personStoryDataSchema.p
       { value: "96", label: "Years of Life (1927–2024)" },
       { value: "4", label: "Sons (Eric, Edmund, Everett & Ebert)" },
       { value: "1967", label: "Ph.D. · University of Kansas" },
-      { value: "4", label: "Documented Sources" },
+      { value: "6", label: "Documented Sources" },
     ],
   },
   facts: [
@@ -46,8 +46,15 @@ export const bernardEissenstatStoryEn: PersonStoryData = personStoryDataSchema.p
     },
     {
       label: "Career",
-      value: "Professor of History at Oklahoma State University (OSU), Stillwater; retired Professor Emeritus in 1986",
-      note: "Verified (Oklahoma State University Emeriti)",
+      value:
+        "Historian specializing in Slavic and Soviet studies; taught at the University of Kansas and Northern Arizona University (directing a summer workshop on communism) before serving as Professor of History at OSU, Stillwater (retired Emeritus in 1986)",
+      note: "Verified (OSU Emeriti + Slavic Review + academic publications)",
+    },
+    {
+      label: "Key Publications",
+      value:
+        "Three-volume work on Western Civilization (1962); editor, Lenin and Leninism: State, Law, and Society (Lexington Books, 1971, 322 pp.); editor, The Soviet Union: The Seventies and Beyond (Lexington Books / D.C. Heath, 1975); article in Slavic Review (Dec. 1969) on M. N. Pokrovsky and Soviet historiography",
+      note: "Verified (Cambridge Core + Lexington Books / WorldCat)",
     },
     {
       label: "Family",
@@ -75,7 +82,11 @@ export const bernardEissenstatStoryEn: PersonStoryData = personStoryDataSchema.p
       },
       {
         type: "paragraph",
-        text: "Upon completing his doctorate, Prof. Bernard Eissenstat joined the faculty of Oklahoma State University (OSU) in Stillwater, where he taught history for nearly two decades until retiring as Professor Emeritus in 1986.",
+        text: "Bernard specialized academically in Slavic and Soviet studies. Before joining the faculty of Oklahoma State University (OSU) in Stillwater, he taught at the University of Kansas and Northern Arizona University, where he directed a summer workshop on communism. At OSU, he taught history for nearly two decades until retiring as Professor Emeritus in 1986.",
+      },
+      {
+        type: "paragraph",
+        text: "Over the course of his career, he authored and edited major works in European history and Soviet studies, including: a three-volume work on Western Civilization (1962); Lenin and Leninism: State, Law, and Society (editor, Lexington Books, 1971, 322 pp., ISBN 9780669636772); The Soviet Union: The Seventies and Beyond (editor, Lexington Books / D.C. Heath, 1975); and the article \"M. N. Pokrovsky and Soviet Historiography: Some Reconsiderations\" in Slavic Review (Vol. 28, No. 4, December 1969, pp. 604–618).",
       },
       {
         type: "paragraph",
@@ -226,11 +237,18 @@ export const bernardEissenstatStoryEn: PersonStoryData = personStoryDataSchema.p
         source: "OSU Emeriti; University of Rochester Alumni In Memoriam",
       },
       {
-        topic: "OSU Academic Career",
-        detail: "Professor of History at Oklahoma State University (Stillwater); retired as Professor Emeritus in 1986",
+        topic: "Academic Career (Prior & OSU)",
+        detail: "Specialized in Slavic and Soviet studies; taught at the University of Kansas and Northern Arizona University (directed summer workshop on communism), then Professor of History at OSU (retired Emeritus in 1986)",
         grade: "ok",
         gradeLabel: "Verified",
-        source: "Oklahoma State University Emeriti",
+        source: "Oklahoma State University Emeriti; Slavic Review",
+      },
+      {
+        topic: "Academic Publications",
+        detail: "Three-volume Western Civilization (1962); editor, Lenin and Leninism: State, Law, and Society (Lexington Books, 1971, ISBN 9780669636772); editor, The Soviet Union: The Seventies and Beyond (1975); Slavic Review article (Dec. 1969)",
+        grade: "ok",
+        gradeLabel: "Verified",
+        source: "Cambridge Core (Slavic Review); Lexington Books / AbeBooks",
       },
       {
         topic: "Parenting & Family",
@@ -247,8 +265,8 @@ export const bernardEissenstatStoryEn: PersonStoryData = personStoryDataSchema.p
         source: "Stillwater News Press; Legacy Remembers",
       },
       {
-        topic: "Hebrew Name & Publications",
-        detail: "Full Hebrew name, 1967 doctoral dissertation topic, and academic publications not yet located in open sources",
+        topic: "Hebrew Name & Dissertation Title",
+        detail: "Full Hebrew name and exact title of his 1967 University of Kansas doctoral dissertation not yet located in open sources",
         grade: "nf",
         gradeLabel: "Not Found",
         source: "—",
@@ -268,28 +286,14 @@ export const bernardEissenstatStoryEn: PersonStoryData = personStoryDataSchema.p
       intro:
         "His official birth date was December 9, 1927 (15 Kislev 5688), though due to an old registration error Bernie liked to joke over the years that his birthday was December 10.",
     },
-    {
-      id: "db-correction-note",
-      heading: "Database Correction Note (eissenstat-bernard-1927)",
-      bullets: [
-        {
-          bold: "Update living status:",
-          text: "In record eissenstat-bernard-1927, ensure isAlive is set to false to match his verified death date (July 20, 2024 / 14 Tammuz 5784).",
-        },
-        {
-          bold: "Add Hebrew birth date:",
-          text: "Add hebrewBirthDate: ט״ו בכסלו ה׳תרפ״ח (derived from December 9, 1927 before sunset).",
-        },
-      ],
-    },
   ],
   openQuestions: {
     heading: "Open Questions for Further Research",
     items: [
       {
-        title: "Research Topics & Published Works",
+        title: "1967 Doctoral Dissertation Title",
         detail:
-          "What was the subject of his 1967 doctoral dissertation at the University of Kansas, and what books or scholarly articles did he publish during his tenure at OSU?",
+          "His books and scholarly articles have now been identified; it remains to locate the exact title of his 1967 doctoral dissertation at the University of Kansas.",
       },
       {
         title: "Full Hebrew Name",
@@ -304,9 +308,8 @@ export const bernardEissenstatStoryEn: PersonStoryData = personStoryDataSchema.p
     ],
     nextStepsHeading: "Next Steps for Verification",
     nextSteps: [
-      "Search ProQuest Dissertations and the OSU Library catalog for Bernard W. Eissenstat's 1967 dissertation and academic publications.",
+      "Search ProQuest Dissertations and the University of Kansas library catalog for the exact title of his 1967 doctoral dissertation.",
       "Consult his sons (Eric, Edmund, and Everett) regarding his Hebrew name, Army Infantry posting, and family photographs.",
-      "Update record eissenstat-bernard-1927 in the family tree database (isAlive: false and hebrewBirthDate: ט״ו בכסלו ה׳תרפ״ח).",
     ],
   },
   sources: {
@@ -331,6 +334,16 @@ export const bernardEissenstatStoryEn: PersonStoryData = personStoryDataSchema.p
         title: "Legacy Remembers — Obituary & Memorial Page",
         url: "https://www.legacy.com/us/obituaries/legacyremembers/bernard-bernie-eissenstat-obituary?id=55691393",
         note: "July 2024 · Details of his passing in Alexandria, Virginia, family memories, and burial.",
+      },
+      {
+        title: "Slavic Review / Cambridge Core — M. N. Pokrovsky and Soviet Historiography",
+        url: "https://www.cambridge.org/core/journals/slavic-review/article/m-n-pokrovsky-and-soviet-historiography-some-reconsiderations/E1FBB01AA687E4FF32E753761576D83F",
+        note: "December 1969 (Vol. 28, No. 4, pp. 604–618) · Bernard Eissenstat's article in Slavic Review.",
+      },
+      {
+        title: "Lexington Books (1971) — Lenin and Leninism: State, Law, and Society",
+        url: "https://www.abebooks.com/9780669636772/Lenin-Leninism-State-Law-Society-0669636770/plp",
+        note: "1971 · Anthology edited by Bernard W. Eissenstat (322 pp., ISBN 9780669636772).",
       },
     ],
   },

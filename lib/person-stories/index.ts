@@ -179,8 +179,8 @@ const PERSON_STORIES_REGISTRY: readonly RegisteredPersonStory[] = [
         en: "Professor Emeritus of History at OSU, Army Infantry Veteran & Devoted Single Father of Four",
       },
       metaChips: {
-        he: ["סיפור חיים מלא", "8 ממצאי מחקר", "4 מקורות"],
-        en: ["Full Biography", "8 Findings", "4 Sources"],
+        he: ["סיפור חיים מלא", "9 ממצאי מחקר", "6 מקורות"],
+        en: ["Full Biography", "9 Findings", "6 Sources"],
       },
       relatedFamilyStoryId: bernardEissenstatStoryHe.relatedFamilyStoryId,
     },
@@ -212,8 +212,8 @@ const PERSON_STORIES_REGISTRY: readonly RegisteredPersonStory[] = [
         en: 'Bund & Textile Union Leader in Bełchatów, "Zalman\'s Well" & Sugihara Visa #1981',
       },
       metaChips: {
-        he: ["סיפור חיים מלא", "אשרה #1981", "11 מקורות"],
-        en: ["Full Biography", "Visa #1981", "11 Sources"],
+        he: ["סיפור חיים מלא", "אשרה #1981", "12 מקורות"],
+        en: ["Full Biography", "Visa #1981", "12 Sources"],
       },
       relatedFamilyStoryId: zalmanPudlowskiStoryHe.relatedFamilyStoryId,
     },

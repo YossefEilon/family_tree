@@ -232,14 +232,14 @@ export const hershMendelPudlowskiStoryHe: PersonStoryData = personStoryDataSchem
       },
       {
         topic: 'מכתב ה"פאָרווערטס" (סביב 1950)',
-        detail: 'מכתב בן 3 עמודים לתחרות "My New Home America", שמור בקטלוג יד ושם ו־EHRI (O.22/5595116)',
+        detail: 'אוסף Mecker Collection, סימול O.22 / 5595116, תיאור רשמי: "Letter written by the Holocaust survivor Hersh Pudlowski in New York to the New York Forverts editorial board on his new home in the United States" (3 עמודים)',
         grade: "ok",
         gradeLabel: "מאומת",
-        source: "ארכיון יד ושם / EHRI (O.22/5595116)",
+        source: "ארכיון יד ושם / EHRI (Mecker Collection, O.22 / 5595116)",
       },
       {
         topic: "מאמר הזיכרונות (אוגוסט 1980)",
-        detail: 'פורסם בבלחטובר בולטין (עמ׳ 98–101) בתשובה לשאלת בתו רחל "איפה בני הדודים שלנו?"',
+        detail: 'מאמרו מאוגוסט 1980 נקרא "A recollection of the People\'s School of Belchatow" (עמ׳ 25 במקור / עמ׳ 98–101 ב־JewishGen) ונכתב בתשובה לשאלת בתו רחל "איפה בני הדודים שלנו?"',
         grade: "ok",
         gradeLabel: "מאומת",
         source: "בלחטובר בולטין, אוגוסט 1980 (JewishGen)",
@@ -269,21 +269,17 @@ export const hershMendelPudlowskiStoryHe: PersonStoryData = personStoryDataSchem
     },
     {
       id: "yad-vashem-forverts-letter",
-      heading: 'מכתב ה"פאָרווערטס" בארכיון יד ושם (O.22/5595116)',
+      heading: 'מכתב ה"פאָרווערטס" בארכיון יד ושם (Mecker Collection, O.22 / 5595116)',
       intro:
-        'המכתב בן 3 העמודים שכתב מנדל סביב 1950 לתחרות "My New Home America" של עיתון הפאָרווערטס שמור ומתועד בקטלוג יד ושם ו־EHRI תחת הסימול O.22/5595116.',
+        'המכתב בן 3 העמודים שכתב מנדל סביב 1950 שמור באוסף Mecker Collection בארכיון יד ושם ובפורטאל EHRI תחת הסימול O.22 / 5595116, ותיאורו הרשמי הוא: "Letter written by the Holocaust survivor Hersh Pudlowski in New York to the New York Forverts editorial board on his new home in the United States".',
     },
     {
-      id: "spelling-and-db-note",
-      heading: "איות שם המשפחה והערת תיקון ל־DB",
+      id: "spelling-note",
+      heading: "איות שם המשפחה",
       bullets: [
         {
           bold: "איות מקורי:",
           text: "לפי עדות בתו רחל אייזנשטט (07.12.2026), האיות המקורי בפולנית הוא Pudłowski וביידיש פּוּדלאָווסקי.",
-        },
-        {
-          bold: "עדכון רשומת pudlowski-hersh-mendel-1920:",
-          text: "יש לוודא כי השדה isAlive מעודכן ל־False בהתאם לתאריך הפטירה המאומת (14 ביולי 2008 / י״א בתמוז תשס״ח).",
         },
       ],
     },
@@ -311,7 +307,7 @@ export const hershMendelPudlowskiStoryHe: PersonStoryData = personStoryDataSchem
     nextSteps: [
       "הזמנת סריקה דיגיטלית של תיק O.22/5595116 מארכיון יד ושם (מכתב 'My New Home America' ל'פאָרווערטס').",
       "חיפוש ברשימות עקורים (ITS Arolsen / JDC) ובמניפסטים של ספינות הגירה לארה״ב (1946–1950) לאיתור תאריך לידה מדויק ומסלול העלייה לניו יורק.",
-      "בירור משפחתי אחר מכתבי התודה שהוחלפו עם בנו של צ׳יאונה סוגיהארה ועדכון isAlive: false ברשומת pudlowski-hersh-mendel-1920.",
+      "בירור משפחתי אחר מכתבי התודה שהוחלפו עם בנו של צ׳יאונה סוגיהארה.",
     ],
   },
   sources: {
@@ -325,7 +321,7 @@ export const hershMendelPudlowskiStoryHe: PersonStoryData = personStoryDataSchem
       {
         title: "בלחטובר בולטין (אוגוסט 1980) — עמ׳ 98–101",
         url: "https://www.jewishgen.org/yizkor/Belchatow2/bel2_098.html",
-        note: 'מאמר הזיכרונות של מנדל פודלובסקי שנכתב בתשובה לשאלת בתו רחל: "איפה בני הדודים שלנו?".',
+        note: 'מאמר הזיכרונות של מנדל פודלובסקי ("A recollection of the People\'s School of Belchatow", עמ׳ 25 במקור) שנכתב בתשובה לשאלת בתו רחל: "איפה בני הדודים שלנו?".',
       },
       {
         title: "בלחטובר בולטין (1980) — תוכן העניינים המלא",
@@ -333,9 +329,9 @@ export const hershMendelPudlowskiStoryHe: PersonStoryData = personStoryDataSchem
         note: "JewishGen · מהדורת כתב העת של יוצאי בלחטוב.",
       },
       {
-        title: 'ארכיון יד ושם / EHRI — תיק O.22/5595116 ("My New Home America")',
-        url: "https://portal.ehri-project.eu/keywords/ehri_terms-843?dlid=hun%3Fdlid%3Dhun&page=35&holder=%D7%90%D7%A8%D7%9B%D7%99%D7%95%D7%9F+%D7%99%D7%93+%D7%95%D7%A9%D7%9D+%2F+Yad+Vashem+Archives&lang=eng&sort=id",
-        note: 'רישום המכתב בן 3 העמודים שכתב מנדל פודלובסקי ל"פאָרווערטס" סביב 1950.',
+        title: "ארכיון יד ושם / EHRI — אוסף Mecker Collection, סימול O.22 / 5595116",
+        url: "https://portal.ehri-project.eu/keywords/ehri_terms-904?dlid=sh?dlid=sh&page=147&sort=score",
+        note: 'קישור ישיר לרשומת EHRI של המכתב בן 3 העמודים שכתב הרש פודלובסקי מניו יורק למערכת הפאָרווערטס ("Letter written by the Holocaust survivor Hersh Pudlowski...").',
       },
       {
         title: "עדות משפחתית ישירה מבתו רחל (רושל) אייזנשטט (07.12.2026)",

@@ -19,7 +19,7 @@ export const zalmanPudlowskiStoryEn: PersonStoryData = personStoryDataSchema.par
       { value: "~77", label: "Years of Life (c. 1893–1970)" },
       { value: "2", label: "Children (Hersh Mendel & Rivka)" },
       { value: "#1981", label: "Rescue Visa (Chiune Sugihara, 1940)" },
-      { value: "11", label: "Documented Sources" },
+      { value: "12", label: "Documented Sources" },
     ],
   },
   facts: [
@@ -110,15 +110,15 @@ export const zalmanPudlowskiStoryEn: PersonStoryData = personStoryDataSchema.par
       },
       {
         type: "paragraph",
-        text: "In August 1940, at age 47, Zalman received transit visa #1981 from Japanese Consul and Righteous Among the Nations Chiune Sugihara (listed as Zelman Pudlowski, textile clerk). With this visa he crossed the Soviet Union, sailed to Japan, and reached safety in New York. Decades after the war, his son Mendel — who survived through the Polish Army and Siberia and reunited with his father — wrote to Sugihara's son to thank him for saving his father's life.",
+        text: "In August 1940, at age 47, Zalman received transit visa #1981 from Japanese Consul and Righteous Among the Nations Chiune Sugihara (listed as Zelman Pudlowski, textile clerk, with his departure documented via the port of Yokohama to a North American destination). With this visa he crossed the Soviet Union, sailed from Yokohama to North America, and reached safety in New York. Decades after the war, his son Mendel — who survived through the Polish Army and Siberia and reunited with his father — wrote to Sugihara's son to thank him for saving his father's life.",
       },
       {
         type: "paragraph",
-        text: 'In New York, Zalman remained a public servant at heart. He aided Bełchatów survivors arriving in America and devoted his later years to writing Yiddish memoirs published in the Bełchatów Yizkor Book ("On the Border of Two Centuries," "Bełchatów, My Town Bełchatów"). Yet his heart remained in the destroyed shtetl: eight years after reaching America, he wrote painfully that giant New York was a tragedy for him, and that Bełchatów had been perfect.',
+        text: 'In New York, Zalman remained a public servant at heart. He aided Bełchatów survivors arriving in America and devoted his later years to writing Yiddish memoirs published in the Bełchatów Yizkor Book ("On the Border of Two Centuries") and Belchatower Bulletin. Yet his heart remained in the destroyed shtetl: eight years after reaching America, he wrote painfully that giant New York was a tragedy for him, and that Bełchatów had been perfect.',
       },
       {
         type: "paragraph",
-        text: "Zalman Pudlowski passed away in New York around 1970. A decade later, in August 1980, the Bełchatów landsleit journal in Buenos Aires (Belchatower Bulletin) published a special ten-year memorial tribute and portrait in his honor — testimony to his enduring place in the community's memory.",
+        text: 'Zalman Pudlowski passed away in New York around 1970 (likely around August 1970). A decade later, in the August 1980 issue of the Bełchatów landsleit journal in Buenos Aires (Belchatower Bulletin), his posthumous essay "Belchatow, My Shtetl Belchatow" (p. 12 in the original) was published alongside the tenth-anniversary memorial tribute by Shlomo Zitnicki ("Zalman Pudlowski -- On the 10th Anniversary of His Death," p. 32 in the original) and his portrait photograph — testimony to his enduring place in the community\'s memory.',
       },
     ],
     footnote:
@@ -286,24 +286,17 @@ export const zalmanPudlowskiStoryEn: PersonStoryData = personStoryDataSchema.par
       },
       {
         topic: "Sugihara Visa #1981",
-        detail: "Transit visa #1981 (August 1940) issued by Chiune Sugihara, listed as Zelman Pudlowski, textile clerk",
+        detail: "Transit visa #1981 (August 1940) issued by Chiune Sugihara, listed as Zelman Pudlowski, textile clerk; departure documented via Yokohama port to a North American destination",
         grade: "ok",
         gradeLabel: "Verified",
         source: "Sugihara Lists (numbered & alphabetized)",
       },
       {
-        topic: "Death Year (c. 1970)",
-        detail: "Inferred from the ten-year memorial tribute published in August 1980; exact date and New York cemetery not yet located",
+        topic: "Death Year (c. 1970) & August 1980 Issue",
+        detail: 'In the August 1980 Belchatower Bulletin (Buenos Aires), his posthumous essay "Belchatow, My Shtetl Belchatow" (original p. 12) was published alongside the 10th-anniversary tribute by Shlomo Zitnicki ("Zalman Pudlowski -- On the 10th Anniversary of His Death," original p. 32) and his portrait',
         grade: "prob",
         gradeLabel: "Inferred",
-        source: "Belchatower Bulletin, Buenos Aires (August 1980, pp. 98–101)",
-      },
-      {
-        topic: "Database Correction Note",
-        detail: "Record pudlowski-zalman in Nodes currently shows isAlive: True despite death year 1970 — should be updated to False",
-        grade: "lead",
-        gradeLabel: "DB Note",
-        source: "Family tree database audit (family_tree_DB)",
+        source: "Belchatower Bulletin, Buenos Aires (August 1980, original pp. 12 & 32 / JewishGen pp. 98–101)",
       },
       {
         topic: "Arrival Manifest & NY Burial",
@@ -330,16 +323,12 @@ export const zalmanPudlowskiStoryEn: PersonStoryData = personStoryDataSchema.par
       ],
     },
     {
-      id: "death-and-db-note",
-      heading: "Estimated Death Year (c. 1970) & Database Correction Note",
+      id: "death-and-1980-bulletin",
+      heading: "Estimated Death Year (c. 1970) & August 1980 Bulletin",
       bullets: [
         {
-          bold: "Estimated death year (c. 1970):",
-          text: "Inferred from the ten-year memorial tribute published in August 1980 in the Bełchatów landsleit journal in Buenos Aires (Belchatower Bulletin, pp. 98–101), which also featured his portrait.",
-        },
-        {
-          bold: "Database correction note (family_tree_DB):",
-          text: "Record pudlowski-zalman in the Nodes sheet currently has isAlive: True even though death year 1970 is entered — it should be updated to False.",
+          bold: "Shlomo Zitnicki's 10th-anniversary tribute & Zalman's essay:",
+          text: 'In the August 1980 issue of Belchatower Bulletin (Buenos Aires), Zalman\'s posthumous essay "Belchatow, My Shtetl Belchatow" (original p. 12) appeared alongside Shlomo Zitnicki\'s tenth-anniversary memorial article ("Zalman Pudlowski -- On the 10th Anniversary of His Death," original p. 32) and his portrait photograph.',
         },
       ],
     },
@@ -350,7 +339,7 @@ export const zalmanPudlowskiStoryEn: PersonStoryData = personStoryDataSchema.par
       {
         title: "Exact death date and burial place in New York",
         detail:
-          "What was the exact date in c. 1970 when Zalman passed away, and in which New York cemetery (such as the Bund / Workmen's Circle sections at Mount Carmel or Mount Lebanon) is he buried?",
+          "The August 1980 tenth-anniversary article points to a death around August 1970; it remains to locate the exact date and New York cemetery (such as the Bund / Workmen's Circle sections at Mount Carmel or Mount Lebanon).",
       },
       {
         title: "Arrival date and ship manifest",
@@ -373,7 +362,6 @@ export const zalmanPudlowskiStoryEn: PersonStoryData = personStoryDataSchema.par
       "Search the Social Security Death Index (SSDI) and Workmen's Circle (Arbeter Ring) cemetery sections (Mount Carmel / Mount Lebanon) for his exact death date and grave.",
       "Search 1940–1941 trans-Pacific passenger manifests from Kobe/Yokohama to Vancouver, Seattle, or San Francisco.",
       "Check the Bund Archives at YIVO (New York) and obtain a copy of his portrait from the 1980 Belchatower Bulletin.",
-      "Update isAlive to False on record pudlowski-zalman in the family tree database.",
     ],
   },
   sources: {
@@ -413,6 +401,11 @@ export const zalmanPudlowskiStoryEn: PersonStoryData = personStoryDataSchema.par
         title: "Belchatower Bulletin (1980) — Photo Index & Portrait",
         url: "https://www.jewishgen.org/yizkor/Belchatow2/bel2_000.html",
         note: "Photo index listing Zalman Pudlowski's portrait.",
+      },
+      {
+        title: "Belchatower Bulletin (August 1980) — Portrait of Zalman Pudlowski (p. 32)",
+        url: "https://www.jewishgen.org/yizkor/Belchatow2/belph2_032.html",
+        note: "Direct link to his portrait photograph published alongside Shlomo Zitnicki's 10th-anniversary tribute.",
       },
       {
         title: "Bełchatów Yizkor Book (JewishGen) — p. 19",

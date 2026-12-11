@@ -19,7 +19,7 @@ export const bernardEissenstatStoryHe: PersonStoryData = personStoryDataSchema.p
       { value: "96", label: "שנות חיים (1927–2024)" },
       { value: "4", label: "בנים (אריק, אדמונד, אוורט ואברט)" },
       { value: "1967", label: "דוקטורט (Ph.D.) · אוניברסיטת קנזס" },
-      { value: "4", label: "מקורות מתועדים" },
+      { value: "6", label: "מקורות מתועדים" },
     ],
   },
   facts: [
@@ -46,8 +46,15 @@ export const bernardEissenstatStoryHe: PersonStoryData = personStoryDataSchema.p
     },
     {
       label: "קריירה",
-      value: "פרופסור להיסטוריה באוניברסיטת המדינה של אוקלהומה (OSU), סטילווטר; פרש כפרופסור אמריטוס ב־1986",
-      note: "מאומת (Oklahoma State University Emeriti)",
+      value:
+        "היסטוריון שהתמחה בלימודים סלאביים וסובייטיים (Slavic and Soviet studies); לימד באוניברסיטת קנזס וב־Northern Arizona University (שם ניהל סדנת קיץ על קומוניזם), ולאחר מכן פרופסור להיסטוריה ב־OSU, סטילווטר (פרש כאמריטוס ב־1986)",
+      note: "מאומת (OSU Emeriti + Slavic Review + פרסומים אקדמיים)",
+    },
+    {
+      label: "פרסומים מרכזיים",
+      value:
+        "חיבור תלת-כרכי על Western Civilization (1962); עורך Lenin and Leninism: State, Law, and Society (Lexington Books, 1971, 322 עמ׳); עורך The Soviet Union: The Seventies and Beyond (Lexington Books / D.C. Heath, 1975); מאמר ב־Slavic Review (דצמבר 1969) על פוקרובסקי וההיסטוריוגרפיה הסובייטית",
+      note: "מאומת (Cambridge Core + Lexington Books / WorldCat)",
     },
     {
       label: "משפחה",
@@ -75,7 +82,11 @@ export const bernardEissenstatStoryHe: PersonStoryData = personStoryDataSchema.p
       },
       {
         type: "paragraph",
-        text: "עם סיום הדוקטורט הצטרף פרופ׳ ברנרד אייזנשטט לסגל ההוראה של אוניברסיטת המדינה של אוקלהומה (Oklahoma State University) בסטילווטר, שם לימד היסטוריה במשך קרוב לשני עשורים עד פרישתו כפרופסור אמריטוס בשנת 1986.",
+        text: "התמחותו האקדמית של ברנרד הייתה בלימודים סלאביים וסובייטיים (Slavic and Soviet studies). טרם הצטרפותו לסגל אוניברסיטת המדינה של אוקלהומה (Oklahoma State University) בסטילווטר, לימד באוניברסיטת קנזס וב־Northern Arizona University — שם ניהל סדנת קיץ על קומוניזם. ב־OSU לימד היסטוריה במשך קרוב לשני עשורים עד פרישתו כפרופסור אמריטוס בשנת 1986.",
+      },
+      {
+        type: "paragraph",
+        text: "במהלך הקריירה שלו פרסם וערך חיבורים מרכזיים בתחום ההיסטוריה והמחקר הסובייטי, ובהם: חיבור תלת-כרכי על Western Civilization (1962); האנתולוגיה Lenin and Leninism: State, Law, and Society (עורך, Lexington Books, 1971, 322 עמ׳, ISBN 9780669636772); הכרך הערוך The Soviet Union: The Seventies and Beyond (Lexington Books / D.C. Heath, 1975); וכן המאמר \"M. N. Pokrovsky and Soviet Historiography: Some Reconsiderations\" בכתב העת Slavic Review (כרך 28, גיליון 4, דצמבר 1969, עמ׳ 604–618).",
       },
       {
         type: "paragraph",
@@ -226,11 +237,18 @@ export const bernardEissenstatStoryHe: PersonStoryData = personStoryDataSchema.p
         source: "OSU Emeriti; University of Rochester Alumni In Memoriam",
       },
       {
-        topic: "קריירה אקדמית ב־OSU",
-        detail: "פרופסור להיסטוריה באוניברסיטת המדינה של אוקלהומה (סטילווטר); פרש כפרופסור אמריטוס ב־1986",
+        topic: "קריירה אקדמית ב־OSU וקודם לכן",
+        detail: "התמחה בלימודים סלאביים וסובייטיים; לימד באוניברסיטת קנזס וב־Northern Arizona University (ניהל סדנת קיץ על קומוניזם), ופרופסור להיסטוריה ב־OSU (פרש כאמריטוס ב־1986)",
         grade: "ok",
         gradeLabel: "מאומת",
-        source: "Oklahoma State University Emeriti",
+        source: "Oklahoma State University Emeriti; Slavic Review",
+      },
+      {
+        topic: "פרסומים אקדמיים",
+        detail: "חיבור תלת-כרכי על Western Civilization (1962); עורך Lenin and Leninism: State, Law, and Society (Lexington Books, 1971, ISBN 9780669636772); עורך The Soviet Union: The Seventies and Beyond (1975); מאמר ב־Slavic Review (דצמבר 1969)",
+        grade: "ok",
+        gradeLabel: "מאומת",
+        source: "Cambridge Core (Slavic Review); Lexington Books / AbeBooks",
       },
       {
         topic: "הורות ומשפחה",
@@ -247,8 +265,8 @@ export const bernardEissenstatStoryHe: PersonStoryData = personStoryDataSchema.p
         source: "Stillwater News Press; Legacy Remembers",
       },
       {
-        topic: "שם עברי ופרסומים",
-        detail: "שמו העברי המלא ונושא עבודת הדוקטורט (1967) ופרסומיו האקדמיים טרם אותרו במקורות הפתוחים",
+        topic: "שם עברי וכותרת הדוקטורט",
+        detail: "שמו העברי המלא וכותרת עבודת הדוקטורט המדויקת מאוניברסיטת קנזס (1967) טרם אותרו במקורות הפתוחים",
         grade: "nf",
         gradeLabel: "לא נמצא",
         source: "—",
@@ -268,28 +286,14 @@ export const bernardEissenstatStoryHe: PersonStoryData = personStoryDataSchema.p
       intro:
         "תאריך לידתו הרשמי הוא 9 בדצמבר 1927 (ט״ו בכסלו ה׳תרפ״ח), אך בשל טעות רישום עתיקה נהג ברני להתלוצץ לאורך השנים שיום הולדתו חל ב־10 בדצמבר.",
     },
-    {
-      id: "db-correction-note",
-      heading: "הערת תיקון לעץ המשפחה (eissenstat-bernard-1927)",
-      bullets: [
-        {
-          bold: "עדכון סטטוס חיים:",
-          text: "ברשומת eissenstat-bernard-1927 יש לוודא כי השדה isAlive מעודכן ל־False בהתאם לתאריך הפטירה המאומת (20 ביולי 2024, י״ד בתמוז ה׳תשפ״ד).",
-        },
-        {
-          bold: "השלמת תאריך לידה עברי:",
-          text: "מומלץ להוסיף את השדה hebrewBirthDate: ט״ו בכסלו ה׳תרפ״ח (גזור מ־9 בדצמבר 1927 לפני השקיעה).",
-        },
-      ],
-    },
   ],
   openQuestions: {
     heading: "שאלות פתוחות להמשך מחקר",
     items: [
       {
-        title: "נושאי המחקר והספרים שפרסם",
+        title: "כותרת עבודת הדוקטורט (1967)",
         detail:
-          "מה היה נושא עבודת הדוקטורט שלו בקנזס (1967) ואילו ספרים או מאמרים אקדמיים פרסם במהלך כהונתו ב־OSU?",
+          "ספריו ומאמריו האקדמיים המרכזיים כבר אותרו; נותר לאתר את הכותרת המדויקת של עבודת הדוקטורט שהגיש באוניברסיטת קנזס בשנת 1967.",
       },
       {
         title: "שמו העברי המלא",
@@ -304,9 +308,8 @@ export const bernardEissenstatStoryHe: PersonStoryData = personStoryDataSchema.p
     ],
     nextStepsHeading: "צעדים הבאים לאימות",
     nextSteps: [
-      "חיפוש בקטלוג ProQuest Dissertations ובספריית OSU אחר עבודת הדוקטורט (1967) ופרסומיו האקדמיים של Bernard W. Eissenstat.",
+      "חיפוש בקטלוג ProQuest Dissertations ובספריית אוניברסיטת קנזס אחר הכותרת המדויקת של עבודת הדוקטורט משנת 1967.",
       "בירור עם בניו (אריק, אדמונד ואוורט) לגבי שמו העברי, מקום שירותו בחיל הרגלים ותצלומים משפחתיים.",
-      "עדכון הרשומה eissenstat-bernard-1927 בעץ המשפחה (isAlive: false ו־hebrewBirthDate: ט״ו בכסלו ה׳תרפ״ח).",
     ],
   },
   sources: {
@@ -331,6 +334,16 @@ export const bernardEissenstatStoryHe: PersonStoryData = personStoryDataSchema.p
         title: "Legacy Remembers — מודעת אבל ודף זיכרון",
         url: "https://www.legacy.com/us/obituaries/legacyremembers/bernard-bernie-eissenstat-obituary?id=55691393",
         note: "יולי 2024 · פרטי הפטירה באלכסנדריה, וירג׳יניה, זיכרונות משפחתיים ופרטי הקבורה.",
+      },
+      {
+        title: "Slavic Review / Cambridge Core — M. N. Pokrovsky and Soviet Historiography",
+        url: "https://www.cambridge.org/core/journals/slavic-review/article/m-n-pokrovsky-and-soviet-historiography-some-reconsiderations/E1FBB01AA687E4FF32E753761576D83F",
+        note: "דצמבר 1969 (כרך 28, גיליון 4, עמ׳ 604–618) · מאמרו של ברנרד אייזנשטט בכתב העת Slavic Review.",
+      },
+      {
+        title: "Lexington Books (1971) — Lenin and Leninism: State, Law, and Society",
+        url: "https://www.abebooks.com/9780669636772/Lenin-Leninism-State-Law-Society-0669636770/plp",
+        note: "1971 · האנתולוגיה בעריכתו של ברנרד וו. אייזנשטט (322 עמ׳, ISBN 9780669636772).",
       },
     ],
   },
