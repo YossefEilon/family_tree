@@ -14,12 +14,12 @@ export const eliyahuElbazStoryEn: PersonStoryData = personStoryDataSchema.parse(
     badge: "Personal Biography · Harug Malchut · Aflou, Algeria",
     name: "Eliyahu Elbaz (HY\"D)",
     dates: "February 26, 1923 (10 Adar 5683) – November 25, 1956 (22 Kislev 5717)",
-    role: 'Eldest son of Rabbi Ben-Zion Elbaz ("Al-Caïd" of the Aflou Jewish community) and Najma née Zenou, and older brother of Miriam Elbaz (mother of Livnat Eilon) and Rabbi Elazar Elbaz. Murdered at age 33 in the family shop in Aflou for his clandestine Zionist fundraising for the IDF during the Sinai War, and officially recognized in 2020 by the State of Israel as a Harug Malchut (Martyr of the State).',
+    role: 'Eldest son of Ben-Zion Elbaz (President of the Aflou Jewish community — "Al-Caïd") and Najma née Zenou, and older brother of Miriam Elbaz (mother of Livnat Eilon) and Rabbi Elazar Elbaz. Murdered at age 33 in the family shop in Aflou for his clandestine Zionist fundraising for the IDF during the Sinai War, and officially recognized in 2020 by the State of Israel as a Harug Malchut (Martyr of the State).',
     stats: [
       { value: "33", label: "Years of Life (1923–1956)" },
       { value: "3", label: "Children (Two Daughters & Son Eliyahu-René)" },
       { value: "2020", label: "Official Harug Malchut Recognition" },
-      { value: "3", label: "Documented Sources" },
+      { value: "5", label: "Documented Sources" },
     ],
   },
   facts: [
@@ -30,8 +30,8 @@ export const eliyahuElbazStoryEn: PersonStoryData = personStoryDataSchema.parse(
     },
     {
       label: "Parents",
-      value: "Rabbi Ben-Zion Elbaz (1892–1974, Head of the Aflou Jewish Community) & Najma née Zenou (d. 1982)",
-      note: "Verified (National Insurance Institute + family tree)",
+      value: "Ben-Zion Elbaz (1892–1974, President of the Aflou Jewish Community) & Najma née Zenou (d. 1982)",
+      note: "Verified (National Insurance Institute + Information Juive 1952 + family tree)",
     },
     {
       label: "Spouse",
@@ -64,7 +64,7 @@ export const eliyahuElbazStoryEn: PersonStoryData = personStoryDataSchema.parse(
     blocks: [
       {
         type: "paragraph",
-        text: 'Eliyahu Elbaz (HY"D) was born in the mountain town of Aflou, Algeria, on February 26, 1923 (10 Adar 5683), the eldest son of Rabbi Ben-Zion Elbaz — head of the Aflou Jewish community, known by the honorific title "Al-Caïd" — and his wife Najma née Zenou. Eliyahu grew up in a deeply rooted, Zionist household alongside his younger brother Elazar (later Rabbi Elazar Elbaz, Chief Rabbi of Givat Shmuel) and his four sisters, including Miriam Elbaz (mother of Livnat Eilon).',
+        text: 'Eliyahu Elbaz (HY"D) was born in the mountain town of Aflou, Algeria, on February 26, 1923 (10 Adar 5683), the eldest son of Ben-Zion Elbaz — official President of the Aflou Jewish community (M. Bension ELBAZ), known by the honorific title "Al-Caïd" — and his wife Najma née Zenou. Eliyahu grew up in a deeply rooted, Zionist household alongside his younger brother Elazar (later Rabbi Elazar Elbaz, Chief Rabbi of Givat Shmuel) and his four sisters, including Miriam Elbaz (mother of Livnat Eilon).',
       },
       {
         type: "paragraph",
@@ -72,11 +72,11 @@ export const eliyahuElbazStoryEn: PersonStoryData = personStoryDataSchema.parse(
       },
       {
         type: "paragraph",
-        text: "With the outbreak of the Algerian War of Independence in 1954, security tensions surrounding Jewish communities intensified. In October–November 1956, amid the Sinai War, Eliyahu and his father stepped up their underground efforts, raising money to purchase weapons for the IDF.",
+        text: "With the outbreak of the Algerian War of Independence in 1954, security tensions surrounding Jewish communities intensified, and in autumn 1956 Aflou experienced acute FLN military escalation (including a deadly Bataillon Mourad ambush near the town on October 2–3 and an active French internment camp in Aflou). In October–November 1956, amid the Sinai War, Eliyahu and his father stepped up their underground efforts, raising money to purchase weapons for the IDF.",
       },
       {
         type: "paragraph",
-        text: "On Sunday evening, the eve of 22 Kislev 5717 (November 25, 1956), as father and son were closing the family shop ahead of the 7:00 PM curfew, an Arab nationalist gunman entered and opened fire on both of them. Eliyahu was struck by two bullets and rushed to the hospital by neighbors, but succumbed to his wounds shortly afterward at just 33 years old. His father, Rabbi Ben-Zion, fell unharmed and survived because the assassin believed he was dead.",
+        text: 'On Sunday evening, the eve of 22 Kislev 5717 (November 25, 1956), as father and son were closing the family shop ahead of the 7:00 PM curfew, an Arab nationalist gunman entered and opened fire on both of them. Eliyahu was struck by two bullets and rushed to the hospital by neighbors, but succumbed to his wounds shortly afterward at just 33 years old. His father, Ben-Zion, fell unharmed and survived because the assassin believed he was dead. Two independent testimonies of Aflou natives in Alsace (Émile Zenou and Richard Sellam) externally confirm the shop murder, noting that open Jewish joy in Aflou cafés after the Sinai Campaign made "Rabbi Avraham Elbaz\'s nephew" a direct target; Baba Sali — who was in Oran at the time — also remembered the murder and told Rabbi Elazar on every visit: "I remember that your brother was killed."',
       },
       {
         type: "paragraph",
@@ -89,7 +89,7 @@ export const eliyahuElbazStoryEn: PersonStoryData = personStoryDataSchema.parse(
       },
       {
         type: "paragraph",
-        text: "The tragic assassination shook the family and marked the end of the Aflou chapter. Rabbi Ben-Zion immediately sent his younger son Elazar to Israel, and roughly six months later — in June 1957 — the parents immigrated to Israel together with Eliyahu's widow Anna and her children, settling in Kfar Ata (later Kiryat Ata). In 2020, the State of Israel officially recognized Eliyahu Elbaz (HY\"D) as a Harug Malchut — a national tribute to his sacrifice for the rebirth of Israel.",
+        text: "The tragic assassination shook the family and marked the end of the Aflou chapter. Ben-Zion immediately sent his younger son Elazar to Israel, and roughly six months later — in June 1957 — the parents immigrated to Israel together with Eliyahu's widow Anna and her children, settling in Kfar Ata (later Kiryat Ata). In 2020, the State of Israel officially recognized Eliyahu Elbaz (HY\"D) as a Harug Malchut — a national tribute to his sacrifice for the rebirth of Israel.",
       },
     ],
     footnote:
@@ -101,7 +101,7 @@ export const eliyahuElbazStoryEn: PersonStoryData = personStoryDataSchema.parse(
       {
         year: "1923",
         title: "Birth in Aflou, Algeria",
-        detail: "February 26, 1923 (10 Adar 5683) — born in Aflou, Algeria, eldest son of Rabbi Ben-Zion Elbaz and Najma née Zenou.",
+        detail: "February 26, 1923 (10 Adar 5683) — born in Aflou, Algeria, eldest son of Ben-Zion Elbaz and Najma née Zenou.",
       },
       {
         year: "1940s",
@@ -127,7 +127,7 @@ export const eliyahuElbazStoryEn: PersonStoryData = personStoryDataSchema.parse(
         year: "Nov 25, 1956",
         title: "Assassinated in the Family Shop in Aflou",
         detail:
-          "Eve of 22 Kislev 5717 — murdered at age 33 by an Arab nationalist gunman in the family shop in Aflou; his father Rabbi Ben-Zion survived unharmed.",
+          "Eve of 22 Kislev 5717 — murdered at age 33 by an Arab nationalist gunman in the family shop in Aflou; his father Ben-Zion survived unharmed. Corroborated by Émile Zenou, Richard Sellam, and Baba Sali.",
       },
       {
         year: "Dec 13, 1956",
@@ -148,9 +148,9 @@ export const eliyahuElbazStoryEn: PersonStoryData = personStoryDataSchema.parse(
       "Immediate family of Eliyahu Elbaz (HY\"D) from the family tree and the official Harugei Malchut memorial — connecting Aflou, Kiryat Ata, Givat Shmuel, and the Elbaz–Eilon branch.",
     members: [
       {
-        name: "Rabbi Ben-Zion Elbaz",
+        name: "Ben-Zion Elbaz",
         dates: "Jan 25, 1892–1974",
-        note: 'Father. Head of the Aflou Jewish community ("Al-Caïd") and partner in clandestine Zionist activity; survived the shop shooting and immigrated to Israel in 1957.',
+        note: 'Father. President of the Aflou Jewish community ("Al-Caïd") and partner in clandestine Zionist activity; survived the shop shooting and immigrated to Israel in 1957.',
         personId: "1a6bd34c-547f-468f-9562-79ebaf8f6a5c",
       },
       {
@@ -210,10 +210,10 @@ export const eliyahuElbazStoryEn: PersonStoryData = personStoryDataSchema.parse(
       },
       {
         topic: "Parents & Siblings",
-        detail: 'Rabbi Ben-Zion Elbaz ("Al-Caïd") and Najma née Zenou; brother Rabbi Elazar Elbaz and four sisters (including Miriam Elbaz)',
+        detail: 'Ben-Zion Elbaz (Community President — "Al-Caïd", not a rabbi) and Najma née Zenou; brother Rabbi Elazar Elbaz and four sisters (including Miriam Elbaz)',
         grade: "ok",
         gradeLabel: "Verified",
-        source: "National Insurance Institute; Wikipedia (Elazar Elbaz); family tree",
+        source: "National Insurance Institute; Information Juive (1952); Rabbi Elazar interview; family tree",
       },
       {
         topic: "Marriage & Children",
@@ -231,10 +231,10 @@ export const eliyahuElbazStoryEn: PersonStoryData = personStoryDataSchema.parse(
       },
       {
         topic: "Assassination & Date of Death",
-        detail: "Eve of 22 Kislev 5717 (November 25, 1956), in the family shop in Aflou just before curfew; died at age 33",
+        detail: "Eve of 22 Kislev 5717 (November 25, 1956), in the family shop in Aflou just before curfew; died at age 33. Externally confirmed by Aflou natives in Alsace (Émile Zenou & Richard Sellam) and Baba Sali's testimony",
         grade: "ok",
         gradeLabel: "Verified",
-        source: "National Insurance Institute (Record 90); Wikipedia",
+        source: "National Insurance Institute (Record 90); Maariv (Dec 4, 1956); Alsace-Lorraine archives; Rabbi Elazar interview",
       },
       {
         topic: "Aliyah & Harug Malchut Recognition",
@@ -307,6 +307,16 @@ export const eliyahuElbazStoryEn: PersonStoryData = personStoryDataSchema.parse(
       {
         title: "Family Tree Database & Elbaz–Eilon Branch Documentation",
         note: "Family records · Verification of family ties to Yehudit Itzkowitz, Miriam Elbaz, and the Eilon branch.",
+      },
+      {
+        title: "Alsace-Lorraine Jewish Archives — Testimonies of Émile Zenou & Richard Sellam",
+        url: "https://www.judaisme-alsalor.fr/histoire/villes/strasbrg/sefarade/zenou.htm",
+        note: "Two independent testimonies of Aflou natives confirming the shop murder and local Sinai Campaign context.",
+      },
+      {
+        title: "Filmed Interview with Rabbi Elazar Elbaz — Rabbi Avraham Assouline Channel",
+        url: "https://www.youtube.com/watch?v=huVfIakmhTQ",
+        note: 'Records Baba Sali\'s recurring memory of Eliyahu ("I remember that your brother was killed") and clarifies Ben-Zion\'s civic role.',
       },
     ],
   },

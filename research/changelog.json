@@ -75,5 +75,61 @@
       "lib/person-stories/hersh-mendel-pudlowski-en.ts"
     ],
     "commitRef": "a1969e0"
+  },
+  {
+    "id": "chg-2026-12-11-bentzion-deep-research",
+    "date": "2026-12-11",
+    "type": "tree_update",
+    "title": "שילוב דוח מחקר העומק על בן־ציון אלבז (כספת מחקר, סיפורי חיים ו־Google Sheet)",
+    "summary": "שולבו ממצאי דוח העומק על בן־ציון אלבז (1892–1974): תיעוד Information Juive (1952, M. Bension ELBAZ), הכרעה סופית בסוגיית התואר 'רב' (לא רב — ראש קהילה), תולדות אחיו רבי אברהם אלבז (אפלו, גרדאיה, שטרסבורג־מיינאו, נווה יעקב והר המנוחות), מוצא אביו רבי יוסף בדימנאת וקבורתו בהר הזיתים, אישוש פיגוע 1956 מעדויות אלזס ובבא סאלי, שליחי הסוכנות יעקב חסן ורפאל בן גרא, הסבר הקבורה בחלקת פוניבז׳ ועדכון 11 רשומות בעץ המשפחה ב־Google Sheet.",
+    "personIds": [
+      "1a6bd34c-547f-468f-9562-79ebaf8f6a5c",
+      "a7b8534c-3aa2-46ff-871e-c23188b33393",
+      "60c70add-70a8-4f2f-a193-b255a0a042d4",
+      "abraham-elbaz-rabbi",
+      "60756090-6629-4f88-a2d9-5ef24f4c0953",
+      "shalom-elbaz-sr",
+      "elazar-elbaz-1936",
+      "1783884446224",
+      "caecd87a-f36b-4061-ba73-2cdd1b0683b4",
+      "judith-elbaz",
+      "imp-benzion_el"
+    ],
+    "storySlugs": [
+      "bentzion-elbaz",
+      "eliyahu-elbaz",
+      "najma-elbaz"
+    ],
+    "assumptionIds": [
+      "asm-elbaz-001",
+      "asm-elbaz-002",
+      "asm-elbaz-003",
+      "asm-elbaz-004",
+      "asm-elbaz-005",
+      "asm-elbaz-006",
+      "asm-elbaz-007"
+    ],
+    "sourceIds": [
+      "src-elbaz-information-juive-1952",
+      "src-elbaz-elazar-interview-video",
+      "src-elbaz-grandson-bentzion-video",
+      "src-elbaz-alsace-zenou-sellam",
+      "src-elbaz-hassan-bengera-1958",
+      "src-elbaz-nli-ghardaia-piyyutim",
+      "src-elbaz-anom-franom-01402",
+      "src-elbaz-gdocs-deep-report-2026"
+    ],
+    "affectedFiles": [
+      "research/dossiers/bentzion-elbaz-deep-research.md",
+      "research/dossiers/elbaz-aflou-ghardaia.md",
+      "research/sources.json",
+      "research/assumptions.json",
+      "research/changelog.json",
+      "lib/person-stories/bentzion-elbaz.ts",
+      "lib/person-stories/bentzion-elbaz-en.ts",
+      "lib/person-stories/eliyahu-elbaz.ts",
+      "lib/person-stories/eliyahu-elbaz-en.ts",
+      "lib/person-stories/najma-elbaz.ts"
+    ]
   }
 ]

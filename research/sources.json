@@ -7,10 +7,11 @@
     "date": "1974 / 1982",
     "personIds": [
       "1a6bd34c-547f-468f-9562-79ebaf8f6a5c",
-      "60c70add-70a8-4f2f-a193-b255a0a042d4"
+      "60c70add-70a8-4f2f-a193-b255a0a042d4",
+      "elazar-elbaz-1936"
     ],
     "storySlugs": ["bentzion-elbaz", "najma-elbaz"],
-    "notes": "רשומת BillionGraves של נג׳מה כוללת שגיאת תמלול בשנה (2010 במקום 1982 / תשמ\"ב). דרוש אימות גוש/חלקה וצילום חד ממרשם בית העלמין.",
+    "notes": "רשומת BillionGraves של נג׳מה כוללת שגיאת תמלול בשנה (2010 במקום 1982 / תשמ\"ב). גם בנם הרב אלעזר אלבז (שגר ברח׳ מתתיהו 23 בבני ברק) נטמן בחלקת פוניבז׳ באותו בית עלמין. דרוש אימות גוש/חלקה וצילום חד ממרשם בית העלמין.",
     "tags": ["elbaz", "bnei-brak", "cemetery"]
   },
   {
@@ -24,19 +25,144 @@
       "60c70add-70a8-4f2f-a193-b255a0a042d4"
     ],
     "storySlugs": ["bentzion-elbaz", "najma-elbaz"],
-    "notes": "אינדקס שמות זמין אונליין בעיקר עד 1904; כיסוי דל לאפלו וגרדאיה. נדרשת בדיקה ידנית של פנקסי רישום אוכלוסין.",
+    "notes": "יש לחפש תחת הכתיב הצרפתי הרשמי שאומת ב־Information Juive (1952): Bension ELBAZ (לא Bentzion), במחוז אוראן (Aflou) ובטריטוריות הדרום (Ghardaïa).",
     "tags": ["elbaz", "algeria", "anom"]
   },
   {
     "id": "src-elbaz-harug-malchut-2020",
     "title": "תיק הכרת אליהו אלבז כהרוג מלכות (2020)",
     "kind": "archive_record",
-    "archive": "ארכיון המדינה / משרד הביטחון",
+    "archive": "ארכיון המדינה / משרד הביטחון / הביטוח הלאומי",
     "date": "2020",
-    "personIds": ["1a6bd34c-547f-468f-9562-79ebaf8f6a5c"],
+    "url": "https://www.btl.gov.il/SystemFiles/HarugueiMalchut/details.aspx?key=90",
+    "personIds": [
+      "1a6bd34c-547f-468f-9562-79ebaf8f6a5c",
+      "a7b8534c-3aa2-46ff-871e-c23188b33393"
+    ],
     "storySlugs": ["bentzion-elbaz", "eliyahu-elbaz"],
     "notes": "תצהירי המשפחה בתיק עשויים לכלול פרטים מדויקים על פעילות המחתרת הציונית באפלו, מועד הרצח ב־1956 ועליית המשפחה ב־1957.",
     "tags": ["elbaz", "aflou", "zionism"]
+  },
+  {
+    "id": "src-elbaz-information-juive-1952",
+    "title": "עיתון Information Juive (15.12.1952, עמ׳ 6) — רשימת נשיאי הקהילות במחוז אוראן (M. Bension ELBAZ)",
+    "kind": "archive_record",
+    "archive": "הספרייה הלאומית — עיתונות יהודית היסטורית (JPress)",
+    "date": "1952-12-15",
+    "url": "https://www.nli.org.il/en/newspapers/inf/1952/12/15/01/page/6",
+    "personIds": ["1a6bd34c-547f-468f-9562-79ebaf8f6a5c"],
+    "storySlugs": ["bentzion-elbaz"],
+    "notes": "מקור ראשוני מזמן אמת המציין תחת CULTUELLES ISRAELITES DU DEPARTEMENT D'ORAN: 'Aflou — M. Bension ELBAZ'. קובע את הכתיב הצרפתי התקני (Bension) ואת מעמדו האזרחי כנשיא האגודה הדתית (M., לא Rabbin).",
+    "tags": ["elbaz", "aflou", "information-juive", "primary-source"]
+  },
+  {
+    "id": "src-elbaz-elazar-interview-video",
+    "title": "ראיון מצולם עם הרב אלעזר אלבז (16:56 דק׳) — ערוץ הרב אברהם אסולין",
+    "kind": "oral_history",
+    "archive": "YouTube — ערוץ הרב אברהם אסולין",
+    "url": "https://www.youtube.com/watch?v=huVfIakmhTQ",
+    "personIds": [
+      "1a6bd34c-547f-468f-9562-79ebaf8f6a5c",
+      "elazar-elbaz-1936",
+      "abraham-elbaz-rabbi",
+      "60756090-6629-4f88-a2d9-5ef24f4c0953",
+      "shalom-elbaz-sr",
+      "36107051-6bd9-4023-8519-476a39bce9e2",
+      "a7b8534c-3aa2-46ff-871e-c23188b33393"
+    ],
+    "storySlugs": ["bentzion-elbaz", "eliyahu-elbaz"],
+    "notes": "מכריע סופית: 'לא היה רב. הוא היה ראש קהילה. כן. באפלו.' מפרט את סמכויות בן־ציון, מוצא רבי יוסף בדימנאת (בן רבי משה ישן), עלייתו לעיר העתיקה אצל אחיו רבי שלום וקבורתו בהר הזיתים, קשר משפחת שלוש, תולדות רבי אברהם אלבז (אפלו, שטרסבורג, נווה יעקב, הר המנוחות) וזיכרון בבא סאלי מרצח אליהו.",
+    "tags": ["elbaz", "oral-history", "youtube", "demnate", "aflou"]
+  },
+  {
+    "id": "src-elbaz-grandson-bentzion-video",
+    "title": "סרטון 'יהדות אלגיר הרב בן ציון אלבז' (8:53 דק׳, תשפ\"ב) — הנכד הרב בן־ציון (בן הרב אלעזר) אלבז",
+    "kind": "oral_history",
+    "archive": "YouTube — ערוץ הרב אברהם אסולין",
+    "date": "2022",
+    "url": "https://www.youtube.com/watch?v=s40jD1dLATI",
+    "personIds": [
+      "imp-benzion_el",
+      "elazar-elbaz-1936",
+      "abraham-elbaz-rabbi",
+      "1a6bd34c-547f-468f-9562-79ebaf8f6a5c"
+    ],
+    "storySlugs": ["bentzion-elbaz"],
+    "notes": "אזהרת זיהוי (Disambiguation): הנואם הוא הנכד הרב בן־ציון אלבז (לא הסב 1892–1974), בשבת פרשת פקודי תשפ\"ב בהשקת ספר מנהגי אלג׳יר/גרדאיה. מאשש את חוג רבני אפלו וגרדאיה בגבעת שמואל (רבי יחיא עטייה, רבי יוסף בלוקה, רבי אליהו בלוקה, רבי אברהם אלבז) ומציין את 'אוצרות של בן צבי'.",
+    "tags": ["elbaz", "oral-history", "disambiguation", "givat-shmuel"]
+  },
+  {
+    "id": "src-elbaz-alsace-zenou-sellam",
+    "title": "ארכיוני יהדות אלזס־לורן — עדויות אמיל זנו, רישאר סלם וקהילת שטרסבורג־מיינאו",
+    "kind": "oral_history",
+    "archive": "Judaïsme d'Alsace et de Lorraine",
+    "url": "https://www.judaisme-alsalor.fr/histoire/villes/strasbrg/sefarade/zenou.htm",
+    "personIds": [
+      "1a6bd34c-547f-468f-9562-79ebaf8f6a5c",
+      "a7b8534c-3aa2-46ff-871e-c23188b33393",
+      "abraham-elbaz-rabbi"
+    ],
+    "storySlugs": ["bentzion-elbaz", "eliyahu-elbaz"],
+    "notes": "שתי עדויות חיצוניות בלתי תלויות של יוצאי אפלו המאשרות את רצח אליהו ('אחיינו של הרב אברהם אלבז') בחנותו לאחר מלחמת סיני ואת תפקידו של רבי אברהם אלבז כרב אפלו ומייסד קהילת שטרסבורג־מיינאו ב־1962 (כולל alstbg.htm ו־3actes.htm).",
+    "tags": ["elbaz", "alsace", "strasbourg", "aflou", "oral-history"]
+  },
+  {
+    "id": "src-elbaz-hassan-bengera-1958",
+    "title": "תיעוד שליחי הסוכנות היהודית באפלו (1956–1958) — יעקב חסן ורפאל בן גרא",
+    "kind": "archive_record",
+    "archive": "הביטוח הלאומי / המרכז למורשת המודיעין (מל\"מ) / ויקיפדיה",
+    "date": "1956–1958",
+    "url": "https://laad.btl.gov.il/Web/He/TerrorVictims/Page/Default.aspx?ID=35509",
+    "personIds": ["1a6bd34c-547f-468f-9562-79ebaf8f6a5c"],
+    "storySlugs": ["bentzion-elbaz"],
+    "notes": "יעקב חסן ורפאל בן גרא העלו כ־40 משפחות מאפלו בחלון 1956–1958 לפני שנחטפו בדרכם מטיארט לאפלו ב־17.2.1958 ונרצחו ב־14.4.1958. חפיפה כרונולוגית וגאוגרפית מלאה עם עליית משפחת בן־ציון באמצע 1957; יש לבדוק את הספר 'השניים שלא חזרו' (1986) ותיקי CZA.",
+    "tags": ["elbaz", "aflou", "aliyah", "zionism"]
+  },
+  {
+    "id": "src-elbaz-nli-ghardaia-piyyutim",
+    "title": "סדר ליל א׳ של פסח ופיוטים ובקשות של מילה (מנהג גרדאיה, דפוס תוניס — 'שנית ע\"י בני יוסף אלבאז')",
+    "kind": "book",
+    "archive": "הספרייה הלאומית (NLI)",
+    "url": "https://www.nli.org.il/he/books/NNL_ALEPH990013724000205171/NLI",
+    "personIds": [
+      "60756090-6629-4f88-a2d9-5ef24f4c0953",
+      "1a6bd34c-547f-468f-9562-79ebaf8f6a5c"
+    ],
+    "storySlugs": ["bentzion-elbaz"],
+    "notes": "ממצא ביבליוגרפי ראוי לבדיקה פיזית של שער הספר בספרייה הלאומית כדי לוודא אם 'בני יוסף אלבאז' הם בניו של המקובל רבי יוסף אלבז (1844–1927).",
+    "tags": ["elbaz", "ghardaia", "nli", "book"]
+  },
+  {
+    "id": "src-elbaz-anom-franom-01402",
+    "title": "תיקי ANOM מחוז אוראן (FRANOM_01402, דצמבר 1956) וארכיון הצבא הצרפתי SHD (סדרה 1H, אפלו)",
+    "kind": "archive_record",
+    "archive": "ANOM / Service historique de la Défense (SHD)",
+    "url": "https://recherche-anom.culture.gouv.fr/archives/archives/fonds/FRANOM_01402/open:all/n:110",
+    "personIds": [
+      "1a6bd34c-547f-468f-9562-79ebaf8f6a5c",
+      "a7b8534c-3aa2-46ff-871e-c23188b33393"
+    ],
+    "storySlugs": ["bentzion-elbaz", "eliyahu-elbaz"],
+    "notes": "כתובת ארכיונית מדויקת להזמנת בדיקה של מברקי נובמבר–דצמבר 1956 (Télégrammes à l'arrivée), תיקי Culte israélite ותיק 12 cab 176 על מחנה אפלו לאיתור דוח האירוע וזהות המתנקש באליהו.",
+    "tags": ["elbaz", "aflou", "anom", "shd", "1956"]
+  },
+  {
+    "id": "src-elbaz-gdocs-deep-report-2026",
+    "title": "דוח מחקר עומק ביוגרפי וארכיוני: בן־ציון אלבז (1892–1974) — מסמך המקור (Google Docs)",
+    "kind": "other",
+    "archive": "Google Docs (מחקר פנימי)",
+    "date": "2026-12-11",
+    "url": "https://docs.google.com/document/d/1PcAPhAmN-4pEUdbhndobvN76_cKNcGQBj_WNX1taf7c/edit",
+    "personIds": [
+      "1a6bd34c-547f-468f-9562-79ebaf8f6a5c",
+      "a7b8534c-3aa2-46ff-871e-c23188b33393",
+      "60c70add-70a8-4f2f-a193-b255a0a042d4",
+      "abraham-elbaz-rabbi",
+      "elazar-elbaz-1936"
+    ],
+    "storySlugs": ["bentzion-elbaz", "eliyahu-elbaz", "najma-elbaz"],
+    "notes": "דוח העומק המלא ששולב בתיק research/dossiers/bentzion-elbaz-deep-research.md, בעמודי הסיפורים ובעץ המשפחה ב־Google Sheet.",
+    "tags": ["elbaz", "deep-research", "report"]
   },
   {
     "id": "src-eissenstat-ku-1967",
