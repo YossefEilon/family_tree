@@ -3142,6 +3142,7 @@ export default function HomePage() {
     {viewMode === "research" && (
       <ResearchWorkbench
         graph={graph}
+        canEdit={canEdit}
         onSelectPerson={id => { setSelectedId(id); setExplorerPersonId(id); }}
         onFocusOnMap={id => focusOnPerson(id)}
         onSuggestEdit={person => setSuggestEditPerson(person)}

@@ -1,31 +1,25 @@
 ---
-description: Dynamic Family Graph project context for AI agents
+description: Dynamic Family Graph project context and mandatory Research Vault rules for AI agents
 alwaysApply: true
 ---
 
 # Family Tree — Agent Context
 
-Full wiki: `docs/AGENT_WIKI.md` · Quick guide: `AGENTS.md`
+Full guide: `AGENTS.md` · Research Vault guide: `research/README.md`
 
 ## Stack
-Zero-build SPA: `index.html` + ES modules in `js/`. D3 v7 graph, Tailwind CDN, Lucide icons, Hebrew RTL. Data from Google Apps Script (`API_URL` in `js/config.js`).
+Next.js App Router (strict TypeScript + React 19), Hebrew RTL (`lang="he" dir="rtl"`), deterministic SVG graph layout (`lib/layout.ts`), Zod validation, Vitest tests, deployed on Vercel.
 
-## Edit map
-- Layout/render: `js/graph.js`
-- Cloud I/O: `js/api.js`
-- Modals/cards: `js/ui.js` + `index.html`
-- Events/CRUD: `js/app.js`
-- State/demo: `js/config.js`
+## Conventions
+- Keep user-facing copy in Hebrew (with English translations in `lib/i18n.ts` / `*-en.ts` where applicable).
+- Validate all external input with Zod before persistence or graph operations.
+- Keep graph layout deterministic — never replace `lib/layout.ts` with force-directed physics.
+- Never expose `DATABASE_URL`, `AUTH_SECRET`, `ADMIN_PASSWORD`, or `MANAGE_PASSWORD` in client code, commits, or logs.
 
-## Rules
-- Call `updateGraphView()` after mutating `globalState.familyData`
-- Use `?.` for DOM listeners (see `app.js`)
-- Do not add npm/build unless asked
-- Layout is `calculateDeterministicGrid()` — do not switch to force layout
-- New user strings: Hebrew
-
-## Known gaps (HTML missing in index.html)
-`settings-menu-modal`, `confirm-modal`, `toast-notification` — settings, delete confirm, and toasts are broken until added.
-
-## Admin
-Passcode `"Eilon"` in `app.js` sets `globalState.isAdmin = true`.
+## Mandatory Research Vault Rule (`research/`)
+Whenever you perform genealogy research, edit `lib/person-stories/`, update family tree facts, add archival sources/scans, or open/resolve hypotheses, you **MUST**:
+1. Check `research/assumptions.json`, `research/sources.json`, and `research/dossiers/` first.
+2. Update `research/assumptions.json` with any new, updated, confirmed, or refuted assumptions.
+3. Register new sources in `research/sources.json` (store private scans ONLY in `research/files/`, never in `public/`).
+4. Record a dated entry in `research/changelog.json` explaining what changed and why.
+5. Run `npm run validate:research` and `npm test` before finishing.

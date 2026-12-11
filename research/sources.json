@@ -1,0 +1,73 @@
+[
+  {
+    "id": "src-elbaz-bnei-brak-cemetery",
+    "title": "מצבות בן־ציון ונג׳מה אלבז — בית העלמין בני ברק (BillionGraves + תיעוד משפחתי)",
+    "kind": "photo",
+    "archive": "בית העלמין בני ברק / BillionGraves",
+    "date": "1974 / 1982",
+    "personIds": [
+      "1a6bd34c-547f-468f-9562-79ebaf8f6a5c",
+      "60c70add-70a8-4f2f-a193-b255a0a042d4"
+    ],
+    "storySlugs": ["bentzion-elbaz", "najma-elbaz"],
+    "notes": "רשומת BillionGraves של נג׳מה כוללת שגיאת תמלול בשנה (2010 במקום 1982 / תשמ\"ב). דרוש אימות גוש/חלקה וצילום חד ממרשם בית העלמין.",
+    "tags": ["elbaz", "bnei-brak", "cemetery"]
+  },
+  {
+    "id": "src-elbaz-anom-algeria",
+    "title": "ארכיון ANOM (Archives nationales d'outre-mer) — רישומי אלג׳יריה (גרדאיה ואפלו)",
+    "kind": "archive_record",
+    "archive": "ANOM — Aix-en-Provence",
+    "url": "https://anom.archivesnationales.culture.gouv.fr/",
+    "personIds": [
+      "1a6bd34c-547f-468f-9562-79ebaf8f6a5c",
+      "60c70add-70a8-4f2f-a193-b255a0a042d4"
+    ],
+    "storySlugs": ["bentzion-elbaz", "najma-elbaz"],
+    "notes": "אינדקס שמות זמין אונליין בעיקר עד 1904; כיסוי דל לאפלו וגרדאיה. נדרשת בדיקה ידנית של פנקסי רישום אוכלוסין.",
+    "tags": ["elbaz", "algeria", "anom"]
+  },
+  {
+    "id": "src-elbaz-harug-malchut-2020",
+    "title": "תיק הכרת אליהו אלבז כהרוג מלכות (2020)",
+    "kind": "archive_record",
+    "archive": "ארכיון המדינה / משרד הביטחון",
+    "date": "2020",
+    "personIds": ["1a6bd34c-547f-468f-9562-79ebaf8f6a5c"],
+    "storySlugs": ["bentzion-elbaz", "eliyahu-elbaz"],
+    "notes": "תצהירי המשפחה בתיק עשויים לכלול פרטים מדויקים על פעילות המחתרת הציונית באפלו, מועד הרצח ב־1956 ועליית המשפחה ב־1957.",
+    "tags": ["elbaz", "aflou", "zionism"]
+  },
+  {
+    "id": "src-eissenstat-ku-1967",
+    "title": "אוניברסיטת קנזס / ProQuest Dissertations — דוקטורט ברנרד אייזנשטט (1967)",
+    "kind": "archive_record",
+    "archive": "University of Kansas / ProQuest",
+    "date": "1967",
+    "personIds": ["eissenstat-bernard-1927"],
+    "storySlugs": ["bernard-eissenstat"],
+    "notes": "יעד מחקר לאיתור הכותרת המדויקת של עבודת הדוקטורט בהיסטוריה שהגיש ברנרד בשנת 1967.",
+    "tags": ["eissenstat", "academia", "dissertation"]
+  },
+  {
+    "id": "src-pudlowski-belchatower-1980",
+    "title": "בלחטובר בולטין (אוגוסט 1980) — מאמר העשור לזלמן פודלובסקי",
+    "kind": "book",
+    "archive": "Belchatower Bulletin / YIVO",
+    "date": "1980-08",
+    "personIds": ["pudlowski-zalman"],
+    "storySlugs": ["zalman-pudlowski"],
+    "notes": "מצביע על פטירתו של זלמן סביב אוגוסט 1970 בניו יורק ומתעד את פעילותו בבונד ובפועלי הטקסטיל בבלחטוב.",
+    "tags": ["pudlowski", "belchatow", "bund"]
+  },
+  {
+    "id": "src-pudlowski-yad-vashem-o22",
+    "title": "ארכיון יד ושם — תיק O.22/5595116 (מכתב הרש מנדל פודלובסקי ל\"פאָרווערטס\")",
+    "kind": "letter",
+    "archive": "Yad Vashem Archives",
+    "personIds": ["pudlowski-hersh-mendel-1920"],
+    "storySlugs": ["hersh-mendel-pudlowski"],
+    "notes": "מכתב 'My New Home America' — מומלץ להזמין סריקה דיגיטלית ולשמור אותה תחת research/files/.",
+    "tags": ["pudlowski", "yad-vashem", "letter"]
+  }
+]

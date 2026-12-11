@@ -1,0 +1,130 @@
+[
+  {
+    "id": "asm-elbaz-001",
+    "title": "אימות סופי לתאריך פטירתה של נג׳מה אלבז וחלקת הקבר בבני ברק",
+    "statement": "נג׳מה אלבז (לבית זנו) נפטרה בכ\"א באב תשמ\"ב (10 באוגוסט 1982) וקבורה לצד בן־ציון בבית העלמין בני ברק; התאריך 1.8.2010 ב־BillionGraves הוא שגיאת תמלול.",
+    "status": "investigating",
+    "confidence": "prob",
+    "personIds": [
+      "60c70add-70a8-4f2f-a193-b255a0a042d4",
+      "1a6bd34c-547f-468f-9562-79ebaf8f6a5c"
+    ],
+    "storySlugs": ["najma-elbaz", "bentzion-elbaz"],
+    "evidenceFor": [
+      "מסורת המשפחה ופיענוח כיתוב המצבה: כ\"א באב תשמ\"ב (10.8.1982)."
+    ],
+    "evidenceAgainst": [
+      "רשומת BillionGraves מציגה 1 באוגוסט 2010, ואות השנה בצילום הקיים מטושטשת."
+    ],
+    "sourceIds": ["src-elbaz-bnei-brak-cemetery"],
+    "nextSteps": [
+      "פנייה לחברה קדישא / הנהלת בית העלמין בני ברק לאיתור הגוש והחלקה המדויקים ולאימות תאריך הפטירה במרשם."
+    ],
+    "createdAt": "2026-12-11",
+    "updatedAt": "2026-12-11"
+  },
+  {
+    "id": "asm-elbaz-002",
+    "title": "זהות הוריה המלאה של נג׳מה אלבז (אברהם זנו ונינה סבן־בבי מול Geneanet)",
+    "statement": "הורי נג׳מה הם אברהם זנו־ביהי (1848–1930) ונינה לבית סבן־בבי (1855–1935), אך נדרשת הצלבה מול רשומת Geneanet המזכירה את 'זריקה זוקה'.",
+    "status": "open",
+    "confidence": "lead",
+    "personIds": ["60c70add-70a8-4f2f-a193-b255a0a042d4"],
+    "storySlugs": ["najma-elbaz"],
+    "evidenceFor": [
+      "מצבת נג׳מה מאשרת עצמאית את שם האב אברהם זנו.",
+      "רשום בעץ המשפחה המקורי (family_tree_DB)."
+    ],
+    "evidenceAgainst": [
+      "רשומת Geneanet מציינת שם אם שונה ('זריקה זוקה') וטרם אותרה תעודת לידה או נישואין ב־ANOM."
+    ],
+    "sourceIds": ["src-elbaz-anom-algeria", "src-elbaz-bnei-brak-cemetery"],
+    "nextSteps": [
+      "בדיקה ידנית בפנקסי ANOM לאזורי גרדאיה ואפלו.",
+      "עיון בספר 'מנהגי גרדאיה' של אלי סלם (2022), עמ׳ 430–435."
+    ],
+    "createdAt": "2026-12-11",
+    "updatedAt": "2026-12-11"
+  },
+  {
+    "id": "asm-elbaz-003",
+    "title": "שנת פטירתה של סעדה אלבז (תשי\"ד 1954 מול תשי\"ז 1957)",
+    "statement": "קיים פער בין קריאת כיתוב המצבה ('ה׳ אדר תשי\"ד' — 1954) לבין מידע המשפחה ('ה׳ באדר א׳ תשי\"ז' — 6.2.1957).",
+    "status": "open",
+    "confidence": "lead",
+    "personIds": ["1a6bd34c-547f-468f-9562-79ebaf8f6a5c"],
+    "storySlugs": ["bentzion-elbaz"],
+    "evidenceFor": [
+      "מידע המשפחה מציין ה׳ באדר א׳ תשי\"ז (שנה מעוברת — 1957)."
+    ],
+    "evidenceAgainst": [
+      "קריאה ראשונית של תמונת המצבה הקיימת נראית כ־תשי\"ד (1954)."
+    ],
+    "sourceIds": ["src-elbaz-bnei-brak-cemetery"],
+    "nextSteps": [
+      "צילום חד וישר של המצבה להכרעה בין האות ד׳ לאות ז׳."
+    ],
+    "createdAt": "2026-12-11",
+    "updatedAt": "2026-12-11"
+  },
+  {
+    "id": "asm-eissenstat-001",
+    "title": "כותרת עבודת הדוקטורט ושמו העברי של פרופ׳ ברנרד אייזנשטט",
+    "statement": "ברנרד אייזנשטט הגיש עבודת דוקטורט בהיסטוריה באוניברסיטת קנזס בשנת 1967, וייתכן ששמו העברי היה ברוך/בערל (בדומה לאחיו פול — פנחס).",
+    "status": "open",
+    "confidence": "lead",
+    "personIds": ["eissenstat-bernard-1927"],
+    "storySlugs": ["bernard-eissenstat"],
+    "evidenceFor": [
+      "שנת קבלת הדוקטורט (1967) ופרסומיו האקדמיים ב־OSU מאומתים."
+    ],
+    "evidenceAgainst": [],
+    "sourceIds": ["src-eissenstat-ku-1967"],
+    "nextSteps": [
+      "חיפוש בקטלוג ProQuest Dissertations ובספריית אוניברסיטת קנזס.",
+      "בירור עם בניו (אריק, אדמונד ואוורט) לגבי שמו העברי ומקום שירותו בצבא (1946–1948)."
+    ],
+    "createdAt": "2026-12-11",
+    "updatedAt": "2026-12-11"
+  },
+  {
+    "id": "asm-pudlowski-001",
+    "title": "תאריך פטירה ומקום קבורה מדויקים של זלמן פודלובסקי בניו יורק",
+    "statement": "זלמן פודלובסקי נפטר בניו יורק סביב אוגוסט 1970 ונקבר ככל הנראה בחלקת הבונד / ארבייטער רינג (Mount Carmel או Mount Lebanon).",
+    "status": "open",
+    "confidence": "prob",
+    "personIds": ["pudlowski-zalman"],
+    "storySlugs": ["zalman-pudlowski"],
+    "evidenceFor": [
+      "מאמר העשור בבלחטובר בולטין (אוגוסט 1980) מציין עשור לפטירתו."
+    ],
+    "evidenceAgainst": [],
+    "sourceIds": ["src-pudlowski-belchatower-1980"],
+    "nextSteps": [
+      "חיפוש באינדקס SSDI וברישומי חלקות ארבייטער רינג במאונט כרמל ומאונט לבנון.",
+      "חיפוש מניפסט הגעה לצפון אמריקה (1940–1941) מקובה/יוקוהמה."
+    ],
+    "createdAt": "2026-12-11",
+    "updatedAt": "2026-12-11"
+  },
+  {
+    "id": "asm-pudlowski-002",
+    "title": "מסלול הגלות בסיביר ותאריך הלידה המדויק של הרש מנדל פודלובסקי (1920)",
+    "statement": "הרש מנדל נולד ב־1920 בבלחטוב או בפיוטרקוב, שהה בגלות בסיביר (1939–1946) ועלה לניו יורק בסוף שנות ה־40; מכתב O.22/5595116 ביד ושם עשוי להשלים את הפרטים.",
+    "status": "open",
+    "confidence": "lead",
+    "personIds": ["pudlowski-hersh-mendel-1920"],
+    "storySlugs": ["hersh-mendel-pudlowski"],
+    "evidenceFor": [
+      "קיים תיק מזוהה בארכיון יד ושם (O.22/5595116) עם מכתבו ל'פאָרווערטס'."
+    ],
+    "evidenceAgainst": [],
+    "sourceIds": ["src-pudlowski-yad-vashem-o22"],
+    "nextSteps": [
+      "הזמנת סריקה דיגיטלית של תיק O.22/5595116 מיד ושם ושמירתה ב־research/files/.",
+      "חיפוש ב־ITS Arolsen ובמניפסטים של אוניות הגירה לארה״ב (1946–1950)."
+    ],
+    "createdAt": "2026-12-11",
+    "updatedAt": "2026-12-11"
+  }
+]

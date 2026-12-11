@@ -7,11 +7,27 @@ This repository is a Next.js App Router application. It is a Hebrew, RTL family-
 - `app/` — Next.js routes, page UI, global styles, and API handlers
 - `lib/domain.ts` — Zod schemas, typed graph model, demo data, graph traversal
 - `lib/layout.ts` — deterministic family-unit layout and SVG edge paths
+- `lib/research/` — genealogy research analytics, linter, gaps radar, and `vault-schema.ts` / `vault-loader.ts`
+- `research/` — Git-tracked Research Vault (working assumptions, archival sources, private scans, dossiers, and research changelog; admin-only in `/research`)
 - `lib/auth.ts` / `lib/prisma.ts` — authentication and database access
 - `prisma/schema.prisma` — PostgreSQL schema
 - `scripts/import-google-sheets.ts` — validated migration utility for the existing Apps Script JSON
+- `scripts/validate-research.ts` — Zod & referential integrity validator for `research/`
 - `types/` — framework type augmentations
 - `lib/*.test.ts` — Vitest domain and layout tests
+
+## Research Vault (`research/`) — Mandatory Agent Workflow
+
+This repository maintains a private, Git-tracked genealogy Research Vault under `research/` (surfaced only to authenticated admins in `/research` via `/api/research/vault` and `/api/research/files/[...path]`).
+
+**Whenever you perform genealogy research, edit `lib/person-stories/`, update family tree facts/dates/relationships, add archival scans or citations, or open/resolve a hypothesis, you MUST:**
+
+1. **Read existing research first**: Check `research/assumptions.json`, `research/sources.json`, and relevant files in `research/dossiers/` before drawing conclusions or editing stories.
+2. **Track assumptions**: Add new working hypotheses or update existing ones (`status`, `confidence`, `evidenceFor`, `evidenceAgainst`, `nextSteps`, `updatedAt`, `resolutionNote`) in `research/assumptions.json`.
+3. **Register sources & private scans**: Add new citations or archival files to `research/sources.json`. Store private scanned documents/media ONLY under `research/files/` (NEVER in `public/`), and reference them via relative `filePath`.
+4. **Update dossiers**: Add or update branch/person research notes in `research/dossiers/*.md` (using `research/dossiers/_template.md` for new dossiers).
+5. **Log research changes**: Append a dated entry to `research/changelog.json` recording what changed, why, which `personIds` / `storySlugs` / `assumptionIds` / `sourceIds` were affected, and which files were modified.
+6. **Validate before finishing**: Run `npm run validate:research` (and `npm test`) to guarantee Zod schema compliance and zero broken cross-references or missing file paths.
 
 ## Deployment
 
@@ -35,6 +51,7 @@ This repository is a Next.js App Router application. It is a Hebrew, RTL family-
 
 ```bash
 npm run dev
+npm run validate:research
 npm run typecheck
 npm test
 npm run build

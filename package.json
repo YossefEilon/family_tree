@@ -11,7 +11,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "import:google": "tsx scripts/import-google-sheets.ts",
-    "unify:portraits": "tsx scripts/unify-portraits.ts"
+    "unify:portraits": "tsx scripts/unify-portraits.ts",
+    "validate:research": "tsx scripts/validate-research.ts"
   },
   "dependencies": {
     "@prisma/client": "^6.14.0",

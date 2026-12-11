@@ -3,6 +3,10 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   typedRoutes: true,
+  outputFileTracingIncludes: {
+    "/api/research/vault": ["./research/**/*"],
+    "/api/research/files/[...path]": ["./research/**/*"],
+  },
   async headers() {
     return [
       {

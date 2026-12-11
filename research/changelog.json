@@ -1,0 +1,79 @@
+[
+  {
+    "id": "chg-2026-12-11-vault-init",
+    "date": "2026-12-11",
+    "type": "source_added",
+    "title": "הקמת כספת המחקר הגנאלוגי וזריעת השערות ומקורות ראשוניים",
+    "summary": "הוקמה תיקיית research/ מנוהלת ב־Git עם השערות פתוחות, קטלוג מקורות, תיקי מחקר ויומן שינויים המוצגים למנהלים במעבדת המחקר.",
+    "personIds": [
+      "1a6bd34c-547f-468f-9562-79ebaf8f6a5c",
+      "60c70add-70a8-4f2f-a193-b255a0a042d4",
+      "eissenstat-bernard-1927",
+      "pudlowski-zalman",
+      "pudlowski-hersh-mendel-1920"
+    ],
+    "storySlugs": [
+      "bentzion-elbaz",
+      "najma-elbaz",
+      "bernard-eissenstat",
+      "zalman-pudlowski",
+      "hersh-mendel-pudlowski"
+    ],
+    "assumptionIds": [
+      "asm-elbaz-001",
+      "asm-elbaz-002",
+      "asm-elbaz-003",
+      "asm-eissenstat-001",
+      "asm-pudlowski-001",
+      "asm-pudlowski-002"
+    ],
+    "sourceIds": [
+      "src-elbaz-bnei-brak-cemetery",
+      "src-elbaz-anom-algeria",
+      "src-elbaz-harug-malchut-2020",
+      "src-eissenstat-ku-1967",
+      "src-pudlowski-belchatower-1980",
+      "src-pudlowski-yad-vashem-o22"
+    ],
+    "affectedFiles": [
+      "research/assumptions.json",
+      "research/sources.json",
+      "research/changelog.json",
+      "research/dossiers/elbaz-aflou-ghardaia.md"
+    ]
+  },
+  {
+    "id": "chg-2026-12-11-four-stories-verified",
+    "date": "2026-12-11",
+    "type": "story_update",
+    "title": "עדכון 4 עמודי סיפורי חיים עם ממצאי מחקר מאומתים",
+    "summary": "שולבו ממצאי מחקר מאומתים בעברית ובאנגלית עבור ברנרד אייזנשטט, פול אייזנשטט, זלמן פודלובסקי והרש מנדל פודלובסקי.",
+    "personIds": [
+      "eissenstat-bernard-1927",
+      "pudlowski-zalman",
+      "pudlowski-hersh-mendel-1920"
+    ],
+    "storySlugs": [
+      "bernard-eissenstat",
+      "paul-eissenstat",
+      "zalman-pudlowski",
+      "hersh-mendel-pudlowski"
+    ],
+    "assumptionIds": [],
+    "sourceIds": [
+      "src-pudlowski-belchatower-1980",
+      "src-pudlowski-yad-vashem-o22"
+    ],
+    "affectedFiles": [
+      "lib/person-stories/bernard-eissenstat.ts",
+      "lib/person-stories/bernard-eissenstat-en.ts",
+      "lib/person-stories/paul-eissenstat.ts",
+      "lib/person-stories/paul-eissenstat-en.ts",
+      "lib/person-stories/zalman-pudlowski.ts",
+      "lib/person-stories/zalman-pudlowski-en.ts",
+      "lib/person-stories/hersh-mendel-pudlowski.ts",
+      "lib/person-stories/hersh-mendel-pudlowski-en.ts"
+    ],
+    "commitRef": "a1969e0"
+  }
+]
