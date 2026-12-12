@@ -4,7 +4,7 @@ export const amzalagStoryEn: AmzalagStoryData = {
   id: "amzalag",
   title: "The Amzallag & Chriqui Dynasty: From Spain & Casablanca to Operation Yachin",
   subtitle:
-    "Five generations of silversmithing, Spanish exile heritage, endurance under Vichy rule, and Aliyah to Israel — from Morocco's Jewish silversmiths and the fortress of Jérica in Valencia, through Casablanca and Perla Amzallag's life diary, to Tirat Carmel, Ashdod, and the Eilon family.",
+    "Five generations of silversmithing, Spanish exile heritage, endurance under Vichy rule, and Aliyah to Israel — from Morocco's Jewish silversmiths and the fortress of Jérica in Valencia, through Casablanca and Perla Amzallag's life diary, to Tirat Carmel, Haifa, and the Eilon family.",
   heroBadge: "Documented Family Chronicle · Spain (1492) · Morocco · Casablanca · Operation Yachin (1964)",
   leadVerdict:
     "From Morocco's Jewish silversmiths (Amzallag) and descendants of the 1492 Spanish exiles from Valencia and Jérica (Chriqui), both houses settled in Casablanca, endured Vichy rule and the 1942 American liberation, united in the 1952 marriage of Moshe (Maurice) Amzallag and Perla Chriqui, and made Aliyah to Israel in Operation Yachin (1964).",
@@ -21,7 +21,7 @@ export const amzalagStoryEn: AmzalagStoryData = {
     housesDesc: "House of Amzallag (Silversmiths) · House of Chriqui (Sephardic Exiles)",
     aliyahYear: "1964",
     aliyahYearDesc: "Aliyah to Israel from Casablanca in Operation Yachin",
-    sourcesCount: "5 Sources",
+    sourcesCount: "3 Sources",
     sourcesCountDesc: "Perla's life diary, 1952 Ketubah registers & burial registries",
   },
   origins: [
@@ -32,9 +32,9 @@ export const amzalagStoryEn: AmzalagStoryData = {
       stat: "Sephardic Exile Heritage · House of Chriqui",
       desc: "The surname Chriqui / Cheriki derives from the ancient fortress of Jérica (Xèrica) in Valencia, Spain, from which the family's ancestors departed during the 1492 expulsion to Morocco.",
       members: [
-        "Mordechai & Aicha-Alice Chriqui",
-        "Shalom & Sultana Chriqui",
-        "Sultana's sisters: Rachel, Suzanne & Iza",
+        "Shalom & Sultana Chriqui (Casablanca)",
+        "Perla Amzallag (née Chriqui, 1930–2026)",
+        "Perla's siblings: Denise, Rosette, Jojo & Clarisse",
       ],
     },
     {
@@ -81,14 +81,14 @@ export const amzalagStoryEn: AmzalagStoryData = {
       body: [
         "In the early 20th century Casablanca grew into Morocco's economic metropolis and largest Jewish community. Both families — the household of Yosef and Rachel Amzallag and the household of Shalom and Sultana Chriqui — made their home there.",
         "According to Moroccan Jewish naming custom, Yosef and Rachel naming their son Moshe (Maurice) indicates that Yosef Amzallag's father was Moshe Amzallag the Elder (born ~1865 in Morocco). Later, Grandfather Yosef Amzallag made Aliyah to Israel and was laid to rest in the Tirat Carmel Cemetery.",
-        "Burial records of Sultana Chriqui z\"l (passed 26 Adar I 5741 / March 2, 1981) are verified at Ashdod Cemetery (Section 13, Row 1, Plot 36), and Shalom Chriqui z\"l at Ashdod Cemetery (Section Z3, Row 1). Sultana Chriqui was the daughter of Mordechai and Aicha-Alice Chriqui, and sister of Rachel Bilia, Suzanne, and Iza Knafo ([Geni Profile — Sultana Chriqui](https://www.geni.com/people/%D7%A1%D7%95%D7%9C%D7%98%D7%A0%D7%94-%D7%A9%D7%A8%D7%99%D7%A7%D7%99/6000000023463462125)).",
+        "Unlike the younger generation that made Aliyah in Operation Yachin (1964) and Grandfather Yosef Amzallag, Perla's parents — Shalom and Sultana Chriqui — remained in Casablanca and did not immigrate to Israel (namesakes buried in Ashdod are unrelated). In their Casablanca home grew up their five children: Perla, Denise, Rosette, Jojo (Yosef), and Clarisse.",
       ],
-      quote: "Grandfather Yosef Amzallag's grave is verified at Tirat Carmel Cemetery: Block Tamar B, Section 3, Row 17, Plot 10. Shalom and Sultana Chriqui rest at Ashdod Cemetery.",
+      quote: "Grandfather Yosef Amzallag's grave is verified at Tirat Carmel Cemetery: Block Tamar B, Section 3, Row 17, Plot 10.",
       cite: "Chevra Kadisha records and National Burial Registry",
       highlights: [
         { label: "Paternal Grandparents", val: "Yosef Amzallag & Rachel Amzallag" },
-        { label: "Maternal Grandparents", val: "Shalom Chriqui & Sultana Chriqui" },
-        { label: "Resting Places in Israel", val: "Yosef in Tirat Carmel · Shalom & Sultana in Ashdod" },
+        { label: "Maternal Grandparents", val: "Shalom Chriqui & Sultana Chriqui (Casablanca)" },
+        { label: "Grandfather Yosef's Resting Place", val: "Yosef Amzallag at Tirat Carmel Cemetery" },
       ],
     },
     {
@@ -167,13 +167,6 @@ export const amzalagStoryEn: AmzalagStoryData = {
   ],
   yahrzeits: [
     {
-      id: "yz-sultana",
-      hebrewDate: "26 Adar I",
-      name: "Sultana Chriqui z\"l",
-      gregorianDate: "Mar 2, 1981 (5741)",
-      plot: "Ashdod Cemetery · Section 13, Row 1, Plot 36",
-    },
-    {
       id: "yz-moshe-m",
       hebrewDate: "22 Tevet",
       name: "Moshe (Maurice) Amzallag z\"l",
@@ -197,13 +190,6 @@ export const amzalagStoryEn: AmzalagStoryData = {
       buriedNames: ["Yosef Amzallag z\"l"],
     },
     {
-      id: "cem-ashdod",
-      name: "Ashdod Cemetery",
-      location: "Ashdod, Israel",
-      summary: "Resting place of Shalom Chriqui z\"l (Section Z3, Row 1) and Sultana Chriqui z\"l (Section 13, Row 1, Plot 36), parents of Perla Amzallag.",
-      buriedNames: ["Shalom Chriqui z\"l", "Sultana Chriqui z\"l"],
-    },
-    {
       id: "cem-casablanca-ketubah",
       name: "Casablanca Rabbinical Court Ketubah Register (1952)",
       location: "Casablanca, Morocco",
@@ -218,7 +204,7 @@ export const amzalagStoryEn: AmzalagStoryData = {
       region: "Castellón–Valencia, Spain",
       branch: "Root of the Chriqui Family (until 1492 Expulsion)",
       desc: "The ancient fortress of Jérica (Xèrica) in the Castellón–Valencia region of Spain, from which the Chriqui surname originated following the 1492 expulsion to Morocco.",
-      figures: ["Sephardic exiles of the House of Chriqui", "Ancestors of Mordechai & Aicha-Alice Chriqui"],
+      figures: ["Sephardic exiles of the House of Chriqui", "Shalom & Sultana Chriqui (Casablanca)"],
       memorial: "Preservation of the Spanish-Hebrew surname across more than five centuries in Morocco and Israel.",
     },
     {
@@ -245,13 +231,13 @@ export const amzalagStoryEn: AmzalagStoryData = {
       memorial: "Casablanca Rabbinical Court ketubah ledgers (1952) and Perla's life diary.",
     },
     {
-      id: "tirat_carmel_ashdod",
-      name: "Tirat Carmel, Haifa & Ashdod",
+      id: "tirat_carmel_haifa",
+      name: "Tirat Carmel & Haifa",
       region: "Israel (1964–Present)",
       branch: "Operation Yachin Settlement in Israel",
-      desc: "Following their 1964 Aliyah in Operation Yachin, both families put down roots in Israel: Grandfather Yosef Amzallag rests in Tirat Carmel, Shalom and Sultana Chriqui rest in Ashdod, and Moshe and Perla's son Yitzhak Eilon built his home with Livnat Elbaz.",
-      figures: ["Yosef Amzallag (Tirat Carmel)", "Shalom & Sultana Chriqui (Ashdod)", "Moshe & Perla Amzallag", "Yitzhak & Livnat Eilon"],
-      memorial: "Tirat Carmel Cemetery (Block Tamar B, Sec 3, Row 17, Plot 10) & Ashdod Cemetery (Sections 13 & Z3).",
+      desc: "Following their 1964 Aliyah in Operation Yachin, the Amzallag family put down roots in Israel: Grandfather Yosef Amzallag rests in Tirat Carmel, Moshe and Perla built their home in Israel, and their son Yitzhak Eilon built his home with Livnat Elbaz.",
+      figures: ["Yosef Amzallag (Tirat Carmel)", "Moshe & Perla Amzallag", "Yitzhak & Livnat Eilon"],
+      memorial: "Tirat Carmel Cemetery (Block Tamar B, Sec 3, Row 17, Plot 10).",
     },
   ],
   nameChains: {
@@ -309,9 +295,9 @@ export const amzalagStoryEn: AmzalagStoryData = {
       group: "roots",
       groupLabel: "Chriqui Dynasty · Gen 2",
       name: "Shalom & Sultana Chriqui z\"l",
-      dates: "Casablanca, Morocco → Israel",
-      burial: "Sultana: Ashdod (Mar 2, 1981, Sec 13, Row 1, Plot 36) · Shalom: Ashdod (Sec Z3, Row 1)",
-      bio: "Parents of Perla Amzallag, Denise, Rosette, Jojo (Yosef), and Clarisse in Casablanca, Morocco. Sultana was the daughter of Mordechai and Aicha-Alice Chriqui and sister of Rachel Bilia, Suzanne, and Iza Knafo.",
+      dates: "Casablanca, Morocco",
+      burial: "Unknown (did not make Aliyah to Israel)",
+      bio: "Parents of Perla Amzallag, Denise, Rosette, Jojo (Yosef), and Clarisse in Casablanca, Morocco. Did not immigrate to Israel.",
       rel: "Five children: Perla, Denise, Rosette, Jojo (Yosef) & Clarisse Chriqui",
     },
     {
@@ -360,19 +346,6 @@ export const amzalagStoryEn: AmzalagStoryData = {
     },
     {
       id: 3,
-      title: "Ashdod Burial Records — Sultana Chriqui (Mar 2, 1981, Sec 13) & Shalom Chriqui (Sec Z3)",
-      host: "Ashdod Chevra Kadisha",
-      category: "archive",
-    },
-    {
-      id: 4,
-      title: "Geni Profile — Sultana Chriqui (daughter of Mordechai & Aicha-Alice Chriqui)",
-      host: "Geni.com",
-      url: "https://www.geni.com/people/%D7%A1%D7%95%D7%9C%D7%98%D7%A0%D7%94-%D7%A9%D7%A8%D7%99%D7%A7%D7%99/6000000023463462125",
-      category: "archive",
-    },
-    {
-      id: 5,
       title: "Casablanca Rabbinical Court Ketubah Ledgers (5712 / 1952)",
       host: "Marriage Record of Moshe Amzallag & Perla Chriqui",
       category: "archive",

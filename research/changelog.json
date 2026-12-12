@@ -353,5 +353,38 @@
       "lib/stories.test.ts",
       "research/changelog.json"
     ]
+  },
+  {
+    "id": "chg-2026-12-13-chriqui-correction",
+    "date": "2026-12-13",
+    "type": "correction",
+    "title": "תיקון נתוני שלום וסולטנה שריקי — הסרת העלייה לישראל, הקבורה באשדוד ותיק Geni",
+    "summary": "בעקבות עדות משפחתית ישירה הוסרה הטעות שלפיה שלום וסולטנה שריקי עלו לישראל וקבורים באשדוד (כולל תאריך הפטירה 02.03.1981 מרשומת 'בזיכרון' וקישור Geni של מרדכי ועיישה-אליס). הנתונים תוקנו בגוגל שיטס החי, בכרוניקת אמזלג ושריקי (עברית, אנגלית, SVG ואטלס), בנתוני הסיפור המשולבים ובכספת המחקר.",
+    "personIds": [
+      "cf6e826d-f0e7-4800-8323-ab91c8178881",
+      "c4eb6176-d436-4e32-8fc0-953ae63b0860",
+      "1783966408171"
+    ],
+    "storySlugs": [],
+    "assumptionIds": [
+      "asm-chriqui-001",
+      "asm-chriqui-002"
+    ],
+    "sourceIds": [
+      "src-chriqui-family-testimony-2026"
+    ],
+    "affectedFiles": [
+      "lib/amzalag-story-data.ts",
+      "lib/amzalag-story-data-en.ts",
+      "app/stories/amzalag-story-view.tsx",
+      "lib/stories-atlas-config.ts",
+      "lib/stories-catalog.ts",
+      "lib/stories-data.ts",
+      "lib/stories-data-en.ts",
+      "lib/stories.test.ts",
+      "research/sources.json",
+      "research/assumptions.json",
+      "research/changelog.json"
+    ]
   }
 ]

@@ -62,8 +62,8 @@ export const STORIES_CATALOG: readonly StoryCatalogEntry[] = [
       en: "From Moroccan Silversmiths & Spanish Exiles to Casablanca, Vichy & Operation Yachin (1964)",
     },
     metaChips: {
-      he: ["5 פרקים", "4 תחנות", "5 מקורות"],
-      en: ["5 Chapters", "4 Stations", "5 Sources"],
+      he: ["5 פרקים", "4 תחנות", "3 מקורות"],
+      en: ["5 Chapters", "4 Stations", "3 Sources"],
     },
     editable: false,
   },

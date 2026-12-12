@@ -277,7 +277,7 @@ export default function AmzalagStoryView({
                     {isEn ? "Jérica (1492) → Casablanca" : "שריקה (1492) ← קזבלנקה"}
                   </text>
                   <text x="688" y="227" textAnchor="end" fontSize="10.5" fill="#8A641E">
-                    {isEn ? "Buried in Ashdod" : "קבורים באשדוד"}
+                    {isEn ? "Casablanca · 5 children" : "קזבלנקה · 5 ילדים"}
                   </text>
                 </g>
 

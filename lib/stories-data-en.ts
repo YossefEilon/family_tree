@@ -145,14 +145,14 @@ export const initialStoriesDataEn: StoriesData = {
       body: [
         "In the early 20th century Casablanca grew into Morocco's economic metropolis and largest Jewish community. Both families — the household of Yosef and Rachel Amzallag and the household of Shalom and Sultana Chriqui — made their home there.",
         "According to Moroccan Jewish naming custom, Yosef and Rachel naming their son Moshe (Maurice) indicates that Yosef Amzallag's father was Moshe Amzallag the Elder (born ~1865 in Morocco). Later, Grandfather Yosef Amzallag made Aliyah to Israel and was laid to rest in the Tirat Carmel Cemetery.",
-        "Burial records of Sultana Chriqui z\"l (passed 26 Adar I 5741 / March 2, 1981) are verified at Ashdod Cemetery (Section 13, Row 1, Plot 36), and Shalom Chriqui z\"l at Ashdod Cemetery (Section Z3, Row 1). Sultana Chriqui was the daughter of Mordechai and Aicha-Alice Chriqui, and sister of Rachel Bilia, Suzanne, and Iza Knafo ([Geni Profile — Sultana Chriqui](https://www.geni.com/people/%D7%A1%D7%95%D7%9C%D7%98%D7%A0%D7%94-%D7%A9%D7%A8%D7%99%D7%A7%D7%99/6000000023463462125)).",
+        "Unlike the younger generation that made Aliyah in Operation Yachin (1964) and Grandfather Yosef Amzallag, Perla's parents — Shalom and Sultana Chriqui — remained in Casablanca and did not immigrate to Israel (namesakes buried in Ashdod are unrelated). In their Casablanca home grew up their five children: Perla, Denise, Rosette, Jojo (Yosef), and Clarisse.",
       ],
-      quote: "Grandfather Yosef Amzallag's grave is verified at Tirat Carmel Cemetery: Block Tamar B, Section 3, Row 17, Plot 10. Shalom and Sultana Chriqui rest at Ashdod Cemetery.",
+      quote: "Grandfather Yosef Amzallag's grave is verified at Tirat Carmel Cemetery: Block Tamar B, Section 3, Row 17, Plot 10.",
       cite: "Chevra Kadisha records and National Burial Registry",
       highlights: [
         { label: "Paternal Grandparents", val: "Yosef Amzallag & Rachel Amzallag" },
-        { label: "Maternal Grandparents", val: "Shalom Chriqui & Sultana Chriqui" },
-        { label: "Resting Places in Israel", val: "Yosef in Tirat Carmel · Shalom & Sultana in Ashdod" },
+        { label: "Maternal Grandparents", val: "Shalom Chriqui & Sultana Chriqui (Casablanca)" },
+        { label: "Grandfather Yosef's Resting Place", val: "Yosef Amzallag at Tirat Carmel Cemetery" },
       ],
     },
     {
@@ -289,18 +289,17 @@ export const initialStoriesDataEn: StoriesData = {
     },
     {
       id: "kiryat_ata",
-      name: "Kiryat Ata, Ponevezh Bnei Brak, Tirat Carmel & Ashdod",
+      name: "Kiryat Ata, Ponevezh Bnei Brak & Tirat Carmel",
       region: "Settlement & Memorial Centers in Israel (1956–Present)",
       branch: "Reunion of the Branches in Israel",
-      desc: "In 1957 the Elbaz and Partouche families from Aflou settled in Kiryat Ata, where cousins Yaakov and Miriam Elbaz married. At Ponevezh Cemetery in Bnei Brak rest Rabbi Ben-Zion and Nedjma Elbaz beside their son Rabbi Elazar Elbaz zt\"l, Chief Rabbi of Giv'at Shmuel. Grandfather Yosef Amzallag rests in Tirat Carmel, and Shalom and Sultana Chriqui rest in Ashdod.",
+      desc: "In 1957 the Elbaz and Partouche families from Aflou settled in Kiryat Ata, where cousins Yaakov and Miriam Elbaz married. At Ponevezh Cemetery in Bnei Brak rest Rabbi Ben-Zion and Nedjma Elbaz beside their son Rabbi Elazar Elbaz zt\"l, Chief Rabbi of Giv'at Shmuel, and Grandfather Yosef Amzallag rests in Tirat Carmel.",
       figures: [
         "Mordechai & Levana Elbaz, Yaakov & Miriam Elbaz, Anna Partouche & two infant daughters (Kiryat Ata)",
         "Rabbi Ben-Zion & Nedjma Elbaz, Rabbi Elazar Elbaz (Ponevezh Cemetery, Bnei Brak)",
         "Yosef Amzallag (Tirat Carmel)",
-        "Shalom & Sultana Chriqui (Ashdod Cemetery)",
         "Yitzhak & Livnat Eilon and their family",
       ],
-      memorial: "Cemeteries: Kiryat Ata (Mordechai, Levana, Yaakov, Miriam, Anna Elbaz & two infant daughters) · Ponevezh Bnei Brak (Rabbi Ben-Zion, Nedjma & Rabbi Elazar Elbaz) · Tirat Carmel (Yosef Amzallag: Block Tamar B, Sec 3, Row 17, Plot 10) · Ashdod (Sultana Chriqui: Sec 13, Row 1, Plot 36; Shalom Chriqui: Sec Z3, Row 1).",
+      memorial: "Cemeteries: Kiryat Ata (Mordechai, Levana, Yaakov, Miriam, Anna Elbaz & two infant daughters) · Ponevezh Bnei Brak (Rabbi Ben-Zion, Nedjma & Rabbi Elazar Elbaz) · Tirat Carmel (Yosef Amzallag: Block Tamar B, Sec 3, Row 17, Plot 10).",
     },
   ],
   nameChains: {
@@ -515,9 +514,9 @@ export const initialStoriesDataEn: StoriesData = {
       name: "Shalom & Sultana Chriqui z\"l",
       branch: "amzalag",
       branchLabel: "Chriqui Dynasty · Gen 2",
-      dates: "Casablanca, Morocco → Israel",
-      burial: "Sultana: Ashdod Cemetery (Mar 2, 1981, Sec 13, Row 1, Plot 36) · Shalom: Ashdod Cemetery (Sec Z3, Row 1)",
-      bio: "Parents of Perla Amzallag, Denise, Rosette, Jojo (Yosef), and Clarisse (b. 1945) in Casablanca, Morocco. Sultana was the daughter of Mordechai and Aicha-Alice Chriqui and sister of Rachel, Suzanne, and Iza ([Geni Profile — Sultana Chriqui](https://www.geni.com/people/%D7%A1%D7%95%D7%9C%D7%98%D7%A0%D7%94-%D7%A9%D7%A8%D7%99%D7%A7%D7%99/6000000023463462125)).",
+      dates: "Casablanca, Morocco",
+      burial: "Unknown (did not make Aliyah to Israel)",
+      bio: "Parents of Perla Amzallag, Denise, Rosette, Jojo (Yosef), and Clarisse (b. 1945) in Casablanca, Morocco. Did not immigrate to Israel.",
       rel: "Five children: Perla Amzallag, Denise, Rosette, Jojo (Yosef) & Clarisse Chriqui",
     },
     {

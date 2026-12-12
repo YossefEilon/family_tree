@@ -53,7 +53,7 @@ export const STORY_STATION_PLACEMENTS: Record<StoryId, Record<string, StationPla
     jerica_spain: { x: 51.0, y: 58.0, region: "morocco" },
     mogador_morocco: { x: 48.0, y: 75.5, region: "morocco" },
     casablanca: { x: 49.5, y: 72.5, region: "morocco" },
-    tirat_carmel_ashdod: { x: 85.4, y: 71.0, region: "israel" },
+    tirat_carmel_haifa: { x: 85.4, y: 71.0, region: "israel" },
   },
   podlowski: {
     lyszkowice_tomaszow: { x: 74.8, y: 33.8, region: "poland" },
@@ -83,7 +83,7 @@ export const STORY_ATLAS_ROUTES: Record<StoryId, AtlasRoute[]> = {
   amzalag: [
     { fromId: "jerica_spain", toId: "casablanca", curveLift: -5 },
     { fromId: "mogador_morocco", toId: "casablanca", curveLift: -3 },
-    { fromId: "casablanca", toId: "tirat_carmel_ashdod", curveLift: -12 },
+    { fromId: "casablanca", toId: "tirat_carmel_haifa", curveLift: -12 },
   ],
   podlowski: [
     { fromId: "lyszkowice_tomaszow", toId: "belchatow", curveLift: -3 },
