@@ -213,7 +213,7 @@ export default function PodlowskiStoryView({
               </span>
               <span>
                 <i className="swatch swatch-shoah" />
-                {isEn ? "Murdered in Shoah (1941–1944)" : "נרצחו בשואה (1941–1944)"}
+                {isEn ? "Murdered in Shoah (1941–1944)" : renderBidiText("נרצחו בשואה (1941–1944)")}
               </span>
               <span>
                 <i className="swatch swatch-pending" />
@@ -418,7 +418,7 @@ export default function PodlowskiStoryView({
             <h3>
               {isEn
                 ? "Nine Pillars of the Family Were Cut Short in Just Three Years (1941–1944)"
-                : "תשעה מעמודי המשפחה נגדעו בחלון זמן של שלוש שנים בלבד (1941–1944)"}
+                : renderBidiText("תשעה מעמודי המשפחה נגדעו בחלון זמן של שלוש שנים בלבד (1941–1944)")}
             </h3>
             <div className="podlowski-legend">
               <span>
@@ -431,10 +431,10 @@ export default function PodlowskiStoryView({
               </span>
               <span>
                 <i className="swatch swatch-wwii" />
-                {isEn ? "1939–1945 (WWII)" : "1939–1945 (מלחמת העולם השנייה)"}
+                {isEn ? "1939–1945 (WWII)" : renderBidiText("1939–1945 (מלחמת העולם השנייה)")}
               </span>
             </div>
-            <ResponsiveSvgScroll locale={locale} diagramDir="ltr">
+            <ResponsiveSvgScroll locale={locale} diagramDir="ltr" defaultFitOnMobile>
               <svg
                 className="podlowski-viz-svg"
                 viewBox="0 0 740 430"

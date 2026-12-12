@@ -266,8 +266,8 @@ export default function PersonStoryClient({ slug }: PersonStoryClientProps) {
                 <div className="person-story-hero-stats">
                   {story.hero.stats.map((stat) => (
                     <div key={stat.label} className="person-story-stat">
-                      <strong>{stat.value}</strong>
-                      <span>{stat.label}</span>
+                      <strong>{rt(stat.value)}</strong>
+                      <span>{rt(stat.label)}</span>
                     </div>
                   ))}
                 </div>

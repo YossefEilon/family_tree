@@ -14813,8 +14813,8 @@ body[data-time-travel="true"] .pwa-install {
 .person-story-hero-content h1,
 .person-story-hero-dates,
 .person-story-hero-role {
-  overflow-wrap: anywhere;
-  word-break: break-word;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 /* Responsive SVG Scroll + Fit/Zoom Toggle */
@@ -14928,6 +14928,22 @@ body[data-time-travel="true"] .pwa-install {
 .person-story-quote,
 .person-story-intro {
   text-align: start;
+}
+
+[dir="rtl"] .person-story-narrative,
+[dir="rtl"] .person-story-prose,
+[dir="rtl"] .person-story-prose p,
+[dir="rtl"] .person-story-quote,
+[dir="rtl"] .person-story-intro {
+  text-align: right;
+}
+
+[dir="ltr"] .person-story-narrative,
+[dir="ltr"] .person-story-prose,
+[dir="ltr"] .person-story-prose p,
+[dir="ltr"] .person-story-quote,
+[dir="ltr"] .person-story-intro {
+  text-align: left;
 }
 
 .person-story-prose p {
@@ -15052,6 +15068,9 @@ body[data-time-travel="true"] .pwa-install {
     overflow-x: auto;
     scrollbar-width: none;
     gap: 6px;
+    padding-inline: 2px 18px;
+    -webkit-mask-image: linear-gradient(to left, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
+    mask-image: linear-gradient(to left, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
   }
 
   .person-story-breadcrumbs::-webkit-scrollbar {

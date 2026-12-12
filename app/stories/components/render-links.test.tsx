@@ -55,5 +55,11 @@ describe("renderBidiText", () => {
     expect(toMarkup(renderBidiText("Zalman David Pudlowsky · Pudłowski"))).toBe(
       '<bdi dir="ltr">Zalman David Pudlowsky</bdi> · <bdi dir="ltr">Pudłowski</bdi>'
     );
+    expect(toMarkup(renderBidiText("SS President Pierce (14–29.03.1941, סן פרנסיסקו)"))).toBe(
+      '<bdi dir="ltr">SS President Pierce</bdi> (<bdi dir="ltr">14–29.03.1941</bdi>, סן פרנסיסקו)'
+    );
+    expect(toMarkup(renderBidiText("NARA M1410 סרט 368, מימון JLC"))).toBe(
+      '<bdi dir="ltr">NARA M1410</bdi> סרט <bdi dir="ltr">368</bdi>, מימון <bdi dir="ltr">JLC</bdi>'
+    );
   });
 });

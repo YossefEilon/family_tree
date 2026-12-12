@@ -26,6 +26,7 @@ export function StoryTabBar<T extends string>({
   onSelectTab,
   theme = "warm",
 }: StoryTabBarProps<T>) {
+  const anchorRef = useRef<HTMLDivElement | null>(null);
   const navRef = useRef<HTMLElement | null>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
 
@@ -56,12 +57,15 @@ export function StoryTabBar<T extends string>({
 
   const handleClick = (tabId: T, buttonEl: HTMLButtonElement) => {
     onSelectTab(tabId);
-    buttonEl.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    buttonEl.scrollIntoView({ behavior: "auto", inline: "center", block: "nearest" });
 
-    if (navRef.current && typeof window !== "undefined") {
-      // Wait one frame for the new tab panel to mount, then align to the top of the tab bar
+    if (typeof window !== "undefined") {
       window.requestAnimationFrame(() => {
-        navRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+        const anchor = anchorRef.current;
+        if (anchor) {
+          const targetY = Math.max(0, anchor.getBoundingClientRect().top + window.scrollY - 6);
+          window.scrollTo({ top: targetY, behavior: "smooth" });
+        }
       });
     }
   };
@@ -76,11 +80,13 @@ export function StoryTabBar<T extends string>({
           : "";
 
   return (
-    <nav
-      ref={navRef}
-      className={`flow-nav ${navThemeClass}`}
-      aria-label={ariaLabel}
-    >
+    <>
+      <div ref={anchorRef} className="flow-nav-anchor" aria-hidden="true" />
+      <nav
+        ref={navRef}
+        className={`flow-nav ${navThemeClass}`}
+        aria-label={ariaLabel}
+      >
       <div className="flow-tabs" role="tablist">
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;
@@ -112,6 +118,7 @@ export function StoryTabBar<T extends string>({
         />
       </div>
     </nav>
+    </>
   );
 }
 
@@ -140,10 +147,13 @@ export function StorySectionFooter<T extends string>({
   const jumpToTab = (tabId: T) => {
     onSelectTab(tabId);
     if (typeof window !== "undefined") {
-      const nav = document.querySelector(".flow-nav");
-      if (nav) {
-        nav.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
+      window.requestAnimationFrame(() => {
+        const anchor = document.querySelector(".flow-nav-anchor") ?? document.querySelector(".flow-nav");
+        if (anchor) {
+          const targetY = Math.max(0, anchor.getBoundingClientRect().top + window.scrollY - 6);
+          window.scrollTo({ top: targetY, behavior: "smooth" });
+        }
+      });
     }
   };
 

@@ -8,6 +8,8 @@ interface ResponsiveSvgScrollProps {
   locale: Locale;
   /** Logical reading direction of the diagram's horizontal axis */
   diagramDir?: "ltr" | "rtl";
+  /** Start in Fit-to-Screen mode on narrow mobile screens (ideal for Gantt charts with right-side labels) */
+  defaultFitOnMobile?: boolean;
   className?: string;
 }
 
@@ -20,6 +22,7 @@ export function ResponsiveSvgScroll({
   children,
   locale,
   diagramDir = "ltr",
+  defaultFitOnMobile = false,
   className = "",
 }: ResponsiveSvgScrollProps) {
   const isEn = locale === "en";
@@ -31,6 +34,13 @@ export function ResponsiveSvgScroll({
   });
   const [fitToScreen, setFitToScreen] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
+
+  useEffect(() => {
+    if (!defaultFitOnMobile || typeof window === "undefined") return;
+    if (window.innerWidth <= 640) {
+      setFitToScreen(true);
+    }
+  }, [defaultFitOnMobile]);
 
   useEffect(() => {
     const el = scrollerRef.current;

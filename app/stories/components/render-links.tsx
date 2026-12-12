@@ -8,7 +8,7 @@ import React from "react";
 // 5. Approximate years ("~1815"), maqaf-prefixed numbers ("מ־1785" -> "1785"), visa/tag numbers ("#1981"), percentages ("58.9%"), archive codes ("O.22")
 // 6. Latin runs (including Latin Extended-A/B like Pudłowski, Bełchatów) with optional leading street number or trailing abbreviation dot
 const BIDI_LTR_TOKEN_RE =
-  /(\d{4}\s*[–-]\s*\d{1,2}[./]\d{1,2}[./]\d{2,4}|\d{1,2}[./]\d{1,2}[./]\d{2,4}(?:\s*[–-]\s*(?:\d{1,2}[./]\d{1,2}[./]\d{2,4}|\d{4}|\?))?|\d{4}(?:\s*\/\s*\d{4})+|\~?\d{1,4}[–-](?:\~?\d{1,4}|\?)|\d+(?:st|nd|rd|th)\b|\~\d{1,4}|#\d+|\d+(?:\.\d+)?%|[A-Za-z]\.\d+|(?:\d+\s+)?[A-Za-z\u00C0-\u024F]{2,}(?:[\s.,'’&/-]+[A-Za-z0-9\u00C0-\u024F]+)*(?:(?<=\b(?:St|Ave|Rd|Dr|Jr|Sr))\.)?|(?<=־)\d{1,4})/g;
+  /(\d{4}\s*[–-]\s*\d{1,2}[./]\d{1,2}[./]\d{2,4}|\d{1,2}\s*[–-]\s*\d{1,2}[./]\d{1,2}[./]\d{2,4}|\d{1,2}[./]\d{1,2}[./]\d{2,4}(?:\s*[–-]\s*(?:\d{1,2}[./]\d{1,2}[./]\d{2,4}|\d{4}|\?))?|\d{4}(?:\s*\/\s*\d{4})+|\~?\d{1,4}[–-](?:\~?\d{1,4}|\?)|\d+(?:st|nd|rd|th)\b|\~\d{1,4}|#\d+|\d+(?:\.\d+)?%|[A-Za-z]\.\d+|(?:\d+\s+)?[A-Za-z\u00C0-\u024F]{2,}(?:[\s.,'’&/-]+[A-Za-z0-9\u00C0-\u024F]+)*(?:(?<=\b(?:St|Ave|Rd|Dr|Jr|Sr))\.)?|(?<=־)\d{1,4}|(?<![,\d])\d{2,}(?=,))/g;
 
 const ARABIC_RUN_RE =
   /([\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]+(?:\s+[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]+)*)/g;

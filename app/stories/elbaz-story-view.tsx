@@ -300,7 +300,7 @@ export default function ElbazStoryView({
                     {isEn ? "Zenou-Bihi & Sebban-Babi" : "זנו־ביהי וסבן־בבי"}
                   </text>
                   <text x="688" y="287" textAnchor="end" fontSize="10.5" fill="#2D6A4F">
-                    {isEn ? "Ghardaïa (1848–1935)" : "גרדאיה (1848–1935)"}
+                    {isEn ? "Ghardaïa (1848–1935)" : "גרדאיה (\u20661848–1935\u2069)"}
                   </text>
                 </g>
 
