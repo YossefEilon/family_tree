@@ -101,11 +101,49 @@ describe("world-geo country & place resolution", () => {
     expect(routeKeys).toEqual(["504->376", "616->376"]);
   });
 
-  it("filters by timeline maxYear", () => {
-    const data = buildWorldMapData(demoGraph, "he", { mode: "birth", maxYear: 1940 });
-    expect(data.summary.mappedCount).toBe(2);
-    expect(data.countries).toHaveLength(1);
-    expect(data.countries[0].country.iso).toBe("504");
+  it("filters by timeline maxYear and reports undated exclusions", () => {
+    const graphWithUndated: FamilyGraph = {
+      people: [
+        ...demoGraph.people,
+        {
+          id: "undated-1",
+          familyId: "default",
+          name: "ללא שנה",
+          isAlive: true,
+          gender: "female",
+          birthCountry: "ישראל",
+        },
+      ],
+      relationships: demoGraph.relationships,
+    };
+
+    const allYears = buildWorldMapData(graphWithUndated, "he", { mode: "birth", maxYear: null });
+    expect(allYears.summary.undatedExcludedCount).toBe(0);
+    expect(allYears.summary.mappedCount).toBe(8);
+
+    const filtered = buildWorldMapData(graphWithUndated, "he", { mode: "birth", maxYear: 1940 });
+    expect(filtered.summary.mappedCount).toBe(2);
+    expect(filtered.summary.undatedExcludedCount).toBe(1);
+    expect(filtered.countries).toHaveLength(1);
+    expect(filtered.countries[0].country.iso).toBe("504");
+  });
+
+  it("computes otherCount and otherSharePct when a generation spans more than 4 countries", () => {
+    const graph: FamilyGraph = {
+      people: [
+        { id: "p1", familyId: "default", name: "א", isAlive: true, gender: "male", birthCountry: "ישראל" },
+        { id: "p2", familyId: "default", name: "ב", isAlive: true, gender: "male", birthCountry: "מרוקו" },
+        { id: "p3", familyId: "default", name: "ג", isAlive: true, gender: "male", birthCountry: "פולין" },
+        { id: "p4", familyId: "default", name: "ד", isAlive: true, gender: "male", birthCountry: "צרפת" },
+        { id: "p5", familyId: "default", name: "ה", isAlive: true, gender: "male", birthCountry: "גרמניה" },
+      ],
+      relationships: [],
+    };
+    const data = buildWorldMapData(graph, "he", { mode: "birth" });
+    expect(data.generationShifts).toHaveLength(1);
+    expect(data.generationShifts[0].topCountries).toHaveLength(4);
+    expect(data.generationShifts[0].otherCount).toBe(1);
+    expect(data.generationShifts[0].otherSharePct).toBe(20);
   });
 
   it("filters by generationRange while preserving cross-generation migration flows", () => {

@@ -62,6 +62,8 @@ export type RegionBreakdown = {
 export type GenerationGeoShift = {
   generationIndex: number;
   total: number;
+  otherCount: number;
+  otherSharePct: number;
   topCountries: Array<{
     iso: string;
     nameHe: string;
@@ -78,6 +80,7 @@ export type WorldMapSummary = {
   mappedCount: number;
   unknownCount: number;
   unmappedCount: number;
+  undatedExcludedCount: number;
   coveragePct: number;
   countryCount: number;
   regionCount: number;
@@ -1033,11 +1036,16 @@ export function buildWorldMapData(
     ? { minYear: Math.min(...validYears), maxYear: Math.max(...validYears, currentYear) }
     : { minYear: currentYear - 100, maxYear: currentYear };
 
+  let undatedExcludedCount = 0;
   const scopedPeople = maxYear === null
     ? scopedBase
     : scopedBase.filter(person => {
         const year = personRelevantYear(person, mode);
-        return year !== undefined && year <= maxYear;
+        if (year === undefined) {
+          undatedExcludedCount += 1;
+          return false;
+        }
+        return year <= maxYear;
       });
 
   const palette = mode === "birth" ? BIRTH_PALETTE : BURIAL_PALETTE;
@@ -1263,7 +1271,12 @@ export function buildWorldMapData(
           sharePct: total > 0 ? Math.round((item.count / total) * 100) : 0,
           color: colorByIso.get(item.country.iso) ?? "#6366f1",
         }));
-      return { generationIndex, total, topCountries };
+      const topCountSum = topCountries.reduce((sum, item) => sum + item.count, 0);
+      const otherCount = Math.max(0, total - topCountSum);
+      const otherSharePct = total > 0 && otherCount > 0
+        ? Math.max(1, 100 - topCountries.reduce((sum, item) => sum + item.sharePct, 0))
+        : 0;
+      return { generationIndex, total, otherCount, otherSharePct, topCountries };
     });
 
   const allMappedYears = countries
@@ -1275,6 +1288,7 @@ export function buildWorldMapData(
     mappedCount,
     unknownCount: unknownPeople.length,
     unmappedCount: unmappedEntries.length,
+    undatedExcludedCount,
     coveragePct: scopedPeople.length > 0 ? Math.round((mappedCount / scopedPeople.length) * 100) : 0,
     countryCount: countries.length,
     regionCount: regions.length,

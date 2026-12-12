@@ -886,6 +886,8 @@ export const translations = {
       zoomOut: "התרחק",
       dragHintGlobe: "גררו לסיבוב הגלובוס · לחצו על מדינה לפרטים",
       dragHintFlat: "לחצו על מדינה לצפייה בפרטים ובתובנות",
+      dragHintMobileGlobe: "צביטה לזום · גרירה לסיבוב · הקשה כפולה להתקרבות",
+      dragHintMobileFlat: "צביטה לזום · גרירה להזזה · הקשה כפולה להתקרבות",
       tabInsights: "תובנות",
       tabCountry: "פרטי מדינה",
       kpiCountries: "מדינות",
@@ -911,8 +913,18 @@ export const translations = {
       unmappedTitle: (count: number) => `מיקומים שלא זוהו על המפה (${count})`,
       selectCountryPrompt: "לחצו על מדינה בגלובוס או ברשימה כדי לראות מי נולד או נקבר בה.",
       backToInsights: "חזרה לתובנות",
-      bornHereCount: (count: number, pct: number) => `${count} נולדו כאן (${pct}%)`,
-      buriedHereCount: (count: number, pct: number) => `${count} נקברו כאן (${pct}%)`,
+      bornHereCount: (count: number, pct: number) => {
+        const pctLabel = count > 0 && pct === 0 ? "<1%" : `${pct}%`;
+        return count === 1
+          ? `אדם אחד נולד\u00A0כאן (${pctLabel})`
+          : `${count} נולדו\u00A0כאן (${pctLabel})`;
+      },
+      buriedHereCount: (count: number, pct: number) => {
+        const pctLabel = count > 0 && pct === 0 ? "<1%" : `${pct}%`;
+        return count === 1
+          ? `אדם אחד נקבר\u00A0כאן (${pctLabel})`
+          : `${count} נקברו\u00A0כאן (${pctLabel})`;
+      },
       livingStat: (count: number) => `${count} בחיים`,
       deceasedStat: (count: number) => `${count} ז״ל`,
       yearSpan: (from: number, to: number) => (from === to ? `שנת ${from}` : `${from}–${to}`),
@@ -940,8 +952,19 @@ export const translations = {
       genRangeLabel: (from: number, to: number) => `דור ${from}–${to}`,
       arcsToggle: "קשתות הגירה",
       viewAllInCountry: "לרשימה המלאה",
+      viewCountryDetails: "לפרטים",
       closePopover: "סגור",
       flowTooltip: (count: number) => (count === 1 ? "מעבר אחד מדור קודם" : `${count} מעברים בין דורות`),
+      timelineUndatedNote: (count: number, mode: "birth" | "burial") =>
+        mode === "birth"
+          ? `לא כולל ${count} ללא שנת לידה מתועדת`
+          : `לא כולל ${count} ללא שנת פטירה/לידה מתועדת`,
+      legendLess: "מעט",
+      legendMore: "הרבה",
+      legendFlowsBirth: "הורה ← ילד",
+      legendFlowsBurial: "לידה ← קבורה",
+      genOtherLabel: (pct: number) => `אחר ${pct}%`,
+      flowsGenFilterHint: "כולל ארץ מוצא של ההורים מדור קודם",
     },
     research: {
       title: "מעבדת מחקר גנאלוגי",
@@ -1894,6 +1917,8 @@ export const translations = {
       zoomOut: "Zoom out",
       dragHintGlobe: "Drag to spin the globe · Click any country for details",
       dragHintFlat: "Click any country to explore details & insights",
+      dragHintMobileGlobe: "Pinch to zoom · Drag to spin · Double-tap to zoom in",
+      dragHintMobileFlat: "Pinch to zoom · Drag to pan · Double-tap to zoom in",
       tabInsights: "Insights",
       tabCountry: "Country Details",
       kpiCountries: "Countries",
@@ -1919,8 +1944,14 @@ export const translations = {
       unmappedTitle: (count: number) => `Unrecognized Locations (${count})`,
       selectCountryPrompt: "Click any country on the globe or in the ranking list to inspect details.",
       backToInsights: "Back to Insights",
-      bornHereCount: (count: number, pct: number) => `${count} born here (${pct}%)`,
-      buriedHereCount: (count: number, pct: number) => `${count} buried here (${pct}%)`,
+      bornHereCount: (count: number, pct: number) => {
+        const pctLabel = count > 0 && pct === 0 ? "<1%" : `${pct}%`;
+        return `${count} born\u00A0here (${pctLabel})`;
+      },
+      buriedHereCount: (count: number, pct: number) => {
+        const pctLabel = count > 0 && pct === 0 ? "<1%" : `${pct}%`;
+        return `${count} buried\u00A0here (${pctLabel})`;
+      },
       livingStat: (count: number) => `${count} living`,
       deceasedStat: (count: number) => `${count} deceased`,
       yearSpan: (from: number, to: number) => (from === to ? `${from}` : `${from}–${to}`),
@@ -1948,8 +1979,19 @@ export const translations = {
       genRangeLabel: (from: number, to: number) => `Gen ${from}–${to}`,
       arcsToggle: "Migration Arcs",
       viewAllInCountry: "View all members",
+      viewCountryDetails: "Details",
       closePopover: "Close",
       flowTooltip: (count: number) => (count === 1 ? "1 generational transition" : `${count} generational transitions`),
+      timelineUndatedNote: (count: number, mode: "birth" | "burial") =>
+        mode === "birth"
+          ? `Excludes ${count} without a recorded birth year`
+          : `Excludes ${count} without a recorded year`,
+      legendLess: "Fewer",
+      legendMore: "More",
+      legendFlowsBirth: "Parent → Child",
+      legendFlowsBurial: "Birth → Burial",
+      genOtherLabel: (pct: number) => `Other ${pct}%`,
+      flowsGenFilterHint: "Includes parent origin countries from the prior generation",
     },
     research: {
       title: "Genealogy Research Workbench",
