@@ -13029,6 +13029,21 @@ body[data-time-travel="true"] .pwa-install {
   .research-cards-grid {
     grid-template-columns: 1fr;
   }
+  .research-kpi-card:last-child:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+  .research-subtabs {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    gap: 0.3rem;
+  }
+  .research-subtab {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 0.45rem 0.7rem;
+    font-size: 0.82rem;
+    white-space: normal;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
