@@ -239,7 +239,7 @@ export default function ElbazStoryView({
               <svg
                 className="podlowski-viz-svg"
                 viewBox="0 0 720 340"
-                direction="rtl"
+                direction="ltr"
                 role="img"
                 aria-label={
                   isEn

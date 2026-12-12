@@ -223,7 +223,7 @@ export default function AmzalagStoryView({
               <svg
                 className="podlowski-viz-svg"
                 viewBox="0 0 720 280"
-                direction="rtl"
+                direction="ltr"
                 role="img"
                 aria-label={
                   isEn

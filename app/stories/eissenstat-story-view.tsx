@@ -227,7 +227,7 @@ export default function EissenstatStoryView({
               <svg
                 className="podlowski-viz-svg"
                 viewBox="0 0 720 430"
-                direction="rtl"
+                direction="ltr"
                 role="img"
                 aria-label={
                   isEn
