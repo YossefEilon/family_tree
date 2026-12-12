@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import {
   geoDistance,
   geoGraticule10,
@@ -13,9 +14,12 @@ import {
 import { feature } from "topojson-client";
 import worldAtlas from "world-atlas/countries-110m.json";
 import type { FamilyGraph, Person } from "@/lib/domain";
-import { personName, personRole, personSearchText } from "@/lib/i18n";
+import { personName, personRole, personSearchText, withLocaleParam } from "@/lib/i18n";
+import { getPersonStoryCatalogByPersonId } from "@/lib/person-stories";
 import { matchesSearchQuery } from "@/lib/search";
 import {
+  buildPersonFamilyContext,
+  buildPersonJourney,
   buildWorldMapData,
   countryDisplayName,
   isPersonDeceased,
@@ -26,12 +30,21 @@ import {
   type LocationFlow,
   type LocationMode,
 } from "@/lib/world-geo";
+import {
+  WORLD_TIMELINE_EVENTS,
+  getActiveTimelineEvents,
+  timelineEventDescription,
+  timelineEventLabel,
+  timelineEventShortLabel,
+  timelineEventYearLabel,
+} from "@/lib/world-timeline-events";
 import { useLanguage } from "./language-provider";
 import { PersonAvatar } from "./person-avatar";
+import PersonSearchSheet from "./person-search-sheet";
 import { CloseIcon, ResetViewIcon, UiIcon } from "./ui-icon";
 
 type ProjectionMode = "globe" | "flat";
-type SideTab = "insights" | "country";
+type SideTab = "insights" | "country" | "flow";
 
 type WorldFeature = {
   type: "Feature";
@@ -167,6 +180,7 @@ export default function WorldBirthMapView({
   onSelectPerson,
   onFocusOnMap,
   onOpenExplorer,
+  onSuggestEdit,
   generationRange: controlledGenRange,
   onGenerationRangeChange,
 }: {
@@ -174,6 +188,7 @@ export default function WorldBirthMapView({
   onSelectPerson: (id: string) => void;
   onFocusOnMap: (id: string) => void;
   onOpenExplorer: (id: string) => void;
+  onSuggestEdit?: (person: Person) => void;
   generationRange?: GenerationRange | null;
   onGenerationRangeChange?: (range: GenerationRange | null) => void;
 }) {
@@ -211,6 +226,18 @@ export default function WorldBirthMapView({
   const [countrySort, setCountrySort] = useState<"year" | "name">("year");
   const [selectedPlaceFilter, setSelectedPlaceFilter] = useState<string | null>(null);
   const [showMissingList, setShowMissingList] = useState<boolean>(false);
+  const [missingSearch, setMissingSearch] = useState<string>("");
+
+  // Person Journey state (Feature 1)
+  const [journeyPersonId, setJourneyPersonId] = useState<string | null>(null);
+  const [journeySearchOpen, setJourneySearchOpen] = useState<boolean>(false);
+  const [journeyShareCopied, setJourneyShareCopied] = useState<boolean>(false);
+  const preJourneyCamRef = useRef<{
+    flatCam: FlatCamera;
+    rotation: [number, number, number];
+    zoom: number;
+  } | null>(null);
+  const didInitJourneyParamRef = useRef<boolean>(false);
 
   const svgRef = useRef<SVGSVGElement | null>(null);
   const filterBarRef = useRef<HTMLDivElement | null>(null);
@@ -311,7 +338,7 @@ export default function WorldBirthMapView({
   const isCompactViewport = svgRenderWidth < 560;
   const svgCssScale = Math.max(0.28, svgRenderWidth / SVG_WIDTH);
 
-  // Playback timer for timeline scrubber
+  // Playback timer for timeline scrubber (1-year steps so single-year events are never skipped)
   useEffect(() => {
     if (!isPlaying || !timelineEnabled) return;
     const timer = window.setInterval(() => {
@@ -321,9 +348,9 @@ export default function WorldBirthMapView({
           setIsPlaying(false);
           return data.yearBounds.maxYear;
         }
-        return Math.min(data.yearBounds.maxYear, current + 2);
+        return Math.min(data.yearBounds.maxYear, current + 1);
       });
-    }, 150);
+    }, 95);
     return () => window.clearInterval(timer);
   }, [isPlaying, timelineEnabled, data.yearBounds.minYear, data.yearBounds.maxYear]);
 
@@ -343,6 +370,41 @@ export default function WorldBirthMapView({
     flatCamRef.current = next;
     targetFlatCamRef.current = next;
     setFlatCam(next);
+  };
+
+  const animateFlatTo = (target: FlatCamera) => {
+    if (wheelAnimRef.current !== null) {
+      cancelAnimationFrame(wheelAnimRef.current);
+      wheelAnimRef.current = null;
+    }
+    if (animFrameRef.current !== null) {
+      cancelAnimationFrame(animFrameRef.current);
+      animFrameRef.current = null;
+    }
+    const start = flatCamRef.current;
+    const clampedTarget = clampFlatCam(target.z, target.tx, target.ty);
+    targetFlatCamRef.current = clampedTarget;
+    const startTime = performance.now();
+    const duration = 520;
+
+    const tick = (now: number) => {
+      const progress = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const next: FlatCamera = {
+        z: start.z + (clampedTarget.z - start.z) * eased,
+        tx: start.tx + (clampedTarget.tx - start.tx) * eased,
+        ty: start.ty + (clampedTarget.ty - start.ty) * eased,
+      };
+      flatCamRef.current = next;
+      setFlatCam(next);
+      if (progress < 1) {
+        animFrameRef.current = requestAnimationFrame(tick);
+      } else {
+        animFrameRef.current = null;
+      }
+    };
+
+    animFrameRef.current = requestAnimationFrame(tick);
   };
 
   const zoomFlatAroundPoint = (svgX: number, svgY: number, factor: number, smooth = true) => {
@@ -458,8 +520,16 @@ export default function WorldBirthMapView({
   };
 
   const handleFocusFlow = (flow: LocationFlow) => {
-    setActiveFlowId(prev => (prev === flow.id ? null : flow.id));
+    const isDeselecting = activeFlowId === flow.id;
+    setActiveFlowId(isDeselecting ? null : flow.id);
+    if (isDeselecting) {
+      if (activeTab === "flow") setActiveTab("insights");
+      return;
+    }
     setShowFlows(true);
+    setPopoverOpen(false);
+    setHoveredFlowId(null);
+    setActiveTab("flow");
     if (projectionMode === "globe") {
       const mid = geoInterpolate(flow.from.coords, flow.to.coords)(0.5);
       animateGlobeTo(mid[0], mid[1], 1.15);
@@ -470,6 +540,7 @@ export default function WorldBirthMapView({
     if (nextMode === locationMode) return;
     setLocationMode(nextMode);
     setActiveFlowId(null);
+    if (activeTab === "flow") setActiveTab("insights");
     setSelectedPlaceFilter(null);
     setIsPlaying(false);
     if (timelineEnabled) setTimelineYear(null);
@@ -507,9 +578,18 @@ export default function WorldBirthMapView({
     return { projection: proj, pathGen: path, countries, graticuleD };
   }, [worldFeatures, graticule]);
 
+  const renderedFlows = useMemo(() => {
+    const top = data.flows.slice(0, 14);
+    if (activeFlowId && !top.some(f => f.id === activeFlowId)) {
+      const extra = data.flows.find(f => f.id === activeFlowId);
+      if (extra) return [...top, extra];
+    }
+    return top;
+  }, [data.flows, activeFlowId]);
+
   const flatFlowPaths = useMemo(() => {
     const map = new Map<string, string>();
-    for (const flow of data.flows.slice(0, 14)) {
+    for (const flow of renderedFlows) {
       const fromPt = flatBase.projection(flow.from.coords);
       const toPt = flatBase.projection(flow.to.coords);
       if (fromPt && toPt) {
@@ -520,7 +600,7 @@ export default function WorldBirthMapView({
       }
     }
     return map;
-  }, [data.flows, flatBase]);
+  }, [renderedFlows, flatBase]);
 
   // Base globe projection & geometry memoized on rotation ONLY so zooming runs via GPU transform with zero re-projection
   const globeProj = useMemo(() => {
@@ -819,6 +899,210 @@ export default function WorldBirthMapView({
     ? data.flows.find(f => f.id === hoveredFlowId)
     : undefined;
 
+  const activeFlow = activeFlowId
+    ? data.flows.find(f => f.id === activeFlowId)
+    : undefined;
+
+  // Person Journey (Feature 1)
+  const journeyPerson = useMemo(
+    () => (journeyPersonId ? graph.people.find(p => p.id === journeyPersonId) ?? null : null),
+    [graph.people, journeyPersonId]
+  );
+
+  const activeJourney = useMemo(
+    () => (journeyPerson ? buildPersonJourney(journeyPerson, locale) : null),
+    [journeyPerson, locale]
+  );
+
+  const journeyStory = useMemo(
+    () => (journeyPerson ? getPersonStoryCatalogByPersonId(journeyPerson.id) : null),
+    [journeyPerson]
+  );
+
+  const flyToJourney = (journey: ReturnType<typeof buildPersonJourney>, targetProj: ProjectionMode) => {
+    if (journey.stops.length === 0) return;
+    if (targetProj === "globe") {
+      if (journey.stops.length === 1 || journey.sameCountry) {
+        const c = journey.stops[0].country.coords;
+        animateGlobeTo(c[0], c[1], 1.75);
+      } else {
+        const a = journey.stops[0].country.coords;
+        const b = journey.stops[journey.stops.length - 1].country.coords;
+        const mid = geoInterpolate(a, b)(0.5);
+        const dist = geoDistance(a, b);
+        const targetZoom = clamp(1.9 - dist * 0.45, 0.95, 1.85);
+        animateGlobeTo(mid[0], mid[1], targetZoom);
+      }
+      return;
+    }
+
+    const pts = journey.stops
+      .map(s => flatBase.projection(s.country.coords))
+      .filter((p): p is [number, number] => Boolean(p));
+    if (pts.length === 0) return;
+
+    if (pts.length === 1 || journey.sameCountry) {
+      const [px, py] = pts[0];
+      const z = 2.4;
+      const targetY = SVG_HEIGHT * 0.42;
+      animateFlatTo({ z, tx: SVG_WIDTH / 2 - px * z, ty: targetY - py * z });
+      return;
+    }
+
+    const xs = pts.map(p => p[0]);
+    const ys = pts.map(p => p[1]);
+    const minX = Math.min(...xs);
+    const maxX = Math.max(...xs);
+    const minY = Math.min(...ys);
+    const maxY = Math.max(...ys);
+    const spanX = Math.max(48, maxX - minX);
+    const spanY = Math.max(48, maxY - minY);
+    const z = clamp(
+      Math.min((SVG_WIDTH - 150) / spanX, (SVG_HEIGHT - 220) / spanY),
+      1.12,
+      3.4
+    );
+    const cx = (minX + maxX) / 2;
+    const cy = (minY + maxY) / 2;
+    const targetY = SVG_HEIGHT * 0.41;
+    animateFlatTo({ z, tx: SVG_WIDTH / 2 - cx * z, ty: targetY - cy * z });
+  };
+
+  const syncJourneyUrl = (personId: string | null) => {
+    if (typeof window === "undefined") return;
+    const url = new URL(window.location.href);
+    const current = url.searchParams.get("journey");
+    if (personId === current) return;
+    if (personId) url.searchParams.set("journey", personId);
+    else url.searchParams.delete("journey");
+    window.history.replaceState(null, "", url.toString());
+  };
+
+  const startJourney = (personId: string) => {
+    const person = graph.people.find(p => p.id === personId);
+    if (!person) return;
+    if (!journeyPersonId) {
+      preJourneyCamRef.current = {
+        flatCam: flatCamRef.current,
+        rotation,
+        zoom: zoomRef.current,
+      };
+    }
+    setJourneyPersonId(personId);
+    setPopoverOpen(false);
+    setHoveredIso(null);
+    setHoveredFlowId(null);
+    setActiveFlowId(null);
+    if (activeTab === "flow") setActiveTab("insights");
+    syncJourneyUrl(personId);
+    const j = buildPersonJourney(person, locale);
+    flyToJourney(j, projectionModeRef.current);
+  };
+
+  const closeJourney = () => {
+    setJourneyPersonId(null);
+    setJourneyShareCopied(false);
+    syncJourneyUrl(null);
+    const prev = preJourneyCamRef.current;
+    preJourneyCamRef.current = null;
+    if (prev) {
+      if (projectionModeRef.current === "globe") {
+        animateGlobeTo(-prev.rotation[0], -prev.rotation[1], prev.zoom);
+      } else {
+        animateFlatTo(prev.flatCam);
+      }
+    }
+  };
+
+  // Restore ?journey=<personId> from URL on initial load & popstate
+  useEffect(() => {
+    if (typeof window === "undefined" || graph.people.length === 0) return;
+    const applyFromUrl = () => {
+      const param = new URLSearchParams(window.location.search).get("journey");
+      if (!param) {
+        if (didInitJourneyParamRef.current && journeyPersonId) {
+          setJourneyPersonId(null);
+        }
+        didInitJourneyParamRef.current = true;
+        return;
+      }
+      const person = graph.people.find(p => p.id === param);
+      if (person) {
+        if (!didInitJourneyParamRef.current) {
+          preJourneyCamRef.current = {
+            flatCam: flatCamRef.current,
+            rotation,
+            zoom: zoomRef.current,
+          };
+        }
+        setJourneyPersonId(person.id);
+        flyToJourney(buildPersonJourney(person, locale), projectionModeRef.current);
+      }
+      didInitJourneyParamRef.current = true;
+    };
+
+    if (!didInitJourneyParamRef.current) {
+      applyFromUrl();
+    }
+    window.addEventListener("popstate", applyFromUrl);
+    return () => window.removeEventListener("popstate", applyFromUrl);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [graph.people]);
+
+  // Timeline Historical Events (Feature 3)
+  const visibleTimelineEvents = useMemo(() => {
+    const { minYear, maxYear } = data.yearBounds;
+    return WORLD_TIMELINE_EVENTS.filter(ev => {
+      const end = ev.endYear ?? ev.year;
+      return end >= minYear && ev.year <= maxYear;
+    });
+  }, [data.yearBounds]);
+
+  const activeTimelineEvents = useMemo(
+    () =>
+      timelineEnabled
+        ? getActiveTimelineEvents(timelineYear, visibleTimelineEvents, isPlaying ? 1 : 0)
+        : [],
+    [timelineEnabled, timelineYear, visibleTimelineEvents, isPlaying]
+  );
+
+  // Missing Birthplace/Burial Task List (Feature 4)
+  const missingContextById = useMemo(() => {
+    const map = new Map<string, ReturnType<typeof buildPersonFamilyContext>>();
+    if (!showMissingList) return map;
+    for (const p of data.unknownPeople) {
+      map.set(p.id, buildPersonFamilyContext(graph, p.id, locale));
+    }
+    for (const entry of data.unmappedEntries) {
+      if (!map.has(entry.person.id)) {
+        map.set(entry.person.id, buildPersonFamilyContext(graph, entry.person.id, locale));
+      }
+    }
+    return map;
+  }, [showMissingList, data.unknownPeople, data.unmappedEntries, graph, locale]);
+
+  const filteredMissing = useMemo(() => {
+    const q = missingSearch.trim();
+    const matchesMissingItem = (person: Person, rawValue?: string) => {
+      if (!q) return true;
+      const ctx = missingContextById.get(person.id);
+      const haystack = [
+        personSearchText(person),
+        String(person.birthYear ?? ""),
+        rawValue ?? "",
+        ...(ctx?.parents.map(p => personName(p, locale)) ?? []),
+        ...(ctx?.spouses.map(s => personName(s, locale)) ?? []),
+      ]
+        .filter(Boolean)
+        .join(" ");
+      return matchesSearchQuery(haystack, q);
+    };
+    return {
+      unmapped: data.unmappedEntries.filter(e => matchesMissingItem(e.person, e.rawValue)),
+      unknown: data.unknownPeople.filter(p => matchesMissingItem(p)),
+    };
+  }, [missingSearch, data.unmappedEntries, data.unknownPeople, missingContextById, locale]);
+
   const countryFill = (stat: CountryLocationStats | undefined, isSelected: boolean, isHovered: boolean): string => {
     if (!stat) {
       return "#f8fafc";
@@ -875,18 +1159,41 @@ export default function WorldBirthMapView({
               <button
                 type="button"
                 className={`world-seg-btn ${projectionMode === "flat" ? "active" : ""}`}
-                onClick={() => { setProjectionMode("flat"); setFlatCamImmediate(DEFAULT_FLAT_CAM); }}
+                onClick={() => {
+                  setProjectionMode("flat");
+                  if (activeJourney && activeJourney.stops.length > 0) {
+                    flyToJourney(activeJourney, "flat");
+                  } else {
+                    setFlatCamImmediate(DEFAULT_FLAT_CAM);
+                  }
+                }}
               >
                 🗺️ <span>{t.world.projectionFlat}</span>
               </button>
               <button
                 type="button"
                 className={`world-seg-btn ${projectionMode === "globe" ? "active" : ""}`}
-                onClick={() => { setProjectionMode("globe"); setZoom(1.08); targetGlobeZoomRef.current = 1.08; }}
+                onClick={() => {
+                  setProjectionMode("globe");
+                  if (activeJourney && activeJourney.stops.length > 0) {
+                    flyToJourney(activeJourney, "globe");
+                  } else {
+                    setZoom(1.08);
+                    targetGlobeZoomRef.current = 1.08;
+                  }
+                }}
               >
                 🌐 <span>{t.world.projectionGlobe}</span>
               </button>
             </div>
+
+            <button
+              type="button"
+              className={`world-pill-toggle ${activeJourney ? "active" : ""}`}
+              onClick={() => setJourneySearchOpen(true)}
+            >
+              🧭 <span>{activeJourney ? personName(activeJourney.person, locale) : t.world.journeyButton}</span>
+            </button>
 
             <button
               type="button"
@@ -972,17 +1279,46 @@ export default function WorldBirthMapView({
                     </svg>
                   )}
                 </button>
-                <input
-                  type="range"
-                  className="world-timeline-slider"
-                  min={data.yearBounds.minYear}
-                  max={data.yearBounds.maxYear}
-                  value={timelineYear ?? data.yearBounds.maxYear}
-                  onChange={e => {
-                    setIsPlaying(false);
-                    setTimelineYear(Number(e.target.value));
-                  }}
-                />
+                <div className="world-timeline-track-wrap">
+                  <div className="world-timeline-markers-overlay" aria-hidden="true">
+                    {(() => {
+                      const span = Math.max(1, data.yearBounds.maxYear - data.yearBounds.minYear);
+                      return visibleTimelineEvents.map(ev => {
+                        const startPct = clamp(((ev.year - data.yearBounds.minYear) / span) * 100, 0, 100);
+                        if (ev.endYear && ev.endYear > ev.year) {
+                          const endPct = clamp(((ev.endYear - data.yearBounds.minYear) / span) * 100, 0, 100);
+                          const isActive = activeTimelineEvents.some(a => a.id === ev.id);
+                          return (
+                            <span
+                              key={ev.id}
+                              className={`world-timeline-band ${isActive ? "active" : ""}`}
+                              style={{ left: `${startPct}%`, width: `${Math.max(1.5, endPct - startPct)}%` }}
+                            />
+                          );
+                        }
+                        const isActive = activeTimelineEvents.some(a => a.id === ev.id);
+                        return (
+                          <span
+                            key={ev.id}
+                            className={`world-timeline-tick ${ev.category} ${isActive ? "active" : ""}`}
+                            style={{ left: `${startPct}%` }}
+                          />
+                        );
+                      });
+                    })()}
+                  </div>
+                  <input
+                    type="range"
+                    className="world-timeline-slider"
+                    min={data.yearBounds.minYear}
+                    max={data.yearBounds.maxYear}
+                    value={timelineYear ?? data.yearBounds.maxYear}
+                    onChange={e => {
+                      setIsPlaying(false);
+                      setTimelineYear(Number(e.target.value));
+                    }}
+                  />
+                </div>
               </div>
               <span className="world-timeline-year">
                 {timelineYear !== null
@@ -1000,6 +1336,45 @@ export default function WorldBirthMapView({
                 {t.world.timelineAllYears}
               </button>
             </div>
+
+            {visibleTimelineEvents.length > 0 && (
+              <div className="world-timeline-events-strip" role="group" aria-label={t.world.timelineEventsAria}>
+                {visibleTimelineEvents.map(ev => {
+                  const isActive = activeTimelineEvents.some(a => a.id === ev.id);
+                  return (
+                    <button
+                      key={ev.id}
+                      type="button"
+                      className={`world-timeline-event-chip ${ev.category} ${isActive ? "active" : ""}`}
+                      onClick={() => {
+                        setIsPlaying(false);
+                        setTimelineYear(ev.year);
+                      }}
+                      title={timelineEventDescription(ev, locale) ?? timelineEventLabel(ev, locale)}
+                    >
+                      <span className="world-timeline-event-year">{timelineEventYearLabel(ev)}</span>
+                      <span className="world-timeline-event-label">{timelineEventShortLabel(ev, locale)}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            {activeTimelineEvents.length > 0 && (
+              <div className="world-timeline-event-caption" role="status">
+                {activeTimelineEvents.map(ev => {
+                  const desc = timelineEventDescription(ev, locale);
+                  return (
+                    <div key={ev.id} className={`world-timeline-caption-item ${ev.category}`}>
+                      <span className="world-timeline-caption-year">{timelineEventYearLabel(ev)}</span>
+                      <strong>{timelineEventLabel(ev, locale)}</strong>
+                      {desc && <span className="world-timeline-caption-desc">· {desc}</span>}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
             {timelineYear !== null && data.summary.undatedExcludedCount > 0 && (
               <div className="world-timeline-note">
                 {t.world.timelineUndatedNote(data.summary.undatedExcludedCount, locationMode)}
@@ -1056,18 +1431,32 @@ export default function WorldBirthMapView({
                 const activeZoom = projectionMode === "flat" ? flatCam.z : zoom;
                 const arcArrowSize = (isCompactViewport ? 11 : 8.5) / Math.max(activeZoom, 0.5);
                 return (
-                  <marker
-                    id="world-arc-arrow"
-                    viewBox="0 0 10 10"
-                    refX="7.5"
-                    refY="5"
-                    markerUnits="userSpaceOnUse"
-                    markerWidth={arcArrowSize}
-                    markerHeight={arcArrowSize}
-                    orient="auto-start-reverse"
-                  >
-                    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#d97706" />
-                  </marker>
+                  <>
+                    <marker
+                      id="world-arc-arrow"
+                      viewBox="0 0 10 10"
+                      refX="7.5"
+                      refY="5"
+                      markerUnits="userSpaceOnUse"
+                      markerWidth={arcArrowSize}
+                      markerHeight={arcArrowSize}
+                      orient="auto-start-reverse"
+                    >
+                      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#d97706" />
+                    </marker>
+                    <marker
+                      id="world-journey-arrow"
+                      viewBox="0 0 10 10"
+                      refX="7.5"
+                      refY="5"
+                      markerUnits="userSpaceOnUse"
+                      markerWidth={arcArrowSize * 1.15}
+                      markerHeight={arcArrowSize * 1.15}
+                      orient="auto-start-reverse"
+                    >
+                      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#059669" />
+                    </marker>
+                  </>
                 );
               })()}
             </defs>
@@ -1119,15 +1508,16 @@ export default function WorldBirthMapView({
                 ).map(({ iso, idx, d }) => {
                   if (!d) return null;
                   const stat = data.countryByIso.get(iso);
-                  const isSelected = selectedIso === iso;
+                  const isJourneyStop = Boolean(activeJourney?.stops.some(s => s.country.iso === iso));
+                  const isSelected = selectedIso === iso || isJourneyStop;
                   const isHovered = hoveredIso === iso;
                   return (
                     <path
                       key={`${iso}-${idx}`}
                       d={d}
                       className={`world-country-path ${stat ? "has-data" : ""} ${isSelected ? "selected" : ""}`}
-                      fill={countryFill(stat, isSelected, isHovered)}
-                      stroke={isSelected ? "#f59e0b" : isHovered && stat ? "#f59e0b" : stat ? "#eef2ff" : "#c7d2fe"}
+                      fill={isJourneyStop && !stat ? "#d1fae5" : countryFill(stat, isSelected, isHovered)}
+                      stroke={isJourneyStop ? "#059669" : isSelected ? "#f59e0b" : isHovered && stat ? "#f59e0b" : stat ? "#eef2ff" : "#c7d2fe"}
                       strokeWidth={isSelected ? 1.8 : isHovered && stat ? 1.3 : stat ? 0.9 : 0.65}
                       filter={isSelected ? "url(#world-gold-glow)" : undefined}
                       vectorEffect="non-scaling-stroke"
@@ -1142,10 +1532,10 @@ export default function WorldBirthMapView({
                 })}
               </g>
 
-              {/* Migration / Life-Journey Curved Bézier Arcs */}
-              {showFlows && data.flows.length > 0 && (
-                <g className="world-flows-layer">
-                  {data.flows.slice(0, 14).map(flow => {
+              {/* Migration / Life-Journey Curved Bézier Arcs (with >= 24px invisible hit target for mobile) */}
+              {showFlows && renderedFlows.length > 0 && (
+                <g className="world-flows-layer" opacity={activeJourney ? 0.16 : 1}>
+                  {renderedFlows.map(flow => {
                     const arcPath =
                       projectionMode === "flat"
                         ? flatFlowPaths.get(flow.id)
@@ -1155,32 +1545,46 @@ export default function WorldBirthMapView({
                     const dimmed = Boolean(activeFlowId && activeFlowId !== flow.id);
                     const strokeWidth = clamp(1.5 + Math.sqrt(flow.count) * 0.85, 1.7, 4.6);
                     return (
-                      <path
+                      <g
                         key={flow.id}
-                        d={arcPath}
-                        fill="none"
-                        stroke={isHighlighted ? "#d97706" : "#f59e0b"}
-                        strokeWidth={isHighlighted ? strokeWidth + 1.2 : strokeWidth}
-                        strokeLinecap="round"
-                        strokeDasharray={isHighlighted ? "10 5" : "7 5"}
-                        markerEnd="url(#world-arc-arrow)"
-                        vectorEffect="non-scaling-stroke"
-                        opacity={dimmed ? 0.16 : isHighlighted ? 1 : 0.82}
-                        className={`world-flow-arc ${isHighlighted ? "highlighted" : ""}`}
+                        className="world-flow-arc-group"
                         onPointerEnter={e => { if (e.pointerType === "mouse") setHoveredFlowId(flow.id); }}
                         onPointerLeave={e => { if (e.pointerType === "mouse") setHoveredFlowId(null); }}
                         onClick={e => {
                           e.stopPropagation();
                           if (!dragStateRef.current.moved) handleFocusFlow(flow);
                         }}
-                      />
+                      >
+                        <path
+                          d={arcPath}
+                          fill="none"
+                          stroke={isHighlighted ? "#d97706" : "#f59e0b"}
+                          strokeWidth={isHighlighted ? strokeWidth + 1.4 : strokeWidth}
+                          strokeLinecap="round"
+                          strokeDasharray={isHighlighted ? "10 5" : "7 5"}
+                          markerEnd="url(#world-arc-arrow)"
+                          vectorEffect="non-scaling-stroke"
+                          opacity={dimmed ? 0.14 : isHighlighted ? 1 : 0.82}
+                          className={`world-flow-arc ${isHighlighted ? "highlighted" : ""}`}
+                          style={{ pointerEvents: "none" }}
+                        />
+                        <path
+                          d={arcPath}
+                          fill="none"
+                          stroke="transparent"
+                          strokeWidth={28}
+                          strokeLinecap="round"
+                          vectorEffect="non-scaling-stroke"
+                          style={{ cursor: "pointer" }}
+                        />
+                      </g>
                     );
                   })}
                 </g>
               )}
 
               {/* Custom Heritage Indigo & Antique Gold Pins (collision-resolved & z-sorted) */}
-              <g className="world-markers-layer">
+              <g className="world-markers-layer" opacity={activeJourney ? 0.2 : 1}>
                 {(() => {
                   const activeZoom = projectionMode === "flat" ? flatCam.z : zoom;
                   const markerInvScale = 1 / Math.pow(Math.max(activeZoom, 0.75), 0.78);
@@ -1348,6 +1752,121 @@ export default function WorldBirthMapView({
                   });
                 })()}
               </g>
+
+              {/* Person Journey Highlight Layer (Feature 1) */}
+              {activeJourney && activeJourney.stops.length > 0 && (
+                <g className="world-journey-layer">
+                  {(() => {
+                    const activeZoom = projectionMode === "flat" ? flatCam.z : zoom;
+                    const invScale = 1 / Math.pow(Math.max(activeZoom, 0.75), 0.78);
+                    const stops = activeJourney.stops;
+
+                    const arcEl = (() => {
+                      if (!activeJourney.hasArc || stops.length < 2) return null;
+                      const fromStop = stops[0];
+                      const toStop = stops[stops.length - 1];
+                      let arcD: string | null = null;
+                      if (projectionMode === "flat") {
+                        const p1 = flatBase.projection(fromStop.country.coords);
+                        const p2 = flatBase.projection(toStop.country.coords);
+                        if (p1 && p2) arcD = buildFlatBezierArcPath(p1, p2);
+                      } else {
+                        arcD = globeProj.pathGen(buildArcGeoJson(fromStop.country.coords, toStop.country.coords)) ?? null;
+                      }
+                      if (!arcD) return null;
+                      return (
+                        <path
+                          d={arcD}
+                          fill="none"
+                          stroke="#059669"
+                          strokeWidth={3.2}
+                          strokeLinecap="round"
+                          strokeDasharray="8 5"
+                          markerEnd="url(#world-journey-arrow)"
+                          vectorEffect="non-scaling-stroke"
+                          className="world-journey-arc"
+                        />
+                      );
+                    })();
+
+                    // If birth & burial are in the same country, render a single combined pin
+                    const pinsToRender = activeJourney.sameCountry
+                      ? [{
+                          key: "combined",
+                          coords: stops[0].country.coords,
+                          country: stops[0].country,
+                          badgeText: [
+                            stops[0].year ? String(stops[0].year) : "",
+                            stops[1]?.year ? String(stops[1].year) : "",
+                          ].filter(Boolean).join("–") || countryDisplayName(stops[0].country, locale),
+                          subLabel: countryDisplayName(stops[0].country, locale),
+                          fill: "#059669",
+                          icon: "🌱",
+                        }]
+                      : stops.map((stop, idx) => ({
+                          key: `${stop.kind}-${idx}`,
+                          coords: stop.country.coords,
+                          country: stop.country,
+                          badgeText: stop.year
+                            ? `${stop.kind === "birth" ? t.world.journeyBirthLabel : stop.kind === "burial" ? t.world.journeyBurialLabel : t.world.journeyResidenceLabel} · ${stop.year}`
+                            : `${stop.kind === "birth" ? t.world.journeyBirthLabel : stop.kind === "burial" ? t.world.journeyBurialLabel : t.world.journeyResidenceLabel}`,
+                          subLabel: stop.rawLabel,
+                          fill: stop.kind === "birth" ? "#059669" : "#d97706",
+                          icon: stop.kind === "birth" ? "🌱" : stop.kind === "burial" ? "🕯️" : "🏠",
+                        }));
+
+                    return (
+                      <>
+                        {arcEl}
+                        {pinsToRender.map(pin => {
+                          if (!markerIsVisible(pin.coords)) return null;
+                          const pt =
+                            projectionMode === "flat"
+                              ? flatBase.projection(pin.coords)
+                              : globeProj.projection(pin.coords);
+                          if (!pt) return null;
+                          const labelW = Math.max(66, pin.badgeText.length * 6.6 + 18);
+                          return (
+                            <g
+                              key={pin.key}
+                              transform={`translate(${pt[0]}, ${pt[1]}) scale(${invScale})`}
+                              className="world-journey-pin"
+                              style={{ pointerEvents: "none" }}
+                            >
+                              <circle r={20} fill="rgba(5, 150, 105, 0.16)" stroke={pin.fill} strokeWidth={1.6} />
+                              <circle r={12.5} fill={pin.fill} stroke="#ffffff" strokeWidth={2.5} filter="url(#world-pin-shadow)" />
+                              <text textAnchor="middle" dominantBaseline="central" fontSize={11}>
+                                {pin.icon}
+                              </text>
+                              <g transform="translate(0, 22)">
+                                <rect
+                                  x={-labelW / 2}
+                                  y={-9}
+                                  width={labelW}
+                                  height={18}
+                                  rx={9}
+                                  fill="#1e1b4b"
+                                  stroke="#ffffff"
+                                  strokeWidth={1.2}
+                                />
+                                <text
+                                  textAnchor="middle"
+                                  dominantBaseline="central"
+                                  fill="#ffffff"
+                                  fontSize={10}
+                                  fontWeight={700}
+                                >
+                                  {pin.badgeText}
+                                </text>
+                              </g>
+                            </g>
+                          );
+                        })}
+                      </>
+                    );
+                  })()}
+                </g>
+              )}
             </g>
           </svg>
 
@@ -1485,6 +2004,132 @@ export default function WorldBirthMapView({
             )
           )}
 
+          {/* Person Journey Bottom Card (Feature 1) */}
+          {activeJourney && (
+            <div className="world-journey-card" role="dialog" aria-label={personName(activeJourney.person, locale)}>
+              <div className="world-journey-card-head">
+                <div className="world-journey-person">
+                  <PersonAvatar person={activeJourney.person} size="small" />
+                  <div className="world-journey-person-meta">
+                    <strong>{personName(activeJourney.person, locale)}</strong>
+                    <div className="world-journey-stops-inline">
+                      {activeJourney.stops.length === 0 ? (
+                        <span className="world-journey-missing-note">{t.world.journeyNoLocations}</span>
+                      ) : (
+                        activeJourney.stops.map((stop, idx) => (
+                          <span key={`${stop.kind}-${idx}`} className={`world-journey-stop-pill ${stop.kind}`}>
+                            <span>{stop.kind === "birth" ? "🌱" : stop.kind === "burial" ? "🕯️" : "🏠"}</span>
+                            <span>
+                              {stop.kind === "birth"
+                                ? t.world.journeyBirthLabel
+                                : stop.kind === "burial"
+                                  ? t.world.journeyBurialLabel
+                                  : t.world.journeyResidenceLabel}
+                              : {stop.country.flag} {stop.rawLabel}
+                              {stop.year ? ` (${stop.year})` : ""}
+                            </span>
+                          </span>
+                        ))
+                      )}
+                      {activeJourney.stops.length > 0 && activeJourney.missingBirth && (
+                        <span className="world-journey-missing-note">
+                          · {t.world.journeyMissingBirth}
+                          {activeJourney.unmappedBirthRaw ? ` (${activeJourney.unmappedBirthRaw})` : ""}
+                        </span>
+                      )}
+                      {activeJourney.stops.length > 0 && activeJourney.missingBurial && (
+                        <span className="world-journey-missing-note">
+                          · {t.world.journeyMissingBurial}
+                          {activeJourney.unmappedBurialRaw ? ` (${activeJourney.unmappedBurialRaw})` : ""}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  className="world-pin-popover-close"
+                  onClick={closeJourney}
+                  aria-label={t.world.journeyReset}
+                  title={t.world.journeyReset}
+                >
+                  <CloseIcon />
+                </button>
+              </div>
+              <div className="world-journey-card-actions">
+                <button
+                  type="button"
+                  className="world-journey-action-btn primary"
+                  onClick={() => onSelectPerson(activeJourney.person.id)}
+                >
+                  {t.world.journeyOpenProfile}
+                </button>
+                {journeyStory && (
+                  <Link
+                    href={(() => {
+                      const params = new URLSearchParams();
+                      withLocaleParam(params, locale);
+                      const qs = params.toString();
+                      return `/stories/people/${journeyStory.slug}${qs ? `?${qs}` : ""}`;
+                    })()}
+                    className="world-journey-action-btn story"
+                  >
+                    📖 {t.world.journeyOpenStory}
+                  </Link>
+                )}
+                <button
+                  type="button"
+                  className="world-journey-action-btn"
+                  onClick={() => {
+                    if (typeof window === "undefined") return;
+                    const url = new URL(window.location.href);
+                    url.searchParams.set("journey", activeJourney.person.id);
+                    withLocaleParam(url.searchParams, locale);
+                    void navigator.clipboard?.writeText(url.toString());
+                    setJourneyShareCopied(true);
+                    window.setTimeout(() => setJourneyShareCopied(false), 2000);
+                  }}
+                >
+                  🔗 {journeyShareCopied ? t.world.journeyShareCopied : t.world.journeyShare}
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Mobile Flow Banner when an arc is selected (Feature 2) */}
+          {!activeJourney && isCompactViewport && activeFlow && activeTab === "flow" && (
+            <div className="world-mobile-country-bar" role="status">
+              <div className="world-mobile-country-info">
+                <span className="world-pin-popover-flag">
+                  {activeFlow.from.flag} {arrowChar} {activeFlow.to.flag}
+                </span>
+                <div className="world-mobile-country-text">
+                  <strong>
+                    {countryDisplayName(activeFlow.from, locale)} {arrowChar} {countryDisplayName(activeFlow.to, locale)}
+                  </strong>
+                  <small>{t.world.routesCount(activeFlow.count)}</small>
+                </div>
+              </div>
+              <div className="world-mobile-country-actions">
+                <button
+                  type="button"
+                  className="world-mobile-country-btn"
+                  onClick={() => panelRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
+                >
+                  {t.world.viewCountryDetails} ↓
+                </button>
+                <button
+                  type="button"
+                  className="world-pin-popover-close"
+                  onClick={() => { setActiveFlowId(null); setActiveTab("insights"); }}
+                  aria-label={t.world.closePopover}
+                >
+                  <CloseIcon />
+                </button>
+              </div>
+            </div>
+          )}
+
           {/* Map Zoom & Center Controls */}
           <div className="world-zoom-controls">
             <button
@@ -1546,7 +2191,7 @@ export default function WorldBirthMapView({
             </button>
           </div>
 
-          {!(popoverOpen && selectedCountry) && (
+          {!(popoverOpen && selectedCountry) && !activeJourney && !(isCompactViewport && activeFlow && activeTab === "flow") && (
             <div className="world-stage-hint">
               {isCompactViewport
                 ? (projectionMode === "globe" ? t.world.dragHintMobileGlobe : t.world.dragHintMobileFlat)
@@ -1602,6 +2247,17 @@ export default function WorldBirthMapView({
                 : t.world.tabCountry}
             </span>
           </button>
+          {activeFlow && (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "flow"}
+              className={`world-panel-tab ${activeTab === "flow" ? "active" : ""}`}
+              onClick={() => setActiveTab("flow")}
+            >
+              ✈️ <span>{t.world.flowTabTitle}</span>
+            </button>
+          )}
         </div>
 
         <div className="world-panel-body">
@@ -1800,41 +2456,193 @@ export default function WorldBirthMapView({
                       <p className="world-empty-note">
                         {locationMode === "birth" ? t.world.missingHintBirth : t.world.missingHintBurial}
                       </p>
-                      {data.unmappedEntries.length > 0 && (
-                        <div className="world-unmapped-block">
-                          <strong>{t.world.unmappedTitle(data.unmappedEntries.length)}</strong>
-                          <div className="world-missing-chips">
-                            {data.unmappedEntries.slice(0, 20).map(({ person, rawValue }) => (
-                              <button
-                                key={person.id}
-                                type="button"
-                                className="world-person-chip"
-                                onClick={() => onSelectPerson(person.id)}
-                              >
-                                {personName(person, locale)} · <small>{rawValue}</small>
-                              </button>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-                      {data.unknownPeople.length > 0 && (
-                        <div className="world-missing-chips">
-                          {data.unknownPeople.slice(0, 24).map(person => (
-                            <button
-                              key={person.id}
-                              type="button"
-                              className="world-person-chip"
-                              onClick={() => onSelectPerson(person.id)}
-                            >
-                              {personName(person, locale)}
-                            </button>
-                          ))}
+                      <input
+                        type="search"
+                        className="world-missing-search"
+                        placeholder={t.world.missingSearchPlaceholder}
+                        value={missingSearch}
+                        onChange={e => setMissingSearch(e.target.value)}
+                      />
+                      {filteredMissing.unmapped.length === 0 && filteredMissing.unknown.length === 0 ? (
+                        <p className="world-empty-note">{t.world.missingNoResults}</p>
+                      ) : (
+                        <div className="world-missing-list">
+                          {filteredMissing.unmapped.map(({ person, rawValue }) => {
+                            const ctx = missingContextById.get(person.id);
+                            const contextParts: string[] = [];
+                            if (ctx && ctx.parents.length > 0) {
+                              contextParts.push(`${t.world.missingParentsPrefix} ${ctx.parents.map(p => personName(p, locale)).join(", ")}`);
+                            }
+                            if (ctx && ctx.spouses.length > 0) {
+                              contextParts.push(`${t.world.missingSpousePrefix} ${ctx.spouses.map(s => personName(s, locale)).join(", ")}`);
+                            }
+                            return (
+                              <div key={`unmapped-${person.id}`} className="world-missing-row">
+                                <button
+                                  type="button"
+                                  className="world-missing-person-btn"
+                                  onClick={() => onSelectPerson(person.id)}
+                                >
+                                  <PersonAvatar person={person} size="small" />
+                                  <div className="world-missing-person-meta">
+                                    <div className="world-missing-person-head">
+                                      <strong>{personName(person, locale)}</strong>
+                                      {person.birthYear && (
+                                        <span className="world-missing-year-badge">{t.world.missingBornYear(person.birthYear)}</span>
+                                      )}
+                                      <span className="world-missing-raw-badge">{rawValue}</span>
+                                    </div>
+                                    {contextParts.length > 0 && (
+                                      <small>{contextParts.join(" · ")}</small>
+                                    )}
+                                  </div>
+                                </button>
+                                {onSuggestEdit && (
+                                  <button
+                                    type="button"
+                                    className="world-missing-edit-btn"
+                                    onClick={() => onSuggestEdit(person)}
+                                  >
+                                    ✏️ {t.world.missingSuggestEdit}
+                                  </button>
+                                )}
+                              </div>
+                            );
+                          })}
+                          {filteredMissing.unknown.map(person => {
+                            const ctx = missingContextById.get(person.id);
+                            const contextParts: string[] = [];
+                            if (ctx && ctx.parents.length > 0) {
+                              contextParts.push(`${t.world.missingParentsPrefix} ${ctx.parents.map(p => personName(p, locale)).join(", ")}`);
+                            }
+                            if (ctx && ctx.spouses.length > 0) {
+                              contextParts.push(`${t.world.missingSpousePrefix} ${ctx.spouses.map(s => personName(s, locale)).join(", ")}`);
+                            }
+                            return (
+                              <div key={person.id} className="world-missing-row">
+                                <button
+                                  type="button"
+                                  className="world-missing-person-btn"
+                                  onClick={() => onSelectPerson(person.id)}
+                                >
+                                  <PersonAvatar person={person} size="small" />
+                                  <div className="world-missing-person-meta">
+                                    <div className="world-missing-person-head">
+                                      <strong>{personName(person, locale)}</strong>
+                                      {person.birthYear && (
+                                        <span className="world-missing-year-badge">{t.world.missingBornYear(person.birthYear)}</span>
+                                      )}
+                                    </div>
+                                    {contextParts.length > 0 && (
+                                      <small>{contextParts.join(" · ")}</small>
+                                    )}
+                                  </div>
+                                </button>
+                                {onSuggestEdit && (
+                                  <button
+                                    type="button"
+                                    className="world-missing-edit-btn"
+                                    onClick={() => onSuggestEdit(person)}
+                                  >
+                                    ✏️ {t.world.missingSuggestEdit}
+                                  </button>
+                                )}
+                              </div>
+                            );
+                          })}
                         </div>
                       )}
                     </div>
                   )}
                 </div>
               )}
+            </div>
+          ) : activeTab === "flow" && activeFlow ? (
+            <div className="world-flow-detail">
+              <div className="world-country-hero">
+                <div className="world-country-hero-top">
+                  <div className="world-country-title-wrap">
+                    <span className="world-country-flag">
+                      {activeFlow.from.flag} {arrowChar} {activeFlow.to.flag}
+                    </span>
+                    <div>
+                      <h3>
+                        {countryDisplayName(activeFlow.from, locale)} {arrowChar}{" "}
+                        {countryDisplayName(activeFlow.to, locale)}
+                      </h3>
+                      <p>{t.world.routesCount(activeFlow.count)}</p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    className="button ghost small-btn"
+                    onClick={() => { setActiveFlowId(null); setActiveTab("insights"); }}
+                  >
+                    {t.world.flowBackToInsights}
+                  </button>
+                </div>
+
+                <div className="world-country-badges">
+                  <span className="world-stat-pill alive">
+                    {t.world.routesCount(activeFlow.count)}
+                  </span>
+                  {activeFlow.earliestYear !== undefined && activeFlow.latestYear !== undefined && (
+                    <span className="world-stat-pill years">
+                      <UiIcon name="calendar" size="xs" />{" "}
+                      {t.world.yearSpan(activeFlow.earliestYear, activeFlow.latestYear)}
+                    </span>
+                  )}
+                </div>
+
+                {(generationRange !== null || (timelineEnabled && timelineYear !== null)) && (
+                  <p className="world-flows-hint">
+                    {t.world.flowFilterActiveNote(
+                      generationRange ? t.world.genRangeLabel(generationRange[0], generationRange[1]) : undefined,
+                      timelineEnabled ? timelineYear : null
+                    )}
+                  </p>
+                )}
+              </div>
+
+              <div className="world-section-card">
+                <h4 className="world-section-title">{t.world.flowMembersTitle} ({activeFlow.members.length})</h4>
+                <div className="world-people-list">
+                  {activeFlow.members.map((member, idx) => (
+                    <article key={`${member.person.id}-${idx}`} className="world-person-card">
+                      <button
+                        type="button"
+                        className="world-person-main"
+                        onClick={() => onSelectPerson(member.person.id)}
+                      >
+                        <PersonAvatar person={member.person} size="small" />
+                        <div className="world-person-info">
+                          <strong>{personName(member.person, locale)}</strong>
+                          <small>
+                            {[
+                              member.person.birthYear ? String(member.person.birthYear) : undefined,
+                              locationMode === "birth" && member.parent
+                                ? t.world.flowFromParentPrefix(personName(member.parent, locale))
+                                : undefined,
+                            ]
+                              .filter(Boolean)
+                              .join(" · ")}
+                          </small>
+                        </div>
+                      </button>
+                      <div className="world-person-actions">
+                        <button
+                          type="button"
+                          className="world-action-chip"
+                          onClick={() => startJourney(member.person.id)}
+                          title={t.world.flowViewJourney}
+                        >
+                          🧭
+                        </button>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
             </div>
           ) : !selectedCountry ? (
             <div className="world-empty-country">
@@ -2032,6 +2840,16 @@ export default function WorldBirthMapView({
           )}
         </div>
       </aside>
+
+      {journeySearchOpen && (
+        <PersonSearchSheet
+          graph={graph}
+          title={t.world.journeySearchTitle}
+          placeholder={t.world.journeySearchPlaceholder}
+          onClose={() => setJourneySearchOpen(false)}
+          onSelectPerson={id => startJourney(id)}
+        />
+      )}
     </section>
   );
 }

@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { demoGraph, type FamilyGraph } from "./domain";
-import { buildWorldMapData, resolveLocationCountry } from "./world-geo";
+import {
+  buildPersonFamilyContext,
+  buildPersonJourney,
+  buildWorldMapData,
+  resolveLocationCountry,
+} from "./world-geo";
+import { getActiveTimelineEvents, WORLD_TIMELINE_EVENTS } from "./world-timeline-events";
 
 describe("world-geo country & place resolution", () => {
   it("resolves Hebrew and English country names and aliases", () => {
@@ -151,5 +157,118 @@ describe("world-geo country & place resolution", () => {
     // Gen 2 in demoGraph consists of children born in Israel whose Gen 1 parents were born in Morocco
     expect(data.countries.some(c => c.country.iso === "376")).toBe(true);
     expect(data.flows.some(f => f.from.iso === "504" && f.to.iso === "376")).toBe(true);
+  });
+
+  it("populates sorted flow members and year span matching flow count", () => {
+    const data = buildWorldMapData(demoGraph, "he", { mode: "birth" });
+    const flow = data.flows[0];
+    expect(flow.members).toHaveLength(flow.count);
+    const years = flow.members.map(m => m.year).filter((y): y is number => typeof y === "number");
+    for (let i = 1; i < years.length; i += 1) {
+      expect(years[i]).toBeGreaterThanOrEqual(years[i - 1]);
+    }
+    expect(flow.earliestYear).toBe(Math.min(...years));
+    expect(flow.latestYear).toBe(Math.max(...years));
+  });
+
+  it("builds person journey across birth/burial edge cases", () => {
+    const twoCountries = buildPersonJourney(
+      {
+        id: "j1",
+        familyId: "default",
+        name: "אברהם",
+        birthYear: 1920,
+        deathYear: 2005,
+        isAlive: false,
+        gender: "male",
+        birthCountry: "מרוקו",
+        burialPlace: "ירושלים",
+      },
+      "he"
+    );
+    expect(twoCountries.hasArc).toBe(true);
+    expect(twoCountries.sameCountry).toBe(false);
+    expect(twoCountries.stops).toHaveLength(2);
+    expect(twoCountries.missingBirth).toBe(false);
+    expect(twoCountries.missingBurial).toBe(false);
+
+    const birthOnly = buildPersonJourney(
+      {
+        id: "j2",
+        familyId: "default",
+        name: "נועה",
+        birthYear: 1995,
+        isAlive: true,
+        gender: "female",
+        birthCountry: "ישראל",
+      },
+      "he"
+    );
+    expect(birthOnly.hasArc).toBe(false);
+    expect(birthOnly.stops).toHaveLength(1);
+    expect(birthOnly.stops[0].kind).toBe("birth");
+    expect(birthOnly.missingBirth).toBe(false);
+    expect(birthOnly.missingBurial).toBe(false);
+
+    const sameCountry = buildPersonJourney(
+      {
+        id: "j3",
+        familyId: "default",
+        name: "דוד",
+        birthYear: 1940,
+        deathYear: 2010,
+        isAlive: false,
+        gender: "male",
+        birthCountry: "תל אביב",
+        burialPlace: "חולון",
+      },
+      "he"
+    );
+    expect(sameCountry.hasArc).toBe(false);
+    expect(sameCountry.sameCountry).toBe(true);
+    expect(sameCountry.stops).toHaveLength(2);
+
+    const missingBothDeceased = buildPersonJourney(
+      {
+        id: "j4",
+        familyId: "default",
+        name: "אלמוני",
+        deathYear: 1980,
+        isAlive: false,
+        gender: "male",
+      },
+      "he"
+    );
+    expect(missingBothDeceased.stops).toHaveLength(0);
+    expect(missingBothDeceased.missingBirth).toBe(true);
+    expect(missingBothDeceased.missingBurial).toBe(true);
+  });
+
+  it("extracts parent and spouse family context for missing-data rows", () => {
+    const graph: FamilyGraph = {
+      people: [
+        { id: "p1", familyId: "default", name: "הורה א", isAlive: false, gender: "male" },
+        { id: "p2", familyId: "default", name: "הורה ב", isAlive: false, gender: "female" },
+        { id: "s1", familyId: "default", name: "בת זוג", isAlive: true, gender: "female" },
+        { id: "c1", familyId: "default", name: "ילד", isAlive: true, gender: "male" },
+      ],
+      relationships: [
+        { familyId: "default", sourceId: "p1", targetId: "c1", type: "parent" },
+        { familyId: "default", sourceId: "p2", targetId: "c1", type: "parent" },
+        { familyId: "default", sourceId: "c1", targetId: "s1", type: "spouse" },
+      ],
+    };
+    const ctx = buildPersonFamilyContext(graph, "c1", "he");
+    expect(ctx.parents.map(p => p.name)).toEqual(["הורה א", "הורה ב"]);
+    expect(ctx.spouses.map(p => p.name)).toEqual(["בת זוג"]);
+  });
+
+  it("matches timeline point events and range bands", () => {
+    expect(getActiveTimelineEvents(1942, WORLD_TIMELINE_EVENTS).map(e => e.id)).toEqual(["holocaust"]);
+    expect(getActiveTimelineEvents(1948, WORLD_TIMELINE_EVENTS).map(e => e.id)).toEqual(["israel-independence"]);
+    expect(getActiveTimelineEvents(1956, WORLD_TIMELINE_EVENTS).map(e => e.id)).toEqual(["eliyahu-elbaz-aflou"]);
+    expect(getActiveTimelineEvents(1957, WORLD_TIMELINE_EVENTS).map(e => e.id)).toEqual(["elbaz-algeria-departure"]);
+    expect(getActiveTimelineEvents(1964, WORLD_TIMELINE_EVENTS).map(e => e.id)).toEqual(["amzalag-morocco-aliyah"]);
+    expect(getActiveTimelineEvents(1990, WORLD_TIMELINE_EVENTS)).toEqual([]);
   });
 });

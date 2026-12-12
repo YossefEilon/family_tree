@@ -43,12 +43,48 @@ export type CountryLocationStats = {
   topPlaces: Array<{ label: string; count: number }>;
 };
 
+export type FlowMember = {
+  person: Person;
+  parent?: Person;
+  year?: number;
+  fromRawLabel: string;
+  toRawLabel: string;
+};
+
 export type LocationFlow = {
   id: string;
   from: CountryEntry;
   to: CountryEntry;
   count: number;
+  earliestYear?: number;
+  latestYear?: number;
+  members: FlowMember[];
   examples: Array<{ label: string; year?: number }>;
+};
+
+export type JourneyStopKind = "birth" | "residence" | "burial";
+
+export type JourneyStop = {
+  kind: JourneyStopKind;
+  country: CountryEntry;
+  rawLabel: string;
+  year?: number;
+};
+
+export type PersonJourney = {
+  person: Person;
+  stops: JourneyStop[];
+  hasArc: boolean;
+  sameCountry: boolean;
+  missingBirth: boolean;
+  missingBurial: boolean;
+  unmappedBirthRaw?: string;
+  unmappedBurialRaw?: string;
+};
+
+export type PersonFamilyContext = {
+  parents: Person[];
+  spouses: Person[];
 };
 
 export type RegionBreakdown = {
@@ -1164,14 +1200,23 @@ export function buildWorldMapData(
       const flowKey = `${fromLoc.country.iso}->${toLoc.country.iso}`;
       const parent = personById.get(rel.sourceId);
       const child = personById.get(rel.targetId);
-      const exampleLabel = parent && child
+      if (!child) continue;
+      const exampleLabel = parent
         ? `${personName(parent, locale)} → ${personName(child, locale)}`
-        : "";
+        : personName(child, locale);
+      const member: FlowMember = {
+        person: child,
+        parent,
+        year: child.birthYear,
+        fromRawLabel: fromLoc.rawLabel,
+        toRawLabel: toLoc.rawLabel,
+      };
       const existing = flowMap.get(flowKey);
       if (existing) {
         existing.count += 1;
+        existing.members.push(member);
         if (exampleLabel && existing.examples.length < 5) {
-          existing.examples.push({ label: exampleLabel, year: child?.birthYear });
+          existing.examples.push({ label: exampleLabel, year: child.birthYear });
         }
       } else {
         flowMap.set(flowKey, {
@@ -1179,7 +1224,8 @@ export function buildWorldMapData(
           from: fromLoc.country,
           to: toLoc.country,
           count: 1,
-          examples: exampleLabel ? [{ label: exampleLabel, year: child?.birthYear }] : [],
+          members: [member],
+          examples: exampleLabel ? [{ label: exampleLabel, year: child.birthYear }] : [],
         });
       }
     }
@@ -1192,9 +1238,17 @@ export function buildWorldMapData(
 
       const flowKey = `${birthLoc.country.iso}->${burialLoc.country.iso}`;
       const exampleLabel = personName(person, locale);
+      const year = person.deathYear ?? person.birthYear;
+      const member: FlowMember = {
+        person,
+        year,
+        fromRawLabel: birthLoc.rawLabel,
+        toRawLabel: burialLoc.rawLabel,
+      };
       const existing = flowMap.get(flowKey);
       if (existing) {
         existing.count += 1;
+        existing.members.push(member);
         if (existing.examples.length < 5) {
           existing.examples.push({ label: exampleLabel, year: person.deathYear });
         }
@@ -1204,10 +1258,33 @@ export function buildWorldMapData(
           from: birthLoc.country,
           to: burialLoc.country,
           count: 1,
+          members: [member],
           examples: [{ label: exampleLabel, year: person.deathYear }],
         });
       }
     }
+  }
+
+  for (const flow of flowMap.values()) {
+    flow.members.sort((a, b) => {
+      const ya = a.year ?? 9999;
+      const yb = b.year ?? 9999;
+      if (ya !== yb) return ya - yb;
+      return personName(a.person, locale).localeCompare(personName(b.person, locale), locale);
+    });
+    const flowYears = flow.members
+      .map(m => m.year)
+      .filter((y): y is number => typeof y === "number" && Number.isFinite(y));
+    if (flowYears.length > 0) {
+      flow.earliestYear = Math.min(...flowYears);
+      flow.latestYear = Math.max(...flowYears);
+    }
+    flow.examples = flow.members.slice(0, 5).map(m => ({
+      label: mode === "birth" && m.parent
+        ? `${personName(m.parent, locale)} → ${personName(m.person, locale)}`
+        : personName(m.person, locale),
+      year: m.year,
+    }));
   }
 
   const flows = [...flowMap.values()].sort((a, b) => b.count - a.count || a.id.localeCompare(b.id));
@@ -1312,5 +1389,92 @@ export function buildWorldMapData(
     unmappedEntries,
     yearBounds,
     summary,
+  };
+}
+
+/**
+ * Builds the geographic life journey for a single person (birth, optional residence, and burial).
+ */
+export function buildPersonJourney(person: Person, locale: Locale): PersonJourney {
+  const birthRaw = (personBirthCountry(person, locale) ?? person.birthCountry ?? person.birthCountryEn ?? "").trim();
+  const burialRaw = (personBurialPlace(person, locale) ?? person.burialPlace ?? person.burialPlaceEn ?? "").trim();
+
+  const birthLoc = resolvePersonLocation(person, "birth", locale);
+  const burialLoc = resolvePersonLocation(person, "burial", locale);
+
+  const stops: JourneyStop[] = [];
+  if (birthLoc) {
+    stops.push({
+      kind: "birth",
+      country: birthLoc.country,
+      rawLabel: birthLoc.rawLabel,
+      year: person.birthYear,
+    });
+  }
+  if (burialLoc) {
+    stops.push({
+      kind: "burial",
+      country: burialLoc.country,
+      rawLabel: burialLoc.rawLabel,
+      year: person.deathYear,
+    });
+  }
+
+  const distinctIsos = new Set(stops.map(s => s.country.iso));
+  const deceased = isPersonDeceased(person);
+
+  return {
+    person,
+    stops,
+    hasArc: stops.length >= 2 && distinctIsos.size >= 2,
+    sameCountry: stops.length >= 2 && distinctIsos.size === 1,
+    missingBirth: !birthLoc,
+    missingBurial: deceased && !burialLoc,
+    unmappedBirthRaw: !birthLoc && birthRaw ? birthRaw : undefined,
+    unmappedBurialRaw: !burialLoc && burialRaw ? burialRaw : undefined,
+  };
+}
+
+/**
+ * Returns direct parents and spouses for a person to provide identifying context in missing-data lists.
+ */
+export function buildPersonFamilyContext(
+  graph: FamilyGraph,
+  personId: string,
+  locale: Locale
+): PersonFamilyContext {
+  const personById = new Map(graph.people.map(p => [p.id, p]));
+  const parents: Person[] = [];
+  const spousesList: Person[] = [];
+  const seenParent = new Set<string>();
+  const seenSpouse = new Set<string>();
+
+  for (const rel of graph.relationships) {
+    if (rel.type === "parent" && rel.targetId === personId) {
+      if (!seenParent.has(rel.sourceId)) {
+        const parent = personById.get(rel.sourceId);
+        if (parent) {
+          seenParent.add(rel.sourceId);
+          parents.push(parent);
+        }
+      }
+    } else if (rel.type === "spouse" && (rel.sourceId === personId || rel.targetId === personId)) {
+      const otherId = rel.sourceId === personId ? rel.targetId : rel.sourceId;
+      if (!seenSpouse.has(otherId)) {
+        const spouse = personById.get(otherId);
+        if (spouse) {
+          seenSpouse.add(otherId);
+          spousesList.push(spouse);
+        }
+      }
+    }
+  }
+
+  const sortByName = (a: Person, b: Person) =>
+    personName(a, locale).localeCompare(personName(b, locale), locale);
+
+  return {
+    parents: parents.sort(sortByName),
+    spouses: spousesList.sort(sortByName),
   };
 }

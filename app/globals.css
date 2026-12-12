@@ -10228,9 +10228,165 @@ body:not([data-time-travel="true"]):has(.pwa-install) .app-shell {
 }
 
 .world-timeline-slider {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  background: transparent;
+  accent-color: var(--brand);
+}
+
+.world-timeline-track-wrap {
+  position: relative;
   flex: 1;
   min-width: 0;
-  accent-color: var(--brand);
+  display: flex;
+  align-items: center;
+  height: 1.75rem;
+}
+
+.world-timeline-markers-overlay {
+  position: absolute;
+  inset-inline: 8px;
+  top: 50%;
+  height: 0.75rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.world-timeline-band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: rgba(217, 119, 6, 0.24);
+  border: 1px solid rgba(217, 119, 6, 0.45);
+  transition: background-color 0.15s ease;
+}
+
+.world-timeline-band.active {
+  background: rgba(217, 119, 6, 0.42);
+  border-color: #b45309;
+}
+
+.world-timeline-tick {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 2px;
+  border-radius: 2px;
+  background: #6366f1;
+  transform: translateX(-50%);
+  opacity: 0.72;
+}
+
+.world-timeline-tick.family {
+  background: #d97706;
+}
+
+.world-timeline-tick.active {
+  width: 3px;
+  opacity: 1;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35);
+}
+
+.world-timeline-events-strip {
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 0.1rem;
+}
+
+.world-timeline-events-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.world-timeline-event-chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 1.85rem;
+  padding: 0.22rem 0.58rem;
+  border-radius: 999px;
+  border: 1px solid #c7d2fe;
+  background: #ffffff;
+  color: #312e81;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.world-timeline-event-chip.family {
+  border-color: #fde68a;
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.world-timeline-event-chip:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(30, 27, 75, 0.1);
+}
+
+.world-timeline-event-chip.active {
+  background: #4f46e5;
+  border-color: #4338ca;
+  color: #ffffff;
+}
+
+.world-timeline-event-chip.family.active {
+  background: #d97706;
+  border-color: #b45309;
+  color: #ffffff;
+}
+
+.world-timeline-event-year {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.world-timeline-event-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.world-timeline-caption-item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.32rem 0.65rem;
+  border-radius: 10px;
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  color: #1e1b4b;
+  font-size: 0.78rem;
+}
+
+.world-timeline-caption-item.family {
+  background: #fef3c7;
+  border-color: #fcd34d;
+  color: #78350f;
+}
+
+.world-timeline-caption-year {
+  font-weight: 800;
+  padding: 0.08rem 0.4rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  font-variant-numeric: tabular-nums;
+}
+
+.world-timeline-caption-desc {
+  opacity: 0.85;
+  font-size: 0.74rem;
 }
 
 .world-mode-burial .world-timeline-slider {
@@ -11151,6 +11307,260 @@ body:not([data-time-travel="true"]):has(.pwa-install) .app-shell {
     min-height: 2.5rem;
     font-size: 0.86rem;
   }
+
+  .world-journey-card {
+    inset-inline: 0.45rem;
+    bottom: 0.45rem;
+    padding: 0.55rem 0.65rem;
+    gap: 0.42rem;
+    max-width: none;
+  }
+
+  .world-journey-stops-inline {
+    gap: 0.28rem;
+  }
+
+  .world-journey-stop-pill {
+    font-size: 0.71rem;
+    padding: 0.14rem 0.42rem;
+  }
+
+  .world-journey-card-actions {
+    gap: 0.35rem;
+  }
+
+  .world-journey-action-btn {
+    font-size: 0.74rem;
+    padding: 0.32rem 0.58rem;
+  }
+
+  .world-timeline-event-chip {
+    min-height: 2rem;
+    font-size: 0.76rem;
+    padding: 0.25rem 0.65rem;
+  }
+}
+
+/* Person Journey Card & Missing Birthplace Task List */
+.world-journey-card {
+  position: absolute;
+  bottom: 0.75rem;
+  inset-inline-start: 0.75rem;
+  inset-inline-end: 3.75rem;
+  max-width: 34rem;
+  z-index: 12;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border: 1px solid #c7d2fe;
+  border-radius: 16px;
+  padding: 0.7rem 0.85rem;
+  box-shadow: 0 12px 30px rgba(30, 27, 75, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.world-journey-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.world-journey-person {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.world-journey-person-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.world-journey-person-meta strong {
+  font-size: 0.95rem;
+  color: #1e1b4b;
+}
+
+.world-journey-stops-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.world-journey-stop-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.world-journey-stop-pill.burial {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #92400e;
+}
+
+.world-journey-missing-note {
+  font-size: 0.74rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.world-journey-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.world-journey-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.34rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.world-journey-action-btn.primary {
+  background: #4f46e5;
+  border-color: #4338ca;
+  color: #ffffff;
+}
+
+.world-journey-action-btn.story {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+  color: #065f46;
+}
+
+.world-flow-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.world-missing-search {
+  width: 100%;
+  padding: 0.48rem 0.72rem;
+  border-radius: 10px;
+  border: 1px solid #fcd34d;
+  background: #ffffff;
+  font-size: 0.82rem;
+  color: #1e1b4b;
+}
+
+.world-missing-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  max-height: 22rem;
+  overflow-y: auto;
+  padding-inline-end: 0.15rem;
+}
+
+.world-missing-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding: 0.42rem 0.5rem;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #fde68a;
+}
+
+.world-missing-person-btn {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  text-align: start;
+  cursor: pointer;
+}
+
+.world-missing-person-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.world-missing-person-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.world-missing-person-head strong {
+  font-size: 0.84rem;
+  color: #1e1b4b;
+}
+
+.world-missing-person-meta small {
+  font-size: 0.74rem;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.world-missing-year-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.06rem 0.38rem;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #4338ca;
+}
+
+.world-missing-raw-badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.06rem 0.38rem;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.world-missing-edit-btn {
+  flex-shrink: 0;
+  padding: 0.28rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid #c7d2fe;
+  background: #eef2ff;
+  color: #3730a3;
+  font-size: 0.73rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.world-missing-edit-btn:hover {
+  background: #e0e7ff;
 }
 
 
