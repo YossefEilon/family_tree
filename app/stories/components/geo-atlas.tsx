@@ -1,11 +1,11 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import type { Locale } from "@/lib/i18n";
 import type { GeoStation } from "@/lib/stories-data";
 import type { StoryId } from "@/lib/stories-catalog";
 import { buildAtlasForStory } from "@/lib/stories-atlas-config";
-import { renderWithLinks } from "./render-links";
+import { renderBidiText, renderWithLinks } from "./render-links";
 import { UiIcon } from "../../ui-icon";
 import { StoriesAtlasMap } from "./stories-atlas-map";
 import { StoryChapterStamp, inferHeritageStampRegion } from "./story-chapter-ornament";
@@ -41,8 +41,16 @@ export function GeoAtlas({
 }: GeoAtlasProps) {
   const isEn = locale === "en";
   const detailRef = useRef<HTMLDivElement | null>(null);
+  const railListRef = useRef<HTMLDivElement | null>(null);
   const safeIdx = Math.min(Math.max(activeIndex, 0), Math.max(stations.length - 1, 0));
   const current = stations[safeIdx];
+
+  useEffect(() => {
+    const rail = railListRef.current;
+    if (!rail) return;
+    const activeBtn = rail.querySelector<HTMLElement>(".geo-btn.active");
+    activeBtn?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  }, [safeIdx]);
   const atlas = storyId ? buildAtlasForStory(storyId, stations) : null;
   const activeStop = atlas?.stops[safeIdx];
   const activeStampRegion =
@@ -98,7 +106,7 @@ export function GeoAtlas({
           )}
         </div>
 
-        <div className="geo-rail-list" role="tablist">
+        <div ref={railListRef} className="geo-rail-list" role="tablist">
           {stations.map((g, i) => (
             <button
               key={g.id || i}
@@ -110,8 +118,8 @@ export function GeoAtlas({
             >
               <span className="geo-step-dot">{i + 1}</span>
               <span className="geo-btn-copy">
-                <strong>{g.name}</strong>
-                <span>{g.region}</span>
+                <strong>{renderBidiText(g.name, !isEn)}</strong>
+                <span>{renderBidiText(g.region, !isEn)}</span>
               </span>
               <span className="geo-btn-arrow" aria-hidden="true">
                 {isEn ? "→" : "←"}
@@ -125,7 +133,7 @@ export function GeoAtlas({
       <article ref={detailRef} className="geo-detail">
         <div className="geo-detail-head">
           <div className="stage-meta">
-            <span className="stage-era">{current.branch}</span>
+            <span className="stage-era">{renderBidiText(current.branch, !isEn)}</span>
             <span className="stage-loc">
               {isEn
                 ? `Station ${safeIdx + 1} of ${stations.length}`
@@ -160,9 +168,9 @@ export function GeoAtlas({
           </div>
         </div>
 
-        <h3 className="geo-detail-title">{current.name}</h3>
-        <p className="geo-detail-region"><UiIcon name="location" size="xs" /> {current.region}</p>
-        <p className="geo-detail-desc">{renderWithLinks(current.desc)}</p>
+        <h3 className="geo-detail-title">{renderBidiText(current.name, !isEn)}</h3>
+        <p className="geo-detail-region"><UiIcon name="location" size="xs" /> {renderBidiText(current.region, !isEn)}</p>
+        <p className="geo-detail-desc">{renderWithLinks(current.desc, !isEn)}</p>
 
         <div className="geo-figures-box">
           <strong>{figuresHeading}</strong>

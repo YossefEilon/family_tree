@@ -104,7 +104,7 @@ export default function PersonStoriesIndexClient() {
                 >
                   <button
                     type="button"
-                    className={`person-stories-filter-pill ${dynastyFilter === "all" ? "active" : ""}`}
+                    className={`person-stories-filter-pill person-stories-filter-all ${dynastyFilter === "all" ? "active" : ""}`}
                     onClick={() => setDynastyFilter("all")}
                   >
                     {t.stories.personalBiographiesAll}
@@ -128,6 +128,18 @@ export default function PersonStoriesIndexClient() {
         {filteredStories.length === 0 ? (
           <div className="person-stories-index-empty">
             <p>{t.stories.personalBiographiesEmpty}</p>
+            {(query.trim() !== "" || dynastyFilter !== "all") && (
+              <button
+                type="button"
+                className="person-stories-reset-btn"
+                onClick={() => {
+                  setQuery("");
+                  setDynastyFilter("all");
+                }}
+              >
+                {isEn ? "Reset search & filters" : "איפוס חיפוש וסינון"}
+              </button>
+            )}
           </div>
         ) : (
           <section

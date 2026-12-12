@@ -32,22 +32,24 @@ export function ResponsiveSvgScroll({
     startX: 0,
     scrollLeft: 0,
   });
-  const [fitToScreen, setFitToScreen] = useState(false);
+  const [fitOverride, setFitOverride] = useState<boolean | null>(null);
+  const [isMobile, setIsMobile] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
 
   useEffect(() => {
-    if (!defaultFitOnMobile || typeof window === "undefined") return;
-    if (window.innerWidth <= 640) {
-      setFitToScreen(true);
-    }
-  }, [defaultFitOnMobile]);
+    if (typeof window === "undefined") return;
+    const mq = window.matchMedia("(max-width: 640px)");
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  const fitToScreen = fitOverride ?? (defaultFitOnMobile && isMobile);
 
   useEffect(() => {
     const el = scrollerRef.current;
     if (!el || fitToScreen) return;
-    // Always start at the logical beginning of the diagram:
-    // LTR timelines (e.g. 1870 -> 2010) start at scrollLeft = 0;
-    // RTL lineage trees start at the right edge (scrollLeft = 0 in RTL or max).
     el.scrollLeft = 0;
   }, [diagramDir, fitToScreen]);
 
@@ -94,7 +96,7 @@ export function ResponsiveSvgScroll({
         <button
           type="button"
           className={`responsive-svg-toggle ${fitToScreen ? "active" : ""}`}
-          onClick={() => setFitToScreen((prev) => !prev)}
+          onClick={() => setFitOverride(!fitToScreen)}
           aria-pressed={fitToScreen}
         >
           {fitToScreen
@@ -110,7 +112,7 @@ export function ResponsiveSvgScroll({
       <div
         ref={scrollerRef}
         dir={diagramDir}
-        className={`podlowski-svg-scroll ${fitToScreen ? "is-fit" : "is-scrollable"} ${isDragging ? "is-dragging" : ""}`}
+        className={`podlowski-svg-scroll ${defaultFitOnMobile ? "default-fit-mobile" : ""} ${fitToScreen ? "is-fit" : "is-scrollable is-zoomed"} ${isDragging ? "is-dragging" : ""}`}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={endDrag}

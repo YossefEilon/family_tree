@@ -14935,7 +14935,7 @@ body[data-time-travel="true"] .pwa-install {
 [dir="rtl"] .person-story-prose p,
 [dir="rtl"] .person-story-quote,
 [dir="rtl"] .person-story-intro {
-  text-align: right;
+  text-align: right !important;
 }
 
 [dir="ltr"] .person-story-narrative,
@@ -14943,7 +14943,7 @@ body[data-time-travel="true"] .pwa-install {
 [dir="ltr"] .person-story-prose p,
 [dir="ltr"] .person-story-quote,
 [dir="ltr"] .person-story-intro {
-  text-align: left;
+  text-align: left !important;
 }
 
 .person-story-prose p {
@@ -15140,4 +15140,202 @@ body[data-time-travel="true"] .pwa-install {
   .personal-story-card-footer {
     padding: 8px 14px 12px;
   }
+
+  /* Default Fit-to-Screen on mobile for Gantt/bar charts with right-side labels */
+  .podlowski-svg-scroll.default-fit-mobile:not(.is-zoomed) .podlowski-viz-svg {
+    min-width: 0;
+    width: 100%;
+  }
+
+  /* Fade only the trailing overflow edge of breadcrumbs so the first pill never clips */
+  [dir="rtl"] .person-story-breadcrumbs {
+    padding-inline: 0 22px;
+    -webkit-mask-image: linear-gradient(to left, transparent 0, #000 22px, #000 100%);
+    mask-image: linear-gradient(to left, transparent 0, #000 22px, #000 100%);
+  }
+
+  [dir="ltr"] .person-story-breadcrumbs {
+    padding-inline: 0 22px;
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 22px), transparent 100%);
+    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 22px), transparent 100%);
+  }
+
+  /* Pin "All" chip sticky at start of dynasty filter strip */
+  .person-stories-filter-all {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 2;
+    box-shadow: 0 0 0 2px #f2e8d5;
+  }
+
+  /* Larger touch targets on mobile */
+  .reading-scale-btn {
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  .person-stories-filter-pill,
+  .branch-chip {
+    min-height: 40px;
+  }
+
+  .person-story-hero-top-row {
+    align-items: flex-start;
+  }
+
+  .mobile-bottom-nav-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+}
+
+/* Fix white-on-beige heading in Memorial tab outside dark Eissenstat band */
+.eissenstat-yahrzeit-block h3 {
+  color: #1e293b;
+}
+
+.eissenstat-memorial-band .eissenstat-yahrzeit-block h3 {
+  color: #f4f7f5;
+}
+
+@media (prefers-color-scheme: dark) {
+  .eissenstat-yahrzeit-block h3 {
+    color: #f1f5f9;
+  }
+}
+
+/* Fix RTL <ol> source list numbering (".1" -> "1.") & clarify clickable links */
+.podlowski-sources-list,
+.person-story-sources {
+  list-style: none !important;
+  counter-reset: story-src-counter;
+  padding-inline-start: 0 !important;
+}
+
+.podlowski-sources-list li,
+.person-story-sources li {
+  counter-increment: story-src-counter;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.podlowski-sources-list li::before,
+.person-story-sources li::before {
+  content: counter(story-src-counter) ".";
+  direction: ltr;
+  unicode-bidi: isolate;
+  flex: 0 0 auto;
+  min-width: 1.9em;
+  font-weight: 700;
+  color: #475569;
+}
+
+.person-story-sources a,
+.podlowski-sources-list a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+}
+
+/* Atlas Map Zoom Controls, Pannable Viewport, Larger Pin Targets & Edge-Clamped Labels */
+.stories-atlas-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  background: rgba(15, 23, 42, 0.04);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  font-size: 0.76rem;
+  color: #475569;
+}
+
+.stories-atlas-zoom-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.stories-atlas-zoom-btn {
+  min-width: 34px;
+  min-height: 34px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.stories-atlas-zoom-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.stories-atlas-zoom-readout {
+  min-width: 34px;
+  text-align: center;
+  font-weight: 700;
+  direction: ltr;
+}
+
+.stories-atlas-scroll-wrap {
+  width: 100%;
+  overflow: hidden;
+}
+
+.stories-atlas-scroll-wrap.is-zoomed {
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+}
+
+.stories-atlas-pin {
+  min-width: 38px;
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stories-atlas-pin-label.label-align-right {
+  left: auto;
+  right: 0;
+  transform: translateY(-2px);
+}
+
+.stories-atlas-pin.is-active .stories-atlas-pin-label.label-align-right,
+.stories-atlas-pin:hover .stories-atlas-pin-label.label-align-right {
+  transform: translateY(0);
+}
+
+.stories-atlas-pin-label.label-align-left {
+  left: 0;
+  transform: translateY(-2px);
+}
+
+.stories-atlas-pin.is-active .stories-atlas-pin-label.label-align-left,
+.stories-atlas-pin:hover .stories-atlas-pin-label.label-align-left {
+  transform: translateY(0);
+}
+
+/* Reset filters button in empty search states */
+.person-stories-reset-btn {
+  margin-top: 10px;
+  padding: 9px 18px;
+  min-height: 42px;
+  border-radius: 999px;
+  border: 1px solid #8a4b16;
+  background: #8a4b16;
+  color: #fdf8ec;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+/* Better contrast for disabled prev/next chapter buttons */
+.chapter-nav-btn:disabled {
+  opacity: 0.65;
+  color: #64748b;
 }

@@ -227,6 +227,15 @@ export default function StoriesPage() {
           {filteredChronicles.length === 0 ? (
             <div className="person-stories-index-empty">
               <p>{t.stories.familyChroniclesEmpty}</p>
+              {query.trim() !== "" && (
+                <button
+                  type="button"
+                  className="person-stories-reset-btn"
+                  onClick={() => setQuery("")}
+                >
+                  {isEn ? "Reset search" : "איפוס חיפוש"}
+                </button>
+              )}
             </div>
           ) : (
             <section

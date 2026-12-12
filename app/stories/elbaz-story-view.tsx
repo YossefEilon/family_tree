@@ -507,7 +507,9 @@ export default function ElbazStoryView({
             <p>
               {isEn
                 ? "Eliyahu Elbaz (1923–1956), eldest son of Rabbi Ben-Zion and Nedjma Elbaz, fought in the French Army in WWII and worked clandestinely in Aflou to fund arms for Israel's defense. Assassinated in the family shop on November 25, 1956 — and officially recognized as a Martyr (Harug Malchut) by the State of Israel in 2020 — he rests in Aflou beside his sister Louise (Saada) Elbaz z\"l."
-                : "אליהו אלבז (1923–1956), בנם הבכור של הרב בן ציון ונג׳מה אלבז, נלחם בצבא הצרפתי במלחמת העולם השנייה ופעל במחתרת באפלו לגיוס כספים לרכישת נשק לצה״ל. הוא נרצח בחנות המשפחה במוצאי שבת, אור לכ״ב בכסלו תשי״ז, הוכר רשמית כהרוג מלכות בשנת 2020, ונטמן באפלו לצד אחותו לואיז (סעדה) אלבז ז״ל."}
+                : renderBidiText(
+                    "אליהו אלבז (1923–1956), בנם הבכור של הרב בן ציון ונג׳מה אלבז, נלחם בצבא הצרפתי במלחמת העולם השנייה ופעל במחתרת באפלו לגיוס כספים לרכישת נשק לצה״ל. הוא נרצח בחנות המשפחה במוצאי שבת, אור לכ״ב בכסלו תשי״ז, הוכר רשמית כהרוג מלכות בשנת 2020, ונטמן באפלו לצד אחותו לואיז (סעדה) אלבז ז״ל.",
+                  )}
             </p>
             <div className="podlowski-cta-row">
               <Link href={personStoryHref("eliyahu-elbaz")} className="wing-cta elbaz-cta-primary">
