@@ -3,6 +3,10 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { initialStoriesData, storiesDataSchema } from "./stories-data";
 import { initialStoriesDataEn } from "./stories-data-en";
+import { elbazStoryHe, elbazStorySchema } from "./elbaz-story-data";
+import { elbazStoryEn } from "./elbaz-story-data-en";
+import { amzalagStoryHe, amzalagStorySchema } from "./amzalag-story-data";
+import { amzalagStoryEn } from "./amzalag-story-data-en";
 import { podlowskiStoryHe, podlowskiStorySchema } from "./podlowski-story-data";
 import { podlowskiStoryEn } from "./podlowski-story-data-en";
 import { eissenstatStoryHe, eissenstatStorySchema } from "./eissenstat-story-data";
@@ -11,39 +15,10 @@ import { storyPortraits } from "./stories-portraits";
 import { STORIES_CATALOG, getStoryCatalogEntry, parseStoryId } from "./stories-catalog";
 import { buildAtlasForStory, STORY_STATION_PLACEMENTS } from "./stories-atlas-config";
 
-describe("Family Stories Data", () => {
-  it("validates initialStoriesData against storiesDataSchema", () => {
-    const parsed = storiesDataSchema.safeParse(initialStoriesData);
-    expect(parsed.success).toBe(true);
-  });
-
-  it("contains all required chapters for Elbaz and Amzalag", () => {
-    expect(initialStoriesData.elbazChapters.length).toBeGreaterThanOrEqual(6);
-    expect(initialStoriesData.amzalagChapters.length).toBeGreaterThanOrEqual(5);
-
-    // Verify key titles exist
-    expect(initialStoriesData.elbazChapters[0].title).toContain("דמנאת");
-    expect(initialStoriesData.elbazChapters[4].title).toContain("אליהו אלבז הי״ד");
-    expect(initialStoriesData.amzalagChapters[0].title).toContain("יוסף ורחל אמזלג");
-    expect(initialStoriesData.amzalagChapters[4].title).toContain("מבצע יכין");
-  });
-
-  it("contains heritage stations and name continuity chains", () => {
-    expect(initialStoriesData.geoStations.length).toBe(6);
-    expect(initialStoriesData.geoStations.map((s) => s.id)).toEqual([
-      "demnate",
-      "ghardaia",
-      "aflou",
-      "casablanca",
-      "jerusalem",
-      "kiryat_ata",
-    ]);
-
-    expect(Object.keys(initialStoriesData.nameChains)).toContain("moshe");
-    expect(Object.keys(initialStoriesData.nameChains)).toContain("yosef");
-    expect(Object.keys(initialStoriesData.nameChains)).toContain("yaakov");
-    expect(Object.keys(initialStoriesData.nameChains)).toContain("miriam");
-    expect(Object.keys(initialStoriesData.nameChains)).toContain("yitzhak_matriarchs");
+describe("Legacy Stories Schema Compatibility", () => {
+  it("validates initialStoriesData and initialStoriesDataEn against storiesDataSchema", () => {
+    expect(storiesDataSchema.safeParse(initialStoriesData).success).toBe(true);
+    expect(storiesDataSchema.safeParse(initialStoriesDataEn).success).toBe(true);
   });
 
   it("includes founding portraits matching storyPortraits dictionary", () => {
@@ -52,17 +27,68 @@ describe("Family Stories Data", () => {
     expect(storyPortraits.yaakov).toBeDefined();
     expect(storyPortraits.moshe_m).toBeDefined();
     expect(storyPortraits.perla).toBeDefined();
-    expect(initialStoriesData.peopleRoster.length).toBeGreaterThanOrEqual(18);
+  });
+});
+
+describe("Elbaz & Zenou Family Story Data", () => {
+  it("validates Hebrew and English Elbaz story data against elbazStorySchema", () => {
+    expect(elbazStorySchema.safeParse(elbazStoryHe).success).toBe(true);
+    expect(elbazStorySchema.safeParse(elbazStoryEn).success).toBe(true);
   });
 
-  it("validates initialStoriesDataEn and keeps full structural parity with Hebrew stories", () => {
-    const parsed = storiesDataSchema.safeParse(initialStoriesDataEn);
-    expect(parsed.success).toBe(true);
-    expect(initialStoriesDataEn.elbazChapters.length).toBe(initialStoriesData.elbazChapters.length);
-    expect(initialStoriesDataEn.amzalagChapters.length).toBe(initialStoriesData.amzalagChapters.length);
-    expect(initialStoriesDataEn.geoStations.map((s) => s.id)).toEqual(initialStoriesData.geoStations.map((s) => s.id));
-    expect(Object.keys(initialStoriesDataEn.nameChains)).toEqual(Object.keys(initialStoriesData.nameChains));
-    expect(initialStoriesDataEn.peopleRoster.map((p) => p.key)).toEqual(initialStoriesData.peopleRoster.map((p) => p.key));
+  it("contains all 6 chapters, 3 origins, 6 yahrzeits, 4 cemeteries, 5 stations, 14 figures, and 12 sources", () => {
+    expect(elbazStoryHe.chapters).toHaveLength(6);
+    expect(elbazStoryHe.origins).toHaveLength(3);
+    expect(elbazStoryHe.yahrzeits).toHaveLength(6);
+    expect(elbazStoryHe.cemeteries).toHaveLength(4);
+    expect(elbazStoryHe.geoStations).toHaveLength(5);
+    expect(elbazStoryHe.figures).toHaveLength(14);
+    expect(elbazStoryHe.sources).toHaveLength(12);
+    expect(elbazStoryHe.chapters[0].title).toContain("דמנאת");
+    expect(elbazStoryHe.chapters[4].title).toContain("אליהו אלבז הי״ד");
+    expect(elbazStoryHe.chapters[4].emphasis?.numeral).toBe("1956");
+  });
+
+  it("maintains structural parity between Hebrew and English Elbaz story data", () => {
+    expect(elbazStoryEn.chapters.map((c) => c.id)).toEqual(elbazStoryHe.chapters.map((c) => c.id));
+    expect(elbazStoryEn.origins.map((o) => o.id)).toEqual(elbazStoryHe.origins.map((o) => o.id));
+    expect(elbazStoryEn.yahrzeits.map((y) => y.id)).toEqual(elbazStoryHe.yahrzeits.map((y) => y.id));
+    expect(elbazStoryEn.cemeteries.map((c) => c.id)).toEqual(elbazStoryHe.cemeteries.map((c) => c.id));
+    expect(elbazStoryEn.geoStations.map((s) => s.id)).toEqual(elbazStoryHe.geoStations.map((s) => s.id));
+    expect(Object.keys(elbazStoryEn.nameChains)).toEqual(Object.keys(elbazStoryHe.nameChains));
+    expect(elbazStoryEn.figures.map((f) => f.key)).toEqual(elbazStoryHe.figures.map((f) => f.key));
+    expect(elbazStoryEn.sources.map((s) => s.id)).toEqual(elbazStoryHe.sources.map((s) => s.id));
+  });
+});
+
+describe("Amzallag & Chriqui Family Story Data", () => {
+  it("validates Hebrew and English Amzallag story data against amzalagStorySchema", () => {
+    expect(amzalagStorySchema.safeParse(amzalagStoryHe).success).toBe(true);
+    expect(amzalagStorySchema.safeParse(amzalagStoryEn).success).toBe(true);
+  });
+
+  it("contains all 5 chapters, 3 origins, 3 yahrzeits, 3 cemeteries, 4 stations, 5 figures, and 5 sources", () => {
+    expect(amzalagStoryHe.chapters).toHaveLength(5);
+    expect(amzalagStoryHe.origins).toHaveLength(3);
+    expect(amzalagStoryHe.yahrzeits).toHaveLength(3);
+    expect(amzalagStoryHe.cemeteries).toHaveLength(3);
+    expect(amzalagStoryHe.geoStations).toHaveLength(4);
+    expect(amzalagStoryHe.figures).toHaveLength(5);
+    expect(amzalagStoryHe.sources).toHaveLength(5);
+    expect(amzalagStoryHe.chapters[0].title).toContain("יוסף ורחל אמזלג");
+    expect(amzalagStoryHe.chapters[4].title).toContain("מבצע יכין");
+    expect(amzalagStoryHe.chapters[4].emphasis?.numeral).toBe("1964");
+  });
+
+  it("maintains structural parity between Hebrew and English Amzallag story data", () => {
+    expect(amzalagStoryEn.chapters.map((c) => c.id)).toEqual(amzalagStoryHe.chapters.map((c) => c.id));
+    expect(amzalagStoryEn.origins.map((o) => o.id)).toEqual(amzalagStoryHe.origins.map((o) => o.id));
+    expect(amzalagStoryEn.yahrzeits.map((y) => y.id)).toEqual(amzalagStoryHe.yahrzeits.map((y) => y.id));
+    expect(amzalagStoryEn.cemeteries.map((c) => c.id)).toEqual(amzalagStoryHe.cemeteries.map((c) => c.id));
+    expect(amzalagStoryEn.geoStations.map((s) => s.id)).toEqual(amzalagStoryHe.geoStations.map((s) => s.id));
+    expect(Object.keys(amzalagStoryEn.nameChains)).toEqual(Object.keys(amzalagStoryHe.nameChains));
+    expect(amzalagStoryEn.figures.map((f) => f.key)).toEqual(amzalagStoryHe.figures.map((f) => f.key));
+    expect(amzalagStoryEn.sources.map((s) => s.id)).toEqual(amzalagStoryHe.sources.map((s) => s.id));
   });
 });
 
@@ -123,24 +149,29 @@ describe("Eissenstat Family Story Data", () => {
 });
 
 describe("Stories Catalog", () => {
-  it("registers all three chronicles with Hebrew and English metadata", () => {
-    expect(STORIES_CATALOG.map((s) => s.id)).toEqual(["elbaz_amzalag", "podlowski", "eissenstat"]);
+  it("registers all four chronicles with Hebrew and English metadata", () => {
+    expect(STORIES_CATALOG.map((s) => s.id)).toEqual(["elbaz", "amzalag", "podlowski", "eissenstat"]);
     for (const entry of STORIES_CATALOG) {
       expect(entry.title.he.length).toBeGreaterThan(0);
       expect(entry.title.en.length).toBeGreaterThan(0);
       expect(entry.metaChips.he.length).toBe(entry.metaChips.en.length);
+      expect(entry.editable).toBe(false);
     }
   });
 
   it("parses story ids safely with fallback", () => {
+    expect(parseStoryId("elbaz")).toBe("elbaz");
+    expect(parseStoryId("elbaz_amzalag")).toBe("elbaz");
+    expect(parseStoryId("amzalag")).toBe("amzalag");
+    expect(parseStoryId("amzallag")).toBe("amzalag");
     expect(parseStoryId("podlowski")).toBe("podlowski");
     expect(parseStoryId("eissenstat")).toBe("eissenstat");
-    expect(parseStoryId("elbaz_amzalag")).toBe("elbaz_amzalag");
-    expect(parseStoryId("unknown")).toBe("elbaz_amzalag");
-    expect(parseStoryId(null)).toBe("elbaz_amzalag");
+    expect(parseStoryId("unknown")).toBe("elbaz");
+    expect(parseStoryId(null)).toBe("elbaz");
+    expect(getStoryCatalogEntry("elbaz").editable).toBe(false);
+    expect(getStoryCatalogEntry("amzalag").editable).toBe(false);
     expect(getStoryCatalogEntry("podlowski").editable).toBe(false);
     expect(getStoryCatalogEntry("eissenstat").editable).toBe(false);
-    expect(getStoryCatalogEntry("elbaz_amzalag").editable).toBe(true);
   });
 
   it("links every story catalog coverSrc to an existing static WebP asset", () => {
@@ -153,9 +184,10 @@ describe("Stories Catalog", () => {
 });
 
 describe("Stories Interactive Atlas Config", () => {
-  it("maps every geoStation in all three chronicles to calibrated coordinates and valid stamps", () => {
+  it("maps every geoStation in all four chronicles to calibrated coordinates and valid stamps", () => {
     const datasets = [
-      { storyId: "elbaz_amzalag" as const, stations: initialStoriesData.geoStations },
+      { storyId: "elbaz" as const, stations: elbazStoryHe.geoStations },
+      { storyId: "amzalag" as const, stations: amzalagStoryHe.geoStations },
       { storyId: "podlowski" as const, stations: podlowskiStoryHe.geoStations },
       { storyId: "eissenstat" as const, stations: eissenstatStoryHe.geoStations },
     ];

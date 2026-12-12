@@ -4,7 +4,7 @@ export const bentzionElbazStoryHe: PersonStoryData = personStoryDataSchema.parse
   slug: "bentzion-elbaz",
   personId: "1a6bd34c-547f-468f-9562-79ebaf8f6a5c",
   theme: "warm",
-  relatedFamilyStoryId: "elbaz_amzalag",
+  relatedFamilyStoryId: "elbaz",
   hero: {
     imageSrc: "/assets/person-stories/bentzion-elbaz/ghardaia-hero.webp",
     imageAlt:

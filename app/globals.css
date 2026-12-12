@@ -8697,7 +8697,7 @@ body:not([data-time-travel="true"]):has(.pwa-install) .app-shell {
 
 .story-switcher-bar {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 14px;
   margin-bottom: 0;
 }
@@ -11504,6 +11504,251 @@ body:not([data-time-travel="true"]):has(.pwa-install) .app-shell {
   .story-section-footer-emerald .story-section-foot-next {
     background: linear-gradient(135deg, #1b262c 0%, #172b24 100%);
     border-color: rgba(100, 196, 162, 0.4);
+  }
+}
+
+/* ==========================================================================
+   ELBAZ (WARM TERRACOTTA) & AMZALLAG (MOROCCAN COBALT & GOLD) THEMES
+   ========================================================================== */
+.elbaz-hero {
+  background: linear-gradient(135deg, #5a2c12 0%, #8c4a1c 56%, #b86b28 100%);
+}
+
+.elbaz-verdict-card {
+  border-inline-start: 4px solid #b86b28;
+}
+
+.elbaz-cta-primary {
+  background: #8c4a1c !important;
+  color: #ffffff !important;
+  border-color: #8c4a1c !important;
+}
+
+.elbaz-cta-primary:hover {
+  background: #6f3812 !important;
+}
+
+.elbaz-origin-card {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.elbaz-origin-card.is-dimmed,
+.amzalag-origin-card.is-dimmed {
+  opacity: 0.42;
+}
+
+.elbaz-origin-card.origin-demnate { border-top: 5px solid #8c4a1c; }
+.elbaz-origin-card.origin-ghardaia { border-top: 5px solid #2d6a4f; }
+.elbaz-origin-card.origin-aflou { border-top: 5px solid #9b2c2c; }
+
+.elbaz-origin-tag {
+  background: #f5ebe0;
+  color: #7c3f14;
+}
+
+.elbaz-origin-region,
+.amzalag-origin-region {
+  display: block;
+  font-size: 0.82rem;
+  color: #5c686e;
+  margin-bottom: 8px;
+}
+
+/* Cobalt Theme (Amzallag & Chriqui) */
+.story-switcher-theme-cobalt.active::before {
+  background: #1e4b7a;
+}
+
+.story-switcher-theme-cobalt .story-switcher-eyebrow {
+  color: #1e4b7a;
+}
+
+.story-switcher-theme-cobalt.active {
+  border-color: #1e4b7a;
+  background: linear-gradient(135deg, #edf4fb 0%, #ffffff 100%);
+  box-shadow: 0 10px 26px rgba(30, 75, 122, 0.14);
+}
+
+.story-switcher-theme-cobalt .story-switcher-active-pill {
+  background: #1e4b7a;
+}
+
+.story-switcher-theme-cobalt .story-meta-chip {
+  background: #e9f1f9;
+  color: #1e4b7a;
+}
+
+.amzalag-hero {
+  background: linear-gradient(135deg, #102a45 0%, #1e4b7a 58%, #2e679e 100%);
+}
+
+.amzalag-stat-gold b {
+  color: #f3cc73;
+}
+
+.amzalag-verdict-card {
+  border-inline-start: 4px solid #1e4b7a;
+}
+
+.amzalag-cta-primary {
+  background: #1e4b7a !important;
+  color: #ffffff !important;
+  border-color: #1e4b7a !important;
+}
+
+.amzalag-cta-primary:hover {
+  background: #14365a !important;
+}
+
+.amzalag-origin-card {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.amzalag-origin-card.origin-spain_jerica { border-top: 5px solid #a67c2e; }
+.amzalag-origin-card.origin-morocco_silversmiths { border-top: 5px solid #1e4b7a; }
+.amzalag-origin-card.origin-casablanca { border-top: 5px solid #2b6cb0; }
+
+.amzalag-origin-tag {
+  background: #e9f1f9;
+  color: #1e4b7a;
+}
+
+.amzalag-memorial-band {
+  background: linear-gradient(135deg, #102a45 0%, #1e4b7a 100%);
+}
+
+.amzalag-memorial-tag {
+  background: rgba(243, 204, 115, 0.18);
+  color: #f8de9a;
+}
+
+.flow-nav-cobalt .flow-tab[aria-selected="true"],
+.flow-nav-cobalt .flow-tab.active {
+  background: #1e4b7a;
+  border-color: #1e4b7a;
+  color: #ffffff;
+}
+
+.flow-nav-cobalt .flow-tab-badge {
+  background: rgba(30, 75, 122, 0.12);
+  color: #163b61;
+}
+
+.flow-nav-cobalt .flow-tab.active .flow-tab-badge {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.storyboard-theme-cobalt .chapter-btn.active {
+  border-color: #1e4b7a;
+  background: linear-gradient(135deg, #edf4fb 0%, #ffffff 100%);
+}
+
+.storyboard-theme-cobalt .chapter-btn.active .chapter-btn-num {
+  background: #1e4b7a;
+  color: #ffffff;
+}
+
+.storyboard-theme-cobalt .chapter-progress-fill {
+  background: linear-gradient(90deg, #1e4b7a, #b68a35);
+}
+
+.storyboard-theme-cobalt .reading-scale-btn.active {
+  background: #1e4b7a;
+  border-color: #1e4b7a;
+  color: #ffffff;
+}
+
+.storyboard-theme-cobalt .stage-quote {
+  border-inline-start-color: #1e4b7a;
+  background: #f2f7fc;
+}
+
+.storyboard-theme-cobalt .stage-quote-mark {
+  color: #1e4b7a;
+}
+
+.storyboard-theme-cobalt .stage-nav-card:hover:not(:disabled) {
+  border-color: #1e4b7a;
+}
+
+.storyboard-theme-cobalt .stage-nav-dir {
+  color: #1e4b7a;
+}
+
+.geo-theme-cobalt .geo-btn.active {
+  border-color: #1e4b7a;
+  background: linear-gradient(135deg, #edf4fb 0%, #ffffff 100%);
+}
+
+.geo-theme-cobalt .geo-detail-region {
+  color: #1e4b7a;
+}
+
+.story-section-footer-cobalt .story-section-foot-next {
+  border-color: rgba(30, 75, 122, 0.4);
+  background: linear-gradient(135deg, #ffffff 0%, #edf4fb 100%);
+}
+
+.story-section-footer-cobalt .story-section-foot-btn:hover {
+  border-color: #1e4b7a;
+}
+
+.story-section-footer-cobalt .story-section-foot-dir {
+  color: #1e4b7a;
+}
+
+.story-cross-bridge {
+  margin-top: 24px;
+}
+
+.story-cross-bridge-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+@media (prefers-color-scheme: dark) {
+  .story-switcher-theme-cobalt.active::before { background: #6fb2f0; }
+  .story-switcher-theme-cobalt .story-switcher-eyebrow { color: #8fc6f7; }
+  .story-switcher-theme-cobalt.active {
+    border-color: #6fb2f0;
+    background: linear-gradient(135deg, #16283c 0%, #1b242c 100%);
+  }
+  .story-switcher-theme-cobalt .story-meta-chip {
+    background: rgba(111, 178, 240, 0.14);
+    color: #9ecdf8;
+  }
+  .elbaz-origin-tag {
+    background: rgba(184, 107, 40, 0.2);
+    color: #f2aa68;
+  }
+  .amzalag-origin-tag {
+    background: rgba(111, 178, 240, 0.16);
+    color: #9ecdf8;
+  }
+  .elbaz-origin-region,
+  .amzalag-origin-region {
+    color: #b5c3cb;
+  }
+  .storyboard-theme-cobalt .chapter-btn.active {
+    border-color: #6fb2f0;
+    background: #16283c;
+  }
+  .storyboard-theme-cobalt .stage-quote {
+    border-inline-start-color: #6fb2f0;
+    background: #152333;
+  }
+  .storyboard-theme-cobalt .stage-quote-mark,
+  .storyboard-theme-cobalt .stage-nav-dir,
+  .geo-theme-cobalt .geo-detail-region,
+  .story-section-footer-cobalt .story-section-foot-dir {
+    color: #8fc6f7;
+  }
+  .story-section-footer-cobalt .story-section-foot-next {
+    background: linear-gradient(135deg, #1b242c 0%, #16283c 100%);
+    border-color: rgba(111, 178, 240, 0.4);
   }
 }
 

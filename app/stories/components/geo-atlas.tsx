@@ -18,7 +18,7 @@ interface GeoAtlasProps {
   onSelectIndex: (index: number) => void;
   figuresHeading: string;
   memorialHeading: string;
-  theme?: "warm" | "slate" | "emerald";
+  theme?: "warm" | "cobalt" | "slate" | "emerald";
   editControls?: {
     addLabel: string;
     editLabel: string;

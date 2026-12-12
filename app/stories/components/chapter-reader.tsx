@@ -45,7 +45,7 @@ interface ChapterReaderProps {
   chapterOfLabel: (curr: number, total: number) => string;
   prevLabel: string;
   nextLabel: string;
-  theme?: "warm" | "slate" | "emerald";
+  theme?: "warm" | "cobalt" | "slate" | "emerald";
   coverImageSrc?: string;
   coverAlt?: string;
   getStampRegion?: (chapter: ReadableChapter, index: number) => HeritageStampRegion;

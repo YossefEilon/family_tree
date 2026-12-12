@@ -1,10 +1,10 @@
 import type { Locale } from "./i18n";
 
-export type StoryId = "elbaz_amzalag" | "podlowski" | "eissenstat";
+export type StoryId = "elbaz" | "amzalag" | "podlowski" | "eissenstat";
 
 export interface StoryCatalogEntry {
   id: StoryId;
-  theme: "warm" | "slate" | "emerald";
+  theme: "warm" | "cobalt" | "slate" | "emerald";
   coverSrc: string;
   coverAlt: Record<Locale, string>;
   eyebrow: Record<Locale, string>;
@@ -16,30 +16,56 @@ export interface StoryCatalogEntry {
 
 export const STORIES_CATALOG: readonly StoryCatalogEntry[] = [
   {
-    id: "elbaz_amzalag",
+    id: "elbaz",
     theme: "warm",
     coverSrc: "/assets/stories/cover-elbaz-amzaleg.webp",
     coverAlt: {
-      he: "איור מורשת של שושלות אלבז ואמזלג במרוקו ואלג׳יריה",
-      en: "Heritage illustration of the Elbaz and Amzallag dynasties in Morocco and Algeria",
+      he: "איור מורשת של שושלת אלבז וזנו מדמנאת, גרדאיה ואפלו",
+      en: "Heritage illustration of the Elbaz and Zenou dynasty in Demnate, Ghardaïa, and Aflou",
     },
     eyebrow: {
-      he: "7 דורות · מרוקו · אלג׳יריה · ישראל",
-      en: "7 Generations · Morocco · Algeria · Israel",
+      he: "7 דורות · דמנאת · גרדאיה · אפלו · ישראל",
+      en: "7 Generations · Demnate · Ghardaïa · Aflou · Israel",
     },
     title: {
-      he: "שושלות אלבז ואמזלג",
-      en: "Elbaz & Amzallag Dynasties",
+      he: "שושלת אלבז וזנו",
+      en: "The Elbaz & Zenou Dynasty",
     },
     subtitle: {
-      he: "דמנאת, גרדאיה, אפלו וקזבלנקה",
-      en: "Demnate, Ghardaïa, Aflou & Casablanca",
+      he: "ממקובלי דמנאת, אל נווה המדבר גרדאיה, ה״אל־קאייד״ באפלו ועד קריית אתא וירושלים",
+      en: "From Demnate's Kabbalists and Ghardaïa to Aflou's Al-Qaïd, Kiryat Ata, and Jerusalem",
     },
     metaChips: {
-      he: ["11 פרקים", "6 תחנות", "שרשרת שמות"],
-      en: ["11 Chapters", "6 Stations", "Name Chains"],
+      he: ["6 פרקים", "14 דמויות", "12 מקורות"],
+      en: ["6 Chapters", "14 Figures", "12 Sources"],
     },
-    editable: true,
+    editable: false,
+  },
+  {
+    id: "amzalag",
+    theme: "cobalt",
+    coverSrc: "/assets/stories/cover-amzalag-casablanca.webp",
+    coverAlt: {
+      he: "איור מורשת של שושלת אמזלג ושריקי מקזבלנקה, מרוקו",
+      en: "Heritage illustration of the Amzallag and Chriqui dynasty of Casablanca, Morocco",
+    },
+    eyebrow: {
+      he: "5 דורות · ספרד · מרוקו · קזבלנקה · ישראל",
+      en: "5 Generations · Spain · Morocco · Casablanca · Israel",
+    },
+    title: {
+      he: "שושלת אמזלג ושריקי",
+      en: "The Amzallag & Chriqui Dynasty",
+    },
+    subtitle: {
+      he: "מצורפי מרוקו ומגורשי ספרד אל קזבלנקה, ימי וישי ומבצע יכין (1964)",
+      en: "From Moroccan Silversmiths & Spanish Exiles to Casablanca, Vichy & Operation Yachin (1964)",
+    },
+    metaChips: {
+      he: ["5 פרקים", "4 תחנות", "5 מקורות"],
+      en: ["5 Chapters", "4 Stations", "5 Sources"],
+    },
+    editable: false,
   },
   {
     id: "podlowski",
@@ -96,9 +122,17 @@ export const STORIES_CATALOG: readonly StoryCatalogEntry[] = [
 ] as const;
 
 export function parseStoryId(value: string | null | undefined): StoryId {
-  if (value === "podlowski" || value === "pudlowski") return "podlowski";
-  if (value === "eissenstat") return "eissenstat";
-  return "elbaz_amzalag";
+  const normalized = value?.trim().toLowerCase();
+  if (normalized === "amzalag" || normalized === "amzallag" || normalized === "amzaleg") {
+    return "amzalag";
+  }
+  if (normalized === "podlowski" || normalized === "pudlowski") {
+    return "podlowski";
+  }
+  if (normalized === "eissenstat") {
+    return "eissenstat";
+  }
+  return "elbaz";
 }
 
 export function getStoryCatalogEntry(id: StoryId): StoryCatalogEntry {

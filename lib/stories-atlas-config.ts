@@ -42,13 +42,18 @@ interface StationPlacement {
  * keyed by each story's GeoStation.id.
  */
 export const STORY_STATION_PLACEMENTS: Record<StoryId, Record<string, StationPlacement>> = {
-  elbaz_amzalag: {
+  elbaz: {
     demnate: { x: 50.5, y: 76.0, region: "morocco" },
     ghardaia: { x: 54.5, y: 77.5, region: "morocco" },
     aflou: { x: 53.2, y: 74.0, region: "morocco" },
-    casablanca: { x: 49.5, y: 72.5, region: "morocco" },
     jerusalem: { x: 86.2, y: 73.0, region: "israel" },
-    kiryat_ata: { x: 85.0, y: 69.5, region: "israel" },
+    kiryat_ata_bnei_brak: { x: 85.0, y: 69.5, region: "israel" },
+  },
+  amzalag: {
+    jerica_spain: { x: 51.0, y: 58.0, region: "morocco" },
+    mogador_morocco: { x: 48.0, y: 75.5, region: "morocco" },
+    casablanca: { x: 49.5, y: 72.5, region: "morocco" },
+    tirat_carmel_ashdod: { x: 85.4, y: 71.0, region: "israel" },
   },
   podlowski: {
     lyszkowice_tomaszow: { x: 74.8, y: 33.8, region: "poland" },
@@ -69,12 +74,16 @@ export const STORY_STATION_PLACEMENTS: Record<StoryId, Record<string, StationPla
 };
 
 export const STORY_ATLAS_ROUTES: Record<StoryId, AtlasRoute[]> = {
-  elbaz_amzalag: [
+  elbaz: [
     { fromId: "demnate", toId: "ghardaia", curveLift: -4 },
     { fromId: "ghardaia", toId: "aflou", curveLift: -3 },
     { fromId: "ghardaia", toId: "jerusalem", curveLift: -11 },
-    { fromId: "aflou", toId: "kiryat_ata", curveLift: -9 },
-    { fromId: "casablanca", toId: "kiryat_ata", curveLift: -12 },
+    { fromId: "aflou", toId: "kiryat_ata_bnei_brak", curveLift: -9 },
+  ],
+  amzalag: [
+    { fromId: "jerica_spain", toId: "casablanca", curveLift: -5 },
+    { fromId: "mogador_morocco", toId: "casablanca", curveLift: -3 },
+    { fromId: "casablanca", toId: "tirat_carmel_ashdod", curveLift: -12 },
   ],
   podlowski: [
     { fromId: "lyszkowice_tomaszow", toId: "belchatow", curveLift: -3 },

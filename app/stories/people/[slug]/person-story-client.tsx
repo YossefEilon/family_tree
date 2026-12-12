@@ -181,7 +181,7 @@ export default function PersonStoryClient({ slug }: PersonStoryClientProps) {
     ? getStoryCatalogEntry(story.relatedFamilyStoryId)
     : null;
   const relatedDynastyQuery: Record<string, string> =
-    story.relatedFamilyStoryId && story.relatedFamilyStoryId !== "elbaz_amzalag"
+    story.relatedFamilyStoryId && story.relatedFamilyStoryId !== "elbaz"
       ? { story: story.relatedFamilyStoryId }
       : {};
 

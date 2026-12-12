@@ -4,7 +4,7 @@ export const avrahamNinaZenouStoryHe: PersonStoryData = personStoryDataSchema.pa
   slug: "avraham-nina-zenou",
   personId: "481d8d88-0209-49ad-8d06-6601689f7b34",
   theme: "warm",
-  relatedFamilyStoryId: "elbaz_amzalag",
+  relatedFamilyStoryId: "elbaz",
   hero: {
     imageSrc: "/assets/person-stories/avraham-nina-zenou/ghardaia-mzab-hero.jpg",
     imageAlt:

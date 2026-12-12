@@ -77,7 +77,8 @@ export interface OgStoryDetails {
 }
 
 const STORY_STAMP_MAP: Record<StoryId, string> = {
-  elbaz_amzalag: "/assets/stories/stamp-morocco.webp",
+  elbaz: "/assets/stories/stamp-morocco.webp",
+  amzalag: "/assets/stories/stamp-morocco.webp",
   podlowski: "/assets/stories/stamp-poland.webp",
   eissenstat: "/assets/stories/stamp-rochester.webp",
 };
@@ -86,7 +87,10 @@ export function resolveOgStoryId(value: string | null | undefined): StoryId | nu
   if (!value) return null;
   const normalized = value.trim().toLowerCase();
   if (normalized === "elbaz" || normalized === "elbaz_amzalag" || normalized === "elbaz-amzalag") {
-    return "elbaz_amzalag";
+    return "elbaz";
+  }
+  if (normalized === "amzalag" || normalized === "amzallag" || normalized === "amzaleg") {
+    return "amzalag";
   }
   if (normalized === "podlowski") {
     return "podlowski";

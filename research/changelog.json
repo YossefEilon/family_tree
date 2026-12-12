@@ -310,5 +310,48 @@
       "lib/podlowski-story-data-en.ts",
       "lib/stories.test.ts"
     ]
+  },
+  {
+    "id": "chg-2026-12-12-separate-elbaz-amzalag",
+    "date": "2026-12-12",
+    "type": "story_update",
+    "title": "הפרדת כרוניקות אלבז וזנו ואמזלג ושריקי למבנה עצמאי בסגנון אייזנשטט",
+    "summary": "הופרדה הכרוניקה המשולבת לשתי כרוניקות עצמאיות במודל אייזנשטט (מבט-על עם כרטיסי מוצא ותרשים SVG, פרקים, זיכרון ובתי עלמין, אטלס תחנות, אלפון שמות ודמויות ומקורות) עם תמות עיצוב נפרדות ואיור כריכה חדש לקזבלנקה, ועודכנו הקישורים מסיפורי החיים של ענף אלבז.",
+    "personIds": [
+      "60756090-6629-4f88-a2d9-5ef24f4c0953",
+      "481d8d88-0209-49ad-8d06-6601689f7b34",
+      "1a6bd34c-547f-468f-9562-79ebaf8f6a5c",
+      "60c70add-70a8-4f2f-a193-b255a0a042d4",
+      "a7b8534c-3aa2-46ff-871e-c23188b33393"
+    ],
+    "storySlugs": [
+      "yosef-elbaz",
+      "avraham-nina-zenou",
+      "bentzion-elbaz",
+      "najma-elbaz",
+      "eliyahu-elbaz"
+    ],
+    "assumptionIds": [],
+    "sourceIds": [
+      "src-elbaz-bnei-brak-cemetery",
+      "src-elbaz-harug-malchut-2020",
+      "src-elbaz-information-juive-1952",
+      "src-elbaz-ketubah-ghardaia-1911"
+    ],
+    "affectedFiles": [
+      "lib/stories-catalog.ts",
+      "lib/stories-atlas-config.ts",
+      "lib/og-data.ts",
+      "lib/elbaz-story-data.ts",
+      "lib/elbaz-story-data-en.ts",
+      "lib/amzalag-story-data.ts",
+      "lib/amzalag-story-data-en.ts",
+      "app/stories/elbaz-story-view.tsx",
+      "app/stories/amzalag-story-view.tsx",
+      "app/stories/stories-client.tsx",
+      "lib/person-stories/types.ts",
+      "lib/stories.test.ts",
+      "research/changelog.json"
+    ]
   }
 ]

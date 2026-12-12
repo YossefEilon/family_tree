@@ -4,7 +4,7 @@ export const eliyahuElbazStoryHe: PersonStoryData = personStoryDataSchema.parse(
   slug: "eliyahu-elbaz",
   personId: "a7b8534c-3aa2-46ff-871e-c23188b33393",
   theme: "warm",
-  relatedFamilyStoryId: "elbaz_amzalag",
+  relatedFamilyStoryId: "elbaz",
   hero: {
     imageSrc: "/assets/person-stories/eliyahu-elbaz/aflou-hero.jpg",
     imageAlt:

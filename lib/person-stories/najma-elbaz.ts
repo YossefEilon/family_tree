@@ -4,7 +4,7 @@ export const najmaElbazStoryHe: PersonStoryData = personStoryDataSchema.parse({
   slug: "najma-elbaz",
   personId: "60c70add-70a8-4f2f-a193-b255a0a042d4",
   theme: "warm",
-  relatedFamilyStoryId: "elbaz_amzalag",
+  relatedFamilyStoryId: "elbaz",
   hero: {
     imageSrc: "/assets/person-stories/najma-elbaz/ghardaia-watercolor.webp",
     imageAlt:

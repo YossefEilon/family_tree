@@ -123,7 +123,7 @@ export const personStorySourceItemSchema = z.object({
 
 export type PersonStorySourceItem = z.infer<typeof personStorySourceItemSchema>;
 
-export const storyIdSchema = z.enum(["elbaz_amzalag", "podlowski", "eissenstat"]);
+export const storyIdSchema = z.enum(["elbaz", "amzalag", "podlowski", "eissenstat"]);
 
 export const personStoryDataSchema = z.object({
   slug: z.string().min(1),

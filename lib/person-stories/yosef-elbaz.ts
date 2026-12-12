@@ -4,7 +4,7 @@ export const yosefElbazStoryHe: PersonStoryData = personStoryDataSchema.parse({
   slug: "yosef-elbaz",
   personId: "60756090-6629-4f88-a2d9-5ef24f4c0953",
   theme: "warm",
-  relatedFamilyStoryId: "elbaz_amzalag",
+  relatedFamilyStoryId: "elbaz",
   hero: {
     imageSrc: "/assets/person-stories/yosef-elbaz/demnate-jerusalem-hero.jpg",
     imageAlt:

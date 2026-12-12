@@ -16,7 +16,7 @@ interface StoryTabBarProps<T extends string> {
   tabs: StoryTabItem<T>[];
   activeTab: T;
   onSelectTab: (tab: T) => void;
-  theme?: "warm" | "slate" | "emerald";
+  theme?: "warm" | "cobalt" | "slate" | "emerald";
 }
 
 export function StoryTabBar<T extends string>({
@@ -42,7 +42,13 @@ export function StoryTabBar<T extends string>({
   };
 
   const navThemeClass =
-    theme === "slate" ? "flow-nav-slate" : theme === "emerald" ? "flow-nav-emerald" : "";
+    theme === "cobalt"
+      ? "flow-nav-cobalt"
+      : theme === "slate"
+        ? "flow-nav-slate"
+        : theme === "emerald"
+          ? "flow-nav-emerald"
+          : "";
 
   return (
     <nav
@@ -83,7 +89,7 @@ interface StorySectionFooterProps<T extends string> {
   tabs: StoryTabItem<T>[];
   activeTab: T;
   onSelectTab: (tab: T) => void;
-  theme?: "warm" | "slate" | "emerald";
+  theme?: "warm" | "cobalt" | "slate" | "emerald";
 }
 
 export function StorySectionFooter<T extends string>({
@@ -111,11 +117,13 @@ export function StorySectionFooter<T extends string>({
   };
 
   const footerThemeClass =
-    theme === "slate"
-      ? "story-section-footer-slate"
-      : theme === "emerald"
-        ? "story-section-footer-emerald"
-        : "";
+    theme === "cobalt"
+      ? "story-section-footer-cobalt"
+      : theme === "slate"
+        ? "story-section-footer-slate"
+        : theme === "emerald"
+          ? "story-section-footer-emerald"
+          : "";
 
   return (
     <nav
