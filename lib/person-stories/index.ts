@@ -271,20 +271,20 @@ const PERSON_STORIES_REGISTRY: readonly RegisteredPersonStory[] = [
         en: zalmanPudlowskiStoryEn.hero.imageAlt,
       },
       eyebrow: {
-        he: "~1893–~1970 · בלחטוב · וילנה · יפן · ניו יורק",
-        en: "c. 1893–1970 · Bełchatów · Vilna · Japan · New York",
+        he: "1893–1970 · טומשוב · בלחטוב · יפן · ניו יורק",
+        en: "1893–1970 · Tomaszów · Bełchatów · Japan · New York",
       },
       title: {
         he: zalmanPudlowskiStoryHe.hero.name,
         en: zalmanPudlowskiStoryEn.hero.name,
       },
       subtitle: {
-        he: 'מנהיג הבונד ופועלי הטקסטיל בבלחטוב, "הבאר של זלמן" ואשרת סוגיהארה #1981',
-        en: 'Bund & Textile Union Leader in Bełchatów, "Zalman\'s Well" & Sugihara Visa #1981',
+        he: 'מנהיג הבונד ופועלי הטקסטיל בבלחטוב, "הבאר של זלמן", אשרת סוגיהארה #1981 ו־SS President Pierce',
+        en: 'Bund & Textile Union Leader in Bełchatów, "Zalman\'s Well," Sugihara Visa #1981 & SS President Pierce',
       },
       metaChips: {
-        he: ["סיפור חיים מלא", "אשרה #1981", "12 מקורות"],
-        en: ["Full Biography", "Visa #1981", "12 Sources"],
+        he: ["סיפור חיים מלא", "אשרה #1981", "16 מקורות"],
+        en: ["Full Biography", "Visa #1981", "16 Sources"],
       },
       relatedFamilyStoryId: zalmanPudlowskiStoryHe.relatedFamilyStoryId,
     },
@@ -316,8 +316,8 @@ const PERSON_STORIES_REGISTRY: readonly RegisteredPersonStory[] = [
         en: "The 1939 Bełchatów Fence Breakout, Polish Army, Siberian Exile & Letters of Remembrance",
       },
       metaChips: {
-        he: ["סיפור חיים מלא", "8 ממצאי מחקר", "6 מקורות"],
-        en: ["Full Biography", "8 Findings", "6 Sources"],
+        he: ["סיפור חיים מלא", "9 ממצאי מחקר", "9 מקורות"],
+        en: ["Full Biography", "9 Findings", "9 Sources"],
       },
       relatedFamilyStoryId: hershMendelPudlowskiStoryHe.relatedFamilyStoryId,
     },

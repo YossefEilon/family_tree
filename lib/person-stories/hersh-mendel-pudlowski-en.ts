@@ -13,35 +13,35 @@ export const hershMendelPudlowskiStoryEn: PersonStoryData = personStoryDataSchem
       "Period-style illustration: the train journey into Siberian exile and the letters of remembrance he wrote in America.",
     badge: "Personal Biography · Bełchatów, Poland → Siberia → New York → Israel",
     name: "Hersh Mendel (Mendel) Pudlowski",
-    dates: "1920 – July 14, 2008 (11 Tammuz 5768)",
+    dates: "May 15, 1920 – July 14, 2008 (27 Iyar 5680 – 11 Tammuz 5768)",
     role: "Son of Bund leaders Zalman and Rachel Pudlowski and father of Rachel (Rochelle) Eissenstat. In September 1939 he helped organize a breach in the fence of a Nazi detention camp in Bełchatów through which he escaped with his father — a breakout that enabled Zalman's rescue via Sugihara Visa #1981. He fought in the Polish Army, survived exile in Siberia, built a new home in New York, and was laid to rest in Israel.",
     stats: [
       { value: "88", label: "Years of Life (1920–2008)" },
       { value: "2", label: "Children (Rachel [Rochelle] & David Lazer)" },
       { value: "1939", label: "Turning Point · Fence Escape & Polish Army" },
-      { value: "6", label: "Documented Sources" },
+      { value: "9", label: "Documented Sources" },
     ],
   },
   facts: [
     {
       label: "Birth",
-      value: "1920, Poland (Bełchatów or Piotrków, his mother's hometown)",
-      note: "Verified (direct testimony of his daughter Rachel Eissenstat)",
+      value: "May 15, 1920 (27 Iyar 5680), Poland (Bełchatów or Piotrków, his mother's hometown)",
+      note: "Verified (SSDI transcription on AncientFaces + direct testimony of daughter Rachel Eissenstat)",
     },
     {
       label: "Parents",
-      value: "Zalman Pudlowski (c. 1893–c. 1970) & Rachel (Rochel) Pudlowski (c. 1892–perished in the Holocaust)",
-      note: "Verified (Bełchatów Yizkor Book + family tree)",
+      value: "Zalman (David) Pudlowski (Sept 13, 1893 – June 10, 1970) & Rachel (Rochel) Pudlowski (c. 1892–perished in the Holocaust)",
+      note: "Verified (Bełchatów Yizkor Book + SSDI + Forverts + family tree)",
     },
     {
       label: "Sister",
       value: "Rivka (Rivche) Pudlowski (1922–1944, murdered at Stutthof)",
-      note: "Verified (Bełchatów Yizkor Book + family testimony)",
+      note: "Verified (Bełchatów Yizkor Book + EHRI Stutthof link on Mendel's letter + family testimony)",
     },
     {
       label: "Education & Youth",
       value: "Secular Yiddish Folkshule and SKIF youth movement in Bełchatów; Yiddish boys' gymnasium in Piotrków",
-      note: "Verified (daughter Rachel's testimony + Yizkor Book p. 341)",
+      note: "Verified (daughter Rachel's testimony + Yizkor Book p. 341; YIVO Yugfor #532 lead from 1939)",
     },
     {
       label: "World War II",
@@ -51,8 +51,8 @@ export const hershMendelPudlowskiStoryEn: PersonStoryData = personStoryDataSchem
     },
     {
       label: "Spouse & Children",
-      value: "Chana Pearl née Friedman (Nov 20, 1923–1998); children: Rachel (Rochelle) Eissenstat and David Lazer",
-      note: "Verified (family tree + family testimony)",
+      value: "Chana Pearl née Friedman (Nov 20, 1923, Łódź – Aug 30, 1998, Milwaukee); children: Rachel (Rochelle) Eissenstat and David Lazer",
+      note: "Verified (Jewish Museum Milwaukee + SS-5 + family tree)",
     },
     {
       label: "Death & Burial",
@@ -65,7 +65,7 @@ export const hershMendelPudlowskiStoryEn: PersonStoryData = personStoryDataSchem
     blocks: [
       {
         type: "paragraph",
-        text: "Hersh Mendel (Mendel) Pudlowski was born in 1920 in Poland — in Bełchatów or Piotrków, his mother's hometown — as the eldest child of Zalman and Rachel (Rochel) Pudlowski, two of the foremost figures in the Bund movement and the Bełchatów City Council. He grew up alongside his younger sister Rivka (Rivche, born 1922) in a home that effectively served as the movement's headquarters and a bustling public library.",
+        text: "Hersh Mendel (Mendel) Pudlowski was born on May 15, 1920 (27 Iyar 5680, per the SSDI) in Poland — in Bełchatów or Piotrków, his mother's hometown — as the eldest child of Zalman and Rachel (Rochel) Pudlowski, two of the foremost figures in the Bund movement and the Bełchatów City Council. He grew up alongside his younger sister Rivka (Rivche, born 1922) in a home that effectively served as the movement's headquarters and a bustling public library.",
       },
       {
         type: "paragraph",
@@ -81,7 +81,7 @@ export const hershMendelPudlowskiStoryEn: PersonStoryData = personStoryDataSchem
       },
       {
         type: "paragraph",
-        text: 'After the war, Mendel reunited with his father Zalman and settled in New York, where he built a family with his wife Chana Pearl née Friedman (1923–1998); together they had two children, Rachel (Rochelle) and David Lazer. Around 1950, Mendel sent a three-page letter to the Yiddish newspaper Forverts for its "My New Home America" contest — a rare personal document preserved today in the Yad Vashem Archives (O.22/5595116).',
+        text: 'After the war, Mendel reunited with his father Zalman and settled in New York, where he built a family with his wife Chana Pearl née Friedman (Nov 20, 1923, Łódź – Aug 30, 1998, Milwaukee — her Łódź birth is independently verified by both her SS-5 and the Jewish Museum Milwaukee index); together they had two children, Rachel (Rochelle) and David Lazer. Around 1950, Mendel sent a three-page letter to the Yiddish newspaper Forverts for its "My New Home America" contest — a rare personal document preserved in the Yad Vashem Archives (O.22/5595116) and indexed on EHRI under the keyword Stutthof camp, serving as early corroboration of his sister Rivka\'s fate.',
       },
       {
         type: "quote",
@@ -105,8 +105,8 @@ export const hershMendelPudlowskiStoryEn: PersonStoryData = personStoryDataSchem
     heading: "Chronological Timeline",
     events: [
       {
-        year: "1920",
-        title: "Birth in Poland",
+        year: "May 15, 1920",
+        title: "Birth in Poland (27 Iyar 5680)",
         detail: "Born in Poland (Bełchatów or Piotrków) to Bund leaders Zalman and Rachel Pudlowski.",
       },
       {
@@ -145,9 +145,9 @@ export const hershMendelPudlowskiStoryEn: PersonStoryData = personStoryDataSchem
           'Published a personal memoir in the Bełchatów survivors\' journal answering his daughter Rachel\'s question: "Where are our cousins?"',
       },
       {
-        year: "1998",
-        title: "Passing of His Wife Chana Pearl",
-        detail: "Death of his wife Chana Pearl née Friedman (born November 20, 1923).",
+        year: "Aug 30, 1998",
+        title: "Passing of His Wife Chana Pearl in Milwaukee",
+        detail: "Death of his wife Chana Pearl née Friedman (born November 20, 1923 in Łódź).",
       },
       {
         year: "July 14, 2008",
@@ -162,9 +162,9 @@ export const hershMendelPudlowskiStoryEn: PersonStoryData = personStoryDataSchem
       "Immediate family of Hersh Mendel (Mendel) Pudlowski from the family tree, Bełchatów Yizkor Book, and testimony of his daughter Rachel (Rochelle) Eissenstat.",
     members: [
       {
-        name: "Zalman Pudlowski",
-        dates: "c. 1893–c. 1970",
-        note: "Father. Bund leader and Bełchatów City Councilor; escaped the detention camp with Mendel in 1939 and was saved via Sugihara Visa #1981.",
+        name: "Zalman (David) Pudlowski",
+        dates: "Sept 13, 1893 – June 10, 1970",
+        note: "Father. Bund leader and Bełchatów City Councilor; escaped the detention camp with Mendel in 1939, saved via Sugihara Visa #1981, and sailed aboard the SS President Pierce.",
         personId: "pudlowski-zalman",
       },
       {
@@ -175,12 +175,12 @@ export const hershMendelPudlowskiStoryEn: PersonStoryData = personStoryDataSchem
       {
         name: "Rivka (Rivche) Pudlowski",
         dates: "1922–1944",
-        note: "Younger sister. Bund youth activist and anti-Nazi underground member, murdered at Stutthof.",
+        note: "Younger sister. Bund youth activist and anti-Nazi underground member, murdered at Stutthof (corroborated by EHRI link on Mendel's letter).",
       },
       {
         name: "Chana Pearl Pudlowski née Friedman",
-        dates: "Nov 20, 1923–1998",
-        note: "Wife in New York and mother of his children.",
+        dates: "Nov 20, 1923 – Aug 30, 1998",
+        note: "Wife in New York and mother of his children; born in Łódź (verified by Jewish Museum Milwaukee & SS-5).",
       },
       {
         name: "Rachel (Rochelle) Eissenstat",
@@ -203,11 +203,11 @@ export const hershMendelPudlowskiStoryEn: PersonStoryData = personStoryDataSchem
     ],
     rows: [
       {
-        topic: "Birth Year & Place",
-        detail: "1920, Poland (Bełchatów or Piotrków, his mother's hometown); exact month and day not yet located",
+        topic: "Birth Date & Birthplace",
+        detail: "May 15, 1920 (27 Iyar 5680), Poland (Bełchatów or Piotrków, his mother's hometown)",
         grade: "ok",
-        gradeLabel: "Verified (year)",
-        source: "Testimony of daughter Rachel Eissenstat (Dec 7, 2026)",
+        gradeLabel: "Verified",
+        source: "AncientFaces / SSDI; Testimony of daughter Rachel Eissenstat (Dec 7, 2026)",
       },
       {
         topic: "Surname Spelling",
@@ -231,8 +231,8 @@ export const hershMendelPudlowskiStoryEn: PersonStoryData = personStoryDataSchem
         source: "Direct testimony of daughter Rachel Eissenstat (Dec 2026)",
       },
       {
-        topic: 'Forverts Letter (c. 1950)',
-        detail: 'Mecker Collection, signature O.22 / 5595116, official description: "Letter written by the Holocaust survivor Hersh Pudlowski in New York to the New York Forverts editorial board on his new home in the United States" (3 pages)',
+        topic: 'Forverts Letter (c. 1950) & Stutthof Link',
+        detail: 'Mecker Collection, signature O.22 / 5595116, indexed on EHRI under keyword Stutthof camp (ehri_terms-843) — early independent corroboration of his sister Rivka\'s fate',
         grade: "ok",
         gradeLabel: "Verified",
         source: "Yad Vashem Archives / EHRI (Mecker Collection, O.22 / 5595116)",
@@ -257,6 +257,13 @@ export const hershMendelPudlowskiStoryEn: PersonStoryData = personStoryDataSchem
         grade: "nf",
         gradeLabel: "Not Found",
         source: "—",
+      },
+      {
+        topic: "YIVO Youth Autobiography (Piotrków, 1939)",
+        detail: "Entry Yugfor #532 (Summary #200, folder 3876) under Pudlowski from Piotrków — possibly authored by Hersh Mendel as a gymnasium student, Rivka, or a relative",
+        grade: "lead",
+        gradeLabel: "Archival Lead",
+        source: "YIVO Index / Yugfor #532 (1939)",
       },
     ],
   },
@@ -288,9 +295,9 @@ export const hershMendelPudlowskiStoryEn: PersonStoryData = personStoryDataSchem
     heading: "Open Questions for Further Research",
     items: [
       {
-        title: "Exact Birth Date & Birthplace (1920)",
+        title: "Exact Birthplace (May 15, 1920) & Author of Yugfor #532",
         detail:
-          "Was Mendel born in Bełchatów or Piotrków, and what was his exact birth date in 1920?",
+          "Was Mendel born in Bełchatów or Piotrków, and was the 1939 youth autobiography (YIVO Yugfor #532, folder 3876) written by him?",
       },
       {
         title: "Siberian Exile & Postwar Route West (1939–1948)",
@@ -305,9 +312,9 @@ export const hershMendelPudlowskiStoryEn: PersonStoryData = personStoryDataSchem
     ],
     nextStepsHeading: "Next Steps for Verification",
     nextSteps: [
-      "Request a digital scan of file O.22/5595116 ('My New Home America' letter to Forverts) from the Yad Vashem Archives.",
-      "Search DP records (ITS Arolsen / JDC) and U.S. ship manifests (1946–1950) for his exact 1920 birth date and immigration route to New York.",
-      "Check family archives for the thank-you correspondence with Chiune Sugihara's son.",
+      "Request digital scans of file O.22/5595116 from Yad Vashem Archives and Yugfor #532 (folder 3876) from YIVO.",
+      "Search DP records (ITS Arolsen / JDC), U.S. ship manifests (1946–1950), and file FOIA requests for the SS-5 forms of Hersz Pudlowski and Chana Pearl Pudlowski.",
+      "Check family archives for the thank-you correspondence with Chiune Sugihara's son and exact Israeli burial plot.",
     ],
   },
   sources: {
@@ -338,8 +345,24 @@ export const hershMendelPudlowskiStoryEn: PersonStoryData = personStoryDataSchem
         note: "Firsthand account of the Piotrków gymnasium, 1939 fence escape, Siberia, Sugihara correspondence, and original Pudłowski spelling.",
       },
       {
-        title: "Family Headstone Photograph in Israel & SSDI Record",
-        note: "Verification of Hebrew death date (11 Tammuz 5768 / July 14, 2008; SSDI: July 13) and burial in Israel.",
+        title: "Family Headstone Photograph in Israel & SSDI (AncientFaces)",
+        url: "https://www.ancientfaces.com/surname/pudlowski-family-history/731472",
+        note: "Verification of birth date (May 15, 1920), Hebrew death date (11 Tammuz 5768 / July 14, 2008; SSDI: July 13), and burial in Israel.",
+      },
+      {
+        title: "Jewish Museum Milwaukee — Łódź Birth Verification for Chana Pearl (Nov 20, 1923)",
+        url: "https://jewishmuseummilwaukee.org/death-burials/page/29/?letter=p",
+        note: "Second independent verification (alongside SS-5) that his wife Chana Pearl was born in Łódź on November 20, 1923 and died August 30, 1998.",
+      },
+      {
+        title: "YIVO Archive — Youth Autobiography Index (Yugfor #532, Piotrków 1939)",
+        url: "https://forum.j-roots.info/download/file.php?id=58793",
+        note: "Entry for Pudlowski, Piotrków Trybunalski (Summary #200, folder 3876) — open archival lead.",
+      },
+      {
+        title: "EHRI Portal — Keyword 'Stutthof camp' on File O.22/5595116",
+        url: "https://portal.ehri-project.eu/keywords/ehri_terms-843?dlid=nld?dlid%3Dnld?dlid%3Dnld?dlid%3Dnld&lang=eng&page=155&sort=detail",
+        note: "Links Hersh Mendel's letter to Stutthof camp (fate of his sister Rivka).",
       },
     ],
   },

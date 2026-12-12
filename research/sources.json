@@ -352,9 +352,152 @@
     "title": "ארכיון יד ושם — תיק O.22/5595116 (מכתב הרש מנדל פודלובסקי ל\"פאָרווערטס\")",
     "kind": "letter",
     "archive": "Yad Vashem Archives",
-    "personIds": ["pudlowski-hersh-mendel-1920"],
+    "personIds": ["pudlowski-hersh-mendel-1920", "pudlowski-rivka"],
+    "storySlugs": ["hersh-mendel-pudlowski", "zalman-pudlowski"],
+    "notes": "מכתב 'My New Home America' (3 עמודים, אוסף Mecker). בפורטל EHRI התיק מקוטלג תחת מילת המפתח Stutthof camp (ehri_terms-843) — רמז מוקדם ובלתי־תלוי על גורל אחותו רבקה.",
+    "tags": ["pudlowski", "yad-vashem", "letter", "stutthof", "ehri"]
+  },
+  {
+    "id": "src-pudlowski-gdocs-report-2026",
+    "title": "דוח מחקר גנאלוגי והיסטורי: הרחבה ואימות אילן היוחסין של רחל (רושל) אייזנשטט לבית פודלובסקי (Google Docs)",
+    "kind": "other",
+    "archive": "Google Docs (מחקר פנימי)",
+    "date": "2026-12-12",
+    "url": "https://docs.google.com/document/d/1Of6s_vF8Zs1yF1yr1v0dRuvRSiiNtbljyVBbA1IICrk/edit?usp=drivesdk",
+    "personIds": [
+      "pudlowski-zalman",
+      "pudlowski-hersh-mendel-1920",
+      "pudlowski-rachel",
+      "pudlowski-rivka",
+      "pudlowski-melech",
+      "pudlowski-leibl-1899",
+      "pudlowski-chana-perl-1923"
+    ],
+    "storySlugs": ["zalman-pudlowski", "hersh-mendel-pudlowski"],
+    "notes": "דוח המחקר המלא ששולב בתיק research/dossiers/pudlowski-deep-research.md, בעמודי הסיפורים, בכרוניקת המשפחה וב־Google Sheet.",
+    "tags": ["pudlowski", "deep-research", "report"]
+  },
+  {
+    "id": "src-pudlowski-sugihara-1981-nara",
+    "title": "ארכיון ויזות סוגיהארה #1981, רשימת קובה #262 ומניפסט סן פרנסיסקו (SS President Pierce, NARA M1410)",
+    "kind": "archive_record",
+    "archive": "Sugihara Visas Archive / NARA M1410, Roll 368",
+    "date": "1940–1941",
+    "url": "https://sugiharavisas.org/register/1981",
+    "personIds": ["pudlowski-zalman", "pudlowski-rachel"],
+    "storySlugs": ["zalman-pudlowski"],
+    "notes": "מתעד את שמו האמצעי (Zalman David Pudlowsky), לידתו בטומשוב מזובייצקי, אשרת המבקר במוסקבה (פברואר 1941), הפלגה מקובה ב־14.03.1941 על SS President Pierce, נחיתה בסן פרנסיסקו ב־29.03.1941 במימון JLC, קרוב בברוקלין וקרוב המוגדר 'אח' בשם Reiter ב־6409 Enright Ave, St. Louis, MO.",
+    "tags": ["pudlowski", "sugihara", "nara", "kobe", "immigration"]
+  },
+  {
+    "id": "src-pudlowski-ssdi-ancientfaces",
+    "title": "תמלול SSDI ב־AncientFaces — זלמן פודלובסקי (13.09.1893) והרש מנדל פודלובסקי (15.05.1920)",
+    "kind": "web",
+    "archive": "Social Security Death Index (AncientFaces)",
+    "date": "1970 / 2008",
+    "url": "https://www.ancientfaces.com/surname/pudlowski-family-history/731472",
+    "personIds": ["pudlowski-zalman", "pudlowski-hersh-mendel-1920"],
+    "storySlugs": ["zalman-pudlowski", "hersh-mendel-pudlowski"],
+    "notes": "חושף תאריכי לידה מדויקים: זלמן (13.09.1893 – יוני 1970, ברונקס, NY) והרש מנדל (15.05.1920 – 13.07.2008 בערב, י״א בתמוז תשס״ח).",
+    "tags": ["pudlowski", "ssdi", "bronx"]
+  },
+  {
+    "id": "src-pudlowski-forverts-1970",
+    "title": "עיתון \"פארווערטס\" (13.06.1970) — הספד זלמן פודלובסקי (נפטר 10.06.1970)",
+    "kind": "archive_record",
+    "archive": "הספרייה הלאומית — עיתונות יהודית היסטורית (JPress)",
+    "date": "1970-06-13",
+    "personIds": ["pudlowski-zalman"],
+    "storySlugs": ["zalman-pudlowski"],
+    "notes": "קובע את תאריך פטירתו המדויק של זלמן (10.06.1970 / ו׳ בסיוון תש״ל) בניו יורק ומציין שעבד בבית מלאכה והיה פעיל בבונד ובארבעטער רינג.",
+    "tags": ["pudlowski", "forverts", "obituary", "bund"]
+  },
+  {
+    "id": "src-pudlowski-evel-holon-1972",
+    "title": "אינדקס קבורה בישראל (Evel.co.il) — אלימלך, לייב, פרידה וברוניסלבה פודלובסקי",
+    "kind": "web",
+    "archive": "Evel.co.il — בית העלמין הדרום (חולון–בת ים)",
+    "date": "1972–1998",
+    "url": "https://www.evel.co.il/home/doc.aspx?mCatID=72&mode=s&ft=25.1,85.1,33.31&f25&f85&f33a=15/11/1967&f33b&Page=5098",
+    "personIds": ["pudlowski-melech", "pudlowski-leibl-1899"],
+    "storySlugs": ["zalman-pudlowski"],
+    "notes": "אלימלך נפטר ב־08.05.1972 (גוש 3, אזור 7, שורה 3, מקום 17); לייב נפטר ב־02.08.1972 (גוש 6, אזור 2). באותו אינדקס מופיעות פרידה (15.03.1998) וברוניסלבה (27.10.1994) כמועמדות לבדיקה כנשותיהם השניות.",
+    "tags": ["pudlowski", "holon", "cemetery", "israel"]
+  },
+  {
+    "id": "src-pudlowski-milwaukee-jmm",
+    "title": "המוזיאון היהודי במילווקי (Jewish Museum Milwaukee) — אימות לידת חנה פערל בלודז׳ (20.11.1923)",
+    "kind": "archive_record",
+    "archive": "Jewish Museum Milwaukee — Death & Burials Index",
+    "date": "1998-08-30",
+    "url": "https://jewishmuseummilwaukee.org/death-burials/page/29/?letter=p",
+    "personIds": ["pudlowski-chana-perl-1923"],
     "storySlugs": ["hersh-mendel-pudlowski"],
-    "notes": "מכתב 'My New Home America' — מומלץ להזמין סריקה דיגיטלית ולשמור אותה תחת research/files/.",
-    "tags": ["pudlowski", "yad-vashem", "letter"]
+    "notes": "אימות בלתי־תלוי שני (לצד תמלול SS-5 מ־1952) לכך שחנה פערל פודלובסקי נולדה בלודז׳ ב־20.11.1923 ונפטרה ב־30.08.1998 (אגודת אחים, מילווקי), באיות התקין Pudlowski.",
+    "tags": ["pudlowski", "friedman", "lodz", "milwaukee"]
+  },
+  {
+    "id": "src-pudlowski-aja-ms361",
+    "title": "הארכיון היהודי האמריקאי (AJA) — MS-361, Box J1, item 87: Ruchla and daughter Rywka Pudlowska (4.11)",
+    "kind": "photo",
+    "archive": "American Jewish Archives (Cincinnati) — World Jewish Congress Records",
+    "date": "1946–1947",
+    "url": "http://collections.americanjewisharchives.org/ms/ms0361/ms0361j.html",
+    "personIds": ["pudlowski-rachel", "pudlowski-rivka"],
+    "storySlugs": ["zalman-pudlowski"],
+    "notes": "תצלום קטלוגי של רחל ובתה רבקה באוסף עלון ACREJC משנים 1946–1947; מיועד להזמנת סריקה.",
+    "tags": ["pudlowski", "aja", "photo", "piotrkow"]
+  },
+  {
+    "id": "src-pudlowski-yv-piotrkow-photo",
+    "title": "יד ושם — תערוכת פיוטרקוב טריבונלסקי: תצלום \"Ruchla Rywka Pudlowska with another young woman\"",
+    "kind": "photo",
+    "archive": "Yad Vashem — Piotrków Trybunalski Exhibition",
+    "url": "https://www.yadvashem.org/communities/piotrkow-trybunalski/german-occupation.html",
+    "personIds": ["pudlowski-rachel", "pudlowski-rivka"],
+    "storySlugs": ["zalman-pudlowski"],
+    "notes": "מצריך בדיקה אם המצולמת היא רבקה (עם צירוף שם אמה) או רחל, והאם שהו בפיוטרקוב בתקופת השואה.",
+    "tags": ["pudlowski", "yad-vashem", "piotrkow", "photo"]
+  },
+  {
+    "id": "src-pudlowski-yivo-yugfor-532",
+    "title": "ארכיון YIVO — אוטוביוגרפיית נוער משנת 1939: Pudlowski, Piotrków Trybunalski (Yugfor #532, folder 3876)",
+    "kind": "archive_record",
+    "archive": "YIVO Institute for Jewish Research (Yugfor #532, Summary #200)",
+    "date": "1939",
+    "url": "https://forum.j-roots.info/download/file.php?id=58793",
+    "personIds": ["pudlowski-hersh-mendel-1920", "pudlowski-rivka"],
+    "storySlugs": ["hersh-mendel-pudlowski", "zalman-pudlowski"],
+    "notes": "ייתכן שנכתב בידי הרש מנדל (תלמיד גימנסיה בפיוטרקוב ב־1939), אחותו רבקה או קרוב מפיוטרקוב; הזמנת התיק עשויה לחשוף את שם נעורי רחל.",
+    "tags": ["pudlowski", "yivo", "piotrkow", "autobiography"]
+  },
+  {
+    "id": "src-pudlowski-piotrkow-archive",
+    "title": "ארכיון המדינה בפיוטרקוב טריבונלסקי — ספרי תושבים וולבוז׳ (Unit 39), בלחטוב (Units 175–176) וטומשוב (Fond 340)",
+    "kind": "archive_record",
+    "archive": "Archiwum Państwowe w Piotrkowie Trybunalskim",
+    "url": "https://www.piotrkow-tryb.ap.gov.pl/index.php?c=getfile&id=136",
+    "personIds": [
+      "pudlowski-shlomo-zalman",
+      "tomaszower-moishe-luzer",
+      "glaezer-simkha",
+      "glaezer-rivka",
+      "ajzen-avraham"
+    ],
+    "storySlugs": ["zalman-pudlowski"],
+    "notes": "מתעד בוולבוז׳ בית 131 את Pudłowska Gołda (נ׳ 1849) ו־Beniamin Boruch (נ׳ 1858) ואת Glejzer Waleria (נ׳ 1841, בית 77); בבלחטוב את Ajzen Abram (בית 236, Unit 176, p. 581) ו־Pudłowska Chana (בית 155, Unit 175, p. 600); ובטומשוב את Fond 340 לשנות 1860–1875.",
+    "tags": ["pudlowski", "glaezer", "ajzen", "piotrkow-archive", "wolborz"]
+  },
+  {
+    "id": "src-pudlowski-ushmm-36222",
+    "title": "מאגר USHMM (SourceId=36222) — Mojsze Symcha Pudłowski (נ׳ 1936)",
+    "kind": "archive_record",
+    "archive": "United States Holocaust Memorial Museum (HSV)",
+    "date": "1936",
+    "url": "https://www.ushmm.org/online/hsv-ext/person_advance_search.php?SourceId=36222",
+    "personIds": ["pudlowski-melech", "tomaszower-moishe-luzer"],
+    "storySlugs": ["zalman-pudlowski"],
+    "notes": "מועמד מחקרי לבדיקה כבנו של אלימלך ואיטה או נכד אחר של משה אליעזר (נושא את השם שמחה על שם שמחה גלזר).",
+    "tags": ["pudlowski", "ushmm", "belchatow"]
   }
 ]

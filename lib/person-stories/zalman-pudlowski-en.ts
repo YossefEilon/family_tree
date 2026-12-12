@@ -11,22 +11,22 @@ export const zalmanPudlowskiStoryEn: PersonStoryData = personStoryDataSchema.par
       "Period-style illustration of a street in the Polish textile town of Bełchatów in the 1920s, showing 'Zalman's Well' water pump, textile factory chimneys, and a lit community library",
     imageCaption:
       "Period-style illustration: an interwar street in Bełchatów featuring 'Zalman's Well,' textile factory chimneys, and the Bund library.",
-    badge: "Personal Biography · Bełchatów, Poland → Vilna → Japan → New York",
-    name: "Zalman Pudlowski",
-    dates: "Zalman Pudlowski · Pudłowski · פּוּדלאָווסקי | c. 1893, Bełchatów, Poland – c. 1970, New York",
-    role: "Son of a Ger Hasidic scholar who became the beloved leader of the Bund and textile workers in Bełchatów, served three terms on the City Council, and gave poor residents 'Zalman's Well.' In September 1939 he escaped a Nazi detention camp through a breach in the fence organized by his son Mendel, survived via Chiune Sugihara's transit visa #1981, and memorialized his destroyed hometown in exile.",
+    badge: "Personal Biography · Tomaszów Mazowiecki → Bełchatów → Vilna → Japan → San Francisco → New York",
+    name: "Zalman (David) Pudlowski",
+    dates: "Zalman David Pudlowsky · Pudłowski · פּוּדלאָווסקי | Sept 13, 1893, Tomaszów Mazowiecki – June 10, 1970, New York",
+    role: 'Son of a Ger Hasidic scholar who became the beloved leader of the Bund and textile workers in Bełchatów, served three terms on the City Council, and gave poor residents "Zalman\'s Well." In September 1939 he escaped a Nazi detention camp through a breach in the fence organized by his son Mendel, survived via Chiune Sugihara\'s transit visa #1981, and sailed from Kobe to San Francisco aboard the SS President Pierce (March 1941).',
     stats: [
-      { value: "~77", label: "Years of Life (c. 1893–1970)" },
+      { value: "76", label: "Years of Life (1893–1970)" },
       { value: "2", label: "Children (Hersh Mendel & Rivka)" },
-      { value: "#1981", label: "Rescue Visa (Chiune Sugihara, 1940)" },
-      { value: "12", label: "Documented Sources" },
+      { value: "#1981", label: "Rescue Visa (Sugihara, 1940)" },
+      { value: "16", label: "Documented Sources" },
     ],
   },
   facts: [
     {
       label: "Birth",
-      value: "c. 1893, Bełchatów, Poland",
-      note: "Cross-checked from age 46 in his Vilna testimony (1939–1940) and age 47 on the Sugihara visa list (August 1940)",
+      value: "September 13, 1893 (3 Tishrei 5654), Tomaszów Mazowiecki, Poland",
+      note: "Verified (SSDI transcription on AncientFaces, Kobe list #262, and San Francisco manifest NARA M1410)",
     },
     {
       label: "Parents",
@@ -36,7 +36,7 @@ export const zalmanPudlowskiStoryEn: PersonStoryData = personStoryDataSchema.par
     {
       label: "Spouse",
       value: "Rachel (Rochel) Pudlowski (born c. 1892 in Piotrków; perished in the Holocaust)",
-      note: "Prominent Bund activist and Bełchatów City Councilor. Verified (Bełchatów Yizkor Book, pp. 323–357)",
+      note: "Bund activist, teacher at the underground Bund school with Dina Winer, and City Councilor. Photo with daughter Rivka at AJA (MS-361, Box J1, item 87)",
     },
     {
       label: "Public Role",
@@ -45,18 +45,18 @@ export const zalmanPudlowskiStoryEn: PersonStoryData = personStoryDataSchema.par
     },
     {
       label: "Rescue & Emigration",
-      value: "Flight from Bełchatów in Sept 1939 → Vilna → Sugihara transit visa #1981 (Aug 1940) → USSR & Japan → New York",
-      note: "Verified (EHRI archive, Sugihara list, family testimony)",
+      value: "Flight from Bełchatów (Sept 1939) → Vilna → Sugihara visa #1981 (Aug 19, 1940) → U.S. visitor visa in Moscow (Feb 1941) → Kobe (#262) → SS President Pierce (Mar 14–29, 1941, San Francisco) → New York",
+      note: "Verified (Sugihara Visas Archive #1981, NARA M1410 roll 368, JLC sponsorship)",
     },
     {
       label: "Death",
-      value: "c. 1970, New York, USA",
-      note: "Inferred from the 10-year memorial tribute published in the Bełchatów landsleit bulletin in August 1980",
+      value: "June 10, 1970 (6 Sivan 5730), New York, USA",
+      note: 'Verified (Forverts obituary of June 13, 1970 + SSDI record in the Bronx, NY)',
     },
     {
       label: "Children",
-      value: "Hersh Mendel (Mendel) Pudlowski (1920–2008) & Rivka (Rivtche) Pudlowski (1922–1944, murdered at Stutthof)",
-      note: "Verified (family testimony + family tree)",
+      value: "Hersh Mendel (Mendel) Pudlowski (May 15, 1920 – July 14, 2008) & Rivka (Rivtche) Pudlowski (1922–1944, murdered at Stutthof)",
+      note: "Verified (SSDI + family testimony + family tree)",
     },
   ],
   narrative: {
@@ -64,7 +64,7 @@ export const zalmanPudlowskiStoryEn: PersonStoryData = personStoryDataSchema.par
     blocks: [
       {
         type: "paragraph",
-        text: 'Zalman Pudlowski was born around 1893 in the textile town of Bełchatów, Poland, the second of four sons of Moshe Eliezer Tomashever and Rachel née Glazer. Known throughout the town as "Der Tomashever Lamdan," his father was a respected Ger Hasid and Torah scholar, and Zalman grew up in a devoutly observant home. Throughout his youth he studied day and night in the Beit Midrash and local yeshiva, absorbing the spiritual intensity of the Ger Hasidic shtiebel. Even decades later, as a secular socialist leader, he recalled the High Holiday prayers with deep reverence:',
+        text: 'Zalman (David) Pudlowski was born on September 13, 1893 (3 Tishrei 5654) in Tomaszów Mazowiecki, Poland — as confirmed by the San Francisco passenger manifest (which also revealed his middle name, Zalman David Pudlowsky), the Kobe refugee list, and the SSDI — and grew up in the textile town of Bełchatów as the second of four sons of Moshe Eliezer Tomashever and Rachel née Glazer. Known throughout the town as "Der Tomashever Lamdan," his father was a respected Ger Hasid and Torah scholar, and Zalman grew up in a devoutly observant home. Throughout his youth he studied day and night in the Beit Midrash and local yeshiva, absorbing the spiritual intensity of the Ger Hasidic shtiebel. Even decades later, as a secular socialist leader, he recalled the High Holiday prayers with deep reverence:',
       },
       {
         type: "quote",
@@ -110,27 +110,27 @@ export const zalmanPudlowskiStoryEn: PersonStoryData = personStoryDataSchema.par
       },
       {
         type: "paragraph",
-        text: "In August 1940, at age 47, Zalman received transit visa #1981 from Japanese Consul and Righteous Among the Nations Chiune Sugihara (listed as Zelman Pudlowski, textile clerk, with his departure documented via the port of Yokohama to a North American destination). With this visa he crossed the Soviet Union, sailed from Yokohama to North America, and reached safety in New York. Decades after the war, his son Mendel — who survived through the Polish Army and Siberia and reunited with his father — wrote to Sugihara's son to thank him for saving his father's life.",
+        text: "On August 19, 1940, in Kovno, Zalman received transit visa #1981 from Japanese Consul and Righteous Among the Nations Chiune Sugihara (listed as Zelman Pudlowski, textile clerk). In February 1941 he obtained a U.S. visitor visa at the American consulate in Moscow, crossed the Soviet Union to Japan, and registered with the Kobe community (list #262, p. 49). On March 14, 1941, he sailed from Kobe aboard the SS President Pierce and landed in San Francisco on March 29, 1941 (NARA M1410, roll 368), sponsored by the Jewish Labor Committee (JLC). The manifest lists a cousin in Brooklyn as his destination, while the Kobe list names a relative recorded as \"brother\" named Reiter (6409 Enright Ave, St. Louis, MO) — a key lead toward his wife Rachel's maiden surname. Decades after the war, his son Mendel — who survived through the Polish Army and Siberia and reunited with his father — wrote to Sugihara's son to thank him for saving his father's life.",
       },
       {
         type: "paragraph",
-        text: 'In New York, Zalman remained a public servant at heart. He aided Bełchatów survivors arriving in America and devoted his later years to writing Yiddish memoirs published in the Bełchatów Yizkor Book ("On the Border of Two Centuries") and Belchatower Bulletin. Yet his heart remained in the destroyed shtetl: eight years after reaching America, he wrote painfully that giant New York was a tragedy for him, and that Bełchatów had been perfect.',
+        text: 'In New York, Zalman remained a public servant at heart. According to his Forverts obituary, he worked in a workshop and remained active in the Bund and the Workmen\'s Circle (Arbeter Ring). He aided Bełchatów survivors arriving in America and devoted his later years to writing Yiddish memoirs published in the Bełchatów Yizkor Book ("On the Border of Two Centuries") and Belchatower Bulletin. Yet his heart remained in the destroyed shtetl: eight years after reaching America, he wrote painfully that giant New York was a tragedy for him, and that Bełchatów had been perfect.',
       },
       {
         type: "paragraph",
-        text: 'Zalman Pudlowski passed away in New York around 1970 (likely around August 1970). A decade later, in the August 1980 issue of the Bełchatów landsleit journal in Buenos Aires (Belchatower Bulletin), his posthumous essay "Belchatow, My Shtetl Belchatow" (p. 12 in the original) was published alongside the tenth-anniversary memorial tribute by Shlomo Zitnicki ("Zalman Pudlowski -- On the 10th Anniversary of His Death," p. 32 in the original) and his portrait photograph — testimony to his enduring place in the community\'s memory.',
+        text: 'Zalman Pudlowski passed away in New York on June 10, 1970 (6 Sivan 5730, aged 76), and an obituary appeared in the Forverts on June 13, 1970. A decade later, in the August 1980 issue of the Bełchatów landsleit journal in Buenos Aires (Belchatower Bulletin), his posthumous essay "Belchatow, My Shtetl Belchatow" (p. 12 in the original) was published alongside the tenth-anniversary memorial tribute by Shlomo Zitnicki ("Zalman Pudlowski -- On the 10th Anniversary of His Death," p. 32 in the original) and his portrait photograph — testimony to his enduring place in the community\'s memory.',
       },
     ],
     footnote:
-      "Methodological note: His birth year (c. 1893) is cross-checked from his recorded ages in the Vilna testimony (46) and the Sugihara visa list (47). His death year (c. 1970) is inferred from the ten-year memorial article in Belchatower Bulletin (August 1980). The original Polish spelling is Pudłowski (Yiddish: פּוּדלאָווסקי).",
+      'Methodological note: His birth date (September 13, 1893) is verified by the SSDI (AncientFaces, Bronx), and his birthplace (Tomaszów Mazowiecki) is confirmed by Kobe list #262 and the San Francisco manifest (SS President Pierce, March 29, 1941), resolving the discrepancy in the 1940 Vilna refugee list ("1895, Ostrów Mazowiecka"). His death date (June 10, 1970) is verified by his June 13, 1970 Forverts obituary. The original Polish spelling is Pudłowski (Yiddish: פּוּדלאָווסקי).',
   },
   timeline: {
     heading: "Chronological Timeline",
     events: [
       {
-        year: "c. 1893",
-        title: "Born in Bełchatów, Poland",
-        detail: 'Born to Moshe Eliezer ("Der Tomashever Lamdan") and Rachel née Glazer.',
+        year: "Sept 13, 1893",
+        title: "Born in Tomaszów Mazowiecki, Poland",
+        detail: 'Born to Moshe Eliezer ("Der Tomashever Lamdan") and Rachel née Glazer; raised in Bełchatów.',
       },
       {
         year: "1915",
@@ -184,9 +184,9 @@ export const zalmanPudlowskiStoryEn: PersonStoryData = personStoryDataSchema.par
         detail: "Records a firsthand testimony in Vilna on the destruction of Polish Jewry (preserved in the EHRI archive).",
       },
       {
-        year: "Aug 1940",
-        title: "Sugihara visa #1981 and rescue journey",
-        detail: "Receives transit visa #1981 from Chiune Sugihara and travels via the Soviet Union and Japan to New York.",
+        year: "1940–1941",
+        title: "Sugihara visa #1981 & rescue voyage to San Francisco",
+        detail: "Receives transit visa #1981 in Kovno (Aug 19, 1940) and U.S. visitor visa in Moscow (Feb 1941), sails from Kobe (Mar 14, 1941) on the SS President Pierce, and lands in San Francisco (Mar 29, 1941) via JLC sponsorship.",
       },
       {
         year: "1942–1944",
@@ -199,9 +199,9 @@ export const zalmanPudlowskiStoryEn: PersonStoryData = personStoryDataSchema.par
         detail: 'Publication of his memoirs ("On the Border of Two Centuries" and others) in the Bełchatów Yizkor Book.',
       },
       {
-        year: "c. 1970",
-        title: "Passing in New York",
-        detail: "Passed away in New York (inferred from the ten-year memorial article published in Belchatower Bulletin in August 1980).",
+        year: "June 10, 1970",
+        title: "Passing in New York & Forverts obituary",
+        detail: "Passed away on 6 Sivan 5730 (June 10, 1970) in New York; obituary published in the Forverts on June 13, 1970.",
       },
     ],
   },
@@ -223,22 +223,22 @@ export const zalmanPudlowskiStoryEn: PersonStoryData = personStoryDataSchema.par
       {
         name: "Rachel (Rochel) Pudlowski",
         dates: "born c. 1892",
-        note: "Wife. Born in Piotrków; Bund activist, co-founder of the Socialist Artisans Union, and Bełchatów City Councilor; perished in the Holocaust.",
+        note: "Wife. Born in Piotrków; Bund activist, teacher at the underground Bund school with Dina Winer, and City Councilor; photo with Rivka at AJA (MS-361).",
       },
       {
         name: "Hersh Mendel (Mendel) Pudlowski",
-        dates: "1920 – July 14, 2008",
+        dates: "May 15, 1920 – July 14, 2008",
         note: "Eldest son. Helped organize their escape from the detention camp in September 1939, survived via the Polish Army and Siberia, settled in New York, and was buried in Israel.",
         personId: "pudlowski-hersh-mendel-1920",
       },
       {
         name: "Rivka (Rivtche) Pudlowski",
         dates: "1922–1944",
-        note: "Daughter. Bund youth and anti-Nazi underground activist; murdered at Stutthof.",
+        note: "Daughter. Bund youth and anti-Nazi underground activist; murdered at Stutthof (corroborated by EHRI link on Mendel's letter).",
       },
       {
         name: "Documented Siblings in the Tree",
-        note: "Leah Leib (1891–1942), Elimelech (Melech) Pudlowski, Leibel Pudlowski (1899 – before 1980), and Feiga Eisen.",
+        note: "Leah Leib (1891–1942), Elimelech (Melech) Pudlowski (?–May 8, 1972, HaDarom), Leibel Pudlowski (1899–Aug 2, 1972, HaDarom), and Feiga Eisen (1900–1942).",
       },
       {
         name: "Grandchildren (via Mendel)",
@@ -250,25 +250,25 @@ export const zalmanPudlowskiStoryEn: PersonStoryData = personStoryDataSchema.par
     heading: "Research Findings & Archival Cross-Checks",
     intro: "Each key detail is rated by source strength and corroboration:",
     legend: [
-      { grade: "ok", label: "Verified", description: "Primary source or two independent sources" },
+      { grade: "ok", label: "Verified", description: "Primary source, two independent sources, or direct family testimony" },
       { grade: "prob", label: "Cross-Checked / Inferred", description: "Inferred or corroborated from historical records" },
       { grade: "lead", label: "DB Note / Lead", description: "Requires database correction or further verification" },
       { grade: "nf", label: "Not Found", description: "Not yet located in open sources" },
     ],
     rows: [
       {
-        topic: "Surname Spelling",
-        detail: "Original Polish spelling is Pudłowski and Yiddish פּוּדלאָווסקי (not Podlowski); listed as Zelman Pudlowski on Sugihara list #1981",
+        topic: "Surname Spelling & Middle Name",
+        detail: "Original Polish spelling is Pudłowski and Yiddish פּוּדלאָווסקי; listed as Zalman David Pudlowsky on the San Francisco manifest",
         grade: "ok",
         gradeLabel: "Verified",
-        source: "Rachel Eissenstat testimony (Dec 2026); Sugihara list #1981",
+        source: "Rachel Eissenstat testimony (Dec 2026); NARA M1410; Sugihara list #1981",
       },
       {
-        topic: "Birth Year (c. 1893)",
-        detail: "No surviving birth certificate, but two independent records agree: age 46 in Vilna testimony (1939–1940) and age 47 on Sugihara list (Aug 1940)",
-        grade: "prob",
-        gradeLabel: "Cross-Checked",
-        source: "EHRI archive (Vilna testimony); Sugihara list (August 1940)",
+        topic: "Birth Date & Place (Sept 13, 1893)",
+        detail: "Sept 13, 1893 (3 Tishrei 5654) in Tomaszów Mazowiecki (resolving the 1940 Vilna list discrepancy: '1895, Ostrów Mazowiecka')",
+        grade: "ok",
+        gradeLabel: "Verified",
+        source: "AncientFaces / SSDI; Kobe list #262; San Francisco manifest",
       },
       {
         topic: "Bund & City Council Leadership",
@@ -285,50 +285,54 @@ export const zalmanPudlowskiStoryEn: PersonStoryData = personStoryDataSchema.par
         source: "Rachel Eissenstat testimony; EHRI archive (1939–1940)",
       },
       {
-        topic: "Sugihara Visa #1981",
-        detail: "Transit visa #1981 (August 1940) issued by Chiune Sugihara, listed as Zelman Pudlowski, textile clerk; departure documented via Yokohama port to a North American destination",
+        topic: "Sugihara #1981 & SS President Pierce Manifest",
+        detail: "Sugihara visa #1981 (Aug 19, 1940), Moscow U.S. visitor visa (Feb 1941), Kobe #262, sailed Mar 14, 1941 and landed San Francisco Mar 29, 1941 (JLC)",
         grade: "ok",
         gradeLabel: "Verified",
-        source: "Sugihara Lists (numbered & alphabetized)",
+        source: "Sugihara Visas Archive #1981; NARA M1410 roll 368",
       },
       {
-        topic: "Death Year (c. 1970) & August 1980 Issue",
-        detail: 'In the August 1980 Belchatower Bulletin (Buenos Aires), his posthumous essay "Belchatow, My Shtetl Belchatow" (original p. 12) was published alongside the 10th-anniversary tribute by Shlomo Zitnicki ("Zalman Pudlowski -- On the 10th Anniversary of His Death," original p. 32) and his portrait',
-        grade: "prob",
-        gradeLabel: "Inferred",
-        source: "Belchatower Bulletin, Buenos Aires (August 1980, original pp. 12 & 32 / JewishGen pp. 98–101)",
+        topic: "Death (June 10, 1970) & Forverts Obituary",
+        detail: "Died June 10, 1970 (6 Sivan 5730) in New York; Forverts obituary (June 13, 1970) notes workshop trade and Bund / Workmen's Circle activity",
+        grade: "ok",
+        gradeLabel: "Verified",
+        source: "Forverts (June 13, 1970, JPress); SSDI; Belchatower Bulletin (1980)",
       },
       {
-        topic: "Arrival Manifest & NY Burial",
-        detail: "Ship manifest (1940/1941), exact New York residential address, and burial plot have not yet been located",
-        grade: "nf",
-        gradeLabel: "Not Found",
-        source: "—",
+        topic: "NY Burial Plot & U.S. Relatives",
+        detail: "Workmen's Circle burial plot in NY, identity of Brooklyn cousin, and 'brother' Reiter at 6409 Enright Ave, St. Louis await retrieval",
+        grade: "lead",
+        gradeLabel: "Archival Lead",
+        source: "Kobe list #262; SS President Pierce manifest",
       },
     ],
   },
   deepDives: [
     {
       id: "surname-and-birth",
-      heading: "Original Surname Spelling & Birth Year Cross-Check (c. 1893)",
+      heading: "Disambiguation: Tomaszów Birth (1893) vs. Vilna List (1895, Ostrów)",
       bullets: [
         {
-          bold: "Original surname spelling:",
-          text: "Per his granddaughter Rachel Eissenstat (December 2026), the original Polish spelling is Pudłowski and in Yiddish פּוּדלאָווסקי (not Podlowski). On Sugihara's list (#1981), his name appears with a slight spelling variation as Zelman Pudlowski.",
+          bold: "Original surname & middle name:",
+          text: "Per his granddaughter Rachel Eissenstat, the original Polish spelling is Pudłowski and in Yiddish פּוּדלאָווסקי. The FamilySearch index of the San Francisco manifest gives his full name as Zalman David Pudlowsky.",
         },
         {
-          bold: "Birth year cross-check (c. 1893):",
-          text: "Although no birth certificate survives, two independent primary documents corroborate ~1893 precisely: age 46 in his Vilna testimony (1939–1940) and age 47 on the Sugihara visa list (August 1940).",
+          bold: "Tomaszów Mazowiecki birth (September 13, 1893):",
+          text: "The Kobe list (#262) and San Francisco manifest (March 29, 1941) explicitly record Tomaszów Mazowiecki (c. 1893–1894), matching the SSDI date (Sept 13, 1893) and his parents' residence there. This explains the 1940 Vilna refugee list entry ('1895, Ostrów Mazowiecka') as a clerical error or two-year age reduction.",
         },
       ],
     },
     {
       id: "death-and-1980-bulletin",
-      heading: "Estimated Death Year (c. 1970) & August 1980 Bulletin",
+      heading: "Death Verification (June 10, 1970), Forverts Obituary & Brothers' Graves in Israel",
       bullets: [
         {
-          bold: "Shlomo Zitnicki's 10th-anniversary tribute & Zalman's essay:",
-          text: 'In the August 1980 issue of Belchatower Bulletin (Buenos Aires), Zalman\'s posthumous essay "Belchatow, My Shtetl Belchatow" (original p. 12) appeared alongside Shlomo Zitnicki\'s tenth-anniversary memorial article ("Zalman Pudlowski -- On the 10th Anniversary of His Death," original p. 32) and his portrait photograph.',
+          bold: "Forverts obituary (June 13, 1970) & August 1980 Bulletin:",
+          text: 'The Forverts obituary establishes his death on June 10, 1970 and notes he worked in a workshop and remained active in the Bund and Workmen\'s Circle. A decade later, the August 1980 Belchatower Bulletin published his essay "Belchatow, My Shtetl Belchatow" (p. 12) and Shlomo Zitnicki\'s tenth-anniversary tribute (p. 32).',
+        },
+        {
+          bold: "Brothers Elimelech & Leib at HaDarom Cemetery (1972):",
+          text: "Evel.co.il records Elimelech's death on May 8, 1972 (24 Iyar 5732, HaDarom Block 3, Area 7, Row 3, Plot 17) and Leib's death on August 2, 1972 (23 Av 5732, HaDarom Block 6, Area 2) — less than three months apart.",
         },
       ],
     },
@@ -337,31 +341,31 @@ export const zalmanPudlowskiStoryEn: PersonStoryData = personStoryDataSchema.par
     heading: "Open Questions for Further Research",
     items: [
       {
-        title: "Exact death date and burial place in New York",
+        title: "Forverts obituary scan & exact New York cemetery",
         detail:
-          "The August 1980 tenth-anniversary article points to a death around August 1970; it remains to locate the exact date and New York cemetery (such as the Bund / Workmen's Circle sections at Mount Carmel or Mount Lebanon).",
+          "Retrieve the full June 13, 1970 Forverts obituary scan on JPress to identify the Workmen's Circle cemetery section (Mount Carmel / Mount Lebanon) and list of mourners.",
       },
       {
-        title: "Arrival date and ship manifest",
+        title: "U.S. relatives (Reiter in St. Louis & Brooklyn cousin)",
         detail:
-          "On what exact date did Zalman arrive in North America in 1940/1941 after departing Japan, and what was his port of entry?",
+          "Inspect the original SS President Pierce manifest scan (NARA M1410, roll 368) and check the 1940 U.S. Census for Reiter at 6409 Enright Ave, St. Louis — a key clue to Rachel's maiden name.",
       },
       {
-        title: "New York life and surviving manuscripts",
+        title: "AJA (MS-361) & Yad Vashem photos of Rachel & Rivka",
         detail:
-          "Where precisely did Zalman live in New York (Bronx, Brooklyn, or Manhattan), and do any additional manuscripts or letters survive in family hands?",
+          "Order the scan of Ruchla and daughter Rywka Pudlowska (AJA MS-361, Box J1, item 87) and check the Piotrków exhibition photo at Yad Vashem.",
       },
       {
-        title: "Completing the sibling branch",
+        title: "Completing siblings & Generation 4 (Łowicz PSA 39)",
         detail:
-          "Family tradition holds that Moshe Eliezer and Rachel had 4 sons and 3 daughters, while the database currently lists 5 children (including Zalman). Who were the other two siblings?",
+          "Search Łowicz / Głowno / Skierniewice records (PSA 39) for Moshe Eliezer's birth (c. 1872), Wolbórz house 131 (Gołda 1849 & Beniamin Boruch 1858), and identify the eldest drowned brother and third sister.",
       },
     ],
     nextStepsHeading: "Next Steps for Verification",
     nextSteps: [
-      "Search the Social Security Death Index (SSDI) and Workmen's Circle (Arbeter Ring) cemetery sections (Mount Carmel / Mount Lebanon) for his exact death date and grave.",
-      "Search 1940–1941 trans-Pacific passenger manifests from Kobe/Yokohama to Vancouver, Seattle, or San Francisco.",
-      "Check the Bund Archives at YIVO (New York) and obtain a copy of his portrait from the 1980 Belchatower Bulletin.",
+      "Retrieve the June 13, 1970 Forverts obituary scan (JPress) and file a FOIA request for Zalmen Pudlowski's SS-5 form.",
+      "Inspect the SS President Pierce manifest scan (NARA M1410 roll 368) and 1940 Census for 6409 Enright Ave, St. Louis.",
+      "Order AJA MS-361 Box J1 item 87 (Rachel & Rivka) and Piotrków archive scans for Wolbórz (Unit 39) and Bełchatów (Units 175–176).",
     ],
   },
   sources: {
@@ -395,7 +399,7 @@ export const zalmanPudlowskiStoryEn: PersonStoryData = personStoryDataSchema.par
       {
         title: "Belchatower Bulletin (Buenos Aires, 1980) — pp. 98–101",
         url: "https://www.jewishgen.org/yizkor/Belchatow2/bel2_098.html",
-        note: "Ten-year memorial tribute (August 1980) — basis for the estimated death year c. 1970.",
+        note: "Ten-year memorial tribute (August 1980).",
       },
       {
         title: "Belchatower Bulletin (1980) — Photo Index & Portrait",
@@ -420,14 +424,33 @@ export const zalmanPudlowskiStoryEn: PersonStoryData = personStoryDataSchema.par
       {
         title: "Bełchatów Yizkor Book (JewishGen) — p. 391",
         url: "https://jewishgen.org/yizkor/Belchatow/bel391.html",
-        note: "Public and communal activity.",
+        note: "Leib Pudlowski's testimony on the persecution of Rachel and Rivka and Rachel's teaching with Dina Winer.",
       },
       {
         title: "Family Testimony — Rachel (Rochelle) Eissenstat (December 2026)",
         note: "Documented testimony from his granddaughter regarding the fence-breach escape, Pudłowski spelling, and family lineage.",
       },
+      {
+        title: "Sugihara Visas Archive #1981 & San Francisco Manifest (SS President Pierce, NARA M1410)",
+        url: "https://sugiharavisas.org/register/1981",
+        note: "Records middle name (Zalman David Pudlowsky), Tomaszów Mazowiecki, Moscow (Feb 1941), Kobe #262 (Reiter in St. Louis), and San Francisco arrival Mar 29, 1941.",
+      },
+      {
+        title: "AncientFaces / SSDI Transcription — Zalman Pudlowski (Sept 13, 1893)",
+        url: "https://www.ancientfaces.com/surname/pudlowski-family-history/731472",
+        note: "Exact birth date (September 13, 1893) and death in the Bronx, New York (June 1970).",
+      },
+      {
+        title: "Forverts Newspaper (June 13, 1970, JPress) — Zalman Pudlowski Obituary",
+        note: "Confirms death date (June 10, 1970), workshop trade, and Bund / Workmen's Circle activity.",
+      },
+      {
+        title: "AJA (MS-361, Box J1, item 87) & Evel.co.il Burial Index (Elimelech & Leib, 1972)",
+        url: "http://collections.americanjewisharchives.org/ms/ms0361/ms0361j.html",
+        note: "Photo of Ruchla and daughter Rywka at AJA; graves of Elimelech (May 8, 1972) and Leib (Aug 2, 1972) at HaDarom Cemetery.",
+      },
     ],
   },
   footerNote:
-    "Documented personal biography for family tree record pudlowski-zalman. Core facts are cross-checked against the Bełchatów Yizkor Book, EHRI archive, Sugihara visa lists, Belchatower Bulletin, and granddaughter testimony. The header illustration is an artistic period-style rendering.",
+    "Documented personal biography for family tree record pudlowski-zalman. Core facts are cross-checked against the Bełchatów Yizkor Book, EHRI archive, Sugihara visa lists (#1981), SS President Pierce manifest (NARA M1410), Forverts obituary (June 13, 1970), SSDI, and granddaughter testimony. The header illustration is an artistic period-style rendering.",
 });

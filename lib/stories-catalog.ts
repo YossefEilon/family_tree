@@ -62,8 +62,8 @@ export const STORIES_CATALOG: readonly StoryCatalogEntry[] = [
       en: "From the Gerer Rebbe's Court to Sugihara Visa #1981",
     },
     metaChips: {
-      he: ["6 פרקים", "קיר זיכרון", "32 מקורות"],
-      en: ["6 Chapters", "Memorial Wall", "32 Sources"],
+      he: ["6 פרקים", "קיר זיכרון", "38 מקורות"],
+      en: ["6 Chapters", "Memorial Wall", "38 Sources"],
     },
     editable: false,
   },

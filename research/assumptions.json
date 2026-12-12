@@ -381,42 +381,173 @@
   },
   {
     "id": "asm-pudlowski-001",
-    "title": "תאריך פטירה ומקום קבורה מדויקים של זלמן פודלובסקי בניו יורק",
-    "statement": "זלמן פודלובסקי נפטר בניו יורק סביב אוגוסט 1970 ונקבר ככל הנראה בחלקת הבונד / ארבייטער רינג (Mount Carmel או Mount Lebanon).",
-    "status": "open",
-    "confidence": "prob",
+    "title": "מקום הקבורה המדויק של זלמן (דוד) פודלובסקי בניו יורק וקרובי המשפחה בארה״ב",
+    "statement": "זלמן דוד פודלובסקי נולד ב־13.09.1893 בטומשוב מזובייצקי ונפטר ב־10.06.1970 בניו יורק (הספד ב\"פארווערטס\" ב־13.06.1970); נותר לאתר את סריקת ההספד, את חלקת הארבעטער רינג שבה נטמן ואת זהות בן־הדוד בברוקלין וה\"אח\" Reiter מסנט לואיס.",
+    "status": "investigating",
+    "confidence": "ok",
     "personIds": ["pudlowski-zalman"],
     "storySlugs": ["zalman-pudlowski"],
     "evidenceFor": [
-      "מאמר העשור בבלחטובר בולטין (אוגוסט 1980) מציין עשור לפטירתו."
+      "תאריך הלידה 13.09.1893 אומת ב־SSDI (AncientFaces, ברונקס, NY), והלידה בטומשוב מזובייצקי אומתה ברשימת קובה #262 ובמניפסט סן פרנסיסקו (SS President Pierce, 29.03.1941, NARA M1410 roll 368).",
+      "הספד ב\"פארווערטס\" מ־13.06.1970 קבע את תאריך הפטירה 10.06.1970 ואת פעילותו בארבעטער רינג ובבונד."
     ],
-    "evidenceAgainst": [],
-    "sourceIds": ["src-pudlowski-belchatower-1980"],
+    "evidenceAgainst": [
+      "סריקת ההספד ב־JPress ורישום החלקה המדויק (Mount Carmel / Mount Lebanon) טרם נשלפו, והשם המלא של בן־הדוד בברוקלין טרם פוענח מהסריקה."
+    ],
+    "sourceIds": [
+      "src-pudlowski-belchatower-1980",
+      "src-pudlowski-sugihara-1981-nara",
+      "src-pudlowski-ssdi-ancientfaces",
+      "src-pudlowski-forverts-1970",
+      "src-pudlowski-gdocs-report-2026"
+    ],
     "nextSteps": [
-      "חיפוש באינדקס SSDI וברישומי חלקות ארבייטער רינג במאונט כרמל ומאונט לבנון.",
-      "חיפוש מניפסט הגעה לצפון אמריקה (1940–1941) מקובה/יוקוהמה."
+      "שליפת הסריקה של הספד 13.06.1970 ב\"פארווערטס\" (JPress) לאיתור בית העלמין ורשימת האבלים.",
+      "קריאת סריקת המקור של מניפסט SS President Pierce (NARA M1410 roll 368) והגשת FOIA לטופס SS-5 של Zalmen Pudlowski."
     ],
     "createdAt": "2026-12-11",
-    "updatedAt": "2026-12-11"
+    "updatedAt": "2026-12-12"
   },
   {
     "id": "asm-pudlowski-002",
-    "title": "מסלול הגלות בסיביר ותאריך הלידה המדויק של הרש מנדל פודלובסקי (1920)",
-    "statement": "הרש מנדל נולד ב־1920 בבלחטוב או בפיוטרקוב, שהה בגלות בסיביר (1939–1946) ועלה לניו יורק בסוף שנות ה־40; מכתב O.22/5595116 ביד ושם עשוי להשלים את הפרטים.",
-    "status": "open",
-    "confidence": "lead",
-    "personIds": ["pudlowski-hersh-mendel-1920"],
+    "title": "מסלול הגלות בסיביר (1939–1946), מכתב יד ושם וקבר הרש מנדל פודלובסקי",
+    "statement": "תאריך הלידה של הרש מנדל אומת כ־15.05.1920 (SSDI), ומכתבו ל\"פארווערטס\" (O.22/5595116) מופיע ב־EHRI תחת Stutthof camp; נותר להשלים את סריקת המכתב, תחנות הגלות בסיביר ומקום קבורתו המדויק בישראל.",
+    "status": "investigating",
+    "confidence": "ok",
+    "personIds": ["pudlowski-hersh-mendel-1920", "pudlowski-rivka"],
     "storySlugs": ["hersh-mendel-pudlowski"],
     "evidenceFor": [
-      "קיים תיק מזוהה בארכיון יד ושם (O.22/5595116) עם מכתבו ל'פאָרווערטס'."
+      "תמלול SSDI (AncientFaces) אימת את תאריך הלידה 15.05.1920; פער היום בפטירה (13 מול 14.07.2008) מוסבר בפטירה לאחר שקיעה.",
+      "תיק O.22/5595116 ביד ושם מקוטלג ב־EHRI תחת מילת המפתח Stutthof camp (ehri_terms-843)."
     ],
-    "evidenceAgainst": [],
-    "sourceIds": ["src-pudlowski-yad-vashem-o22"],
+    "evidenceAgainst": [
+      "שמות המחנות בסיביר (1939–1945), מניפסט ההגעה לארה״ב ומיקום הקבר המדויק בישראל טרם אותרו."
+    ],
+    "sourceIds": [
+      "src-pudlowski-yad-vashem-o22",
+      "src-pudlowski-ssdi-ancientfaces",
+      "src-pudlowski-gdocs-report-2026"
+    ],
     "nextSteps": [
       "הזמנת סריקה דיגיטלית של תיק O.22/5595116 מיד ושם ושמירתה ב־research/files/.",
-      "חיפוש ב־ITS Arolsen ובמניפסטים של אוניות הגירה לארה״ב (1946–1950)."
+      "חיפוש ב־ITS Arolsen, במניפסטים לארה״ב (1946–1950), והזמנת FOIA לטופס SS-5."
     ],
     "createdAt": "2026-12-11",
-    "updatedAt": "2026-12-11"
+    "updatedAt": "2026-12-12"
+  },
+  {
+    "id": "asm-pudlowski-003",
+    "title": "שם נעוריה של רחל (רוכל) מפיוטרקוב, תצלומי AJA ויד ושם ואוטוביוגרפיית YIVO #532",
+    "statement": "הקרוב 'אח, Reiter' (6409 Enright Ave, St. Louis, MO) ברשימת קובה של זלמן הוא מועמד מרכזי לשם נעוריה של רחל מפיוטרקוב, ותצלום AJA (MS-361, Box J1, item 87), תצלום יד ושם ואוטוביוגרפיית YIVO #532 (1939) עשויים להשלים את הפרטים על רחל ורבקה.",
+    "status": "open",
+    "confidence": "lead",
+    "personIds": ["pudlowski-rachel", "pudlowski-rivka", "pudlowski-zalman", "pudlowski-hersh-mendel-1920"],
+    "storySlugs": ["zalman-pudlowski", "hersh-mendel-pudlowski"],
+    "evidenceFor": [
+      "במשפחת משה אליעזר לא היה אח בשם Reiter, ולכן 'brother' ברשימת קובה #262 מצביע ככל הנראה על גיס (אחי רחל או בעל אחות).",
+      "אוטוביוגרפיית Yugfor #532 (1939, פיוטרקוב) נכתבה בשנה שבה הרש מנדל למד בגימנסיה בפיוטרקוב ורבקה הייתה פעילה צעירה."
+    ],
+    "evidenceAgainst": [
+      "טרם נבדק מפקד ארה״ב 1940 לכתובת 6409 Enright Ave וטרם הוזמנו סריקות AJA, יד ושם ו־YIVO."
+    ],
+    "sourceIds": [
+      "src-pudlowski-sugihara-1981-nara",
+      "src-pudlowski-aja-ms361",
+      "src-pudlowski-yv-piotrkow-photo",
+      "src-pudlowski-yivo-yugfor-532",
+      "src-pudlowski-gdocs-report-2026"
+    ],
+    "nextSteps": [
+      "איתור משפחת Reiter ב־6409 Enright Ave, St. Louis, MO במפקד 1940.",
+      "הזמנת סריקת AJA MS-361 Box J1 item 87, סריקת Yugfor #532 מ־YIVO ובדיקת תצלום פיוטרקוב ביד ושם."
+    ],
+    "createdAt": "2026-12-12",
+    "updatedAt": "2026-12-12"
+  },
+  {
+    "id": "asm-pudlowski-004",
+    "title": "אימות פרשת Zimmer 6 26 ואקטה 3300 (17.12.1921 מול 20.11.1923) ושבעת אחי חנה פערל",
+    "statement": "לאחר שאינדקס המוזיאון היהודי במילווקי אימת באופן בלתי־תלוי את לידת חנה פערל בלודז׳ (20.11.1923), הפער של 23 חודשים מול Chana Perla באקטה 3300 (17.12.1921 — אף הוא באמצע כסלו) מוסבר כנראה כ'הצערה' בשנתיים או כמשפחה מקבילה בלודז׳.",
+    "status": "investigating",
+    "confidence": "prob",
+    "personIds": ["pudlowski-chana-perl-1923", "friedman-david-lodz", "friedman-mariem-braun"],
+    "storySlugs": ["hersh-mendel-pudlowski"],
+    "evidenceFor": [
+      "התאמה מלאה בין SS-5 (1952) למאגר מילווקי (1998) לגבי לודז׳ ו־20.11.1923.",
+      "שלילת Dawid Frydman מסטאשוב (חתן וולוול פרידמן) ושלילת Marjem Brawin (אשת Józef מראדום)."
+    ],
+    "evidenceAgainst": [
+      "סריקת אקטה 3300 (שם נעורי האם) ורשימת כלל דיירי Zimmer 6 26 בגטו לודז׳ טרם נבדקו ישירות."
+    ],
+    "sourceIds": [
+      "src-pudlowski-milwaukee-jmm",
+      "src-pudlowski-gdocs-report-2026"
+    ],
+    "nextSteps": [
+      "הזמנת טופס SS-5 המקורי (FOIA) של Chana Perl Pudlowski.",
+      "חיפוש לפי כתובת Zimmer 6 26 בגטו לודז׳ (JewishGen) והזמנת סריקת אקטה 3300 (1921)."
+    ],
+    "createdAt": "2026-12-12",
+    "updatedAt": "2026-12-12"
+  },
+  {
+    "id": "asm-pudlowski-005",
+    "title": "בדיקת נשותיהם השניות של אלימלך ולייב בישראל (פרידה וברוניסלבה) וקרובי בלחטוב",
+    "statement": "פרידה פודלובסקי (נפ׳ 15.03.1998, הדרום) וברוניסלבה פודלובסקי (נפ׳ 27.10.1994) מועמדות לבדיקה כנשותיהם השניות של לייב (נפ׳ 02.08.1972) ואלימלך (נפ׳ 08.05.1972); במקביל זוהו עוגני בלחטוב: Ajzen Abram (בית 236), Pudłowska Chana (בית 155) ו־Mojsze Symcha Pudłowski (1936).",
+    "status": "open",
+    "confidence": "lead",
+    "personIds": ["pudlowski-melech", "pudlowski-leibl-1899", "ajzen-avraham", "ajzen-fajga-1900"],
+    "storySlugs": ["zalman-pudlowski"],
+    "evidenceFor": [
+      "אלימלך, לייב ופרידה קבורים כולם בבית העלמין הדרום (חולון–בת ים), וברוניסלבה רשומה באינדקס Evel צמוד לאלימלך.",
+      "השם שמחה ב־Mojsze Symcha Pudłowski (1936, USHMM 36222) עשוי להיקרא על שם הסב שמחה גלזר."
+    ],
+    "evidenceAgainst": [
+      "טרם נבדקו כיתובי המצבות ב־Gravez/חברה קדישא ת״א וטרם הוזמנו דפי פיוטרקוב ו־USHMM."
+    ],
+    "sourceIds": [
+      "src-pudlowski-evel-holon-1972",
+      "src-pudlowski-piotrkow-archive",
+      "src-pudlowski-ushmm-36222",
+      "src-pudlowski-gdocs-report-2026"
+    ],
+    "nextSteps": [
+      "בדיקת גוש/חלקה וכיתוב המצבות של אלימלך, לייב, פרידה וברוניסלבה בחברה קדישא ת״א / Gravez.",
+      "הזמנת סריקות Unit 175 p. 600, Unit 176 p. 581 בפיוטרקוב ותיק USHMM SourceId=36222, וכן איסוף כלל דפי העד של לייב מ־1957."
+    ],
+    "createdAt": "2026-12-12",
+    "updatedAt": "2026-12-12"
+  },
+  {
+    "id": "asm-pudlowski-006",
+    "title": "שורשי דור 4–5 בלישקוביץ (PSA 39 לוביץ׳), וולבוז׳ (בית 131) וטומשוב (Fond 340)",
+    "statement": "לישקוביץ שבה נולד משה אליעזר (~1872) מזוהה בסבירות גבוהה במחוז לוביץ׳ (PSA 39); בני דורו של שלמה זלמן בוולבוז׳ (Pudłowska Gołda 1849 ו־Beniamin Boruch 1858, בית 131) ורישומי טומשוב Fond 340 (גלזר) צפויים לחשוף את דור 5.",
+    "status": "open",
+    "confidence": "prob",
+    "personIds": [
+      "tomaszower-moishe-luzer",
+      "pudlowski-shlomo-zalman",
+      "glaezer-simkha",
+      "glaezer-rivka",
+      "tomaszower-rochel-glaezer"
+    ],
+    "storySlugs": ["zalman-pudlowski"],
+    "evidenceFor": [
+      "לישקוביץ שבמחוז לוביץ׳ הייתה קהילה יהודית בת 500–600 נפש עם ריכוז מתמשך של השם Pudłowski, בין ורשה/גור ללודז׳ וטומשוב.",
+      "וולבוז׳ שוכנת בין טומשוב לפיוטרקוב ובה רשומים Pudłowski בני דורו המדויק של שלמה זלמן."
+    ],
+    "evidenceAgainst": [
+      "רישומי האקטה משנות 1860–1875 בלוביץ׳ (PSA 39) ובטומשוב (Fond 340) טרם נסרקו במלואם אונליין."
+    ],
+    "sourceIds": [
+      "src-pudlowski-piotrkow-archive",
+      "src-pudlowski-gdocs-report-2026"
+    ],
+    "nextSteps": [
+      "חיפוש ב־JRI-Poland עבור Łowicz / Głowno / Skierniewice (PSA 39, 1850–1880).",
+      "הזמנת סריקת דף המשפחה בוולבוז׳ בית 131 (Unit 39, series 6) ובדיקת Fond 340 בטומשוב (1860–1875)."
+    ],
+    "createdAt": "2026-12-12",
+    "updatedAt": "2026-12-12"
   }
 ]

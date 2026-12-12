@@ -246,5 +246,69 @@
       "research/changelog.json",
       "public/assets/person-stories/avraham-nina-zenou/ghardaia-mzab-hero.jpg"
     ]
+  },
+  {
+    "id": "chg-2026-12-12-pudlowski-deep-research",
+    "date": "2026-12-12",
+    "type": "tree_update",
+    "title": "שילוב ממצאי דוח המחקר הגנאלוגי על ענף פודלובסקי–פרידמן–גלזר",
+    "summary": "שולבו ממצאי דוח המחקר מ־12.12.2026 בכספת המחקר, בסיפורי החיים של זלמן והרש מנדל פודלובסקי (עברית ואנגלית), בכרוניקת פודלובסקי ובעץ המשפחה ב־Google Sheet: זלמן דוד (13.09.1893–10.06.1970, טומשוב, SS President Pierce, הספד פארווערטס 13.06.1970, קרובים בארה״ב), הרש מנדל (15.05.1920, EHRI Stutthof camp, YIVO Yugfor #532), אלימלך (08.05.1972) ולייב (02.08.1972) בבית העלמין הדרום, אימות לודז׳ לחנה פערל במילווקי, עוגני רחל ורבקה ב־AJA ויד ושם, והכרעת לישקוביץ (מחוז לוביץ׳ PSA 39).",
+    "personIds": [
+      "pudlowski-zalman",
+      "pudlowski-hersh-mendel-1920",
+      "pudlowski-melech",
+      "pudlowski-leibl-1899",
+      "pudlowski-chana-perl-1923",
+      "pudlowski-rachel",
+      "pudlowski-rivka",
+      "tomaszower-moishe-luzer",
+      "tomaszower-rochel-glaezer",
+      "pudlowski-shlomo-zalman",
+      "glaezer-simkha",
+      "glaezer-rivka",
+      "ajzen-avraham",
+      "ajzen-fajga-1900",
+      "friedman-david-lodz",
+      "friedman-mariem-braun"
+    ],
+    "storySlugs": [
+      "zalman-pudlowski",
+      "hersh-mendel-pudlowski"
+    ],
+    "assumptionIds": [
+      "asm-pudlowski-001",
+      "asm-pudlowski-002",
+      "asm-pudlowski-003",
+      "asm-pudlowski-004",
+      "asm-pudlowski-005",
+      "asm-pudlowski-006"
+    ],
+    "sourceIds": [
+      "src-pudlowski-gdocs-report-2026",
+      "src-pudlowski-sugihara-1981-nara",
+      "src-pudlowski-ssdi-ancientfaces",
+      "src-pudlowski-forverts-1970",
+      "src-pudlowski-evel-holon-1972",
+      "src-pudlowski-milwaukee-jmm",
+      "src-pudlowski-aja-ms361",
+      "src-pudlowski-yv-piotrkow-photo",
+      "src-pudlowski-yivo-yugfor-532",
+      "src-pudlowski-piotrkow-archive",
+      "src-pudlowski-ushmm-36222"
+    ],
+    "affectedFiles": [
+      "research/dossiers/pudlowski-deep-research.md",
+      "research/sources.json",
+      "research/assumptions.json",
+      "research/changelog.json",
+      "lib/person-stories/zalman-pudlowski.ts",
+      "lib/person-stories/zalman-pudlowski-en.ts",
+      "lib/person-stories/hersh-mendel-pudlowski.ts",
+      "lib/person-stories/hersh-mendel-pudlowski-en.ts",
+      "lib/person-stories/index.ts",
+      "lib/podlowski-story-data.ts",
+      "lib/podlowski-story-data-en.ts",
+      "lib/stories.test.ts"
+    ]
   }
 ]

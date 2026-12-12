@@ -72,12 +72,12 @@ describe("Podlowski Family Story Data", () => {
     expect(podlowskiStorySchema.safeParse(podlowskiStoryEn).success).toBe(true);
   });
 
-  it("contains all 6 chapters, 9 named victims, 4 survival routes, 21 figures, and 32 sources", () => {
+  it("contains all 6 chapters, 9 named victims, 4 survival routes, 21 figures, and 38 sources", () => {
     expect(podlowskiStoryHe.chapters).toHaveLength(6);
     expect(podlowskiStoryHe.victims).toHaveLength(9);
     expect(podlowskiStoryHe.survivalRoutes).toHaveLength(4);
     expect(podlowskiStoryHe.figures).toHaveLength(21);
-    expect(podlowskiStoryHe.sources).toHaveLength(32);
+    expect(podlowskiStoryHe.sources).toHaveLength(38);
     expect(podlowskiStoryHe.chapters[4].emphasis?.numeral).toBe("#1981");
   });
 
