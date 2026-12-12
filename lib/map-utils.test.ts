@@ -12,6 +12,7 @@ import {
   pruneCollapsedSubtrees,
   semanticLodForScale,
   timelineStatusForYear,
+  zoomCameraAtPoint,
 } from "./map-utils";
 
 describe("map-utils", () => {
@@ -156,5 +157,31 @@ describe("map-utils", () => {
     expect(generationLevelForYear(gens, 1918)).toBe(2);
     expect(generationLevelForYear(gens, 1970)).toBe(3);
     expect(generationLevelForYear(gens, 2024)).toBe(4);
+  });
+
+  it("keeps the viewport center world point pinned across consecutive zoom-in and zoom-out steps", () => {
+    const center = { x: 187.5, y: 406 }; // 375x812 viewport center
+    const worldCenter = { x: 1420, y: 880 };
+    let cam = {
+      scale: 0.5,
+      x: center.x - 0.5 * worldCenter.x,
+      y: center.y - 0.5 * worldCenter.y,
+    };
+
+    // 5 consecutive zoom-in clicks
+    for (let i = 0; i < 5; i += 1) {
+      cam = zoomCameraAtPoint(cam, center, cam.scale * 1.45, 0.12, 2.0);
+    }
+    expect(cam.scale).toBe(2.0);
+    expect((center.x - cam.x) / cam.scale).toBeCloseTo(worldCenter.x, 4);
+    expect((center.y - cam.y) / cam.scale).toBeCloseTo(worldCenter.y, 4);
+
+    // 8 consecutive zoom-out clicks down to mobile min 12%
+    for (let i = 0; i < 8; i += 1) {
+      cam = zoomCameraAtPoint(cam, center, cam.scale / 1.45, 0.12, 2.0);
+    }
+    expect(cam.scale).toBe(0.12);
+    expect((center.x - cam.x) / cam.scale).toBeCloseTo(worldCenter.x, 4);
+    expect((center.y - cam.y) / cam.scale).toBeCloseTo(worldCenter.y, 4);
   });
 });

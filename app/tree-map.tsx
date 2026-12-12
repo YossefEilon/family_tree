@@ -38,6 +38,7 @@ import {
   semanticLodForScale,
   timelineStatusForYear,
   timelineYearBounds,
+  zoomCameraAtPoint,
   type MapLens,
   type MapTheme,
   type SemanticLod,
@@ -45,13 +46,15 @@ import {
 } from "@/lib/map-utils";
 import { useLanguage } from "./language-provider";
 import { PersonAvatar } from "./person-avatar";
-import { CloseIcon, FitAllIcon, UiIcon } from "./ui-icon";
+import { CloseIcon, FitAllIcon, FocusRootIcon, UiIcon } from "./ui-icon";
 import { EraParallaxBackdrop } from "./era-parallax-backdrop";
 
 // With a 1:1 screen-pixel SVG viewBox, scale = 1.0 renders each 250x132 card
 // at its exact 250x132 CSS pixel size regardless of total tree width.
 export const MAX_MAP_SCALE = 5;
+const MOBILE_MAX_MAP_SCALE = 2;
 const ABSOLUTE_MIN_SCALE = 0.03;
+const MOBILE_MIN_SCALE = 0.12;
 const ZOOM_BUTTON_FACTOR = 1.45;
 
 export type PersonStats = { children: number; descendants: number };
@@ -68,6 +71,7 @@ export type MapFocusRequest = {
   personId?: string;
   fitAll?: boolean;
   pathIds?: string[];
+  initialMode?: "root-default" | "direct-person";
   nonce: number;
 };
 
@@ -96,8 +100,8 @@ type TreeMapProps = {
   onClearSaveError: () => void;
 };
 
-function clampScale(value: number, minScale = ABSOLUTE_MIN_SCALE): number {
-  return Math.max(minScale, Math.min(MAX_MAP_SCALE, value));
+function clampScale(value: number, minScale = ABSOLUTE_MIN_SCALE, maxScale = MAX_MAP_SCALE): number {
+  return Math.max(minScale, Math.min(maxScale, value));
 }
 
 function prefersReducedMotion(): boolean {
@@ -119,6 +123,7 @@ type MapNodeProps = {
   timelineStatus?: TimelineStatus;
   hiddenCount: number;
   isCollapsed: boolean;
+  allowCollapseChip: boolean;
   canEdit: boolean;
   pendingKind?: "new" | "edit";
   onSelect: () => void;
@@ -143,6 +148,7 @@ function MapPersonNode({
   timelineStatus,
   hiddenCount,
   isCollapsed,
+  allowCollapseChip,
   canEdit,
   pendingKind,
   onSelect,
@@ -198,7 +204,7 @@ function MapPersonNode({
     .filter(Boolean)
     .join(" ");
 
-  const showCollapseButton = stats.children > 0 && (isCollapsed || isFocused || isHovered);
+  const showCollapseButton = allowCollapseChip && stats.children > 0 && (isCollapsed || isFocused || isHovered);
 
   // Bird's-eye semantic LOD: bold, high-contrast tile that stays unmistakably visible even at 8%–35% zoom
   if (lod === "overview") {
@@ -295,6 +301,14 @@ function MapPersonNode({
           <g className="card-balloon card-balloon-pink"><ellipse cx="218" cy="20" rx="7" ry="9" /><path d="M218 29v18" /></g>
           <g className="card-balloon card-balloon-blue"><ellipse cx="235" cy="31" rx="7" ry="9" /><path d="M235 40v15" /></g>
           <g className="card-balloon card-balloon-yellow"><ellipse cx="202" cy="35" rx="7" ry="9" /><path d="M202 44v12" /></g>
+        </g>
+      )}
+
+      {effectiveDeceased && lens === "default" && (
+        <g className="studio-memorial-mark" transform="translate(226, 21)" aria-hidden="true">
+          <circle cx="10" cy="10" r="9" />
+          <path d="M10 5.2c1.2 1.5 1.8 2.6 1.8 3.6a1.8 1.8 0 0 1-3.6 0c0-1 .6-2.1 1.8-3.6Z" className="memorial-flame" />
+          <rect x="8.3" y="11" width="3.4" height="4.2" rx="0.8" className="memorial-candle" />
         </g>
       )}
 
@@ -445,6 +459,9 @@ export default function TreeMap({
   const [genRulerMinimized, setGenRulerMinimized] = useState(false);
   const [zenMode, setZenMode] = useState(false);
   const [displayMenuOpen, setDisplayMenuOpen] = useState(false);
+  const [mobileLegendOpen, setMobileLegendOpen] = useState(true);
+  const [lensFade, setLensFade] = useState<{ start: boolean; end: boolean }>({ start: false, end: false });
+  const lensBarRef = useRef<HTMLDivElement>(null);
 
   // Interactive focus states
   const [focusedId, setFocusedId] = useState<string | null>(null);
@@ -537,6 +554,32 @@ export default function TreeMap({
     const fitScale = Math.min(svgSize.width / treeBounds.width, svgSize.height / treeBounds.height);
     return Math.max(ABSOLUTE_MIN_SCALE, Math.min(0.25, fitScale * 0.7));
   }, [svgSize.width, svgSize.height, treeBounds.width, treeBounds.height]);
+  const effectiveMinScale = isMobile ? Math.max(MOBILE_MIN_SCALE, dynamicMinScale) : dynamicMinScale;
+  const effectiveMaxScale = isMobile ? MOBILE_MAX_MAP_SCALE : MAX_MAP_SCALE;
+
+  // Measure horizontal scroll affordance on the lens bar (RTL + LTR aware)
+  const updateLensFade = useCallback(() => {
+    const el = lensBarRef.current;
+    if (!el) return;
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    if (maxScroll <= 4) {
+      setLensFade(prev => (prev.start || prev.end ? { start: false, end: false } : prev));
+      return;
+    }
+    const absScroll = Math.abs(el.scrollLeft);
+    const nextStart = absScroll > 4;
+    const nextEnd = absScroll < maxScroll - 4;
+    setLensFade(prev => (prev.start === nextStart && prev.end === nextEnd ? prev : { start: nextStart, end: nextEnd }));
+  }, []);
+
+  useEffect(() => {
+    updateLensFade();
+    const el = lensBarRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(updateLensFade);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [updateLensFade, locale, zenMode]);
 
   const generations = useMemo(() => computeGenerations(layout.people), [layout.people]);
   const countrySwatches = useMemo(() => extractBirthCountries(graph.people, locale), [graph.people, locale]);
@@ -605,7 +648,7 @@ export default function TreeMap({
     (target: CameraState, durationMs = 420) => {
       cancelAnimation();
       const clampedTarget: CameraState = {
-        scale: clampScale(target.scale, dynamicMinScale),
+        scale: clampScale(target.scale, effectiveMinScale, effectiveMaxScale),
         x: target.x,
         y: target.y,
       };
@@ -638,7 +681,7 @@ export default function TreeMap({
       };
       animFrameRef.current = window.requestAnimationFrame(step);
     },
-    [cancelAnimation, dynamicMinScale]
+    [cancelAnimation, effectiveMinScale, effectiveMaxScale]
   );
 
   useEffect(() => () => cancelAnimation(), [cancelAnimation]);
@@ -648,7 +691,7 @@ export default function TreeMap({
       const positioned = layout.people.find(p => p.id === personId);
       if (!positioned) return;
       setPinnedGenerationLevel(null);
-      const targetScale = options?.targetScale ?? (isMobile ? 0.85 : 0.95);
+      const targetScale = options?.targetScale ?? (isMobile ? 0.6 : 0.95);
       animateCameraTo(
         {
           scale: targetScale,
@@ -663,18 +706,46 @@ export default function TreeMap({
     [layout.people, svgSize.width, svgSize.height, isMobile, animateCameraTo, onFocusChange]
   );
 
+  const focusRootCouple = useCallback(
+    (instant = false) => {
+      const rootPerson =
+        layout.people.find(p => p.name.trim() === "יצחק אילון") ??
+        layout.people[0];
+      if (!rootPerson) return;
+      setPinnedGenerationLevel(null);
+      const spouseNodes = [...spouses(visibleGraph, rootPerson.id)]
+        .map(id => layout.people.find(p => p.id === id))
+        .filter((p): p is PositionedPerson => Boolean(p));
+      const coupleNodes = [rootPerson, ...spouseNodes];
+      const centerX = coupleNodes.reduce((sum, p) => sum + p.x, 0) / coupleNodes.length;
+      const centerY = coupleNodes.reduce((sum, p) => sum + p.y, 0) / coupleNodes.length;
+      const targetScale = isMobile ? 0.5 : 0.95;
+      animateCameraTo(
+        {
+          scale: targetScale,
+          x: svgSize.width / 2 - targetScale * centerX,
+          y: svgSize.height / 2 - targetScale * centerY,
+        },
+        instant ? 0 : 420
+      );
+      setFocusedId(rootPerson.id);
+      onFocusChange?.(rootPerson.id);
+    },
+    [layout.people, visibleGraph, svgSize.width, svgSize.height, isMobile, animateCameraTo, onFocusChange]
+  );
+
   const fitTreeToScreen = useCallback(
     (instant = false) => {
       setPinnedGenerationLevel(null);
       const cam = computeBoundsCamera(layout.people, svgSize, {
         paddingX: 120,
         paddingY: lens === "countries" ? 210 : 175,
-        minScale: ABSOLUTE_MIN_SCALE,
-        maxScale: 1.0,
+        minScale: effectiveMinScale,
+        maxScale: Math.min(1.0, effectiveMaxScale),
       });
       animateCameraTo({ scale: cam.scale, x: cam.offset.x, y: cam.offset.y }, instant ? 0 : 420);
     },
-    [layout.people, svgSize, lens, animateCameraTo]
+    [layout.people, svgSize, lens, effectiveMinScale, effectiveMaxScale, animateCameraTo]
   );
 
   // Auto-center camera on living generation when Time Travel year changes
@@ -721,8 +792,8 @@ export default function TreeMap({
     if (!rootPerson) return;
     if (filter) onSetFilter(null);
     if (collapsedIds.size > 0) setCollapsedIds(new Set());
-    focusNode(rootPerson.id, { targetScale: isMobile ? 0.85 : 0.95 });
-  }, [graph.people, layout.people, filter, onSetFilter, collapsedIds.size, focusNode, isMobile]);
+    focusRootCouple(false);
+  }, [graph.people, layout.people, filter, onSetFilter, collapsedIds.size, focusRootCouple]);
 
   const jumpToGeneration = useCallback(
     (level: number) => {
@@ -752,16 +823,14 @@ export default function TreeMap({
   useEffect(() => {
     if (didInitialFit.current || layout.people.length === 0 || svgSize.width < 100) return;
     didInitialFit.current = true;
-    const rootPerson =
-      (selectedId && layout.people.find(p => p.id === selectedId)) ||
-      layout.people.find(p => p.name.trim() === "יצחק אילון") ||
-      layout.people[0];
-    if (rootPerson) {
-      focusNode(rootPerson.id, { instant: true, targetScale: isMobile ? 0.85 : 0.95 });
+    if (selectedId && layout.people.some(p => p.id === selectedId)) {
+      focusNode(selectedId, { instant: true, targetScale: isMobile ? 0.6 : 0.95 });
+    } else if (layout.people.length > 0) {
+      focusRootCouple(true);
     } else {
       fitTreeToScreen(true);
     }
-  }, [layout.people, svgSize.width, selectedId, focusNode, fitTreeToScreen, isMobile]);
+  }, [layout.people, svgSize.width, selectedId, focusNode, focusRootCouple, fitTreeToScreen, isMobile]);
 
   // Respond to external focus requests (Search, Explorer, Directory, Relationship Finder, Filter)
   useEffect(() => {
@@ -778,20 +847,38 @@ export default function TreeMap({
         const cam = computeBoundsCamera(pathNodes, svgSize, {
           paddingX: 160,
           paddingY: 180,
-          minScale: 0.2,
-          maxScale: 1.05,
+          minScale: Math.max(0.2, effectiveMinScale),
+          maxScale: Math.min(1.05, effectiveMaxScale),
         });
         animateCameraTo({ scale: cam.scale, x: cam.offset.x, y: cam.offset.y }, 460);
       }
+      return;
+    }
+    if (focusRequest.initialMode === "root-default") {
+      focusRootCouple(!didInitialFit.current);
       return;
     }
     if (focusRequest.personId) {
       if (!layout.people.some(p => p.id === focusRequest.personId) && collapsedIds.size > 0) {
         setCollapsedIds(new Set());
       }
-      focusNode(focusRequest.personId);
+      focusNode(focusRequest.personId, {
+        targetScale: isMobile ? 0.6 : 0.95,
+      });
     }
-  }, [focusRequest, layout.people, svgSize, collapsedIds.size, focusNode, fitTreeToScreen, animateCameraTo]);
+  }, [
+    focusRequest,
+    layout.people,
+    svgSize,
+    collapsedIds.size,
+    effectiveMinScale,
+    effectiveMaxScale,
+    isMobile,
+    focusNode,
+    focusRootCouple,
+    fitTreeToScreen,
+    animateCameraTo,
+  ]);
 
   // Coordinate conversion helper (1:1 CSS pixels inside SVG viewport)
   const clientToSvgPoint = useCallback((clientX: number, clientY: number) => {
@@ -801,39 +888,37 @@ export default function TreeMap({
     return { x: clientX - rect.left, y: clientY - rect.top };
   }, []);
 
+  const getSvgViewportCenter = useCallback(() => {
+    const svg = svgRef.current;
+    if (svg) {
+      const rect = svg.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        return { x: rect.width / 2, y: rect.height / 2 };
+      }
+    }
+    return { x: svgSize.width / 2, y: svgSize.height / 2 };
+  }, [svgSize.width, svgSize.height]);
+
   const zoomAtClientPoint = useCallback(
     (clientX: number, clientY: number, nextScale: number) => {
       setPinnedGenerationLevel(null);
       cancelAnimation();
       const viewPoint = clientToSvgPoint(clientX, clientY);
-      const clamped = clampScale(nextScale, dynamicMinScale);
-      setCamera(curr => ({
-        scale: clamped,
-        x: viewPoint.x - ((viewPoint.x - curr.x) * clamped) / curr.scale,
-        y: viewPoint.y - ((viewPoint.y - curr.y) * clamped) / curr.scale,
-      }));
+      setCamera(curr => zoomCameraAtPoint(curr, viewPoint, nextScale, effectiveMinScale, effectiveMaxScale));
     },
-    [cancelAnimation, clientToSvgPoint, dynamicMinScale]
+    [cancelAnimation, clientToSvgPoint, effectiveMinScale, effectiveMaxScale]
   );
 
   const zoomByFactor = useCallback(
     (factor: number) => {
       setPinnedGenerationLevel(null);
       const base = targetCameraRef.current ?? cameraRef.current;
-      const nextScale = clampScale(base.scale * factor, dynamicMinScale);
-      if (Math.abs(nextScale - base.scale) < 0.0001) return;
-      const cx = svgSize.width / 2;
-      const cy = svgSize.height / 2;
-      animateCameraTo(
-        {
-          scale: nextScale,
-          x: cx - ((cx - base.x) * nextScale) / base.scale,
-          y: cy - ((cy - base.y) * nextScale) / base.scale,
-        },
-        180
-      );
+      const center = getSvgViewportCenter();
+      const next = zoomCameraAtPoint(base, center, base.scale * factor, effectiveMinScale, effectiveMaxScale);
+      if (Math.abs(next.scale - base.scale) < 0.0001) return;
+      animateCameraTo(next, 180);
     },
-    [svgSize.width, svgSize.height, dynamicMinScale, animateCameraTo]
+    [getSvgViewportCenter, effectiveMinScale, effectiveMaxScale, animateCameraTo]
   );
 
   // Exponential wheel zoom
@@ -911,15 +996,9 @@ export default function TreeMap({
       setPinnedGenerationLevel(null);
       if (timelineActive && timelineAutoFollow) setTimelineAutoFollow(false);
       const distance = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-      const nextScale = clampScale((pinchStart.current.scale * distance) / pinchStart.current.distance, dynamicMinScale);
+      const nextScale = clampScale((pinchStart.current.scale * distance) / pinchStart.current.distance, effectiveMinScale, effectiveMaxScale);
       const midpoint = clientToSvgPoint((pts[0].x + pts[1].x) / 2, (pts[0].y + pts[1].y) / 2);
-      const curr = cameraRef.current;
-      const worldPoint = { x: (midpoint.x - curr.x) / curr.scale, y: (midpoint.y - curr.y) / curr.scale };
-      setCamera({
-        scale: nextScale,
-        x: midpoint.x - worldPoint.x * nextScale,
-        y: midpoint.y - worldPoint.y * nextScale,
-      });
+      setCamera(curr => zoomCameraAtPoint(curr, midpoint, nextScale, effectiveMinScale, effectiveMaxScale));
       return;
     }
 
@@ -1045,10 +1124,10 @@ export default function TreeMap({
       const isDeceased = !person.isAlive || person.deathYear !== undefined;
       switch (lens) {
         case "living":
-          return isDeceased ? "#94a3b8" : "#10b981";
+          return isDeceased ? "#475569" : "#10b981";
         case "countries": {
           const country = personBirthCountry(person, locale);
-          return (country && countryColorMap.get(country)) || "#94a3b8";
+          return (country && countryColorMap.get(country)) || "#64748b";
         }
         case "generations":
           return GENERATION_PALETTE[person.level % GENERATION_PALETTE.length];
@@ -1057,7 +1136,7 @@ export default function TreeMap({
           const bday = !isDeceased && isBirthdayInCurrentHebrewMonth(person);
           if (bday) return "#ec4899";
           if (hasStory) return "#6366f1";
-          return "#cbd5e1";
+          return "#64748b";
         }
         default:
           return person.gender === "male" ? "#3b82f6" : person.gender === "female" ? "#ec4899" : "#94a3b8";
@@ -1136,53 +1215,66 @@ export default function TreeMap({
       {/* Top-Center Floating HUD: Lenses + Time-Travel + Status Banners */}
       {!zenMode && (
         <div className="studio-top-hud">
-          <div className="studio-lens-bar" role="toolbar" aria-label={t.canvas.lensesAria}>
-            {(
-              [
-                { id: "default", label: t.canvas.lensDefault, icon: <UiIcon name="tree" size="xs" eager /> },
-                { id: "living", label: t.canvas.lensLiving, icon: <UiIcon name="memorial" size="xs" eager /> },
-                { id: "countries", label: t.canvas.lensCountries, icon: <UiIcon name="world" size="xs" eager /> },
-                { id: "generations", label: t.canvas.lensGenerations, icon: "🧬" },
-                { id: "stories", label: t.canvas.lensStories, icon: <UiIcon name="directory" size="xs" eager /> },
-              ] as const
-            ).map(item => (
+          <div
+            className="studio-lens-bar-wrap"
+            data-fade-start={lensFade.start ? "true" : "false"}
+            data-fade-end={lensFade.end ? "true" : "false"}
+          >
+            <div
+              ref={lensBarRef}
+              className="studio-lens-bar"
+              role="toolbar"
+              aria-label={t.canvas.lensesAria}
+              onScroll={updateLensFade}
+            >
+              {(
+                [
+                  { id: "default", label: t.canvas.lensDefault, icon: <UiIcon name="tree" size="xs" eager /> },
+                  { id: "living", label: t.canvas.lensLiving, icon: <UiIcon name="memorial" size="xs" eager /> },
+                  { id: "countries", label: t.canvas.lensCountries, icon: <UiIcon name="world" size="xs" eager /> },
+                  { id: "generations", label: t.canvas.lensGenerations, icon: "🧬" },
+                  { id: "stories", label: t.canvas.lensStories, icon: <UiIcon name="directory" size="xs" eager /> },
+                ] as const
+              ).map(item => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={`studio-lens-pill ${lens === item.id ? "active" : ""}`}
+                  onClick={() => {
+                    setLens(item.id);
+                    if (item.id !== "countries") setSelectedCountry(null);
+                    if (item.id !== "default") setMobileLegendOpen(true);
+                  }}
+                >
+                  <span className="studio-lens-icon" aria-hidden="true">{item.icon}</span>
+                  <span>{item.label}</span>
+                </button>
+              ))}
+
+              <span className="studio-pill-divider" aria-hidden="true" />
+
               <button
-                key={item.id}
                 type="button"
-                className={`studio-lens-pill ${lens === item.id ? "active" : ""}`}
+                className={`studio-lens-pill studio-time-pill ${timelineActive ? "active" : ""}`}
+                title={t.canvas.timeTravelTitle}
                 onClick={() => {
-                  setLens(item.id);
-                  if (item.id !== "countries") setSelectedCountry(null);
+                  setTimelineActive(prev => {
+                    const next = !prev;
+                    if (next) {
+                      setTimelineYear(yearBounds.minYear);
+                      setTimelinePlaying(true);
+                      setTimelineAutoFollow(true);
+                    } else {
+                      setTimelinePlaying(false);
+                    }
+                    return next;
+                  });
                 }}
               >
-                <span className="studio-lens-icon" aria-hidden="true">{item.icon}</span>
-                <span>{item.label}</span>
+                <UiIcon name="hourglass" size="xs" eager />
+                <span>{t.canvas.timeTravelBtn}</span>
               </button>
-            ))}
-
-            <span className="studio-pill-divider" aria-hidden="true" />
-
-            <button
-              type="button"
-              className={`studio-lens-pill studio-time-pill ${timelineActive ? "active" : ""}`}
-              title={t.canvas.timeTravelTitle}
-              onClick={() => {
-                setTimelineActive(prev => {
-                  const next = !prev;
-                  if (next) {
-                    setTimelineYear(yearBounds.minYear);
-                    setTimelinePlaying(true);
-                    setTimelineAutoFollow(true);
-                  } else {
-                    setTimelinePlaying(false);
-                  }
-                  return next;
-                });
-              }}
-            >
-              <UiIcon name="hourglass" size="xs" eager />
-              <span>{t.canvas.timeTravelBtn}</span>
-            </button>
+            </div>
           </div>
 
           {/* Country Filter Chips when Countries Lens is active */}
@@ -1508,6 +1600,7 @@ export default function TreeMap({
                 timelineStatus={tStatus}
                 hiddenCount={hiddenCountByPersonId.get(person.id) ?? 0}
                 isCollapsed={collapsedIds.has(person.id)}
+                allowCollapseChip={camera.scale >= 0.5}
                 canEdit={canEdit}
                 pendingKind={
                   pendingNewPersonIds?.has(person.id)
@@ -1591,7 +1684,7 @@ export default function TreeMap({
           type="button"
           className="dock-btn"
           onClick={() => zoomByFactor(ZOOM_BUTTON_FACTOR)}
-          disabled={camera.scale >= MAX_MAP_SCALE - 0.01}
+          disabled={camera.scale >= effectiveMaxScale - 0.01}
           title={t.canvas.zoomIn}
           aria-label={t.canvas.zoomIn}
         >
@@ -1602,19 +1695,14 @@ export default function TreeMap({
           className="dock-btn studio-zoom-readout"
           onClick={() => {
             const base = targetCameraRef.current ?? cameraRef.current;
-            const cx = svgSize.width / 2;
-            const cy = svgSize.height / 2;
-            const targetScale = 1;
+            const center = getSvgViewportCenter();
             animateCameraTo(
-              {
-                scale: targetScale,
-                x: cx - ((cx - base.x) * targetScale) / base.scale,
-                y: cy - ((cy - base.y) * targetScale) / base.scale,
-              },
+              zoomCameraAtPoint(base, center, 1, effectiveMinScale, effectiveMaxScale),
               260
             );
           }}
           title={t.canvas.resetZoomTitle}
+          aria-label={t.canvas.resetZoomTitle}
         >
           {zoomPercent}%
         </button>
@@ -1622,7 +1710,7 @@ export default function TreeMap({
           type="button"
           className="dock-btn"
           onClick={() => zoomByFactor(1 / ZOOM_BUTTON_FACTOR)}
-          disabled={camera.scale <= dynamicMinScale + 0.002}
+          disabled={camera.scale <= effectiveMinScale + 0.002}
           title={t.canvas.zoomOut}
           aria-label={t.canvas.zoomOut}
         >
@@ -1631,12 +1719,25 @@ export default function TreeMap({
 
         <span className="dock-divider" aria-hidden="true" />
 
-        <button type="button" className="dock-btn dock-text-btn" onClick={() => fitTreeToScreen()} title={t.canvas.fitTreeTitle}>
+        <button
+          type="button"
+          className="dock-btn dock-text-btn"
+          onClick={() => fitTreeToScreen()}
+          title={t.canvas.fitTreeTitle}
+          aria-label={t.canvas.fitTreeTitle}
+        >
           <FitAllIcon />
-          <span>{t.canvas.fitTree}</span>
+          <span className="studio-dock-hide-sm">{t.canvas.fitTree}</span>
         </button>
-        <button type="button" className="dock-btn dock-text-btn" onClick={focusRoot} title={t.canvas.focusRootTitle}>
-          {t.canvas.focusRoot}
+        <button
+          type="button"
+          className="dock-btn dock-text-btn"
+          onClick={focusRoot}
+          title={t.canvas.focusRootTitle}
+          aria-label={t.canvas.focusRootTitle}
+        >
+          <FocusRootIcon />
+          <span className="studio-dock-hide-sm">{t.canvas.focusRoot}</span>
         </button>
 
         <span className="dock-divider" aria-hidden="true" />
@@ -1647,6 +1748,7 @@ export default function TreeMap({
             className={`dock-btn dock-text-btn ${displayMenuOpen ? "active" : ""}`}
             onClick={() => setDisplayMenuOpen(prev => !prev)}
             title={t.canvas.displayOptionsTitle}
+            aria-label={t.canvas.displayOptionsTitle}
             aria-expanded={displayMenuOpen}
           >
             ⚙️ <span className="studio-dock-hide-sm">{t.canvas.displayOptions}</span>
@@ -1779,7 +1881,7 @@ export default function TreeMap({
               {lens === "living" && (
                 <>
                   <span className="legend-dot" style={{ color: "#10b981" }}>●</span><span>{t.canvas.livingLabel}</span>
-                  <span className="legend-dot" style={{ color: "#94a3b8" }}>●</span><span>{t.canvas.memorialLabel}</span>
+                  <span className="legend-dot" style={{ color: "#475569" }}>●</span><span>{t.canvas.memorialLabel}</span>
                 </>
               )}
               {lens === "stories" && (
@@ -1793,6 +1895,72 @@ export default function TreeMap({
               )}
               {lens === "countries" && (
                 <span>🌍 {t.canvas.lensCountries}: {countrySwatches.length}</span>
+              )}
+            </div>
+          )}
+
+          {!filterPerson && !highlightedPath && isMobile && lens !== "default" && (
+            <div className="studio-mobile-legend-wrap">
+              {mobileLegendOpen ? (
+                <div className="legend studio-legend studio-mobile-legend" role="region" aria-label={t.canvas.legendToggle}>
+                  <button
+                    type="button"
+                    className="studio-mobile-legend-close"
+                    onClick={() => setMobileLegendOpen(false)}
+                    aria-label={t.canvas.legendClose}
+                    title={t.canvas.legendClose}
+                  >
+                    <CloseIcon />
+                  </button>
+                  {lens === "living" && (
+                    <div className="studio-mobile-legend-items">
+                      <span className="studio-legend-item"><span className="legend-dot" style={{ color: "#10b981" }}>●</span>{t.canvas.livingLabel}</span>
+                      <span className="studio-legend-item"><span className="legend-dot" style={{ color: "#475569" }}>●</span>{t.canvas.memorialLabel}</span>
+                    </div>
+                  )}
+                  {lens === "stories" && (
+                    <div className="studio-mobile-legend-items">
+                      <span className="studio-legend-item"><span className="legend-dot" style={{ color: "#6366f1" }}>●</span>{t.canvas.hasStoryLabel}</span>
+                      <span className="studio-legend-item"><span className="legend-dot" style={{ color: "#ec4899" }}>●</span>{t.canvas.cardBirthdayPill}</span>
+                      <span className="studio-legend-item"><span className="legend-dot" style={{ color: "#64748b" }}>●</span>{t.canvas.noStoryLabel}</span>
+                    </div>
+                  )}
+                  {lens === "generations" && (
+                    <div className="studio-mobile-legend-items">
+                      {generations.map(gen => (
+                        <span key={`ml-gen-${gen.level}`} className="studio-legend-item">
+                          <span
+                            className="legend-dot"
+                            style={{ color: GENERATION_PALETTE[gen.level % GENERATION_PALETTE.length] }}
+                          >
+                            ●
+                          </span>
+                          {t.canvas.generationLabel(gen.index)}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                  {lens === "countries" && (
+                    <div className="studio-mobile-legend-items">
+                      {countrySwatches.slice(0, 6).map(swatch => (
+                        <span key={`ml-c-${swatch.country}`} className="studio-legend-item">
+                          <span className="legend-dot" style={{ color: swatch.color }}>●</span>
+                          {swatch.country}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  className="studio-mobile-legend-pill"
+                  onClick={() => setMobileLegendOpen(true)}
+                  aria-label={t.canvas.legendToggle}
+                >
+                  <span>🎨</span>
+                  <span>{t.canvas.legendToggle}</span>
+                </button>
               )}
             </div>
           )}

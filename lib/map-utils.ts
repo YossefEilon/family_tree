@@ -423,3 +423,32 @@ export function computeGenerationCamera(
   const clusterNodes = sorted.slice(bestStart, bestEnd + 1);
   return computeBoundsCamera(clusterNodes, viewport, { ...options, paddingX: padX, paddingY: padY, minScale, maxScale });
 }
+
+export type CameraPose = {
+  scale: number;
+  x: number;
+  y: number;
+};
+
+/**
+ * Computes a new camera pose when zooming to `nextScale` while keeping the
+ * world coordinate under `anchor` (in SVG viewport pixels) pinned in place.
+ * Clamping happens before computing the translation so consecutive zoom clicks
+ * at the boundaries never drift.
+ */
+export function zoomCameraAtPoint(
+  camera: CameraPose,
+  anchor: { x: number; y: number },
+  nextScale: number,
+  minScale: number,
+  maxScale: number
+): CameraPose {
+  const clampedScale = Math.max(minScale, Math.min(maxScale, nextScale));
+  const safeCurrScale = camera.scale > 0 ? camera.scale : 1;
+  const ratio = clampedScale / safeCurrScale;
+  return {
+    scale: clampedScale,
+    x: anchor.x - (anchor.x - camera.x) * ratio,
+    y: anchor.y - (anchor.y - camera.y) * ratio,
+  };
+}

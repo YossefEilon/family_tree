@@ -108,6 +108,30 @@ export function FitAllIcon({ className = "" }: { className?: string }) {
   );
 }
 
+/** Compact inline SVG root-focus glyph for the tree dock. */
+export function FocusRootIcon({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      width="15"
+      height="15"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={`focus-root-icon-svg${className ? ` ${className}` : ""}`}
+    >
+      <circle cx="10" cy="6" r="2.75" />
+      <path d="M10 8.75v4.25" />
+      <path d="M10 13l-4.5 3.25M10 13l4.5 3.25" />
+      <circle cx="5.5" cy="16.5" r="1.25" />
+      <circle cx="14.5" cy="16.5" r="1.25" />
+    </svg>
+  );
+}
+
 /** Crisp inline SVG reset-view glyph replacing ↺ in World Map controls. */
 export function ResetViewIcon({ className = "" }: { className?: string }) {
   return (

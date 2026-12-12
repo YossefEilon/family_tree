@@ -2456,7 +2456,10 @@ export default function HomePage() {
       graph.people[0];
     if (!person) return;
 
-    requestMapFocus({ personId: person.id });
+    requestMapFocus({
+      personId: person.id,
+      initialMode: urlPersonParam ? "direct-person" : "root-default",
+    });
     if (urlPersonParam) {
       setSelectedId(person.id);
     }
@@ -2475,7 +2478,10 @@ export default function HomePage() {
         if (urlPersonParam === selectedId) return;
         const person = findPersonInGraph(graph, urlPersonParam);
         if (person) {
-          requestMapFocus({ personId: person.id });
+          requestMapFocus({
+      personId: person.id,
+      initialMode: urlPersonParam ? "direct-person" : "root-default",
+    });
           setSelectedId(person.id);
           setExplorerPersonId(person.id);
           lastFocusedPersonParam.current = urlPersonParam;
