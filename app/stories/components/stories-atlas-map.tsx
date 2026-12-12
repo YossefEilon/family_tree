@@ -32,17 +32,20 @@ export const StoriesAtlasMap: React.FC<StoriesAtlasMapProps> = ({
 
   useEffect(() => {
     const wrap = scrollWrapRef.current;
-    if (!wrap || zoom === 1 || !activeStopId) return;
-    const active = stopMap.get(activeStopId);
+    if (!wrap || zoom === 1) return;
+    const active = (activeStopId ? stopMap.get(activeStopId) : undefined) ?? stops[0];
     if (!active) return;
 
-    const targetLeft = (active.x / 100) * wrap.scrollWidth - wrap.clientWidth / 2;
-    const targetTop = (active.y / 100) * wrap.scrollHeight - wrap.clientHeight / 2;
-    wrap.scrollTo({
-      left: Math.max(0, targetLeft),
-      top: Math.max(0, targetTop),
-      behavior: "smooth",
+    const rafId = window.requestAnimationFrame(() => {
+      const targetLeft = (active.x / 100) * wrap.scrollWidth - wrap.clientWidth / 2;
+      const targetTop = (active.y / 100) * wrap.scrollHeight - wrap.clientHeight / 2;
+      wrap.scrollTo({
+        left: Math.max(0, targetLeft),
+        top: Math.max(0, targetTop),
+        behavior: "smooth",
+      });
     });
+    return () => window.cancelAnimationFrame(rafId);
   }, [activeStopId, zoom]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (

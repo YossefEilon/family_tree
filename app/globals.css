@@ -15052,35 +15052,32 @@ body[data-time-travel="true"] .pwa-install {
     padding: 7px 10px;
   }
 
-  /* Compact Personal Story action bar */
+  /* Compact Personal Story action bar: wrap cleanly so no pill or action is hidden/clipped */
   .person-story-action-bar {
     flex-direction: row;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     align-items: center;
+    justify-content: space-between;
     gap: 8px;
     margin-bottom: 10px;
   }
 
   .person-story-breadcrumbs {
-    flex: 1 1 auto;
+    flex: 1 1 100%;
     min-width: 0;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
+    flex-wrap: wrap;
+    overflow: visible;
     gap: 6px;
-    padding-inline: 2px 18px;
-    -webkit-mask-image: linear-gradient(to left, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
-    mask-image: linear-gradient(to left, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
-  }
-
-  .person-story-breadcrumbs::-webkit-scrollbar {
-    display: none;
+    padding-inline: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 
   .person-story-pill-link {
-    flex: 0 0 auto;
+    flex: 0 1 auto;
     white-space: nowrap;
-    padding: 5px 10px;
+    padding: 6px 11px;
+    min-height: 36px;
     font-size: 0.78rem;
   }
 
@@ -15147,19 +15144,6 @@ body[data-time-travel="true"] .pwa-install {
     width: 100%;
   }
 
-  /* Fade only the trailing overflow edge of breadcrumbs so the first pill never clips */
-  [dir="rtl"] .person-story-breadcrumbs {
-    padding-inline: 0 22px;
-    -webkit-mask-image: linear-gradient(to left, transparent 0, #000 22px, #000 100%);
-    mask-image: linear-gradient(to left, transparent 0, #000 22px, #000 100%);
-  }
-
-  [dir="ltr"] .person-story-breadcrumbs {
-    padding-inline: 0 22px;
-    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 22px), transparent 100%);
-    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 22px), transparent 100%);
-  }
-
   /* Pin "All" chip sticky at start of dynasty filter strip */
   .person-stories-filter-all {
     position: sticky;
@@ -15181,6 +15165,11 @@ body[data-time-travel="true"] .pwa-install {
 
   .person-story-hero-top-row {
     align-items: flex-start;
+    gap: 14px;
+  }
+
+  .person-story-hero-badge {
+    margin-bottom: 8px;
   }
 
   .mobile-bottom-nav-label {
@@ -15189,18 +15178,82 @@ body[data-time-travel="true"] .pwa-install {
   }
 }
 
-/* Fix white-on-beige heading in Memorial tab outside dark Eissenstat band */
+/* Fix English & Hebrew hero-badge wrapping cleanly without narrow 3-line columns or edge clipping */
+.hero-badge {
+  display: inline-block;
+  max-width: 100%;
+  line-height: 1.45;
+}
+
+/* Smooth trailing fade on mobile horizontal chapter selector instead of hard mid-word cut */
+@media (max-width: 960px) {
+  [dir="rtl"] .chapter-list {
+    padding-inline: 8px 22px;
+    -webkit-mask-image: linear-gradient(to left, transparent 0, #000 24px, #000 100%);
+    mask-image: linear-gradient(to left, transparent 0, #000 24px, #000 100%);
+  }
+
+  [dir="ltr"] .chapter-list {
+    padding-inline: 8px 22px;
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 24px), transparent 100%);
+    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 24px), transparent 100%);
+  }
+}
+
+/* Fix white-on-beige heading & white-on-white location text in Memorial tab outside dark band */
 .eissenstat-yahrzeit-block h3 {
   color: #1e293b;
+}
+
+.eissenstat-yahrzeit-card {
+  background: #ffffff;
+  border-color: #e2d9c8 !important;
+}
+
+.eissenstat-yahrzeit-card h4 {
+  color: #1e293b;
+}
+
+.eissenstat-yahrzeit-card small {
+  color: #475569;
+}
+
+.eissenstat-yahrzeit-card p {
+  color: #334155 !important;
 }
 
 .eissenstat-memorial-band .eissenstat-yahrzeit-block h3 {
   color: #f4f7f5;
 }
 
+.eissenstat-memorial-band .eissenstat-yahrzeit-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: #2A4339 !important;
+}
+
+.eissenstat-memorial-band .eissenstat-yahrzeit-card h4 {
+  color: #f4f7f5;
+}
+
+.eissenstat-memorial-band .eissenstat-yahrzeit-card small,
+.eissenstat-memorial-band .eissenstat-yahrzeit-card p {
+  color: #d7e0ea !important;
+}
+
 @media (prefers-color-scheme: dark) {
   .eissenstat-yahrzeit-block h3 {
     color: #f1f5f9;
+  }
+  .eissenstat-yahrzeit-card {
+    background: #1b262c;
+    border-color: #2d3b43 !important;
+  }
+  .eissenstat-yahrzeit-card h4 {
+    color: #f1f5f9;
+  }
+  .eissenstat-yahrzeit-card small,
+  .eissenstat-yahrzeit-card p {
+    color: #cbd5e1 !important;
   }
 }
 
@@ -15288,6 +15341,7 @@ body[data-time-travel="true"] .pwa-install {
 
 .stories-atlas-scroll-wrap.is-zoomed {
   overflow: auto;
+  aspect-ratio: 16 / 9;
   -webkit-overflow-scrolling: touch;
   touch-action: pan-x pan-y;
 }
@@ -15335,7 +15389,15 @@ body[data-time-travel="true"] .pwa-install {
 }
 
 /* Better contrast for disabled prev/next chapter buttons */
+.stage-nav-card:disabled,
 .chapter-nav-btn:disabled {
-  opacity: 0.65;
-  color: #64748b;
+  opacity: 0.72;
+  color: #475569;
+  border-color: #cbd5e1;
+}
+
+/* Larger search clear button tap target */
+.search-clear {
+  min-width: 38px;
+  min-height: 38px;
 }
