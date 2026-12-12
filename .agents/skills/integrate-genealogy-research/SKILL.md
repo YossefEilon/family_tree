@@ -63,7 +63,21 @@ When tree biographical details should be updated:
 3. Update **only** the targeted fields (`lifeStory`, `lifeStoryEn`, and verified date/burial fields if needed) on matched `node.id` entries. Assert that all target IDs matched and that `nodes.length` and `links.length` are unchanged.
 4. `POST` `{ nodes, links }` back to `GOOGLE_SHEETS_API_URL` and confirm HTTP `200` with `{"ok":true}`.
 
-### 6. Mandatory Verification Before Finishing
+### 6. BiDi, Mobile & UI Guardrails (Preventing Regressions in New Stories)
+Whenever adding or updating a person story, family story view, or research/story UI:
+1. **BiDi & Mixed-Script Isolation**:
+   - Always render Hebrew story text, titles, dates, `hero.stats` (`value` & `label`), `hero.badge`, and GeoAtlas station labels through the shared helpers in `app/stories/components/render-links.tsx` (`renderBidiText`, `renderRichText`, `renderWithLinks`) — never create duplicate local BiDi regexes.
+   - Always keep spaces around numbers and Hebrew prefixes/units (e.g. `ו־90 חיים`, `11 תת־ענפים`, `כ־100 ק״מ`).
+   - Inside `<svg>` `<text>` elements, `<bdi>` is invalid; isolate embedded year ranges in Hebrew strings with Unicode LRI/PDI (`\u20661848–1935\u2069`) and keep `direction="ltr"` on `<svg>` whenever `<text>` uses `textAnchor="end"` inside right-aligned boxes.
+2. **Responsive Diagrams, Atlases & Mobile (~390px) Layout**:
+   - Wrap every wide SVG diagram/timeline in `<ResponsiveSvgScroll>` (`app/stories/components/responsive-svg-scroll.tsx`); pass `defaultFitOnMobile` for Gantt/bar charts whose labels sit on the right.
+   - Use `<StoriesAtlasMap>` + `<GeoAtlas>` for geographic stations (provides zoom/pan, edge-clamped pin labels, and station-rail sync).
+   - Ensure grid/flex parents of wide elements have `min-width: 0; max-width: 100%;` so neither Hebrew (`dir="rtl"`) nor English (`dir="ltr"`) clips hero/stat cards on 390px screens.
+   - Use `overflow-wrap: break-word; word-break: normal;` on headings and badges (never `overflow-wrap: anywhere`, which breaks English place names like `Demnate` mid-word).
+   - Keep `hero.stats` to 4 concise items (renders as a 2×2 grid on mobile), use `StoryTabBar` with consistent `"מבט-על"` / `"Overview"` first-tab short labels, derive source/figure counts dynamically (`story.sources.length`), and apply `story-hero-compact` on secondary tabs.
+   - Never apply dark-band light text styles (like `.eissenstat-yahrzeit-block h3`) globally outside `.eissenstat-memorial-band`, and ensure `40px+` touch targets on interactive controls.
+
+### 7. Mandatory Verification Before Finishing
 Run all four checks and confirm zero errors:
 ```bash
 npm run validate:research
