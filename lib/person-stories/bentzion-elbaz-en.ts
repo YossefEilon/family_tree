@@ -439,17 +439,17 @@ export const bentzionElbazStoryEn: PersonStoryData = personStoryDataSchema.parse
     },
     {
       id: "wife",
-      heading: "The Question of His Wife's Name: Najma or Zarika?",
+      heading: "The Question of His Wife's Name: Najma or Zarika Zouka?",
       intro:
-        'The family, Bituah Leumi, and Wikipedia all call his wife Najma née Zenou. The Geneanet tree "Algerian Jewish Families" lists her as Zarika Zouka Zenou-Bihi (b. October 12, 1899). Assessment in order of likelihood:',
+        "The family, Bituah Leumi, and Wikipedia all call his wife Najma née Zenou. M'zab genealogical databases (balouka.net & dgordon on Geneanet) record her as Zarika Zouka Zenou-Bihi (b. 1899). Cross-checking four independent sources strongly confirms they were the same woman bearing a double name:",
       bullets: [
         {
-          bold: "Same woman, parallel names (most likely, unverified):",
-          text: 'Ghardaïa and Balouka databases confirm that Zenou-Bihi is an established Ghardaïa branch and that Nedjma ("star") was frequently used as a parallel/dual name alongside another name (e.g., Kokhava Nedjma, Eugénie Nedjma).',
+          bold: "Same woman, double name (corroborated across 4 sources):",
+          text: 'dgordon identifies the mother of Eliaou Elbaz (1913/–1956, where 1913/ is a technical "after 1913" estimate) as Zarika Zouka Zenou-Bihi (1899); Bituah Leumi names Eliyahu\'s (1923–1956) mother as Najma; and Najma\'s headstone directly verifies "daughter of Avraham Zenou z"l." Double names with Nedjma were widespread in Ghardaïa.',
         },
         {
-          bold: "Geneanet error:",
-          text: "The same tree (dgordon) contains a proven 10-year error on son Eliyahu's birth year (1913 instead of 1923) and derives from an unsourced 2005 GEDCOM import.",
+          bold: "Her family of origin in Ghardaïa:",
+          text: "balouka.net (asc2768.htm, IND=14795) documents her parents Avraham Zenou-Bihi (1848–1930) and Nina Sebban-Babi (1855–1935) along with her six siblings — including Mezoza, born Dec 1, 1901 (reflecting Ghardaïa's post-1898 rabbinical registers).",
         },
         {
           bold: "Second wife — rejected:",
@@ -457,30 +457,30 @@ export const bentzionElbazStoryEn: PersonStoryData = personStoryDataSchema.parse
         },
       ],
       closingParagraphs: [
-        "Najma's BillionGraves headstone confirms her father was Avraham Zenou (matching Geneanet). Final resolution depends on inspecting ANOM civil marriage and birth records (1899–1925) under the official spelling Bension ELBAZ.",
+        "Primary verification of her mother's name (Nina) and 1899 birth year awaits an Israeli population-registry extract or Eliyahu's Feb 26, 1923 Aflou birth certificate from the Nantes civil registry under Bension ELBAZ.",
       ],
     },
     {
       id: "inscription",
-      heading: "Deciphering Najma's Headstone Inscription",
+      heading: "Full Transcription of Najma's Headstone (Ponevezh Section, Bnei Brak)",
       intro:
-        "Najma's headstone at the Bnei Brak Cemetery also memorializes two of her children. This reading was produced from the BillionGraves photograph — a small, angled image where several lines are blurred or cropped:",
+        'A photograph of Najma\'s headstone in the Ponevezh section of Bnei Brak Cemetery directly confirms her father\'s name (Avraham Zenou), her passing date (21 Menachem Av 5742 / Aug 10, 1982, with an N-G-M-H acrostic), and memorializes two children buried in Algeria:',
       quotes: [
         {
-          text: '"In eternal memory of her son Eliyahu, killed for being a Jew by Arabs, aged 34, on 21 Kislev 5717, may God avenge his blood."',
+          text: '"In eternal memory of her son Eliyahu, killed for being a Jew by Arabs, aged 34, on 21 Kislev 5716, may God avenge his blood."',
           attribution:
-            "— Memorial to son Eliyahu on his mother's headstone. 21 Kislev 5717 corresponds to Sunday, November 25, 1956 (and because the attack occurred near 7:00 PM after sunset, Bituah Leumi records the eve of 22 Kislev)",
+            '— Memorial to son Eliyahu on his mother\'s headstone. "5716" is a common 1956 conversion slip when inscribed in 1982 (Nov 1956 fell in 5717; Nov 25, 1956 was 21 Kislev by day and eve of 22 Kislev 5717 after sunset, and at 33 years 9 months he was in his 34th year)',
         },
         {
-          text: '"Her daughter Saada who passed away on 5 Adar 5714."',
-          attribution: "— Memorial to daughter Saada.",
-          unverifiedBadge: "Needs verification",
+          text: '"Her daughter Saada who passed away on 5 Adar 5714 at age 27; both are buried in Algeria."',
+          attribution: "— Memorial to daughter Saada (Louise).",
+          unverifiedBadge: "Needs verification (1954 vs. 1957)",
           afterBadgeNote:
-            "Both 5714 (1954) and 5717 (1957 — family tradition: 5 Adar I 5717) were leap years; deciding between the Hebrew letters Dalet and Zayin requires a sharp straight-on photo of the stone and ANOM civil records",
+            "Age 27 places her birth around 1926–1927; both 5714 (1954) and 5717 (1957 — family tradition: 5 Adar I 5717) were leap years, awaiting a sharp straight-on photo and ANOM civil records",
         },
       ],
       closingParagraphs: [
-        'At the top of the stone, the inscription reads "Passed 21 Menachem Av" followed by a Hebrew year consistent with 5742 — supporting the conclusion that she passed away on 21 Av 5742 (August 10, 1982).',
+        'The top of the stone clearly reads "Mrs. Najma Elbaz a"h, daughter of Avraham Zenou z"l ... Passed 21 Menachem Av 5742" — primary confirmation of both August 10, 1982 and her father\'s name.',
       ],
     },
   ],

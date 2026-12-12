@@ -15,7 +15,7 @@ import {
 describe("person-stories registry", () => {
   it("validates all registered stories (Hebrew required, English when present) against personStoryDataSchema", () => {
     const slugs = getAllPersonStorySlugs();
-    expect(slugs.length).toBeGreaterThanOrEqual(8);
+    expect(slugs.length).toBeGreaterThanOrEqual(9);
 
     for (const slug of slugs) {
       const he = getPersonStoryBySlug(slug, "he");
@@ -48,6 +48,12 @@ describe("person-stories registry", () => {
       {
         personId: "60756090-6629-4f88-a2d9-5ef24f4c0953",
         slug: "yosef-elbaz",
+        hasEn: true,
+        familyStoryId: "elbaz_amzalag",
+      },
+      {
+        personId: "481d8d88-0209-49ad-8d06-6601689f7b34",
+        slug: "avraham-nina-zenou",
         hasEn: true,
         familyStoryId: "elbaz_amzalag",
       },
@@ -107,6 +113,10 @@ describe("person-stories registry", () => {
       expect(byId?.slug).toBe(c.slug);
       expect(byId?.relatedFamilyStoryId).toBe(c.familyStoryId);
     }
+
+    // Secondary personId (Nina Sebban-Babi) resolves to the shared couple story
+    expect(hasPersonFullStory("nina-zenou-sebban")).toBe(true);
+    expect(getPersonStoryCatalogByPersonId("nina-zenou-sebban")?.slug).toBe("avraham-nina-zenou");
 
     expect(hasPersonFullStory("non-existent-id")).toBe(false);
     expect(getPersonStoryBySlug("unknown-slug", "he")).toBeNull();

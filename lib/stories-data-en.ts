@@ -30,8 +30,8 @@ export const initialStoriesDataEn: StoriesData = {
       desc: 'An ancient surname meaning "The Falcon" in Arabic and Spanish — a symbol of swiftness, courage, and sharp vision. A celebrated Moroccan family of rabbis, rabbinic judges (dayanim), and kabbalists centered in Demnate, Marrakesh, and Fez.',
     },
     {
-      title: "Zenou / Zenou-Bihi (זנו)",
-      desc: "A deeply rooted family from the Algerian Sahara oases (Ghardaïa and the M'zab Valley). Linked to the Hebrew root 'Benaya' / 'Zan', renowned for respected merchants and community leaders allied with the Saban-Babi and Partouche families.",
+      title: "Zenou-Bihi & Sebban-Babi (זנו־ביהי וסבן־בבי)",
+      desc: 'Deeply rooted families from the Ghardaïa oasis in the M\'zab Valley (southern Algeria). Zenou/Benzenou is attested in Morocco from the 16th century; "Bihi" is a Berber-Jewish-Maghrebi diminutive of Brahim/Avraham, deriving genealogically from Avraham\'s father (Bihi Zenou, c. 1820). "Babi" derives genealogically from Nina\'s grandfather (Moshe Babi Sebban, b. 1815).',
     },
   ],
   elbazChapters: [

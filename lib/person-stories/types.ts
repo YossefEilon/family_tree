@@ -194,6 +194,7 @@ export type PersonStoryData = z.infer<typeof personStoryDataSchema>;
 export interface PersonStoryCatalogEntry {
   slug: string;
   personId: string;
+  secondaryPersonIds?: string[];
   theme: PersonStoryTheme;
   coverSrc: string;
   coverAlt: Record<Locale, string>;

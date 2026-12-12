@@ -10,8 +10,8 @@
       "60c70add-70a8-4f2f-a193-b255a0a042d4",
       "elazar-elbaz-1936"
     ],
-    "storySlugs": ["bentzion-elbaz", "najma-elbaz"],
-    "notes": "רשומת BillionGraves של נג׳מה כוללת שגיאת תמלול בשנה (2010 במקום 1982 / תשמ\"ב). גם בנם הרב אלעזר אלבז (שגר ברח׳ מתתיהו 23 בבני ברק) נטמן בחלקת פוניבז׳ באותו בית עלמין. דרוש אימות גוש/חלקה וצילום חד ממרשם בית העלמין.",
+    "storySlugs": ["bentzion-elbaz", "najma-elbaz", "avraham-nina-zenou"],
+    "notes": "תעתיק מלא של מצבת נג׳מה בחלקת פוניבז׳ מאמת ישירות: 'מרת נג׳מה אלבז ע\"ה בת ה\"ה אברהם זנו ז\"ל', אקרוסטיכון נ־ג־מ־ה, 'נפ׳ כ\"א מנ׳ אב תשמ\"ב' (10.8.1982; 2010 ב־BillionGraves הוא שגיאת תמלול), הנצחת אליהו ('בגיל ל\"ד בכ\"א כסלו תשט\"ז' — טעות המרה מ־1956 במקום תשי\"ז) וסעדה ('בה׳ אדר תשי\"ד בגיל כ\"ז שניהם קבורים באלג׳יריה'). גם בנם הרב אלעזר נטמן באותה חלקה.",
     "tags": ["elbaz", "bnei-brak", "cemetery"]
   },
   {
@@ -255,6 +255,75 @@
     "storySlugs": ["bentzion-elbaz", "eliyahu-elbaz", "najma-elbaz"],
     "notes": "דוח העומק המלא ששולב בתיק research/dossiers/bentzion-elbaz-deep-research.md, בעמודי הסיפורים ובעץ המשפחה ב־Google Sheet.",
     "tags": ["elbaz", "deep-research", "report"]
+  },
+  {
+    "id": "src-zenou-gdocs-report-2026",
+    "title": "דוח מחקר גנאלוגי, היסטורי וארכיוני: אברהם זנו־ביהי (1848–1930) ונינה סבן־בבי (1855–1935) מגרדאיה (Google Docs)",
+    "kind": "other",
+    "archive": "Google Docs (מחקר פנימי)",
+    "date": "2026-12-12",
+    "url": "https://docs.google.com/document/d/1GrXJPAmhIBGoid5VT6UbLk0PBqEydYZ4Uc35NnPwRgs/edit",
+    "personIds": [
+      "481d8d88-0209-49ad-8d06-6601689f7b34",
+      "nina-zenou-sebban",
+      "60c70add-70a8-4f2f-a193-b255a0a042d4",
+      "1a6bd34c-547f-468f-9562-79ebaf8f6a5c",
+      "a7b8534c-3aa2-46ff-871e-c23188b33393",
+      "caecd87a-f36b-4061-ba73-2cdd1b0683b4",
+      "c7e3984a-4082-4c2a-901f-f5f6b8b10c6c"
+    ],
+    "storySlugs": ["avraham-nina-zenou", "najma-elbaz", "bentzion-elbaz", "yosef-elbaz"],
+    "notes": "דוח המחקר המלא ששולב בסיפור הזוגי החדש (avraham-nina-zenou), בתיק research/dossiers/avraham-nina-zenou-deep-research.md ובעץ המשפחה ב־Google Sheet.",
+    "tags": ["zenou", "sebban", "elbaz", "deep-research", "report", "ghardaia"]
+  },
+  {
+    "id": "src-zenou-balouka-mzab",
+    "title": "מאגר משפחות יהודי המזאב — balouka.net (asc2768.htm, asc3717.htm, IND=14795, n1355.htm)",
+    "kind": "web",
+    "archive": "Famille Balouka — M'zab Genealogy",
+    "url": "http://www.balouka.net/asc2768.htm",
+    "personIds": [
+      "481d8d88-0209-49ad-8d06-6601689f7b34",
+      "nina-zenou-sebban",
+      "60c70add-70a8-4f2f-a193-b255a0a042d4",
+      "c7e3984a-4082-4c2a-901f-f5f6b8b10c6c",
+      "74a0f66c-10b9-4e9d-8e45-37ef034d68c6"
+    ],
+    "storySlugs": ["avraham-nina-zenou", "najma-elbaz", "yosef-elbaz"],
+    "notes": "מקור משני מקיף של יוצאי גרדאיה: מתעד 4 דורות לאחור של אברהם ונינה, 7 ילדיהם (כולל תאריך לידה מדויק 1.12.1901 למזוזה ב־IND=14795), הפרדת 7 נושאי השם אברהם זנו (n1355.htm), גמורה בלוקה, וסתירת רחל אלבז × אברהם אובאי לחיאני (IND=8074). אינו מציג צילומי תעודות מקוריות.",
+    "tags": ["zenou", "sebban", "balouka", "ghardaia", "secondary"]
+  },
+  {
+    "id": "src-zenou-geneanet-dgordon-chekroun",
+    "title": "Geneanet — עצי דוד גורדון (dgordon), אסטל שקרון (estellechekroun) ואילן דלפורט (idelaporte)",
+    "kind": "web",
+    "archive": "Geneanet",
+    "url": "https://gw.geneanet.org/dgordon?lang=en&n=zenou+bihi&p=zouka",
+    "personIds": [
+      "481d8d88-0209-49ad-8d06-6601689f7b34",
+      "nina-zenou-sebban",
+      "60c70add-70a8-4f2f-a193-b255a0a042d4",
+      "1a6bd34c-547f-468f-9562-79ebaf8f6a5c",
+      "a7b8534c-3aa2-46ff-871e-c23188b33393"
+    ],
+    "storySlugs": ["avraham-nina-zenou", "najma-elbaz", "bentzion-elbaz"],
+    "notes": "dgordon מתעד את הקשר Bentzion Elbaz 1892 × Zarika Zouka Zenou-Bihi 1899 → Eliaou (1913/–1956); estellechekroun מאשש את אברהם (1848) ונינה (1855–1935); idelaporte מאשש את ביהי זנו ומסעודה בת־עמר.",
+    "tags": ["zenou", "sebban", "geneanet", "secondary"]
+  },
+  {
+    "id": "src-zenou-stein-ana-ghardaia-343",
+    "title": "פרופ׳ שרה אברביה שטיין — Saharan Jews and the Fate of French Algeria (2014) & Archives Juives 49/1 (2016)",
+    "kind": "book",
+    "archive": "University of Chicago Press / Cairn.info (Archives Juives)",
+    "date": "2014 / 2016",
+    "url": "https://shs.cairn.info/revue-archives-juives1-2016-1-page-81?lang=fr",
+    "personIds": [
+      "481d8d88-0209-49ad-8d06-6601689f7b34",
+      "nina-zenou-sebban"
+    ],
+    "storySlugs": ["avraham-nina-zenou"],
+    "notes": "מתעדת את המעמד האישי היהודי בגרדאיה (statut personnel mosaïque), פנקסי הרבנות מ־1898 ורישום 1961–1962 בתיק ANA-Ghardaïa 343 (2,437 שמות). הבדיקה הפריכה את הטענה המוקדמת ששטיין הזכירה את אברהם זנו־ביהי או 'דוד או יחיא'.",
+    "tags": ["zenou", "ghardaia", "mzab", "archives", "academic"]
   },
   {
     "id": "src-eissenstat-ku-1967",

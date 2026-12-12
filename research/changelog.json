@@ -186,5 +186,65 @@
       "research/changelog.json",
       "public/assets/person-stories/yosef-elbaz/demnate-jerusalem-hero.jpg"
     ]
+  },
+  {
+    "id": "chg-2026-12-12-avraham-nina-zenou",
+    "date": "2026-12-12",
+    "type": "tree_update",
+    "title": "הוספת סיפור החיים והממצאים על אברהם זנו־ביהי (1848–1930) ונינה סבן־בבי (1855–1935)",
+    "summary": "שולב דוח המחקר על אברהם זנו־ביהי ונינה סבן־בבי מגרדאיה: נוצר סיפור חיים זוגי חדש בעברית ובאנגלית (avraham-nina-zenou) עם איור Hero וקישור דו־כיווני מהעץ גם לאברהם וגם לנינה (secondaryPersonIds); עודכנו najma-elbaz, bentzion-elbaz, yosef-elbaz ואטימולוגיית זנו־ביהי ב־stories-data; נסגרה asm-elbaz-001 (מצבת נג׳מה המלאה), שודרגו asm-elbaz-002 ו־003, נפתחו asm-elbaz-011 ו־012; עודכנו 6 צמתים קיימים ונוספו 17 צמתים חדשים (דורות קודמים ו־6 אחי נג׳מה) ב־Google Sheet עם הערות והסתייגויות מפורשות.",
+    "personIds": [
+      "481d8d88-0209-49ad-8d06-6601689f7b34",
+      "nina-zenou-sebban",
+      "60c70add-70a8-4f2f-a193-b255a0a042d4",
+      "1a6bd34c-547f-468f-9562-79ebaf8f6a5c",
+      "caecd87a-f36b-4061-ba73-2cdd1b0683b4",
+      "c7e3984a-4082-4c2a-901f-f5f6b8b10c6c",
+      "74a0f66c-10b9-4e9d-8e45-37ef034d68c6",
+      "zenou-bihi-1820",
+      "bat-amar-messaouda",
+      "sebban-babi-nissim-1835",
+      "lahyani-aicha-alice-1842"
+    ],
+    "storySlugs": [
+      "avraham-nina-zenou",
+      "najma-elbaz",
+      "bentzion-elbaz",
+      "yosef-elbaz"
+    ],
+    "assumptionIds": [
+      "asm-elbaz-001",
+      "asm-elbaz-002",
+      "asm-elbaz-003",
+      "asm-elbaz-011",
+      "asm-elbaz-012"
+    ],
+    "sourceIds": [
+      "src-elbaz-bnei-brak-cemetery",
+      "src-zenou-gdocs-report-2026",
+      "src-zenou-balouka-mzab",
+      "src-zenou-geneanet-dgordon-chekroun",
+      "src-zenou-stein-ana-ghardaia-343"
+    ],
+    "affectedFiles": [
+      "lib/person-stories/types.ts",
+      "lib/person-stories/index.ts",
+      "lib/person-stories/avraham-nina-zenou.ts",
+      "lib/person-stories/avraham-nina-zenou-en.ts",
+      "lib/person-stories/person-stories.test.ts",
+      "lib/person-stories/najma-elbaz.ts",
+      "lib/person-stories/bentzion-elbaz.ts",
+      "lib/person-stories/bentzion-elbaz-en.ts",
+      "lib/person-stories/yosef-elbaz.ts",
+      "lib/person-stories/yosef-elbaz-en.ts",
+      "lib/stories-data.ts",
+      "lib/stories-data-en.ts",
+      "research/dossiers/avraham-nina-zenou-deep-research.md",
+      "research/dossiers/elbaz-aflou-ghardaia.md",
+      "research/sources.json",
+      "research/assumptions.json",
+      "research/changelog.json",
+      "public/assets/person-stories/avraham-nina-zenou/ghardaia-mzab-hero.jpg"
+    ]
   }
 ]

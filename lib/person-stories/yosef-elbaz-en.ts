@@ -40,13 +40,13 @@ export const yosefElbazStoryEn: PersonStoryData = personStoryDataSchema.parse({
     },
     {
       label: "Spouse",
-      value: "Gamora (Gamra) Elbaz",
-      note: "The name Gamra was especially common among Jewish women of Ghardaïa in the 19th century; family dynasty tradition also notes an earlier marriage in Morocco (mother of his eldest son Moshe)",
+      value: "Gamora (Gamra) Elbaz (née Balouka per balouka.net)",
+      note: "The name Gamra was especially common among Jewish women of Ghardaïa in the 19th century; balouka.net (secondary source) lists her as BALOUKA Guemora. Family dynasty tradition also notes an earlier marriage in Morocco (mother of his eldest son Moshe)",
     },
     {
       label: "Children",
       value: "Ben-Zion, Rabbi Avraham, Mordechai, Moshe Yashan Jr., Aisha Saban, Rachel Zano, and Kochava",
-      note: 'The title page of "Seder Pesach u-Milah" (Tunis, 1931–1932) confirms in the plural: "brought to press a second time by the sons of Yosef Elbaz"',
+      note: 'The title page of "Seder Pesach u-Milah" (Tunis, 1931–1932) confirms in the plural: "brought to press a second time by the sons of Yosef Elbaz." Research note: balouka.net records Rachel (b. 1893) married to Avraham Oubay Lahyani — an open discrepancy with "Rachel Zano" in "Vayikach Amram" p. 148',
     },
     {
       label: "Standing & Liturgical Work",

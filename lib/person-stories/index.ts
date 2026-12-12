@@ -1,4 +1,6 @@
 import type { Locale } from "../i18n";
+import { avrahamNinaZenouStoryHe } from "./avraham-nina-zenou";
+import { avrahamNinaZenouStoryEn } from "./avraham-nina-zenou-en";
 import { bentzionElbazStoryHe } from "./bentzion-elbaz";
 import { bentzionElbazStoryEn } from "./bentzion-elbaz-en";
 import { bernardEissenstatStoryHe } from "./bernard-eissenstat";
@@ -58,6 +60,40 @@ const PERSON_STORIES_REGISTRY: readonly RegisteredPersonStory[] = [
     stories: {
       he: yosefElbazStoryHe,
       en: yosefElbazStoryEn,
+    },
+  },
+  {
+    catalog: {
+      slug: avrahamNinaZenouStoryHe.slug,
+      personId: avrahamNinaZenouStoryHe.personId,
+      secondaryPersonIds: ["nina-zenou-sebban"],
+      theme: avrahamNinaZenouStoryHe.theme,
+      coverSrc: avrahamNinaZenouStoryHe.hero.imageSrc,
+      coverAlt: {
+        he: avrahamNinaZenouStoryHe.hero.imageAlt,
+        en: avrahamNinaZenouStoryEn.hero.imageAlt,
+      },
+      eyebrow: {
+        he: "1848–1930 · 1855–1935 · גרדאיה, עמק המזאב",
+        en: "1848–1930 · 1855–1935 · Ghardaïa, M'zab Valley",
+      },
+      title: {
+        he: avrahamNinaZenouStoryHe.hero.name,
+        en: avrahamNinaZenouStoryEn.hero.name,
+      },
+      subtitle: {
+        he: "הורי נג׳מה אלבז, ארבעה דורות בגרדאיה, שבעת הילדים ובירור שלוש הסתירות הארכיוניות",
+        en: "Parents of Najma Elbaz, Four Generations in Ghardaïa, Seven Children & Resolving Three Archival Contradictions",
+      },
+      metaChips: {
+        he: ["סיפור חיים זוגי", "13 ממצאי מחקר", "11 מקורות"],
+        en: ["Couple Biography", "13 Findings", "11 Sources"],
+      },
+      relatedFamilyStoryId: avrahamNinaZenouStoryHe.relatedFamilyStoryId,
+    },
+    stories: {
+      he: avrahamNinaZenouStoryHe,
+      en: avrahamNinaZenouStoryEn,
     },
   },
   {
@@ -299,9 +335,13 @@ const BY_SLUG = new Map<string, RegisteredPersonStory>(
   PERSON_STORIES_REGISTRY.map((entry) => [entry.catalog.slug, entry])
 );
 
-const BY_PERSON_ID = new Map<string, RegisteredPersonStory>(
-  PERSON_STORIES_REGISTRY.map((entry) => [entry.catalog.personId, entry])
-);
+const BY_PERSON_ID = new Map<string, RegisteredPersonStory>();
+for (const entry of PERSON_STORIES_REGISTRY) {
+  BY_PERSON_ID.set(entry.catalog.personId, entry);
+  for (const secondaryId of entry.catalog.secondaryPersonIds ?? []) {
+    BY_PERSON_ID.set(secondaryId, entry);
+  }
+}
 
 export function getAllPersonStorySlugs(): string[] {
   return PERSON_STORIES_REGISTRY.map((entry) => entry.catalog.slug);
