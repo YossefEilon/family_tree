@@ -18,6 +18,7 @@ import { GeoAtlas } from "./components/geo-atlas";
 import { inferHeritageStampRegion } from "./components/story-chapter-ornament";
 import { StoryModal } from "./components/story-modal";
 import { renderBidiText, renderWithLinks } from "./components/render-links";
+import { ResponsiveSvgScroll } from "./components/responsive-svg-scroll";
 import { StoryTabBar, StorySectionFooter, type StoryTabItem } from "./components/story-tab-bar";
 
 export type ElbazTab = "overview" | "chapters" | "memorial" | "atlas" | "directory";
@@ -112,7 +113,7 @@ export default function ElbazStoryView({
   return (
     <>
       {/* HERO SECTION */}
-      <section className="story-hero elbaz-hero">
+      <section className={`story-hero elbaz-hero ${activeTab !== "overview" ? "story-hero-compact" : ""}`}>
         <div className="hero-grid">
           <div>
             <span className="hero-badge">{renderBidiText(story.heroBadge)}</span>
@@ -234,11 +235,11 @@ export default function ElbazStoryView({
                 ? "From Demnate (1785) & Ghardaïa through Aflou to the Reunion of Cousins in Kiryat Ata"
                 : "מדמנאת (1785) וגרדאיה דרך אפלו ועד איחוד בני הדודים בקריית אתא"}
             </h3>
-            <div className="podlowski-svg-scroll">
+            <ResponsiveSvgScroll locale={locale} diagramDir="rtl">
               <svg
                 className="podlowski-viz-svg"
                 viewBox="0 0 720 340"
-                direction={isEn ? "ltr" : "rtl"}
+                direction="rtl"
                 role="img"
                 aria-label={
                   isEn
@@ -389,7 +390,7 @@ export default function ElbazStoryView({
                   </text>
                 </g>
               </svg>
-            </div>
+            </ResponsiveSvgScroll>
           </div>
 
           {/* Founding Portraits Strip */}

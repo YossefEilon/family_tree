@@ -18,6 +18,7 @@ import { GeoAtlas } from "./components/geo-atlas";
 import { inferHeritageStampRegion } from "./components/story-chapter-ornament";
 import { StoryModal } from "./components/story-modal";
 import { renderBidiText, renderWithLinks } from "./components/render-links";
+import { ResponsiveSvgScroll } from "./components/responsive-svg-scroll";
 import { StoryTabBar, StorySectionFooter, type StoryTabItem } from "./components/story-tab-bar";
 
 export type AmzalagTab = "overview" | "chapters" | "memorial" | "atlas" | "directory";
@@ -96,7 +97,7 @@ export default function AmzalagStoryView({
   return (
     <>
       {/* HERO SECTION */}
-      <section className="story-hero amzalag-hero">
+      <section className={`story-hero amzalag-hero ${activeTab !== "overview" ? "story-hero-compact" : ""}`}>
         <div className="hero-grid">
           <div>
             <span className="hero-badge">{renderBidiText(story.heroBadge)}</span>
@@ -218,11 +219,11 @@ export default function AmzalagStoryView({
                 ? "Convergence of House of Amzallag & House of Chriqui in Casablanca (1952) and Operation Yachin (1964)"
                 : "התלכדות בית אמזלג ובית שריקי בקזבלנקה (1952) והעלייה במבצע יכין (1964)"}
             </h3>
-            <div className="podlowski-svg-scroll">
+            <ResponsiveSvgScroll locale={locale} diagramDir="rtl">
               <svg
                 className="podlowski-viz-svg"
                 viewBox="0 0 720 280"
-                direction={isEn ? "ltr" : "rtl"}
+                direction="rtl"
                 role="img"
                 aria-label={
                   isEn
@@ -339,7 +340,7 @@ export default function AmzalagStoryView({
                   </text>
                 </g>
               </svg>
-            </div>
+            </ResponsiveSvgScroll>
           </div>
 
           {/* Founding Portraits Strip */}

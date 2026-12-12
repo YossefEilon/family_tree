@@ -9,54 +9,9 @@ import { useLanguage } from "../../../language-provider";
 import MobileBottomNav from "../../../mobile-nav";
 import { StoriesHeader } from "../../components/stories-header";
 import { StorySectionFooter, StoryTabBar, type StoryTabItem } from "../../components/story-tab-bar";
+import { renderRichText } from "../../components/render-links";
 import type { ReadingScale } from "../../components/chapter-reader";
 import { PersonStorySuggestModal } from "./person-story-suggest-modal";
-
-const ARABIC_RUN_RE = /([\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]+(?:\s+[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]+)*)/g;
-const LATIN_RUN_RE =
-  /([A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ0-9\-_]*(?:[./'’][A-Za-zÀ-ÖØ-öø-ÿ0-9\-_]+)*(?:[ \u00A0]+(?:\/[ \u00A0]+)?[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ0-9\-_]*(?:[./'’][A-Za-zÀ-ÖØ-öø-ÿ0-9\-_]+)*)*)/g;
-
-function renderLatinIsolated(text: string, keyPrefix: string): React.ReactNode {
-  if (!/[A-Za-zÀ-ÖØ-öø-ÿ]/.test(text)) {
-    return text;
-  }
-  const parts = text.split(LATIN_RUN_RE);
-  return parts.map((part, idx) =>
-    idx % 2 === 1 ? (
-      <bdi key={`${keyPrefix}-bdi-${idx}`} dir="ltr">
-        {part}
-      </bdi>
-    ) : (
-      <React.Fragment key={`${keyPrefix}-txt-${idx}`}>{part}</React.Fragment>
-    )
-  );
-}
-
-function renderRichText(text: string, isRtl = true): React.ReactNode {
-  const hasArabic = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(text);
-  const hasLatin = isRtl && /[A-Za-zÀ-ÖØ-öø-ÿ]/.test(text);
-
-  if (!hasArabic && !hasLatin) {
-    return text;
-  }
-
-  if (!hasArabic) {
-    return renderLatinIsolated(text, "rt");
-  }
-
-  const parts = text.split(ARABIC_RUN_RE);
-  return parts.map((part, idx) =>
-    idx % 2 === 1 ? (
-      <span key={`ar-${idx}`} lang="ar" dir="rtl" className="font-arabic">
-        {part}
-      </span>
-    ) : (
-      <React.Fragment key={`seg-${idx}`}>
-        {isRtl ? renderLatinIsolated(part, `seg-${idx}`) : part}
-      </React.Fragment>
-    )
-  );
-}
 
 const READING_SCALE_KEY = "family_stories_reading_scale";
 
@@ -300,8 +255,8 @@ export default function PersonStoryClient({ slug }: PersonStoryClientProps) {
                   </div>
                 )}
                 <div className="person-story-hero-title-col">
-                  <span className="person-story-hero-badge">{story.hero.badge}</span>
-                  <h1>{story.hero.name}</h1>
+                  <span className="person-story-hero-badge">{rt(story.hero.badge)}</span>
+                  <h1>{rt(story.hero.name)}</h1>
                   <p className="person-story-hero-dates">{rt(story.hero.dates)}</p>
                 </div>
               </div>

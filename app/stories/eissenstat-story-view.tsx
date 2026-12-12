@@ -15,6 +15,7 @@ import { GeoAtlas } from "./components/geo-atlas";
 import { inferHeritageStampRegion } from "./components/story-chapter-ornament";
 import { StoryModal } from "./components/story-modal";
 import { renderBidiText } from "./components/render-links";
+import { ResponsiveSvgScroll } from "./components/responsive-svg-scroll";
 import { StoryTabBar, StorySectionFooter, type StoryTabItem } from "./components/story-tab-bar";
 
 export type EissenstatTab = "overview" | "chapters" | "memorial" | "atlas" | "directory";
@@ -94,7 +95,7 @@ export default function EissenstatStoryView({
   return (
     <>
       {/* HERO SECTION */}
-      <section className="story-hero eissenstat-hero">
+      <section className={`story-hero eissenstat-hero ${activeTab !== "overview" ? "story-hero-compact" : ""}`}>
         <div className="hero-grid">
           <div>
             <span className="hero-badge">{renderBidiText(story.heroBadge)}</span>
@@ -222,11 +223,11 @@ export default function EissenstatStoryView({
                 ? "Four Roots (1827–1914) Converge in Rochester & Branch Into 11 Sub-Branches and 197 People"
                 : "ארבעה קווי מוצא (1827–1914) מתלכדים ברוצ׳סטר ומתפצלים ל־11 תת־ענפים ו־197 דמויות"}
             </h3>
-            <div className="podlowski-svg-scroll">
+            <ResponsiveSvgScroll locale={locale} diagramDir="rtl">
               <svg
                 className="podlowski-viz-svg"
                 viewBox="0 0 720 430"
-                direction={isEn ? "ltr" : "rtl"}
+                direction="rtl"
                 role="img"
                 aria-label={
                   isEn
@@ -458,7 +459,7 @@ export default function EissenstatStoryView({
                   </text>
                 </g>
               </svg>
-            </div>
+            </ResponsiveSvgScroll>
           </div>
 
           {/* SVG #2: SIGNATURE VISUAL — 1827–2025 Lifespan Dumbbell Chart (18 landmark figures) */}
@@ -482,7 +483,7 @@ export default function EissenstatStoryView({
                 {isEn ? "Cousins & elders (Gray, Rogachefsky, Gordon, Sklar, Starpe)" : "דודנים ואחים (גריי, רוגצ׳בסקי, גורדון, סקלר, שטארפה)"}
               </span>
             </div>
-            <div className="podlowski-svg-scroll">
+            <ResponsiveSvgScroll locale={locale} diagramDir="ltr">
               <svg
                 className="podlowski-viz-svg"
                 viewBox="0 0 720 742"
@@ -565,7 +566,7 @@ export default function EissenstatStoryView({
                   </g>
                 ))}
               </svg>
-            </div>
+            </ResponsiveSvgScroll>
           </div>
 
           {/* SVG #3: 11 Sub-Branches Stacked Bar Chart (197 records) */}
@@ -585,7 +586,7 @@ export default function EissenstatStoryView({
                 {isEn ? "Living family members (90)" : "בני משפחה חיים (90)"}
               </span>
             </div>
-            <div className="podlowski-svg-scroll">
+            <ResponsiveSvgScroll locale={locale} diagramDir="ltr">
               <svg
                 className="podlowski-viz-svg"
                 viewBox="0 0 720 508"
@@ -651,7 +652,7 @@ export default function EissenstatStoryView({
                   );
                 })}
               </svg>
-            </div>
+            </ResponsiveSvgScroll>
           </div>
         </section>
       )}

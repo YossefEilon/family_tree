@@ -8,6 +8,7 @@ import { PERSON_STORIES_CATALOG } from "@/lib/person-stories";
 import { getStoryCatalogEntry, type StoryId } from "@/lib/stories-catalog";
 import { useLanguage } from "../../language-provider";
 import MobileBottomNav from "../../mobile-nav";
+import { renderBidiText } from "../components/render-links";
 import { StoriesHeader } from "../components/stories-header";
 
 export default function PersonStoriesIndexClient() {
@@ -155,14 +156,14 @@ export default function PersonStoriesIndexClient() {
 
                   <div className="story-switcher-body">
                     <div className="story-switcher-top">
-                      <span className="story-switcher-eyebrow">{entry.eyebrow[locale]}</span>
+                      <span className="story-switcher-eyebrow">{renderBidiText(entry.eyebrow[locale], !isEn)}</span>
                     </div>
-                    <strong>{entry.title[locale]}</strong>
-                    <small>{entry.subtitle[locale]}</small>
+                    <strong>{renderBidiText(entry.title[locale], !isEn)}</strong>
+                    <small>{renderBidiText(entry.subtitle[locale], !isEn)}</small>
                     <div className="story-switcher-chips">
                       {entry.metaChips[locale].map((chip) => (
                         <span key={chip} className="story-meta-chip">
-                          {chip}
+                          {renderBidiText(chip, !isEn)}
                         </span>
                       ))}
                     </div>

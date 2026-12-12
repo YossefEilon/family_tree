@@ -41,4 +41,19 @@ describe("renderBidiText", () => {
     expect(html).toContain('<a href="https://example.com"');
     expect(html).toContain('<bdi dir="ltr">#1981</bdi>');
   });
+
+  it("isolates full dates, date ranges, ordinals, maqaf years, and Polish Latin letters", () => {
+    expect(toMarkup(renderBidiText("לייבל פודלובסקי (1899–02.08.1972)"))).toBe(
+      'לייבל פודלובסקי (<bdi dir="ltr">1899–02.08.1972</bdi>)'
+    );
+    expect(toMarkup(renderBidiText("מ־1785 ועד 2026"))).toBe(
+      'מ־<bdi dir="ltr">1785</bdi> ועד 2026'
+    );
+    expect(toMarkup(renderBidiText("הגדוד ה־10th"))).toBe(
+      'הגדוד ה־<bdi dir="ltr">10th</bdi>'
+    );
+    expect(toMarkup(renderBidiText("Zalman David Pudlowsky · Pudłowski"))).toBe(
+      '<bdi dir="ltr">Zalman David Pudlowsky</bdi> · <bdi dir="ltr">Pudłowski</bdi>'
+    );
+  });
 });

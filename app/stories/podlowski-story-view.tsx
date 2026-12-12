@@ -15,6 +15,7 @@ import { GeoAtlas } from "./components/geo-atlas";
 import { inferHeritageStampRegion } from "./components/story-chapter-ornament";
 import { StoryModal } from "./components/story-modal";
 import { renderBidiText, renderWithLinks } from "./components/render-links";
+import { ResponsiveSvgScroll } from "./components/responsive-svg-scroll";
 import { StoryTabBar, StorySectionFooter, type StoryTabItem } from "./components/story-tab-bar";
 
 export type PodlowskiTab = "overview" | "chapters" | "memorial" | "atlas" | "directory";
@@ -66,7 +67,7 @@ export default function PodlowskiStoryView({
       : story.survivalRoutes.filter((r) => r.id === activeRouteId);
 
   const tabs: StoryTabItem<PodlowskiTab>[] = [
-    { id: "overview", icon: "🏛️", full: isEn ? "Overview & Lineage" : "מבט-על ושושלת", short: isEn ? "Lineage" : "שושלת" },
+    { id: "overview", icon: "🏛️", full: isEn ? "Overview & Lineage" : "מבט-על ושושלת", short: isEn ? "Overview" : "מבט-על" },
     { id: "chapters", icon: "📖", full: isEn ? "Story Chapters" : "פרקי הסיפור", short: isEn ? "Chapters" : "פרקים", badge: story.chapters.length },
     { id: "memorial", icon: "🕯️", full: isEn ? "Memorial & Visa #1981" : "קיר הזיכרון ואשרה #1981", short: isEn ? "Memorial" : "זיכרון", badge: story.victims.length },
     { id: "atlas", icon: "🗺️", full: isEn ? "Geographic Atlas" : "אטלס תחנות", short: isEn ? "Atlas" : "אטלס", badge: story.geoStations.length },
@@ -76,7 +77,7 @@ export default function PodlowskiStoryView({
   return (
     <>
       {/* HERO SECTION */}
-      <section className="story-hero podlowski-hero">
+      <section className={`story-hero podlowski-hero ${activeTab !== "overview" ? "story-hero-compact" : ""}`}>
         <div className="hero-grid">
           <div>
             <span className="hero-badge">{renderBidiText(story.heroBadge)}</span>
@@ -124,7 +125,7 @@ export default function PodlowskiStoryView({
 
           {/* Lead Verdict & Quick CTAs */}
           <div className="podlowski-verdict-card">
-            <p>{story.leadVerdict}</p>
+            <p>{renderBidiText(story.leadVerdict, !isEn)}</p>
             <div className="podlowski-cta-row">
               <button type="button" className="wing-cta podlowski-cta-primary" onClick={() => onChangeTab("chapters")}>
                 {isEn ? "Read the 6 chapters →" : "לקריאת 6 פרקי הסיפור ←"}
@@ -133,7 +134,9 @@ export default function PodlowskiStoryView({
                 {isEn ? "🕯️ Memorial Wall & Visa #1981" : "🕯️ קיר הזיכרון ואשרה #1981"}
               </button>
               <button type="button" className="wing-cta" onClick={() => onChangeTab("directory")}>
-                {isEn ? "📚 21 Figures & 32 Sources" : "📚 21 הדמויות ו־32 המקורות"}
+                {isEn
+                  ? `📚 ${story.figures.length} Figures & ${story.sources.length} Sources`
+                  : `📚 ${story.figures.length} הדמויות ו־${story.sources.length} המקורות`}
               </button>
             </div>
           </div>
@@ -217,7 +220,7 @@ export default function PodlowskiStoryView({
                 {isEn ? "Name under research" : "שם טרם אותר"}
               </span>
             </div>
-            <div className="podlowski-svg-scroll">
+            <ResponsiveSvgScroll locale={locale} diagramDir="ltr">
               <svg
                 className="podlowski-viz-svg"
                 viewBox="0 0 760 400"
@@ -407,7 +410,7 @@ export default function PodlowskiStoryView({
                   </text>
                 </g>
               </svg>
-            </div>
+            </ResponsiveSvgScroll>
           </div>
 
           {/* Lifespan Gantt Chart */}
@@ -431,7 +434,7 @@ export default function PodlowskiStoryView({
                 {isEn ? "1939–1945 (WWII)" : "1939–1945 (מלחמת העולם השנייה)"}
               </span>
             </div>
-            <div className="podlowski-svg-scroll">
+            <ResponsiveSvgScroll locale={locale} diagramDir="ltr">
               <svg
                 className="podlowski-viz-svg"
                 viewBox="0 0 740 430"
@@ -506,7 +509,7 @@ export default function PodlowskiStoryView({
                   );
                 })}
               </svg>
-            </div>
+            </ResponsiveSvgScroll>
           </div>
         </section>
       )}

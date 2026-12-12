@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 
 export interface StoryTabItem<T extends string> {
@@ -27,17 +27,42 @@ export function StoryTabBar<T extends string>({
   theme = "warm",
 }: StoryTabBarProps<T>) {
   const navRef = useRef<HTMLElement | null>(null);
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    let rafId = 0;
+    const updateProgress = () => {
+      rafId = 0;
+      const docEl = document.documentElement;
+      const maxScroll = Math.max(docEl.scrollHeight - window.innerHeight, 1);
+      const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+      setScrollProgress(pct);
+    };
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateProgress);
+      }
+    };
+    updateProgress();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [activeTab]);
 
   const handleClick = (tabId: T, buttonEl: HTMLButtonElement) => {
     onSelectTab(tabId);
     buttonEl.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
 
     if (navRef.current && typeof window !== "undefined") {
-      const rect = navRef.current.getBoundingClientRect();
-      // If user is scrolled down past the tab bar, scroll back up to the tab bar
-      if (rect.top < 0 || rect.top > window.innerHeight * 0.6) {
-        navRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
+      // Wait one frame for the new tab panel to mount, then align to the top of the tab bar
+      window.requestAnimationFrame(() => {
+        navRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
     }
   };
 
@@ -79,6 +104,12 @@ export function StoryTabBar<T extends string>({
             </button>
           );
         })}
+      </div>
+      <div className="story-reading-progress" aria-hidden="true">
+        <div
+          className="story-reading-progress-bar"
+          style={{ width: `${scrollProgress.toFixed(1)}%` }}
+        />
       </div>
     </nav>
   );
