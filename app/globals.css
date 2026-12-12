@@ -14362,6 +14362,20 @@ body[data-time-travel="true"] .pwa-install {
   color: inherit;
 }
 
+.family-story-card-btn,
+.family-story-card-cta-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  text-align: start;
+}
+
+.family-story-card-btn {
+  width: 100%;
+}
+
 .personal-story-card-footer {
   display: flex;
   align-items: center;

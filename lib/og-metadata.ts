@@ -91,7 +91,7 @@ export async function buildStoriesMetadata(searchParams: PageSearchParams): Prom
   const params = await searchParams;
   const storyParam = firstParam(params.story)?.trim();
   const baseUrl = getAppBaseUrl();
-  const resolved = findOgStory(storyParam ?? "elbaz");
+  const resolved = storyParam ? findOgStory(storyParam) : null;
 
   if (resolved) {
     const { entry } = resolved;

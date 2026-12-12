@@ -180,10 +180,9 @@ export default function PersonStoryClient({ slug }: PersonStoryClientProps) {
   const relatedDynasty = story.relatedFamilyStoryId
     ? getStoryCatalogEntry(story.relatedFamilyStoryId)
     : null;
-  const relatedDynastyQuery: Record<string, string> =
-    story.relatedFamilyStoryId && story.relatedFamilyStoryId !== "elbaz"
-      ? { story: story.relatedFamilyStoryId }
-      : {};
+  const relatedDynastyQuery: Record<string, string> = story.relatedFamilyStoryId
+    ? { story: story.relatedFamilyStoryId }
+    : {};
 
   return (
     <div className="stories-shell" dir={dir} lang={locale}>
