@@ -1052,18 +1052,24 @@ export default function WorldBirthMapView({
               <filter id="world-pin-shadow" x="-30%" y="-30%" width="160%" height="160%">
                 <feDropShadow dx="0" dy="2" stdDeviation="2.5" floodColor="#1e1b4b" floodOpacity="0.28" />
               </filter>
-              <marker
-                id="world-arc-arrow"
-                viewBox="0 0 10 10"
-                refX="7.5"
-                refY="5"
-                markerUnits="userSpaceOnUse"
-                markerWidth="9"
-                markerHeight="9"
-                orient="auto-start-reverse"
-              >
-                <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#d97706" />
-              </marker>
+              {(() => {
+                const activeZoom = projectionMode === "flat" ? flatCam.z : zoom;
+                const arcArrowSize = (isCompactViewport ? 11 : 8.5) / Math.max(activeZoom, 0.5);
+                return (
+                  <marker
+                    id="world-arc-arrow"
+                    viewBox="0 0 10 10"
+                    refX="7.5"
+                    refY="5"
+                    markerUnits="userSpaceOnUse"
+                    markerWidth={arcArrowSize}
+                    markerHeight={arcArrowSize}
+                    orient="auto-start-reverse"
+                  >
+                    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#d97706" />
+                  </marker>
+                );
+              })()}
             </defs>
 
             {/* Sphere Ocean Background */}
