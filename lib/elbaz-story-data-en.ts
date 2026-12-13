@@ -82,8 +82,8 @@ export const elbazStoryEn: ElbazStoryData = {
       loc: "Demnate, High Atlas Mountains, Morocco",
       title: "The Root in Demnate: Rabbi Moshe Elbaz and the Birth of Kabbalist Rabbi Yosef Elbaz",
       body: [
-        "In the mountain town of Demnate at the foot of the High Atlas, roughly 100 km east of Marrakesh, flourished one of Morocco's oldest Jewish communities (near the 'Tzur Musa' cliff). There lived the earliest documented patriarch in the family tree — Rabbi Moshe Elbaz (\"the Elder\").",
-        "Rabbi Moshe Elbaz of Demnate had at least two sons: the Kabbalist Rabbi Yosef Elbaz (born 5604 / 1844) and his brother Rabbi Shalom Elbaz, who made Aliyah to Jerusalem before 1924 and encouraged Rabbi Yosef to follow.",
+        "In the mountain town of Demnate at the foot of the High Atlas, roughly 100 km east of Marrakesh, flourished one of Morocco's oldest Jewish communities (near the 'Tzur Musa' cliff). There lived the earliest documented patriarch in the family tree — Rabbi Moshe (\"Yashan\") Elbaz and his wife Aisha.",
+        "Rabbi Moshe and Aisha Elbaz of Demnate had two sons verified on Mount of Olives tombstones: the Kabbalist Rabbi Yosef Elbaz (born 5604 / 1844, card 67054) and his brother Rabbi Shalom Elbaz (d. 14–15 Sivan 5691 / 1931, card 67730), who settled in Jerusalem's Old City and hosted Rabbi Yosef.",
         "Following the Moroccan Jewish patronymic naming tradition (where the firstborn son is named after his paternal grandfather), Rabbi Moshe's father was very likely Yosef Elbaz the Elder (born ~1785 in Demnate).",
       ],
       quote: '"My holy grandfather, the Kabbalist Rabbi Yosef Elbaz, son of Rabbi Moshe, hailed from Demnate in Morocco."',

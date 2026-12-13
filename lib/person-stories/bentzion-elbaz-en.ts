@@ -513,9 +513,9 @@ export const bentzionElbazStoryEn: PersonStoryData = personStoryDataSchema.parse
           "Locating marriage and children's birth certificates in Ghardaïa and Aflou (1899–1925) under the official French spelling Bension ELBAZ.",
       },
       {
-        title: 'Clarifying "Rabbi Moshe Yashan" & archival proof of Chelouche kinship',
+        title: 'Clarifying "Rabbi Moshe Yashan" & Marginalia in Jerusalem',
         detail:
-          'Whether "Yashan" was an honorific ("the Elder") or family epithet, and documenting Rabbi Yosef\'s annotated books and Rabbi Avraham\'s "Likutim."',
+          '"Moshe Yashan" is now verified epigraphically on Rabbi Yosef\'s Mount of Olives tombstone (card 67054: "son of Moshe Yashan and Aisha z\\"l") alongside the Chelouche graves at Har HaMenuchot; photographing Rabbi Yosef\'s marginalia and Rabbi Avraham\'s "Likutim" remains open.',
       },
       {
         title: 'Physical inspection of "Minhagei Ghardaïa" & Tunis piyyutim volume',

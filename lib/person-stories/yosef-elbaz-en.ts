@@ -29,14 +29,14 @@ export const yosefElbazStoryEn: PersonStoryData = personStoryDataSchema.parse({
       note: "An ancient Jewish town at the foot of the High Atlas Mountains east of Marrakesh; Demnate origin is verified by his grandson Rabbi Elazar Elbaz's recorded testimony and two independent rabbinic yahrzeit calendars",
     },
     {
-      label: "Father & Roots",
-      value: 'Rabbi Moshe ("Yashan") Elbaz of Demnate',
-      note: 'Father\'s name Rabbi Moshe is confirmed in Rabbi Elazar Elbaz\'s recorded testimony ("Rabbi Yosef Elbaz son of Rabbi Moshe of Demnate") and in the "Vayikach Amram" family chart (p. 148)',
+      label: "Parents & Roots",
+      value: 'Rabbi Moshe ("Yashan") & Aisha Elbaz of Demnate',
+      note: 'Verified by Rabbi Elazar Elbaz\'s recorded testimony, the "Vayikach Amram" p. 148 chart, and his Mount of Olives tombstone (card 67054: "son of Moshe Yashan and Aisha z\\"l")',
     },
     {
       label: "Brother in Jerusalem & Chelouche Link",
-      value: "Rabbi Shalom Elbaz — resident of the Old City of Jerusalem and father of Rabbanit Saada Chelouche",
-      note: "Wife of Rabbi Yosef Yitzhak Chelouche (Chief Rabbi of the Maghrebi community in Jerusalem), mother of Rabbis David and Avraham Chelouche, and grandmother of Rabbanit Tzvia, wife of Chief Rabbi Mordechai Eliyahu",
+      value: "Rabbi Shalom Elbaz (d. 1931) & Esther Elbaz–Avichzer — parents of Rabbanit Saada Mazal Chelouche",
+      note: 'Rabbi Shalom\'s Mount of Olives tombstone (67730: "son of Aisha") confirms their brotherhood. Saada was the wife of Rabbi Yosef Yitzhak Chelouche, mother of Rabbis David and Avraham Chelouche, and grandmother of Rabbanit Tzvia Eliyahu',
     },
     {
       label: "Spouse",
@@ -65,8 +65,8 @@ export const yosefElbazStoryEn: PersonStoryData = personStoryDataSchema.parse({
     },
     {
       label: "Burial",
-      value: "Mount of Olives Cemetery, Jerusalem (Maghrebi Community section)",
-      note: "Verified by direct testimonies of Rabbi Elazar Elbaz and Yehudit Itzkovitz; exact plot and row await lookup in the handwritten Chevra Kadisha ledger of the Maghrebi Community",
+      value: "Mount of Olives, Jerusalem — Gush Chassidim, Middle Upper Plot 7, Row Zayin, Grave 8",
+      note: 'Card 67054 (photo 67054.jpg): "son of Moshe Yashan and Aisha z\\"l ... born in Morocco, exiled to Algeria, at the end of his days ascended to the Land of Israel and dwelt within the walls." Located and restored by grandsons Eliyahu and Shimon Sebban',
     },
   ],
   narrative: {
@@ -178,8 +178,8 @@ export const yosefElbazStoryEn: PersonStoryData = personStoryDataSchema.parse({
       },
       {
         name: "Rabbi Shalom Elbaz",
-        dates: "Old City, Jerusalem",
-        note: "Rabbi Yosef's brother who hosted him in the Old City for Kabbalah study, and father of Rabbanit Saada, wife of Rabbi Yosef Yitzhak Chelouche (grandmother of Rabbanit Tzvia Eliyahu).",
+        dates: "d. 14–15 Sivan 5691 (May 30–31, 1931) · Jerusalem",
+        note: 'Rabbi Yosef\'s brother ("Rabbi Shalom Elbaz, son of Aisha", Mount of Olives card 67730) who hosted him in the Old City; husband of Esther Elbaz–Avichzer and father of Rabbanit Saada Mazal Chelouche.',
         personId: "shalom-elbaz-sr",
       },
       {
@@ -437,14 +437,14 @@ export const yosefElbazStoryEn: PersonStoryData = personStoryDataSchema.parse({
     heading: "Archival Roadmap for Complementary Documentation",
     items: [
       {
-        title: "Exact Mount of Olives Plot & Row (Tishrei 5688)",
+        title: '1927 Wording of Grave 67054, "Yashan" & "Torat HaChachamim" Layout Warning',
         detail:
-          'The handwritten burial ledger of the Maghrebi Community Chevra Kadisha in Jerusalem should reveal the exact plot and row, the father\'s full name (checking "Yashan"), and the relative who reported the passing.',
+          'Consult grandsons Eliyahu and Shimon Sebban on whether "ben Moshe Yashan" reflects 1927 stone fragments or family memory. Note: in "Torat HaChachamim," multi-column layout merged Rabbi Yosef\'s entry with a later Jerusalem scholar (student of Rabbi Shlomo Laniado in Sanhedria).',
       },
       {
-        title: "Rabbanit Saada Chelouche's Gravestone & Maghrebi Records",
+        title: "Complementary Chelouche Works & Esther Avichzer's Maiden Name",
         detail:
-          'Photographing Rabbanit Saada Chelouche\'s gravestone near her husband at Har HaMenuchot, checking the Maghrebi marriage register, and inspecting the introductions to "Divrei Yosef" (2010) and "Emet LeDavid" (2017) to add primary archival documentation alongside verified family testimony.',
+          'Inspect printed family works ("Emet LeDavid" 2017 p. 57, "Zachor LeAvraham" 2021 p. 11, Yalouz 1934 p. 21, Ovadia 2010 p. 178) to locate Esther\'s father\'s name and maiden surname.',
       },
       {
         title: 'Physical Inspection of "Seder Pesach u-Milah" (1932) & Ketubah KET 800',

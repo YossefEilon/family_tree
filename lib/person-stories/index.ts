@@ -9,6 +9,8 @@ import { eliyahuElbazStoryHe } from "./eliyahu-elbaz";
 import { eliyahuElbazStoryEn } from "./eliyahu-elbaz-en";
 import { hershMendelPudlowskiStoryHe } from "./hersh-mendel-pudlowski";
 import { hershMendelPudlowskiStoryEn } from "./hersh-mendel-pudlowski-en";
+import { mosheYashanElbazStoryHe } from "./moshe-yashan-elbaz";
+import { mosheYashanElbazStoryEn } from "./moshe-yashan-elbaz-en";
 import { najmaElbazStoryHe } from "./najma-elbaz";
 import { paulEissenstatStoryHe } from "./paul-eissenstat";
 import { paulEissenstatStoryEn } from "./paul-eissenstat-en";
@@ -29,6 +31,40 @@ interface RegisteredPersonStory {
 }
 
 const PERSON_STORIES_REGISTRY: readonly RegisteredPersonStory[] = [
+  {
+    catalog: {
+      slug: mosheYashanElbazStoryHe.slug,
+      personId: mosheYashanElbazStoryHe.personId,
+      secondaryPersonIds: ["aisha-elbaz-demnate"],
+      theme: mosheYashanElbazStoryHe.theme,
+      coverSrc: mosheYashanElbazStoryHe.hero.imageSrc,
+      coverAlt: {
+        he: mosheYashanElbazStoryHe.hero.imageAlt,
+        en: mosheYashanElbazStoryEn.hero.imageAlt,
+      },
+      eyebrow: {
+        he: "מאה ה־19 · דימנאת · הר הזיתים · הר המנוחות",
+        en: "19th Century · Demnate · Mount of Olives · Har HaMenuchot",
+      },
+      title: {
+        he: mosheYashanElbazStoryHe.hero.name,
+        en: mosheYashanElbazStoryEn.hero.name,
+      },
+      subtitle: {
+        he: 'אבי שושלת אלבאז מדימנאת, אם השושלת עישה, ומצבות הבנים יוסף ושלום בהר הזיתים',
+        en: 'Demnate Elbaz Patriarch, Matriarch Aisha, and Sons Yosef & Shalom on the Mount of Olives',
+      },
+      metaChips: {
+        he: ["סיפור חיים מלא", "8 ממצאי מחקר", "7 מקורות"],
+        en: ["Full Biography", "8 Findings", "7 Sources"],
+      },
+      relatedFamilyStoryId: mosheYashanElbazStoryHe.relatedFamilyStoryId,
+    },
+    stories: {
+      he: mosheYashanElbazStoryHe,
+      en: mosheYashanElbazStoryEn,
+    },
+  },
   {
     catalog: {
       slug: yosefElbazStoryHe.slug,

@@ -575,5 +575,57 @@
       "lib/person-stories/avraham-nina-zenou.ts",
       "lib/person-stories/avraham-nina-zenou-en.ts"
     ]
+  },
+  {
+    "id": "chg-2026-12-13-moshe-yashan-elbaz-research",
+    "date": "2026-12-13",
+    "type": "tree_update",
+    "title": "שילוב מחקר העומק על רבי משה (\"ישן\") אלבאז, אם השושלת עישה וענף רבי שלום בירושלים",
+    "summary": "שולבו ממצאי דוח המחקר על רבי משה (\"ישן\") אלבאז מדימנאת: תיעוד מצבות הר הזיתים של רבי יוסף (67054, \"בן משה ישן ועישה ז\"ל\") ורבי שלום (67730, \"ן' עישה\", נפ׳ י\"ד–ט\"ו בסיוון תרצ\"א), חשיפת אם השושלת עישה, אימות אסתר אלבאז–אביכזיר והרבנית סעדה מזל שלוש בהר המנוחות, יצירת סיפור חיים דו־לשוני חדש (/stories/people/moshe-yashan-elbaz), עדכון סיפורי רבי יוסף ובן־ציון ושושלת אלבז, והוספת עישה ואסתר לעץ המשפחה ב־Google Sheet.",
+    "personIds": [
+      "36107051-6bd9-4023-8519-476a39bce9e2",
+      "aisha-elbaz-demnate",
+      "60756090-6629-4f88-a2d9-5ef24f4c0953",
+      "shalom-elbaz-sr",
+      "esther-elbaz-avichzer",
+      "saada-chelouche-elbaz",
+      "rabbi-yosef-chelouche",
+      "moshe-yeshan-elbaz-jr"
+    ],
+    "storySlugs": [
+      "moshe-yashan-elbaz",
+      "yosef-elbaz",
+      "bentzion-elbaz"
+    ],
+    "assumptionIds": [
+      "asm-elbaz-009",
+      "asm-elbaz-014",
+      "asm-elbaz-015"
+    ],
+    "sourceIds": [
+      "src-elbaz-gdocs-moshe-yashan-report-2026",
+      "src-elbaz-mount-olives-67054-67730",
+      "src-elbaz-har-hamenuchot-chelouche-avichzer",
+      "src-elbaz-demnate-persecutions-aiu-1884",
+      "src-elbaz-jpress-balouka-5759-check-2026"
+    ],
+    "affectedFiles": [
+      "research/dossiers/moshe-yashan-elbaz-deep-research.md",
+      "research/dossiers/yosef-elbaz-deep-research.md",
+      "research/dossiers/elbaz-aflou-ghardaia.md",
+      "research/sources.json",
+      "research/assumptions.json",
+      "research/changelog.json",
+      "lib/person-stories/moshe-yashan-elbaz.ts",
+      "lib/person-stories/moshe-yashan-elbaz-en.ts",
+      "lib/person-stories/yosef-elbaz.ts",
+      "lib/person-stories/yosef-elbaz-en.ts",
+      "lib/person-stories/bentzion-elbaz.ts",
+      "lib/person-stories/bentzion-elbaz-en.ts",
+      "lib/elbaz-story-data.ts",
+      "lib/elbaz-story-data-en.ts",
+      "lib/person-stories/index.ts",
+      "lib/person-stories/person-stories.test.ts"
+    ]
   }
 ]

@@ -731,5 +731,85 @@
     "storySlugs": ["avraham-nina-zenou", "najma-elbaz"],
     "notes": "מאמת אונומסטית ש־Bihi = קיצור של אברהם (Bat-Bihi = פטרונים) ו־Leghouati = מלגואט; מוכיח ש־(1895) ZENOU Samuel הוא רישום לידה (לא פטירה); ומתעד חילוץ ישיר של balouka.net IND=16935/14780 שבו לשוניות Sources/Documents ריקות.",
     "tags": ["zenou", "ghardaia", "onomastics", "anom", "balouka"]
+  },
+  {
+    "id": "src-elbaz-gdocs-moshe-yashan-report-2026",
+    "title": "דוח מחקר גנאלוגי, היסטורי וארכיוני: רבי משה (\"ישן\") אלבאז מדימנאת במאה ה-19 (Google Docs)",
+    "kind": "other",
+    "archive": "Google Docs (מחקר עומק משפחתי 2026)",
+    "date": "2026-12-13",
+    "url": "https://docs.google.com/document/d/1XUCef53AArIJ61nZwugVHMfdp023nzAtYaHYSYJS5KY/edit?usp=drivesdk",
+    "personIds": [
+      "36107051-6bd9-4023-8519-476a39bce9e2",
+      "aisha-elbaz-demnate",
+      "60756090-6629-4f88-a2d9-5ef24f4c0953",
+      "shalom-elbaz-sr",
+      "esther-elbaz-avichzer",
+      "saada-chelouche-elbaz"
+    ],
+    "storySlugs": ["moshe-yashan-elbaz", "yosef-elbaz", "bentzion-elbaz"],
+    "notes": "דוח מחקר העומק המלא על רבי משה (\"ישן\") אלבאז מדימנאת: פריצת דרך במצבות הר הזיתים (67054, 67730), חשיפת אם השושלת עישה, אימות אסתר אלבאז–אביכזיר וסעדה שלוש בהר המנוחות, סקירת פרעות דימנאת (1875–1887), בדיקות NLI/JPress/balouka.net וטבלת הבחנה מ-6 בני-שם.",
+    "tags": ["elbaz", "demnate", "mount-of-olives", "har-hamenuchot", "deep-research"]
+  },
+  {
+    "id": "src-elbaz-mount-olives-67054-67730",
+    "title": "כרטיסי קבורה ומצבות בהר הזיתים: רבי יוסף אלבאז (67054) והחכם שלום אלבאז (67730)",
+    "kind": "archive_record",
+    "archive": "אתר הר הזיתים (עיר דוד) / חברה קדישא הספרדים ירושלים",
+    "date": "1927–1931",
+    "personIds": [
+      "36107051-6bd9-4023-8519-476a39bce9e2",
+      "aisha-elbaz-demnate",
+      "60756090-6629-4f88-a2d9-5ef24f4c0953",
+      "shalom-elbaz-sr"
+    ],
+    "storySlugs": ["moshe-yashan-elbaz", "yosef-elbaz", "bentzion-elbaz"],
+    "notes": "כרטיס 67054 (תצלום 67054.jpg, גוש חסידים חלקה אמצעית עליונה 7 שורה ז׳ קבר 8): 'הרב יוסף אלבאז ... בן משה ישן ועישה ז\"ל ... נלב\"ע ערב יום הכיפורים תרפ\"ח', חודש ע\"י נכדיו אליהו ושמעון צבאן. כרטיס 67730 (גוש חסידים חלקת הרב פרדס שורה ה׳ קבר 10): 'כמה'ר שלום אלבאז ן' עישה נלב\"ע יד' סיון תרצא' (ט\"ו בסיוון בפנקסי ח\"ק).",
+    "tags": ["mount-of-olives", "elbaz", "aisha", "tombstone", "67054", "67730"]
+  },
+  {
+    "id": "src-elbaz-har-hamenuchot-chelouche-avichzer",
+    "title": "רשומות ח״ק המערבית בהר המנוחות (אסתר אביכזיר תשכ״ה וסעדה שלוש תשמ״ז) ומאמר אשואל ועובדיה (תשפ״ה)",
+    "kind": "archive_record",
+    "archive": "חברה קדישא העדה המערבית ירושלים / כתב העת מדע והשכל א׳ (תשפ״ה)",
+    "date": "1965–2025",
+    "personIds": [
+      "shalom-elbaz-sr",
+      "esther-elbaz-avichzer",
+      "saada-chelouche-elbaz",
+      "rabbi-yosef-chelouche"
+    ],
+    "storySlugs": ["moshe-yashan-elbaz", "yosef-elbaz"],
+    "notes": "מאמר עופר אשואל ומשה עובדיה (עמ׳ 217 והערה 11) בשילוב כרטיסי הר המנוחות: אסתר אלבאז–אביכזיר (נפ׳ כ״ג בשבט תשכ״ה, גוש רבנים א שורה 7 קבר 18, אלמנת רבי שלום ואשתו השלישית של הרב אברהם אביכזיר) ובתה הרבנית מזל סעדה שלוש (נפ׳ י״ב בטבת תשמ״ז, שורה 5 קבר 23 ליד בעלה הרב יוסף שלוש).",
+    "tags": ["har-hamenuchot", "chelouche", "avichzer", "elbaz", "cemetery"]
+  },
+  {
+    "id": "src-elbaz-demnate-persecutions-aiu-1884",
+    "title": "תיעוד פרעות דימנאת (1875, 1884–1885, 1887): AIU, Diarna ומחקרי פרופ׳ אליעזר בשן",
+    "kind": "archive_record",
+    "archive": "AIU / NYPL (b18886352) / Diarna / קובץ ברית (30, 36)",
+    "date": "1875–1893",
+    "personIds": [
+      "36107051-6bd9-4023-8519-476a39bce9e2",
+      "60756090-6629-4f88-a2d9-5ef24f4c0953"
+    ],
+    "storySlugs": ["moshe-yashan-elbaz", "yosef-elbaz"],
+    "notes": "מתעד את הרקע ההיסטורי ליציאת רבי יוסף מדימנאת: הריגת 20 יהודים (1875), משבר אלג׳לאלי ב־1884, פניות נציגי דימנאת בטנג׳יר ל־AIU וללונדון (28.11 ו־6.12.1884), צו הסולטאן (15.9.1884), ופרעות 1887 שהובילו לבניית המלאח המבוצר (1887–1893).",
+    "tags": ["demnate", "aiu", "diarna", "bashan", "morocco"]
+  },
+  {
+    "id": "src-elbaz-jpress-balouka-5759-check-2026",
+    "title": "סריקת עיתונות JPress (דאר היום 1927/1931) וביקורת עץ balouka.net (IND=5759, IND=5703)",
+    "kind": "archive_record",
+    "archive": "JPress (הספרייה הלאומית) / balouka.net",
+    "date": "1927–2026",
+    "personIds": [
+      "36107051-6bd9-4023-8519-476a39bce9e2",
+      "60756090-6629-4f88-a2d9-5ef24f4c0953",
+      "shalom-elbaz-sr"
+    ],
+    "storySlugs": ["moshe-yashan-elbaz", "yosef-elbaz"],
+    "notes": "חיפוש טקסטואלי ב־JPress ודפדוף ויזואלי מלא בגיליונות דאר היום (אוקטובר 1927 ומאי–יוני 1931) לא העלו מודעות אבל; ב־balouka.net (IND=5759/5703) מופיע ELBAZ Moshe (<1814) עם אם בשם Saada ושישה אחים נוספים ללא אסמכתא ראשונית וללא ציון עישה/דימנאת.",
+    "tags": ["jpress", "doar-hayom", "balouka", "disambiguation"]
   }
 ]
