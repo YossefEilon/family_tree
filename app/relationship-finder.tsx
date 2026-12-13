@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { type FamilyGraph, type Person } from "@/lib/domain";
 import { personName, personPreviousLastName } from "@/lib/i18n";
 import { findRelationship, type RelationshipResult } from "@/lib/relationship";
+import { buildRelationshipSharePayload, copyTextToClipboard } from "@/lib/relationship-share";
 import { scorePersonSearch } from "@/lib/search";
 import { useLanguage } from "./language-provider";
 import { Avatar, personMeta } from "./mobile-tree";
@@ -179,22 +180,32 @@ function PersonPickerField({
 
 export default function RelationshipFinderModal({
   graph,
-  initialFromId,
-  initialToId,
+  fromId,
+  toId,
+  onChangePair,
   onClose,
   onSelectPerson,
   onShowPathOnMap,
 }: {
   graph: FamilyGraph;
-  initialFromId?: string | null;
-  initialToId?: string | null;
+  fromId: string | null;
+  toId: string | null;
+  onChangePair: (next: { fromId: string | null; toId: string | null }) => void;
   onClose: () => void;
   onSelectPerson: (id: string) => void;
   onShowPathOnMap: (result: RelationshipResult) => void;
 }) {
   const { locale, t } = useLanguage();
-  const [fromId, setFromId] = useState<string | null>(initialFromId ?? null);
-  const [toId, setToId] = useState<string | null>(initialToId ?? null);
+  const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => () => {
+    if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+  }, []);
+
+  useEffect(() => {
+    setCopied(false);
+  }, [fromId, toId]);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -210,8 +221,34 @@ export default function RelationshipFinderModal({
   }, [graph, fromId, toId, locale]);
 
   const swapPeople = () => {
-    setFromId(toId);
-    setToId(fromId);
+    onChangePair({ fromId: toId, toId: fromId });
+  };
+
+  const shareRelationship = async () => {
+    if (!result || result.samePerson || typeof window === "undefined") return;
+    const { title, text, url } = buildRelationshipSharePayload(result, window.location.href, locale);
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      try {
+        await navigator.share({ title, text, url });
+        return;
+      } catch (err) {
+        if (err instanceof DOMException && err.name === "AbortError") {
+          return;
+        }
+      }
+    }
+    const ok = await copyTextToClipboard(`${text}\n${url}`);
+    if (!ok) {
+      window.open(
+        `https://wa.me/?text=${encodeURIComponent(`${text}\n${url}`)}`,
+        "_blank",
+        "noopener,noreferrer"
+      );
+      return;
+    }
+    setCopied(true);
+    if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = window.setTimeout(() => setCopied(false), 2500);
   };
 
   return (
@@ -254,7 +291,7 @@ export default function RelationshipFinderModal({
             selectedId={fromId}
             otherSelectedId={toId}
             autoFocus={!fromId}
-            onSelect={setFromId}
+            onSelect={nextFromId => onChangePair({ fromId: nextFromId, toId })}
           />
 
           <button
@@ -275,7 +312,7 @@ export default function RelationshipFinderModal({
             selectedId={toId}
             otherSelectedId={fromId}
             autoFocus={Boolean(fromId) && !toId}
-            onSelect={setToId}
+            onSelect={nextToId => onChangePair({ fromId, toId: nextToId })}
           />
         </div>
 
@@ -300,6 +337,19 @@ export default function RelationshipFinderModal({
             <span className="rel-placeholder-icon" aria-hidden="true">🌿</span>
             <h3>{t.relationshipFinder.notConnectedTitle}</h3>
             <p>{result.summary}{t.relationshipFinder.notConnectedSuffix}</p>
+            <div className="rel-result-actions">
+              <button
+                type="button"
+                className="button"
+                aria-label={t.relationshipFinder.shareAria}
+                onClick={shareRelationship}
+              >
+                {copied ? t.relationshipFinder.copied : t.relationshipFinder.share}
+              </button>
+              <button type="button" className="button" onClick={onClose}>
+                {t.relationshipFinder.close}
+              </button>
+            </div>
           </div>
         ) : result ? (
           <div className="rel-result-area">
@@ -376,6 +426,14 @@ export default function RelationshipFinderModal({
               >
                 {t.relationshipFinder.showOnMap}
               </button>
+              <button
+                type="button"
+                className="button"
+                aria-label={t.relationshipFinder.shareAria}
+                onClick={shareRelationship}
+              >
+                {copied ? t.relationshipFinder.copied : t.relationshipFinder.share}
+              </button>
               <button type="button" className="button" onClick={onClose}>
                 {t.relationshipFinder.close}
               </button>
@@ -383,6 +441,11 @@ export default function RelationshipFinderModal({
           </div>
         ) : null}
       </section>
+      {copied && (
+        <div className="toast-banner" role="status">
+          <span>{t.relationshipFinder.copied}</span>
+        </div>
+      )}
     </div>
   );
 }

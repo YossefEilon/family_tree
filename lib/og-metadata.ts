@@ -12,6 +12,7 @@ import {
   getPersonStoryBySlug,
   getPersonStoryCatalogBySlug,
 } from "./person-stories";
+import { findRelationship } from "./relationship";
 
 export type PageSearchParams = Promise<{ [key: string]: string | string[] | undefined }>;
 
@@ -20,11 +21,58 @@ function firstParam(value: string | string[] | undefined): string | undefined {
   return value;
 }
 
-export async function buildTreeMetadata(searchParams: PageSearchParams): Promise<Metadata> {
+export async function buildTreeMetadata(
+  searchParams: PageSearchParams,
+  options?: { defaultTitle?: string }
+): Promise<Metadata> {
   const params = await searchParams;
+  const fromId = firstParam(params.from)?.trim();
+  const toId = firstParam(params.to)?.trim();
   const personId = firstParam(params.person)?.trim();
   const baseUrl = getAppBaseUrl();
   const graph = await getOgGraph();
+
+  if (fromId && toId) {
+    const fromFound = findOgPerson(graph, fromId);
+    const toFound = findOgPerson(graph, toId);
+    if (fromFound && toFound) {
+      const result = findRelationship(graph, fromFound.person.id, toFound.person.id, "he");
+      if (result) {
+        const title = `${fromFound.person.name} ↔ ${toFound.person.name} — בדיקת קשר משפחתי`;
+        const stepsLabel =
+          result.connected && !result.samePerson
+            ? result.steps.length === 1
+              ? "צעד אחד"
+              : `${result.steps.length} צעדים`
+            : "";
+        const description =
+          [result.summary, stepsLabel].filter(Boolean).join(" · ") ||
+          "בדיקת קשר משפחתי בעץ משפחת אילון";
+        const imageUrl = `${baseUrl}/api/og?from=${encodeURIComponent(fromFound.person.id)}&to=${encodeURIComponent(toFound.person.id)}`;
+        const pageUrl = `${baseUrl}/?modal=relation&from=${encodeURIComponent(fromFound.person.id)}&to=${encodeURIComponent(toFound.person.id)}`;
+
+        return {
+          title,
+          description,
+          openGraph: {
+            title,
+            description,
+            url: pageUrl,
+            siteName: "משפחת אילון",
+            locale: "he_IL",
+            type: "website",
+            images: [{ url: imageUrl, width: 1200, height: 630, alt: title }],
+          },
+          twitter: {
+            card: "summary_large_image",
+            title,
+            description,
+            images: [imageUrl],
+          },
+        };
+      }
+    }
+  }
 
   if (personId) {
     const found = findOgPerson(graph, personId);
@@ -62,7 +110,7 @@ export async function buildTreeMetadata(searchParams: PageSearchParams): Promise
   }
 
   const stats = computeOgStats(graph);
-  const title = "משפחת אילון · הסיפור שלנו";
+  const title = options?.defaultTitle ?? "משפחת אילון · הסיפור שלנו";
   const description = `עץ משפחה דיגיטלי · ${stats.personCount} בני משפחה · ${stats.generationCount} דורות`;
   const imageUrl = `${baseUrl}/api/og`;
 

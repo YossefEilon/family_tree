@@ -94,6 +94,10 @@ export default function ResearchWorkbench({
     } else {
       url.searchParams.delete("tab");
     }
+    if (next !== "relationships" && url.searchParams.get("modal") !== "relation") {
+      url.searchParams.delete("from");
+      url.searchParams.delete("to");
+    }
     window.history.replaceState({}, "", url.toString());
   };
 

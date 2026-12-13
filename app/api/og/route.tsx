@@ -10,7 +10,9 @@ import {
   formatPersonYearsHe,
   getOgGraph,
 } from "@/lib/og-data";
+import type { Person } from "@/lib/domain";
 import { getCameoAvatarUrl, getRealPortraitCandidates } from "@/lib/portraits";
+import { findRelationship } from "@/lib/relationship";
 
 export const runtime = "nodejs";
 
@@ -125,6 +127,23 @@ function truncateText(text: string, maxLen: number): string {
   return `${trimmed.slice(0, maxLen - 1).trimEnd()}…`;
 }
 
+async function loadOgPersonAvatar(
+  person: Person,
+  generation: number,
+  size = 320
+): Promise<string | null> {
+  const realCandidates = getRealPortraitCandidates(person);
+  const cameo =
+    getCameoAvatarUrl(person.gender, generation, person.birthYear ?? person.birthDate) ??
+    "/assets/ui/avatar-ancestor-male.webp";
+
+  for (const candidate of [...realCandidates, cameo]) {
+    const dataUrl = await loadCandidateImageDataUrl(candidate, size);
+    if (dataUrl) return dataUrl;
+  }
+  return null;
+}
+
 function CardShell({
   bgDataUrl,
   children,
@@ -235,6 +254,8 @@ function BrandFooter({
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
+  const fromId = searchParams.get("from")?.trim() || null;
+  const toId = searchParams.get("to")?.trim() || null;
   const personId = searchParams.get("person")?.trim() || null;
   const storyParam = searchParams.get("story")?.trim() || null;
 
@@ -392,21 +413,214 @@ export async function GET(request: Request) {
 
   const graph = await getOgGraph();
 
-  // Mode 2: ?person=<id>
+  // Mode 2: ?from=<id1>&to=<id2> (Relationship Finder)
+  if (fromId && toId) {
+    const fromFound = findOgPerson(graph, fromId);
+    const toFound = findOgPerson(graph, toId);
+    const result =
+      fromFound && toFound
+        ? findRelationship(graph, fromFound.person.id, toFound.person.id, "he")
+        : null;
+    if (fromFound && toFound && result) {
+      const [fromAvatar, toAvatar] = await Promise.all([
+        loadOgPersonAvatar(fromFound.person, fromFound.generation, 220),
+        loadOgPersonAvatar(toFound.person, toFound.generation, 220),
+      ]);
+
+      const summaryLines = toVisualRtlLines(result.summary, 32, 3);
+      const relationTypeLabel = !result.connected
+        ? "קשר לא מתועד"
+        : result.isBloodRelation
+          ? "קרבת דם"
+          : "קרבת נישואין";
+      const stepsLabel =
+        result.connected && !result.samePerson
+          ? result.steps.length === 1
+            ? "צעד אחד"
+            : `${result.steps.length} צעדים`
+          : "";
+
+      return new ImageResponse(
+        (
+          <CardShell bgDataUrl={bgDataUrl}>
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+                flex: 1,
+                gap: 24,
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: 28,
+                }}
+              >
+                {[
+                  { person: toFound.person, avatar: toAvatar },
+                  null,
+                  { person: fromFound.person, avatar: fromAvatar },
+                ].map((item, idx) =>
+                  item === null ? (
+                    <div
+                      key="link-badge"
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        width: 68,
+                        height: 68,
+                        borderRadius: 999,
+                        background: "#EEF2FF",
+                        border: "3px solid #F59E0B",
+                        fontSize: 32,
+                        fontWeight: 700,
+                        color: "#4F46E5",
+                      }}
+                    >
+                      ↔
+                    </div>
+                  ) : (
+                    <div
+                      key={item.person.id + idx}
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        width: 184,
+                        height: 184,
+                        borderRadius: 999,
+                        border: "5px solid #D97706",
+                        background: "#EEF2FF",
+                        boxShadow: "0 14px 34px rgba(79, 70, 229, 0.16)",
+                        overflow: "hidden",
+                      }}
+                    >
+                      {item.avatar ? (
+                        <img
+                          src={item.avatar}
+                          width={174}
+                          height={174}
+                          style={{ borderRadius: 999, objectFit: "cover" }}
+                        />
+                      ) : (
+                        <div
+                          style={{
+                            display: "flex",
+                            fontSize: 54,
+                            fontWeight: 700,
+                            color: "#4F46E5",
+                          }}
+                        >
+                          {toVisualRtl(item.person.name.slice(0, 1) || "א")}
+                        </div>
+                      )}
+                    </div>
+                  )
+                )}
+              </div>
+
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 12,
+                }}
+              >
+                {stepsLabel ? (
+                  <div
+                    style={{
+                      display: "flex",
+                      background: "#FEF3C7",
+                      border: "1.5px solid #F59E0B",
+                      borderRadius: 999,
+                      padding: "6px 20px",
+                      fontSize: 22,
+                      fontWeight: 700,
+                      color: "#92400E",
+                    }}
+                  >
+                    {toVisualRtl(stepsLabel)}
+                  </div>
+                ) : null}
+                <div
+                  style={{
+                    display: "flex",
+                    background: "#EEF2FF",
+                    border: "1.5px solid #A5B4FC",
+                    borderRadius: 999,
+                    padding: "6px 22px",
+                    fontSize: 22,
+                    fontWeight: 700,
+                    color: "#4F46E5",
+                  }}
+                >
+                  {toVisualRtl(relationTypeLabel)}
+                </div>
+                <div
+                  style={{
+                    display: "flex",
+                    background: "#4F46E5",
+                    borderRadius: 999,
+                    padding: "6px 22px",
+                    fontSize: 22,
+                    fontWeight: 700,
+                    color: "#FFFFFF",
+                  }}
+                >
+                  {toVisualRtl(truncateText(result.relationLabel, 28))}
+                </div>
+              </div>
+
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  gap: 6,
+                }}
+              >
+                {summaryLines.map((line, i) => (
+                  <div
+                    key={i}
+                    style={{
+                      display: "flex",
+                      fontSize: 38,
+                      fontWeight: 700,
+                      color: "#1E1B4B",
+                      lineHeight: 1.2,
+                    }}
+                  >
+                    {line}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <BrandFooter treeDataUrl={treeDataUrl} label="משפחת אילון · בדיקת קשר משפחתי" />
+          </CardShell>
+        ),
+        {
+          width: OG_WIDTH,
+          height: OG_HEIGHT,
+          fonts,
+          headers: { "Cache-Control": CACHE_CONTROL },
+        }
+      );
+    }
+  }
+
+  // Mode 3: ?person=<id>
   if (personId) {
     const found = findOgPerson(graph, personId);
     if (found) {
       const { person, generation } = found;
-      const realCandidates = getRealPortraitCandidates(person);
-      const cameo =
-        getCameoAvatarUrl(person.gender, generation, person.birthYear ?? person.birthDate) ??
-        "/assets/ui/avatar-ancestor-male.webp";
-
-      let avatarDataUrl: string | null = null;
-      for (const candidate of [...realCandidates, cameo]) {
-        avatarDataUrl = await loadCandidateImageDataUrl(candidate, 320);
-        if (avatarDataUrl) break;
-      }
+      const avatarDataUrl = await loadOgPersonAvatar(person, generation, 320);
 
       const yearsText = formatPersonYearsHe(person);
       const birthplaceText = person.birthCountry?.trim() || "";

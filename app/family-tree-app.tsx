@@ -32,6 +32,11 @@ import { matchesPersonSearch, searchPeople } from "@/lib/search";
 import { renderTextWithLinks } from "@/lib/linkify";
 import { getPersonStoryCatalogByPersonId } from "@/lib/person-stories";
 import type { RelationshipResult } from "@/lib/relationship";
+import {
+  applyRelationshipParamsToUrl,
+  copyTextToClipboard,
+  parseRelationshipModalFromSearch,
+} from "@/lib/relationship-share";
 import { useLanguage } from "./language-provider";
 import { BirthDateFields, HebrewDateFields, ProfileImageField } from "./person-form-fields";
 import { LanguageToggle } from "./language-toggle";
@@ -668,29 +673,6 @@ function personShareUrl(personId: string, locale: Locale): string {
   url.searchParams.set("person", personId);
   withLocaleParam(url.searchParams, locale);
   return url.toString();
-}
-
-async function copyTextToClipboard(text: string): Promise<boolean> {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    // Clipboard API unavailable (older browser / non-secure context):
-    // fall back to the classic hidden-textarea copy.
-    try {
-      const el = document.createElement("textarea");
-      el.value = text;
-      el.style.position = "fixed";
-      el.style.opacity = "0";
-      document.body.appendChild(el);
-      el.select();
-      const ok = document.execCommand("copy");
-      document.body.removeChild(el);
-      return ok;
-    } catch {
-      return false;
-    }
-  }
 }
 
 function buildPersonSharePayload(person: Person, locale: Locale): { title: string; text: string; url: string } {
@@ -2222,7 +2204,13 @@ export default function HomePage() {
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
   const [relationshipFinderOpen, setRelationshipFinderOpen] = useState(false);
-  const [relationshipInitialIds, setRelationshipInitialIds] = useState<{ fromId?: string | null; toId?: string | null }>({});
+  const [relationshipPair, setRelationshipPair] = useState<{ fromId: string | null; toId: string | null }>({
+    fromId: null,
+    toId: null,
+  });
+  const pendingRelationUrlPair = useRef<{ fromId: string | null; toId: string | null } | null>(null);
+  const didInitRelationFromUrl = useRef(false);
+  const prevRelationshipOpenRef = useRef(false);
   const [highlightedPath, setHighlightedPath] = useState<HighlightedPathState | null>(null);
   const [calendarDate, setCalendarDate] = useState(() => {
     const now = new Date();
@@ -2437,12 +2425,30 @@ export default function HomePage() {
         router.replace(target as Parameters<typeof router.replace>[0]);
       }
       const modal = params.get("modal");
-      if (modal === "relation") setRelationshipFinderOpen(true);
+      const relUrl = parseRelationshipModalFromSearch(params);
+      if (relUrl.open) {
+        setRelationshipFinderOpen(true);
+        prevRelationshipOpenRef.current = true;
+        pendingRelationUrlPair.current = { fromId: relUrl.fromId, toId: relUrl.toId };
+        setRelationshipPair({ fromId: relUrl.fromId, toId: relUrl.toId });
+      }
       else if (modal === "events") setCalendarOpen(true);
       else if (modal === "help") setHelpOpen(true);
       else if (modal === "search") setMobileSearchOpen(true);
     }
+    didInitRelationFromUrl.current = true;
   }, []);
+
+  useEffect(() => {
+    if (!graph) return;
+    if (pendingRelationUrlPair.current) {
+      const pending = pendingRelationUrlPair.current;
+      pendingRelationUrlPair.current = null;
+      const resolvedFrom = pending.fromId ? (findPersonInGraph(graph, pending.fromId)?.id ?? null) : null;
+      const resolvedTo = pending.toId ? (findPersonInGraph(graph, pending.toId)?.id ?? null) : null;
+      setRelationshipPair({ fromId: resolvedFrom, toId: resolvedTo });
+    }
+  }, [graph]);
 
   useEffect(() => {
     if (!graph) return;
@@ -2469,31 +2475,62 @@ export default function HomePage() {
   }, [graph]);
 
   useEffect(() => {
-    // Back/forward: make the open card match the URL. A history entry
-    // without a person closes the card; one with a person opens it.
+    // Back/forward: make the open card and relationship finder match the URL.
     const handleUrlChange = () => {
       if (!graph) return;
-      const urlPersonParam = new URLSearchParams(window.location.search).get("person");
+      const searchParams = new URLSearchParams(window.location.search);
+      const urlPersonParam = searchParams.get("person");
       if (urlPersonParam) {
-        if (urlPersonParam === selectedId) return;
-        const person = findPersonInGraph(graph, urlPersonParam);
-        if (person) {
-          requestMapFocus({
-      personId: person.id,
-      initialMode: urlPersonParam ? "direct-person" : "root-default",
-    });
-          setSelectedId(person.id);
-          setExplorerPersonId(person.id);
-          lastFocusedPersonParam.current = urlPersonParam;
+        if (urlPersonParam !== selectedId) {
+          const person = findPersonInGraph(graph, urlPersonParam);
+          if (person) {
+            requestMapFocus({
+              personId: person.id,
+              initialMode: urlPersonParam ? "direct-person" : "root-default",
+            });
+            setSelectedId(person.id);
+            setExplorerPersonId(person.id);
+            lastFocusedPersonParam.current = urlPersonParam;
+          }
         }
       } else if (selectedId) {
         setSelectedId(null);
         lastFocusedPersonParam.current = null;
       }
+
+      const relState = parseRelationshipModalFromSearch(searchParams);
+      prevRelationshipOpenRef.current = relState.open;
+      setRelationshipFinderOpen(relState.open);
+      if (relState.open) {
+        const resolvedFrom = relState.fromId ? (findPersonInGraph(graph, relState.fromId)?.id ?? null) : null;
+        const resolvedTo = relState.toId ? (findPersonInGraph(graph, relState.toId)?.id ?? null) : null;
+        setRelationshipPair({ fromId: resolvedFrom, toId: resolvedTo });
+      } else {
+        setRelationshipPair({ fromId: null, toId: null });
+      }
     };
     window.addEventListener("popstate", handleUrlChange);
     return () => window.removeEventListener("popstate", handleUrlChange);
   }, [graph, selectedId]);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !didInitRelationFromUrl.current) return;
+    if (pendingRelationUrlPair.current !== null) return;
+    const url = new URL(window.location.href);
+    const changed = applyRelationshipParamsToUrl(url, {
+      open: relationshipFinderOpen,
+      fromId: relationshipPair.fromId,
+      toId: relationshipPair.toId,
+    });
+    if (changed) {
+      if (relationshipFinderOpen !== prevRelationshipOpenRef.current) {
+        window.history.pushState(null, "", url.toString());
+      } else {
+        window.history.replaceState(null, "", url.toString());
+      }
+    }
+    prevRelationshipOpenRef.current = relationshipFinderOpen;
+  }, [relationshipFinderOpen, relationshipPair]);
 
   // Keep the address bar on the open card: every open card has a unique,
   // shareable URL (?person=<id>). pushState so the back button steps
@@ -2699,7 +2736,7 @@ export default function HomePage() {
   };
 
   const openRelationshipFinder = (fromId?: string | null, toId?: string | null) => {
-    setRelationshipInitialIds({ fromId: fromId ?? null, toId: toId ?? null });
+    setRelationshipPair({ fromId: fromId ?? null, toId: toId ?? null });
     setRelationshipFinderOpen(true);
   };
 
@@ -3139,8 +3176,9 @@ export default function HomePage() {
     {relationshipFinderOpen && (
       <RelationshipFinderModal
         graph={graph}
-        initialFromId={relationshipInitialIds.fromId}
-        initialToId={relationshipInitialIds.toId}
+        fromId={relationshipPair.fromId}
+        toId={relationshipPair.toId}
+        onChangePair={setRelationshipPair}
         onClose={() => setRelationshipFinderOpen(false)}
         onSelectPerson={id => {
           setExplorerPersonId(id);
