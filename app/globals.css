@@ -997,6 +997,56 @@ button { cursor: pointer; }
   white-space: nowrap;
 }
 
+.detail-card-item-btn {
+  width: 100%;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+.detail-card-item-btn div {
+  flex: 1;
+}
+
+.detail-card-item-btn:hover {
+  border-color: rgba(79, 70, 229, 0.35);
+  background: #f8faff;
+  box-shadow: 0 4px 10px rgba(79, 70, 229, 0.08);
+}
+
+.detail-card-item-btn:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.detail-card-item-btn .detail-card-chevron {
+  color: var(--muted);
+  font-size: 0.78rem;
+  flex-shrink: 0;
+  transition: transform 0.18s ease;
+}
+
+.detail-card-item-btn.expanded {
+  grid-column: 1 / -1;
+  align-items: flex-start;
+  border-color: rgba(79, 70, 229, 0.35);
+  background: #f8faff;
+}
+
+.detail-card-item-btn.expanded strong {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+
+.detail-card-item-btn.expanded .detail-card-chevron {
+  transform: rotate(180deg);
+  margin-top: 0.35rem;
+}
+
 /* Interactive Family Connections inside Profile Modal */
 .profile-relatives-section {
   margin: 1.1rem 0;

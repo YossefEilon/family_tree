@@ -780,6 +780,10 @@ function ProfileViewPanel({
   const { locale, t } = useLanguage();
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [photoEditOpen, setPhotoEditOpen] = useState(false);
+  const [burialExpanded, setBurialExpanded] = useState(false);
+  useEffect(() => {
+    setBurialExpanded(false);
+  }, [person.id]);
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape" || lightboxOpen || photoEditOpen) return;
@@ -990,10 +994,17 @@ function ProfileViewPanel({
               </div>
             )}
             {burialPlace && (
-              <div className="detail-card-item">
+              <button
+                type="button"
+                className={`detail-card-item detail-card-item-btn${burialExpanded ? " expanded" : ""}`}
+                onClick={() => setBurialExpanded(prev => !prev)}
+                aria-expanded={burialExpanded}
+                title={burialPlace}
+              >
                 <span className="detail-card-icon" aria-hidden="true">🪦</span>
                 <div><span>{t.profile.burialPlace}</span><strong>{burialPlace}</strong></div>
-              </div>
+                <span className="detail-card-chevron" aria-hidden="true">▾</span>
+              </button>
             )}
           </div>
         )}
