@@ -18,7 +18,7 @@ import { zalmanPudlowskiStoryHe } from "./zalman-pudlowski";
 import { zalmanPudlowskiStoryEn } from "./zalman-pudlowski-en";
 import { yosefElbazStoryHe } from "./yosef-elbaz";
 import { yosefElbazStoryEn } from "./yosef-elbaz-en";
-import type { PersonStoryCatalogEntry, PersonStoryData } from "./types";
+import type { PersonStoryCatalogEntry, PersonStoryData, PersonTombstonePhoto } from "./types";
 
 export * from "./types";
 
@@ -74,6 +74,17 @@ const PERSON_STORIES_REGISTRY: readonly RegisteredPersonStory[] = [
       coverAlt: {
         he: yosefElbazStoryHe.hero.imageAlt,
         en: yosefElbazStoryEn.hero.imageAlt,
+      },
+      tombstonePhoto: {
+        src: "/assets/person-stories/yosef-elbaz/tombstone-har-hazeitim.jpg",
+        alt: {
+          he: "מצבת המקובל רבי יוסף אלבאז בהר הזיתים בירושלים",
+          en: "Tombstone of Kabbalist Rabbi Yosef Elbaz on the Mount of Olives in Jerusalem",
+        },
+        caption: {
+          he: 'הר הזיתים, ירושלים — גוש חסידים, חלקה אמצעית עליונה 7, שורה ז׳, קבר 8 (כרטיס 67054)',
+          en: 'Mount of Olives, Jerusalem — Chasidim section, Upper Middle Plot 7, Row 7, Grave 8 (card 67054)',
+        },
       },
       eyebrow: {
         he: "1844–1927 · דימנאת · גרדאיה · ירושלים",
@@ -405,4 +416,10 @@ export function getPersonStoryCatalogByPersonId(personId: string): PersonStoryCa
 
 export function hasPersonFullStory(personId: string): boolean {
   return BY_PERSON_ID.has(personId);
+}
+
+export function getPersonTombstonePhoto(personId: string): PersonTombstonePhoto | null {
+  const entry = BY_PERSON_ID.get(personId);
+  if (!entry || entry.catalog.personId !== personId) return null;
+  return entry.catalog.tombstonePhoto ?? null;
 }

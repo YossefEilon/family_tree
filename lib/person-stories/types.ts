@@ -191,6 +191,12 @@ export const personStoryDataSchema = z.object({
 
 export type PersonStoryData = z.infer<typeof personStoryDataSchema>;
 
+export interface PersonTombstonePhoto {
+  src: string;
+  alt: Record<Locale, string>;
+  caption?: Record<Locale, string>;
+}
+
 export interface PersonStoryCatalogEntry {
   slug: string;
   personId: string;
@@ -198,6 +204,7 @@ export interface PersonStoryCatalogEntry {
   theme: PersonStoryTheme;
   coverSrc: string;
   coverAlt: Record<Locale, string>;
+  tombstonePhoto?: PersonTombstonePhoto;
   eyebrow: Record<Locale, string>;
   title: Record<Locale, string>;
   subtitle: Record<Locale, string>;

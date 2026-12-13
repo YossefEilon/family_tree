@@ -109,6 +109,13 @@ export const yosefElbazStoryEn: PersonStoryData = personStoryDataSchema.parse({
         type: "paragraph",
         text: 'His years with Rabbi Shalom also linked the family to the core rabbinic leadership of Jerusalem\'s Maghrebi community: Rabbi Shalom\'s daughter, Rabbanit Saada, married Rabbi Yosef Yitzhak Chelouche (Chief Rabbi of the Maghrebi community in Jerusalem), and their granddaughter Rabbanit Tzvia married Sephardic Chief Rabbi Mordechai Eliyahu. Kabbalist Rabbi Yosef Elbaz passed away on Erev Yom Kippur, 9 Tishrei 5688 (October 5, 1927), at age 83, and was laid to rest on the Mount of Olives. Both his exact yahrzeit and Jerusalem passing are independently confirmed in two rabbinic calendars — Moroccan Halacha and Dirshu\'s "Torat HaChachamim".',
       },
+      {
+        type: "photo",
+        src: "/assets/person-stories/yosef-elbaz/tombstone-har-hazeitim.jpg",
+        alt: "Tombstone of Kabbalist Rabbi Yosef Elbaz on the Mount of Olives in Jerusalem",
+        caption:
+          'Tombstone of Kabbalist Rabbi Yosef Elbaz on the Mount of Olives, Jerusalem (Chasidim section, Upper Middle Plot 7, Row 7, Grave 8; card 67054): "son of Moshe Yashan and Aisha z\\"l... passed away Erev Yom Kippur 5688." Located and restored by his grandsons Eliyahu and Shimon Sebban.',
+      },
     ],
     footnote:
       'Methodological note: In this family research, direct first-hand family testimonies (such as grandson Rabbi Elazar Elbaz\'s recorded interview, great-granddaughter Yehudit Itzkovitz\'s testimony, and the "Vayikach Amram" p. 148 family chart) carry equal verification weight (ok) to official/archival records. Specific archival gaps (such as the exact Mount of Olives plot number) are noted for complementary documentation only.',

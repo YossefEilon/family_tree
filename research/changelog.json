@@ -627,5 +627,34 @@
       "lib/person-stories/index.ts",
       "lib/person-stories/person-stories.test.ts"
     ]
+  },
+  {
+    "id": "chg-2026-12-13-yosef-elbaz-tombstone-photo",
+    "date": "2026-12-13",
+    "type": "story_update",
+    "title": "שמירת תמונת המצבה של רבי יוסף אלבאז והצגתה בסיפור החיים ובכרטיס הפרטים",
+    "summary": "נשמרה תמונת המצבה של המקובל רבי יוסף אלבאז מהר הזיתים (יושרה אנכית ל-public/assets/person-stories/yosef-elbaz/tombstone-har-hazeitim.jpg), נוספה כבלוק תמונה בסיפור חייו (עברית ואנגלית), ונוספה אפשרות צפייה בתמונת המצבה מתוך אזור מקום הקבורה בכרטיס הפרטים.",
+    "personIds": [
+      "60756090-6629-4f88-a2d9-5ef24f4c0953"
+    ],
+    "storySlugs": [
+      "yosef-elbaz"
+    ],
+    "assumptionIds": [],
+    "sourceIds": [
+      "src-elbaz-mount-olives-67054-67730"
+    ],
+    "affectedFiles": [
+      "public/assets/person-stories/yosef-elbaz/tombstone-har-hazeitim.jpg",
+      "lib/person-stories/types.ts",
+      "lib/person-stories/index.ts",
+      "lib/person-stories/yosef-elbaz.ts",
+      "lib/person-stories/yosef-elbaz-en.ts",
+      "lib/i18n.ts",
+      "app/family-tree-app.tsx",
+      "app/globals.css",
+      "research/sources.json",
+      "research/changelog.json"
+    ]
   }
 ]

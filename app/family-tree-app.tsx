@@ -30,7 +30,7 @@ import {
 } from "@/lib/i18n";
 import { matchesPersonSearch, searchPeople } from "@/lib/search";
 import { renderTextWithLinks } from "@/lib/linkify";
-import { getPersonStoryCatalogByPersonId } from "@/lib/person-stories";
+import { getPersonStoryCatalogByPersonId, getPersonTombstonePhoto } from "@/lib/person-stories";
 import type { RelationshipResult } from "@/lib/relationship";
 import {
   applyRelationshipParamsToUrl,
@@ -597,7 +597,21 @@ function BirthdayBalloons() {
 }
 
 
-function ImageViewerModal({ src, name, onClose }: { src: string; name: string; onClose: () => void }) {
+function ImageViewerModal({
+  src,
+  name,
+  title,
+  alt,
+  caption,
+  onClose,
+}: {
+  src: string;
+  name: string;
+  title?: string;
+  alt?: string;
+  caption?: string;
+  onClose: () => void;
+}) {
   const { t } = useLanguage();
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
@@ -609,11 +623,12 @@ function ImageViewerModal({ src, name, onClose }: { src: string; name: string; o
     <div className="overlay lightbox-overlay" role="dialog" aria-modal="true" onPointerDown={e => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="lightbox-content">
         <div className="lightbox-header">
-          <strong>{t.profile.lightboxTitle(name)}</strong>
+          <strong>{title ?? t.profile.lightboxTitle(name)}</strong>
           <button type="button" className="button ghost close-btn" onClick={onClose} aria-label={t.profile.closeAria}><CloseIcon /></button>
         </div>
         <div className="lightbox-body">
-          <img src={src} alt={t.profile.lightboxAlt(name)} className="lightbox-image" />
+          <img src={src} alt={alt ?? t.profile.lightboxAlt(name)} className="lightbox-image" />
+          {caption && <p className="lightbox-caption">{caption}</p>}
         </div>
       </div>
     </div>
@@ -779,19 +794,21 @@ function ProfileViewPanel({
 }) {
   const { locale, t } = useLanguage();
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [tombstoneLightboxOpen, setTombstoneLightboxOpen] = useState(false);
   const [photoEditOpen, setPhotoEditOpen] = useState(false);
   const [burialExpanded, setBurialExpanded] = useState(false);
   useEffect(() => {
     setBurialExpanded(false);
+    setTombstoneLightboxOpen(false);
   }, [person.id]);
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape" || lightboxOpen || photoEditOpen) return;
+      if (e.key !== "Escape" || lightboxOpen || tombstoneLightboxOpen || photoEditOpen) return;
       onClose();
     };
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
-  }, [lightboxOpen, photoEditOpen, onClose]);
+  }, [lightboxOpen, tombstoneLightboxOpen, photoEditOpen, onClose]);
   const childrenCount = stats.children;
   const descendantsCount = stats.descendants;
   const isDeceased = !person.isAlive || person.deathYear !== undefined;
@@ -804,6 +821,7 @@ function ProfileViewPanel({
   const roleText = personRole(person, locale);
   const birthCountry = personBirthCountry(person, locale);
   const burialPlace = personBurialPlace(person, locale);
+  const tombstonePhoto = getPersonTombstonePhoto(person.id);
   const story = personLifeStory(person, locale);
   const personGeneration = usePersonGeneration(person.id);
   const portraitCandidates = useMemo(
@@ -949,7 +967,7 @@ function ProfileViewPanel({
           </div>
         </div>
 
-        {(person.hebrewBirthDate || person.birthDate || person.birthYear || person.hebrewDeathDate || person.deathYear || marriageDate || birthCountry || burialPlace) && (
+        {(person.hebrewBirthDate || person.birthDate || person.birthYear || person.hebrewDeathDate || person.deathYear || marriageDate || birthCountry || burialPlace || tombstonePhoto) && (
           <div className="detail-cards-grid">
             {person.hebrewBirthDate && (
               <div className="detail-card-item">
@@ -993,18 +1011,32 @@ function ProfileViewPanel({
                 <div><span>{t.profile.birthPlace}</span><strong>{birthCountry}</strong></div>
               </div>
             )}
-            {burialPlace && (
-              <button
-                type="button"
-                className={`detail-card-item detail-card-item-btn${burialExpanded ? " expanded" : ""}`}
-                onClick={() => setBurialExpanded(prev => !prev)}
-                aria-expanded={burialExpanded}
-                title={burialPlace}
-              >
-                <span className="detail-card-icon" aria-hidden="true">🪦</span>
-                <div><span>{t.profile.burialPlace}</span><strong>{burialPlace}</strong></div>
-                <span className="detail-card-chevron" aria-hidden="true">▾</span>
-              </button>
+            {(burialPlace || tombstonePhoto) && (
+              <div className={`detail-card-burial-wrap${burialExpanded ? " expanded" : ""}`}>
+                {burialPlace && (
+                  <button
+                    type="button"
+                    className={`detail-card-item detail-card-item-btn${burialExpanded ? " expanded" : ""}`}
+                    onClick={() => setBurialExpanded(prev => !prev)}
+                    aria-expanded={burialExpanded}
+                    title={burialPlace}
+                  >
+                    <span className="detail-card-icon" aria-hidden="true">🪦</span>
+                    <div><span>{t.profile.burialPlace}</span><strong>{burialPlace}</strong></div>
+                    <span className="detail-card-chevron" aria-hidden="true">▾</span>
+                  </button>
+                )}
+                {tombstonePhoto && (
+                  <button
+                    type="button"
+                    className="detail-card-photo-btn"
+                    onClick={() => setTombstoneLightboxOpen(true)}
+                  >
+                    <span aria-hidden="true">📷</span>
+                    <span>{t.profile.viewTombstonePhoto}</span>
+                  </button>
+                )}
+              </div>
             )}
           </div>
         )}
@@ -1147,6 +1179,16 @@ function ProfileViewPanel({
         src={activePortraitUrl}
         name={displayName}
         onClose={() => setLightboxOpen(false)}
+      />
+    )}
+    {tombstoneLightboxOpen && tombstonePhoto && (
+      <ImageViewerModal
+        src={tombstonePhoto.src}
+        name={displayName}
+        title={t.profile.tombstoneTitle(displayName)}
+        alt={tombstonePhoto.alt[locale]}
+        caption={tombstonePhoto.caption?.[locale]}
+        onClose={() => setTombstoneLightboxOpen(false)}
       />
     )}
     {photoEditOpen && onUpdatePhoto && (
