@@ -446,5 +446,59 @@
     "affectedFiles": [
       "research/changelog.json"
     ]
+  },
+  {
+    "id": "chg-2026-12-13-yosef-elbaz-manual-chart-expansion",
+    "date": "2026-12-13",
+    "type": "tree_update",
+    "title": "הרחבת ענף הרב יוסף אלבז לפי תרשים משפחתי ידני (21 צמתים ו־38 קשרים)",
+    "summary": "הוספו ב־Google Sheet החי נישואין ג׳ של הרב יוסף אלבז (נג׳מה וילדיהם יוסף, מסעודה ומרים), בעלה של רחל אלבז (זנו) ושלושת ילדיהם (שלום, גמרה, זלו/עלי), שלושת בני עישה ורבי עמראן סבן החסרים (אהרון, פרץ, רפאל), ושתי נשות הרב אברהם אלבז (דדה/דרה עם מזל וכוכבה; עזיזה עם אשר/אושר, יצחק, יוסף, ז׳קלין, משה-ישי ושלום), תוך שימור מלא של כל הצמתים והקשרים הקיימים.",
+    "personIds": [
+      "60756090-6629-4f88-a2d9-5ef24f4c0953",
+      "moshe-yeshan-elbaz-jr",
+      "yosef-elbaz-wife3-nejma",
+      "yosef-ben-yosef-elbaz-wife3",
+      "messaouda-bat-yosef-elbaz",
+      "miriam-bat-yosef-elbaz",
+      "c7e3984a-4082-4c2a-901f-f5f6b8b10c6c",
+      "zano-husband-of-rachel-elbaz",
+      "shalom-ben-rachel-zano",
+      "gamra-bat-rachel-zano",
+      "zalo-ali-ben-rachel-zano",
+      "7b1824e6-d733-45d8-9ebc-853acbdf273f",
+      "16414753-7297-44c3-8e30-e7e0243033a5",
+      "aharon-ben-amran-saban",
+      "peretz-ben-amran-saban",
+      "refael-ben-amran-saban",
+      "abraham-elbaz-rabbi",
+      "dada-wife1-avraham-elbaz",
+      "mazal-bat-avraham-elbaz",
+      "kochava-bat-avraham-elbaz",
+      "aziza-wife2-avraham-elbaz",
+      "asher-ben-avraham-elbaz",
+      "yitzhak-ben-avraham-elbaz-r",
+      "yosef-ben-avraham-elbaz",
+      "jacqueline-bat-avraham-elbaz",
+      "moshe-yishai-ben-avraham-elbaz",
+      "shalom-ben-avraham-elbaz"
+    ],
+    "storySlugs": [
+      "yosef-elbaz",
+      "bentzion-elbaz"
+    ],
+    "assumptionIds": [
+      "asm-elbaz-011",
+      "asm-elbaz-013"
+    ],
+    "sourceIds": [
+      "src-elbaz-manual-chart-2026"
+    ],
+    "affectedFiles": [
+      "research/sources.json",
+      "research/assumptions.json",
+      "research/dossiers/elbaz-aflou-ghardaia.md",
+      "research/dossiers/yosef-elbaz-deep-research.md",
+      "research/changelog.json"
+    ]
   }
 ]
