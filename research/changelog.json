@@ -656,5 +656,52 @@
       "research/sources.json",
       "research/changelog.json"
     ]
+  },
+  {
+    "id": "chg-2026-12-14-hersh-mendel-tombstone-photo",
+    "date": "2026-12-14",
+    "type": "story_update",
+    "title": "הוספת תמונת המצבה של הרש מנדל פודלובסקי לסיפור החיים ולכרטיס הפרטים",
+    "summary": "נשמרה תמונת המצבה של הרש מנדל פודלובסקי (public/assets/person-stories/hersh-mendel-pudlowski/tombstone.jpg), נוספה כבלוק תמונה בסיפור חייו (עברית ואנגלית), ונוספה אפשרות צפייה בתמונת המצבה מתוך אזור מקום הקבורה בכרטיס הפרטים.",
+    "personIds": [
+      "pudlowski-hersh-mendel-1920"
+    ],
+    "storySlugs": [
+      "hersh-mendel-pudlowski"
+    ],
+    "assumptionIds": [],
+    "sourceIds": [
+      "src-pudlowski-gdocs-report-2026"
+    ],
+    "affectedFiles": [
+      "public/assets/person-stories/hersh-mendel-pudlowski/tombstone.jpg",
+      "lib/person-stories/index.ts",
+      "lib/person-stories/hersh-mendel-pudlowski.ts",
+      "lib/person-stories/hersh-mendel-pudlowski-en.ts",
+      "research/changelog.json"
+    ]
+  },
+  {
+    "id": "chg-2026-12-14-najma-elbaz-tombstone-photo",
+    "date": "2026-12-14",
+    "type": "story_update",
+    "title": "הוספת תמונת המצבה של נג׳מה אלבז לסיפור החיים ולכרטיס הפרטים",
+    "summary": "נשמרה תמונת המצבה של נג׳מה אלבז מבית החיים פוניבז׳ בבני ברק (public/assets/person-stories/najma-elbaz/tombstone-bnei-brak.jpg), נוספה כבלוק תמונה בסיפור חייה, ונוספה אפשרות צפייה בתמונת המצבה מתוך אזור מקום הקבורה בכרטיס הפרטים.",
+    "personIds": [
+      "60c70add-70a8-4f2f-a193-b255a0a042d4"
+    ],
+    "storySlugs": [
+      "najma-elbaz"
+    ],
+    "assumptionIds": [],
+    "sourceIds": [
+      "src-elbaz-bnei-brak-cemetery"
+    ],
+    "affectedFiles": [
+      "public/assets/person-stories/najma-elbaz/tombstone-bnei-brak.jpg",
+      "lib/person-stories/index.ts",
+      "lib/person-stories/najma-elbaz.ts",
+      "research/changelog.json"
+    ]
   }
 ]

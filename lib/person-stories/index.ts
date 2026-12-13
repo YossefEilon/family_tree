@@ -186,6 +186,17 @@ const PERSON_STORIES_REGISTRY: readonly RegisteredPersonStory[] = [
         he: najmaElbazStoryHe.hero.imageAlt,
         en: najmaElbazStoryHe.hero.imageAlt,
       },
+      tombstonePhoto: {
+        src: "/assets/person-stories/najma-elbaz/tombstone-bnei-brak.jpg",
+        alt: {
+          he: "מצבת מרת נג׳מה אלבז (בת אברהם זנו) בבית העלמין בבני ברק",
+          en: "Tombstone of Najma Elbaz (daughter of Avraham Zenou) at the Bnei Brak Cemetery",
+        },
+        caption: {
+          he: 'בית החיים פוניבז׳ (רחוב חזון איש), בני ברק — "מרת נג׳מה אלבז ע״ה בת ה״ה אברהם זנו ז״ל · נפ׳ כ״א מנ׳ אב תשמ״ב". מנציחה גם את ילדיה אליהו הי״ד וסעדה הקבורים באלג׳יריה.',
+          en: 'Ponevezh Cemetery (Chazon Ish St.), Bnei Brak — "Najma Elbaz daughter of Avraham Zenou · Passed away 21 Menachem Av 5742." Also memorializes her children Eliyahu and Saada buried in Algeria.',
+        },
+      },
       eyebrow: {
         he: "גרדאיה · אפלו · 1982 · בני ברק",
         en: "Ghardaïa · Aflou · 1982 · Bnei Brak (עברית)",
@@ -349,6 +360,17 @@ const PERSON_STORIES_REGISTRY: readonly RegisteredPersonStory[] = [
       coverAlt: {
         he: hershMendelPudlowskiStoryHe.hero.imageAlt,
         en: hershMendelPudlowskiStoryEn.hero.imageAlt,
+      },
+      tombstonePhoto: {
+        src: "/assets/person-stories/hersh-mendel-pudlowski/tombstone.jpg",
+        alt: {
+          he: "מצבת הרש מנדל בן ר׳ זלמן ורחל פודלאווסקי בישראל",
+          en: "Tombstone of Hersh Mendel son of Zalman and Rachel Pudlowski in Israel",
+        },
+        caption: {
+          he: 'מצבת הרש מנדל פודלאווסקי (ב״ר זלמן ורחל ז״ל): "נפ׳ י״א תמוז תשס״ח · 1920–2008"',
+          en: 'Tombstone of Hersh Mendel Pudlowski (son of Zalman and Rachel z\\"l): "Passed away 11 Tammuz 5768 · 1920–2008"',
+        },
       },
       eyebrow: {
         he: "1920–2008 · בלחטוב · סיביר · ניו יורק · ישראל",

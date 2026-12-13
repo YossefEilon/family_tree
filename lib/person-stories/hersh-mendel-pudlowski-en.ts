@@ -97,6 +97,13 @@ export const hershMendelPudlowskiStoryEn: PersonStoryData = personStoryDataSchem
         type: "paragraph",
         text: "Hersh Mendel Pudlowski passed away on 11 Tammuz 5768 (July 14, 2008) at age 88, and was laid to rest in Israel — the land where his daughter Rachel made her home in Jerusalem with her husband Richard (Rick) Eissenstat.",
       },
+      {
+        type: "photo",
+        src: "/assets/person-stories/hersh-mendel-pudlowski/tombstone.jpg",
+        alt: "Tombstone of Hersh Mendel son of Zalman and Rachel Pudlowski in Israel",
+        caption:
+          'Tombstone of Hersh Mendel Pudlowski in Israel: "Here lies Hersh Mendel son of Zalman and Rachel z\\"l Pudlowski · Beloved and devoted husband, father, and grandfather · Passed away 11 Tammuz 5768 · 1920–2008."',
+      },
     ],
     footnote:
       "Methodological note: Hersh Mendel Pudlowski's biography is cross-checked against direct testimony from his daughter Rachel (Rochelle) Eissenstat (December 7, 2026), the Bełchatów Yizkor Book, the Belchatower Bulletin (August 1980), Yad Vashem Archives file O.22/5595116, and his family headstone in Israel.",
