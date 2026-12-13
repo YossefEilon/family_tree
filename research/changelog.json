@@ -500,5 +500,80 @@
       "research/dossiers/yosef-elbaz-deep-research.md",
       "research/changelog.json"
     ]
+  },
+  {
+    "id": "chg-2026-12-13-five-brick-walls",
+    "date": "2026-12-13",
+    "type": "tree_update",
+    "title": "שילוב ממצאי דוח חמשת קירות הלבנים המשפחתיים (אייזנשטט, רובין, קאדר–גורדון, פודלובסקי, גרדאיה)",
+    "summary": "שולבו ממצאי הדוח הרוחבי מ־13.12.2026 בכספת המחקר, בסיפורי השושלות והאישים (עברית ואנגלית) ובעץ המשפחה החי: מצבות Mount Hope Range 9a/9c (אנה 1867–1951, הארי 1895–1962, יארצייט סופי 9.10.1951), אשכול ראדושקוביץ׳ 1905/1907/1910 וכתובות Thomas St. (ללא מיזוג פרץ ואברם), מצבות Stone Road (זאב גורדון 1851–1916, הינדה 1856–1940, מקס 1890–1928) ופרופיל Geni של יוסל דוד קאדר, אינדקס JRI-Poland אוייזד 1873/63 (מיקרופילם 1,733,564) וטומשוב 1892/24, ואונומסטיקת Bihi/Leghouati וביקורת balouka.net בגרדאיה.",
+    "personIds": [
+      "eissenstat-anna-1865",
+      "eissenstat-harry-1895",
+      "eissenstat-jacob-1892",
+      "eissenstat-sophie-miller-1895",
+      "eissenstat-william-1900",
+      "eissenstat-marcia-1902",
+      "eissenstat-lena",
+      "rogachefsky-nathan-1890",
+      "rubin-abraham",
+      "rubin-anna",
+      "rubin-barney",
+      "rubin-jacob",
+      "rubin-isadore",
+      "eissenstat-nellie-1900",
+      "gordon-zeev",
+      "gordon-hinda",
+      "gordon-max",
+      "kader-leib",
+      "kader-beylya-chasya-1844",
+      "tomaszower-moishe-luzer",
+      "tomaszower-rochel-glaezer",
+      "pudlowski-shlomo-zalman",
+      "pudlowski-zalman",
+      "zenou-leghouati-yehouda-1795",
+      "bat-bihi-1795",
+      "481d8d88-0209-49ad-8d06-6601689f7b34",
+      "nina-zenou-sebban",
+      "lahyani-mordechai-1813"
+    ],
+    "storySlugs": [
+      "paul-eissenstat",
+      "bernard-eissenstat",
+      "zalman-pudlowski",
+      "avraham-nina-zenou",
+      "najma-elbaz"
+    ],
+    "assumptionIds": [
+      "asm-eissenstat-002",
+      "asm-rubin-001",
+      "asm-kader-gordon-001",
+      "asm-pudlowski-006",
+      "asm-elbaz-012"
+    ],
+    "sourceIds": [
+      "src-brickwalls-gdocs-report-2026",
+      "src-eissenstat-mthope-range9-bethsholom",
+      "src-rubin-radoshkovichi-ellis-rochester",
+      "src-gordon-kader-stoneroad-geni",
+      "src-pudlowski-jri-ujazd-tomaszow-lowicz",
+      "src-zenou-ghardaia-onomastics-pdf-1895"
+    ],
+    "affectedFiles": [
+      "research/dossiers/five-brick-walls-2026.md",
+      "research/dossiers/pudlowski-deep-research.md",
+      "research/dossiers/avraham-nina-zenou-deep-research.md",
+      "research/sources.json",
+      "research/assumptions.json",
+      "research/changelog.json",
+      "lib/eissenstat-story-data.ts",
+      "lib/eissenstat-story-data-en.ts",
+      "lib/podlowski-story-data.ts",
+      "lib/podlowski-story-data-en.ts",
+      "lib/person-stories/zalman-pudlowski.ts",
+      "lib/person-stories/zalman-pudlowski-en.ts",
+      "lib/person-stories/avraham-nina-zenou.ts",
+      "lib/person-stories/avraham-nina-zenou-en.ts"
+    ]
   }
 ]

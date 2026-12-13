@@ -649,6 +649,11 @@ export const podlowskiStoryEn: PodlowskiStoryData = {
       status: "Lead 'brother Reiter' in St. Louis (Kobe #262) & Brooklyn cousin; YIVO autobiography #532",
       source: "1940 Census (6409 Enright Ave, St. Louis) + SS President Pierce manifest + Yugfor #532",
     },
+    {
+      item: "Moshe Eliezer's birth (Ujazd 1873/63) & Tomaszów marriage (1892/24)",
+      status: "Located in JRI-Poland index (microfilm 1,733,564 verified on JewishGen) — Akta 63 scan will reveal Shlomo Zalman's wife",
+      source: "JRI-Poland (Ujazd 1873/63; Tomaszów 1892/24, 1894/9) + AP Warszawa Łowicz (Łyszkowice)",
+    },
   ],
   sources: [
     { id: 1, title: "Yad Vashem — Page of Testimony: Moshe Eliezer Pudlowski (1872–1942)", linkLabel: "collections.yadvashem.org/en/names/847877", url: "https://collections.yadvashem.org/en/names/847877" },
@@ -689,6 +694,8 @@ export const podlowskiStoryEn: PodlowskiStoryData = {
     { id: 36, title: "American Jewish Archives (AJA) — MS-361, Box J1, item 87 (Ruchla and daughter Rywka)", linkLabel: "collections.americanjewisharchives.org/ms0361j", url: "http://collections.americanjewisharchives.org/ms/ms0361/ms0361j.html" },
     { id: 37, title: "Yad Vashem — Piotrków Trybunalski Exhibition (Ruchla Rywka Pudlowska photo)", linkLabel: "yadvashem.org/piotrkow-trybunalski", url: "https://www.yadvashem.org/communities/piotrkow-trybunalski/german-occupation.html" },
     { id: 38, title: "YIVO Archive — Youth Autobiography Index (Pudlowski, Piotrków 1939, Yugfor #532)", linkLabel: "YIVO Yugfor #532 (j-roots)", url: "https://forum.j-roots.info/download/file.php?id=58793" },
+    { id: 39, title: "JewishGen Poland Microfilms — Verified Ujazd (Łódź) BMD 1871–1877 (Microfilm 1,733,564)", linkLabel: "jewishgen.org/infofiles/Poland/NewMicrofilms", url: "https://www.jewishgen.org/infofiles/Poland/NewMicrofilms.htm" },
+    { id: 40, title: "Piotrków Archive — Wolbórz Residents Book 131 (Berek b. 1820, Hana d. 1851) & 198", linkLabel: "AP Piotrków — Wolbórz Residents", url: "https://www.piotrkow-tryb.ap.gov.pl/index.php?c=getfile&id=155" },
   ],
   colophon:
     "Compiled from verified records in family_tree_DB (December 2026) together with direct family testimony from Rachel (Rochelle) Eisenstadt and primary archival verification.",

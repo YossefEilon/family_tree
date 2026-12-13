@@ -18,7 +18,7 @@ export const eissenstatStoryEn: EissenstatStoryData = {
     "peopleDesc": "107 historical figures & 90 living across 11 connected sub-branches (up from 95)",
     "longevity": "103 Years",
     "longevityDesc": "Branch longevity record: Sol Goldstein (1918–2022), alongside a 91.8-year average for Harry & Nellie's 4 children",
-    "sources": "81 Sources",
+    "sources": "84 Sources",
     "sourcesDesc": "77 database archival & public records + 4 historical sources on ancestral shtetls"
   },
   "shtetls": [
@@ -135,6 +135,16 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "details": "Documented address of Harold Lopatin (1917–1996), husband of Esther Eissenstat (1925–1974), in the 1946 Rochester City Directory.",
       "sourceLabel": "Rochester City Directory 1946",
       "sourceUrl": "https://www.libraryweb.org/rochcitydir/images/1946/1946d-f.pdf"
+    },
+    {
+      "id": "thomas",
+      "address": "33 / 18 / 31 Thomas St.",
+      "residents": "Abram & Annie Rubin, Isadore & Jacob Rubin",
+      "occupation": "Peddler & grocer",
+      "years": "1931–1943",
+      "details": "Heart of the Joseph Ave. / Pryor St. Jewish neighborhood: Abram (peddler) at 33 Thomas, Annie (grocer) at 18 Thomas, son Isadore at 33 Thomas, and son Jacob (Miriam) at 31 Thomas.",
+      "sourceLabel": "Rochester City Directories 1931–1943",
+      "sourceUrl": "https://www.libraryweb.org/rochcitydir/images/1934/1934q-r.pdf"
     }
   ],
   "iteuil": {
@@ -178,13 +188,22 @@ export const eissenstatStoryEn: EissenstatStoryData = {
     "sourceLabel": "Brighton Post 1985 (Yad Vashem France Archive)",
     "sourceUrl": "https://yadvashem-france.org/wp-content/uploads/2020/08/Brighton-Post_15-mai-1985.pdf"
   },
-  "mountHopeSummary": "The updated mapping documents 39 family burials across three Rochester cemeteries: 25 in Mount Hope Cemetery (Ranges 9a — Eissenstat and Bertha & Daniel Epstein, 9b — Harold & Esther Lopatin, 9c — Rogachefsky, 7 — Leonard Sklar, and 10a — Isaac & Lena Gray), 11 in Britton Road Cemetery (Sol, Belle, Perry & Joyce Goldstein; Edna, Garson & Kayla Marcus; Michael & Becky Sklar; Lesser & Sarah Gordon), and 3 in White Haven Memorial Park (Seymour & Beverly Gray, Stephen Pies).",
+  "mountHopeSummary": "The updated mapping documents 42 family burials across four Rochester cemeteries: 25 in Mount Hope Cemetery (Ranges 9a — Eissenstat and Bertha & Daniel Epstein, 9b — Harold & Esther Lopatin, 9c — Rogachefsky, 7 — Leonard Sklar, and 10a — Isaac & Lena Gray), 11 in Britton Road Cemetery (Sol, Belle, Perry & Joyce Goldstein; Edna, Garson & Kayla Marcus; Michael & Becky Sklar; Lesser & Sarah Gordon; plus Abraham & Anna Rubin in Gideon Lodge #785), 3 in Stone Road Cemetery (Wolf 1851–1916, Hinda 1856–1940, and Max 1890–1928 Gordon), and 3 in White Haven Memorial Park (Seymour & Beverly Gray, Stephen Pies).",
   "yahrzeits": [
     {
       "id": "y_anna",
       "hebrewDate": "25 Tammuz 5711",
       "name": "Anna (Chana) Eissenstat",
       "gregorianDate": "July 29, 1951",
+      "plot": "Mount Hope · Range 9a",
+      "sourceLabel": "Beth Sholom Yahrzeit List",
+      "sourceUrl": "https://www.bethsholomrochester.org/yahrzeits"
+    },
+    {
+      "id": "y_sophie",
+      "hebrewDate": "9 Tishrei 5712",
+      "name": "Sophie (Miller) Eissenstat",
+      "gregorianDate": "October 9, 1951",
       "plot": "Mount Hope · Range 9a",
       "sourceLabel": "Beth Sholom Yahrzeit List",
       "sourceUrl": "https://www.bethsholomrochester.org/yahrzeits"
@@ -230,9 +249,9 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "hebrewDate": "20 Shevat (1928)",
       "name": "Max Gordon",
       "gregorianDate": "1928",
-      "plot": "Memorialized at TBE & TBD",
-      "sourceLabel": "Temple Beth David Bulletin 2022",
-      "sourceUrl": "http://www.tbdrochester.org/wp-content/uploads/2021/12/2022-January-Bulletin.pdf"
+      "plot": "Stone Road Cemetery · Memorialized at TBE & TBD",
+      "sourceLabel": "Stone Road Headstone + TBD Bulletin 2022",
+      "sourceUrl": "https://mcnygenealogy.com/cem/stone-road-1.htm"
     },
     {
       "id": "y_lillian",
@@ -251,7 +270,7 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "loc": "Paryčy · Radoshkovichi · Pumpėnai",
       "title": "From Starf in 1827 to Three Shtetls Converging on Monroe County",
       "body": [
-        "Uncovering Judy's branch pushed the family's documented horizon back to the first third of the 19th century: above Zeev Gordon (?–1918) and his wife Hinda (?–1940), the tree records Moshe Meir Starpe (~1827–1910), his wife Bluma Starpe (b. 1828), and his father Baruch Starf; in parallel, above Yudel Kader of Pumpėnai appear his father Leib Kader and wife Yenta née Starf (daughter of Moshe and Rivla Starf). The appearance of Starf / Starpe on both Max's and Blanche's sides points to an early town or kinship tie in Lithuania before emigration.",
+        "Uncovering Judy's branch pushed the family's documented horizon back to the first third of the 19th century: above Zeev Gordon (1851–1916) and his wife Hinda (1856–1940), the tree records Moshe Meir Starpe (~1827–1910), his wife Bluma Starpe (b. 1828), and his father Baruch Starf; in parallel, above Yudel Kader of Pumpėnai appear his father Leib Kader and wife Yenta née Starf (daughter of Moshe and Rivla Starf). The appearance of Starf / Starpe on both Max's and Blanche's sides points to an early town or kinship tie in Lithuania before emigration.",
         "During the great migration wave of 1909–1914, the younger generation departed three shtetls in the Pale of Settlement — two in Belarus (Paryčy and Radoshkovichi) and one in Lithuania (Pumpėnai) — for western New York. Philip (Pinchas) and Anna (Chana née Rogachefsky) Eissenstat had six children now linked to verified branches: Lena Rogachefsky, Jacob, Harry, William, Sadie Kaplan, and Sophie (Sosya) Goldstein.",
         "Meanwhile, Abraham and Anna Rubin left Radoshkovichi (1,519 Jews, 58.9% in 1897) for Rochester with daughters Nellie (Neche) and Lena (Leah) Gray (mother of seven in the city); and from Pumpėnai, Lithuania (1,017 Jews, 69%), came sisters Blanche (Bluma) Gordon and Becky (Rebecca) Sklar. Together, four Eastern European roots converged into 11 sub-branches and 197 documented relatives."
       ],
@@ -563,9 +582,9 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "group": "founders",
       "groupLabel": "Founding Generation (b. ~1860–1875)",
       "name": "Abraham Rubin",
-      "dates": "Unknown",
-      "rel": "Nellie's Father · Russia/Belarus",
-      "bio": "Confirmed from Harry and Nellie's original marriage certificate (March 25, 1923, Monroe County).",
+      "dates": "1872–1947",
+      "rel": "Nellie's Father · Radoshkovichi → Rochester",
+      "bio": "Peddler at 33 Thomas St. (1931–1943), buried at Britton Road (Gideon Lodge #785); Radoshkovichi 1907 immigrant (relationship to Peretz Rubin 1905 under review without merging).",
       "certLevel": "high",
       "certLabel": "Verified",
       "links": [
@@ -573,6 +592,11 @@ export const eissenstatStoryEn: EissenstatStoryData = {
           "num": 44,
           "title": "FamilySearch — Original Marriage Certificate: Harry Eissenstat & Nellie Rubin (Mar 25, 1923, Monroe County)",
           "url": "https://www.familysearch.org/ark:/61903/1:1:KZ97-DS5?lang=en"
+        },
+        {
+          "num": 83,
+          "title": "Radoshkovichi Ellis Island Table (Peretz 1905, Abram 1907, Neche/Berl/Jankel 1910)",
+          "url": "http://www.eilatgordinlevitan.com/radoshkovichi/r_pages/r_ellis.html"
         }
       ]
     },
@@ -580,17 +604,22 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "key": "eiss_fig_4",
       "group": "founders",
       "groupLabel": "Founding Generation (b. ~1860–1875)",
-      "name": "Anna Rubin",
-      "dates": "Unknown",
-      "rel": "Nellie's Mother (Probable) · Russia",
-      "bio": "Recorded with Abraham and their children in the 1915 (Reuben) and 1920 Rochester censuses.",
-      "certLevel": "low",
-      "certLabel": "Probable",
+      "name": "Anna (Annie) Rubin",
+      "dates": "1877–1948",
+      "rel": "Wife of Abraham · Grocer at 18 Thomas St.",
+      "bio": "Ran a grocery at 18 Thomas St. (1932–1936), buried beside Abraham at Britton Road (Gideon Lodge #785); recorded in 1915 and 1920 censuses.",
+      "certLevel": "high",
+      "certLabel": "Verified",
       "links": [
         {
           "num": 45,
           "title": "FamilySearch — 1915 & 1920 Censuses, Abraham & Anna Rubin Household, Rochester",
           "url": "https://www.familysearch.org/en/search/discovery/results?tab=records&page=1&results=12&q.birthLikeDate.from=1900&q.surname=Rubin&q.givenName=Nellie&q.anyPlace=Rochester%2C%20Monroe%2C%20New%20York%2C%20United%20States"
+        },
+        {
+          "num": 84,
+          "title": "Rochester City Directories 1931–1943 — Abram & Annie Rubin (33 / 18 / 31 Thomas St.)",
+          "url": "https://www.libraryweb.org/rochcitydir/images/1934/1934q-r.pdf"
         }
       ]
     },
@@ -598,13 +627,18 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "key": "eiss_fig_5",
       "group": "founders",
       "groupLabel": "Founding Generation (b. ~1860–1875)",
-      "name": "Zeev Gordon",
-      "dates": "d. 1918",
+      "name": "Zeev (Wolf) Gordon",
+      "dates": "1851–1916",
       "rel": "Judy's Paternal Grandfather",
-      "bio": "Husband of Hinda and father of Max, Reuben, Rose, and Charles (per MyHeritage family tree).",
-      "certLevel": "mid",
-      "certLabel": "High (Family Tree)",
+      "bio": "Father of Max and husband of Hinda; 1851–1916 life dates and Stone Road Cemetery burial verified from primary headstone transcript.",
+      "certLevel": "high",
+      "certLabel": "Verified",
       "links": [
+        {
+          "num": 82,
+          "title": "Monroe County Genealogy — Stone Road Cemetery Transcripts (Wolf 1851–1916, Hinda 1856–1940, Max 1890–1928)",
+          "url": "https://mcnygenealogy.com/cem/stone-road-1.htm"
+        },
         {
           "num": 68,
           "title": "MyHeritage — Eissenstat Web Site (Managed by Rick Eissenstat)",
@@ -617,16 +651,16 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "group": "founders",
       "groupLabel": "Founding Generation (b. ~1860–1875)",
       "name": "Hinda Gordon",
-      "dates": "Unknown",
+      "dates": "1856–1940",
       "rel": "Judy's Paternal Grandmother",
-      "bio": "Wife of Zeev Gordon and mother of their four children (per MyHeritage family tree).",
-      "certLevel": "mid",
-      "certLabel": "High (Family Tree)",
+      "bio": "Wife of Zeev Gordon and mother of Max, Reuben, Rose, and Charles; 1856–1940 life dates and Stone Road Cemetery burial verified from primary headstone transcript.",
+      "certLevel": "high",
+      "certLabel": "Verified",
       "links": [
         {
-          "num": 68,
-          "title": "MyHeritage — Eissenstat Web Site (Managed by Rick Eissenstat)",
-          "url": "https://www.myheritage.co.il/family-sites/eissenstat/OYYV6QQ4GYFAWTJTLUCCWVXJS2ZC7NA"
+          "num": 82,
+          "title": "Monroe County Genealogy — Stone Road Cemetery Transcripts (Wolf 1851–1916, Hinda 1856–1940, Max 1890–1928)",
+          "url": "https://mcnygenealogy.com/cem/stone-road-1.htm"
         }
       ]
     },
@@ -2711,6 +2745,27 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "host": "encyclopedia.yivo.org",
       "url": "https://encyclopedia.yivo.org/article/2003",
       "category": "shtetl"
+    },
+    {
+      "id": 82,
+      "title": "Monroe County Genealogy — Stone Road Cemetery Transcripts (Wolf 1851–1916, Hinda 1856–1940, Max 1890–1928)",
+      "host": "mcnygenealogy.com",
+      "url": "https://mcnygenealogy.com/cem/stone-road-1.htm",
+      "category": "archive"
+    },
+    {
+      "id": 83,
+      "title": "Radoshkovichi Ellis Island Table (Peretz 1905, Abram 1907, Neche/Berl/Jankel 1910)",
+      "host": "eilatgordinlevitan.com",
+      "url": "http://www.eilatgordinlevitan.com/radoshkovichi/r_pages/r_ellis.html",
+      "category": "archive"
+    },
+    {
+      "id": 84,
+      "title": "Rochester City Directories 1931–1943 — Abram & Annie Rubin (33 / 18 / 31 Thomas St.)",
+      "host": "libraryweb.org",
+      "url": "https://www.libraryweb.org/rochcitydir/images/1934/1934q-r.pdf",
+      "category": "archive"
     }
   ],
   "colophon": "Compiled from family_tree_DB (verified snapshot: 558 nodes, 919 edges; Eissenstat branch: 197 people — 107 historical & 90 living; 77 archival sources + 4 historical shtetl sources), December 2026. All three illustrations are original editorial artworks, not archival photographs.",
@@ -2722,8 +2777,8 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "historical": 33,
       "living": 13,
       "years": "1827–2024",
-      "summary": "Moshe Meir & Bluma Starpe, Zeev & Hinda Gordon (?–1918, ?–1940), Leib/Yudel & Yenta Kader, Max & Blanche (94), Zavel & Dora, Lesser & Sarah (1890–1961), Irving & Roy, and the families of Leonard, Lillian Goodman, and Vivian.",
-      "cemeteries": "Mount Hope · Britton Rd"
+      "summary": "Moshe Meir & Bluma Starpe, Zeev & Hinda Gordon (1851–1916, 1856–1940), Leib/Yudel & Yenta Kader, Max (1890–1928) & Blanche (94), Zavel & Dora, Lesser & Sarah (1890–1961), Irving & Roy, and the families of Leonard, Lillian Goodman, and Vivian.",
+      "cemeteries": "Mount Hope · Britton Rd · Stone Rd"
     },
     {
       "id": "core_paul_bernie",
@@ -2792,8 +2847,8 @@ export const eissenstatStoryEn: EissenstatStoryData = {
       "historical": 9,
       "living": 6,
       "years": "1900–Present",
-      "summary": "Abraham & Anna Rubin of Rochester (1915/1920 censuses; Peretz & Rive in Rick's tree); Barney/Berl (+ Mary), Jacob/Yankel (+ Mary; Jane, Harvey, Sandy Levy), Isadore (+ Sarah), and Sena.",
-      "cemeteries": "Under review"
+      "summary": "Abraham (1872–1947) & Anna (1877–1948) Rubin of Radoshkovichi & Rochester (33/18 Thomas St., 1915/1920 censuses; Peretz & Rive in Rick's tree — tracked without merging); Barney/Berl (+ Mary), Jacob/Yankel (+ Mary; 31 Thomas St.), Isadore (+ Sarah), and Sena.",
+      "cemeteries": "Britton Rd (Gideon Lodge #785)"
     },
     {
       "id": "kaplan",

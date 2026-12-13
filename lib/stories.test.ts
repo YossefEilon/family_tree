@@ -98,12 +98,12 @@ describe("Podlowski Family Story Data", () => {
     expect(podlowskiStorySchema.safeParse(podlowskiStoryEn).success).toBe(true);
   });
 
-  it("contains all 6 chapters, 9 named victims, 4 survival routes, 21 figures, and 38 sources", () => {
+  it("contains all 6 chapters, 9 named victims, 4 survival routes, 21 figures, and 40 sources", () => {
     expect(podlowskiStoryHe.chapters).toHaveLength(6);
     expect(podlowskiStoryHe.victims).toHaveLength(9);
     expect(podlowskiStoryHe.survivalRoutes).toHaveLength(4);
     expect(podlowskiStoryHe.figures).toHaveLength(21);
-    expect(podlowskiStoryHe.sources).toHaveLength(38);
+    expect(podlowskiStoryHe.sources).toHaveLength(40);
     expect(podlowskiStoryHe.chapters[4].emphasis?.numeral).toBe("#1981");
   });
 
@@ -123,16 +123,16 @@ describe("Eissenstat Family Story Data", () => {
     expect(eissenstatStorySchema.safeParse(eissenstatStoryEn).success).toBe(true);
   });
 
-  it("contains all 5 chapters, 3 shtetls, 7 addresses, 7 yahrzeits, 11 sub-branches, 70 figures, 6 discrepancies, and 81 sources", () => {
+  it("contains all 5 chapters, 3 shtetls, 8 addresses, 8 yahrzeits, 11 sub-branches, 70 figures, 6 discrepancies, and 84 sources", () => {
     expect(eissenstatStoryHe.chapters).toHaveLength(5);
     expect(eissenstatStoryHe.shtetls).toHaveLength(3);
-    expect(eissenstatStoryHe.addresses).toHaveLength(7);
-    expect(eissenstatStoryHe.yahrzeits).toHaveLength(7);
+    expect(eissenstatStoryHe.addresses).toHaveLength(8);
+    expect(eissenstatStoryHe.yahrzeits).toHaveLength(8);
     expect(eissenstatStoryHe.geoStations).toHaveLength(7);
     expect(eissenstatStoryHe.subBranches).toHaveLength(11);
     expect(eissenstatStoryHe.figures).toHaveLength(70);
     expect(eissenstatStoryHe.discrepancies).toHaveLength(6);
-    expect(eissenstatStoryHe.sources).toHaveLength(81);
+    expect(eissenstatStoryHe.sources).toHaveLength(84);
     expect(eissenstatStoryHe.chapters[2].emphasis?.numeral).toBe("70");
   });
 

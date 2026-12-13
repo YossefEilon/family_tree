@@ -182,7 +182,7 @@ export const eissenstatStoryHe: EissenstatStoryData = {
     "peopleDesc": "107 דמויות היסטוריות ו־90 חיים ב־11 תת־ענפים מחוברים (גידול מ־95 במהדורה הקודמת)",
     "longevity": "103 שנה",
     "longevityDesc": "שיא תוחלת החיים בענף: סול גולדשטיין (1918–2022), לצד ממוצע 91.8 אצל 4 ילדי הארי ונלי",
-    "sources": "81 מקורות",
+    "sources": "84 מקורות",
     "sourcesDesc": "77 תעודות ומקורות ממסד הנתונים לצד 4 מקורות היסטוריים על עיירות המוצא"
   },
   "shtetls": [
@@ -299,6 +299,16 @@ export const eissenstatStoryHe: EissenstatStoryData = {
       "details": "כתובתו המתועדת של הרולד לופטין (1917–1996), בעלה של אסתר אייזנשטט (1925–1974), במדריך העיר רוצ׳סטר 1946.",
       "sourceLabel": "מדריך העיר רוצ׳סטר 1946",
       "sourceUrl": "https://www.libraryweb.org/rochcitydir/images/1946/1946d-f.pdf"
+    },
+    {
+      "id": "thomas",
+      "address": "33 / 18 / 31 Thomas St.",
+      "residents": "אברם ואני רובין, איזידור וג׳ייקוב רובין",
+      "occupation": "רוכל ובעלת מכולת",
+      "years": "1931–1943",
+      "details": "בלב השכונה היהודית של רחוב ג׳וזף ו־Pryor St.: אברם (רוכל) ב־33 Thomas, אשתו אני (מכולת) ב־18 Thomas, בנם איזידור ב־33 Thomas ובנם ג׳ייקוב (מרים) ב־31 Thomas.",
+      "sourceLabel": "מדריך העיר רוצ׳סטר 1931–1943",
+      "sourceUrl": "https://www.libraryweb.org/rochcitydir/images/1934/1934q-r.pdf"
     }
   ],
   "iteuil": {
@@ -342,13 +352,22 @@ export const eissenstatStoryHe: EissenstatStoryData = {
     "sourceLabel": "Brighton Post 1985 (ארכיון יד ושם צרפת)",
     "sourceUrl": "https://yadvashem-france.org/wp-content/uploads/2020/08/Brighton-Post_15-mai-1985.pdf"
   },
-  "mountHopeSummary": "המיפוי המעודכן מתעד 39 בני משפחה בשלושה בתי עלמין ברוצ׳סטר: 25 ב־Mount Hope Cemetery (חלקות Range 9a — אייזנשטט וברטה ודניאל אפשטיין, 9b — הרולד ואסתר לופטין, 9c — רוגצ׳בסקי, 7 — לאונרד סקלר, ו־10a — אייזיק ולינה גריי), 11 ב־Britton Road Cemetery (סול, בל, פרי וג׳ויס גולדשטיין; עדנה, גרסון וקיילה מרקוס; מייקל ובקי סקלר; לסר ושרה גורדון), ו־3 ב־White Haven Memorial Park (סימור ובוורלי גריי, סטיבן פייס).",
+  "mountHopeSummary": "המיפוי המעודכן מתעד 42 בני משפחה בארבעה בתי עלמין ברוצ׳סטר: 25 ב־Mount Hope Cemetery (חלקות Range 9a — אייזנשטט וברטה ודניאל אפשטיין, 9b — הרולד ואסתר לופטין, 9c — רוגצ׳בסקי, 7 — לאונרד סקלר, ו־10a — אייזיק ולינה גריי), 11 ב־Britton Road Cemetery (סול, בל, פרי וג׳ויס גולדשטיין; עדנה, גרסון וקיילה מרקוס; מייקל ובקי סקלר; לסר ושרה גורדון; וכן חלקת Gideon Lodge #785 של אברהם ואנה רובין), 3 ב־Stone Road Cemetery (זאב 1851–1916, הינדה 1856–1940 ומקס 1890–1928 גורדון), ו־3 ב־White Haven Memorial Park (סימור ובוורלי גריי, סטיבן פייס).",
   "yahrzeits": [
     {
       "id": "y_anna",
       "hebrewDate": "כ״ה בתמוז תשי״א",
       "name": "אנה (חנה) אייזנשטט",
       "gregorianDate": "29.7.1951",
+      "plot": "Mount Hope · Range 9a",
+      "sourceLabel": "לוח יארצייט Beth Sholom",
+      "sourceUrl": "https://www.bethsholomrochester.org/yahrzeits"
+    },
+    {
+      "id": "y_sophie",
+      "hebrewDate": "ט׳ בתשרי תשי״ב",
+      "name": "סופי (מילר) אייזנשטט",
+      "gregorianDate": "9.10.1951",
       "plot": "Mount Hope · Range 9a",
       "sourceLabel": "לוח יארצייט Beth Sholom",
       "sourceUrl": "https://www.bethsholomrochester.org/yahrzeits"
@@ -394,9 +413,9 @@ export const eissenstatStoryHe: EissenstatStoryData = {
       "hebrewDate": "כ׳ בשבט (1928)",
       "name": "מקס גורדון",
       "gregorianDate": "1928",
-      "plot": "מונצח ב־TBE ו־TBD",
-      "sourceLabel": "עלון Temple Beth David 2022",
-      "sourceUrl": "http://www.tbdrochester.org/wp-content/uploads/2021/12/2022-January-Bulletin.pdf"
+      "plot": "Stone Road Cemetery · מונצח ב־TBE ו־TBD",
+      "sourceLabel": "מצבת Stone Road + עלון TBD 2022",
+      "sourceUrl": "https://mcnygenealogy.com/cem/stone-road-1.htm"
     },
     {
       "id": "y_lillian",
@@ -725,9 +744,9 @@ export const eissenstatStoryHe: EissenstatStoryData = {
       "group": "founders",
       "groupLabel": "דור המייסדים (נולדו ~1860–1875)",
       "name": "אברהם רובין",
-      "dates": "לא ידוע",
-      "rel": "אבי נלי · רוסיה/בלארוס",
-      "bio": "מאומת מתעודת הנישואין המקורית של הארי ונלי (1923, מחוז מונרו).",
+      "dates": "1872–1947",
+      "rel": "אבי נלי · ראדושקוביץ׳ ← רוצ׳סטר",
+      "bio": "רוכל ב־33 Thomas St. (1931–1943), קבור בחלקת Gideon Lodge #785 ב־Britton Road; מהגר ראדושקוביץ׳ 1907 (נבחן הקשר לפרץ רובין 1905 ללא מיזוג).",
       "certLevel": "high",
       "certLabel": "מאומתת",
       "links": [
@@ -735,6 +754,11 @@ export const eissenstatStoryHe: EissenstatStoryData = {
           "num": 44,
           "title": "FamilySearch — תעודת נישואין מקורית: הארי אייזנשטט ונלי רובין (25 במרץ 1923, מחוז מונרו)",
           "url": "https://www.familysearch.org/ark:/61903/1:1:KZ97-DS5?lang=en"
+        },
+        {
+          "num": 83,
+          "title": "טבלת מהגרי ראדושקוביץ׳ באליס איילנד (Peretz 1905, Abram 1907, Neche/Berl/Jankel 1910)",
+          "url": "http://www.eilatgordinlevitan.com/radoshkovichi/r_pages/r_ellis.html"
         }
       ]
     },
@@ -742,17 +766,22 @@ export const eissenstatStoryHe: EissenstatStoryData = {
       "key": "eiss_fig_4",
       "group": "founders",
       "groupLabel": "דור המייסדים (נולדו ~1860–1875)",
-      "name": "אנה רובין",
-      "dates": "לא ידוע",
-      "rel": "אם נלי (סבירה) · רוסיה",
-      "bio": "רשומה עם אברהם וילדיהם במפקדי רוצ׳סטר 1915 (Reuben) ו־1920.",
-      "certLevel": "low",
-      "certLabel": "סבירה",
+      "name": "אנה (אני) רובין",
+      "dates": "1877–1948",
+      "rel": "אשת אברהם · מכולת ב־18 Thomas St.",
+      "bio": "ניהלה מכולת ב־18 Thomas St. (1932–1936), קבורה לצד אברהם ב־Britton Road (Gideon Lodge #785); רשומה במפקדי 1915 ו־1920.",
+      "certLevel": "high",
+      "certLabel": "מאומתת",
       "links": [
         {
           "num": 45,
           "title": "FamilySearch — מפקדי 1915 ו־1920, משפחת אברהם ואנה רובין, רוצ׳סטר",
           "url": "https://www.familysearch.org/en/search/discovery/results?tab=records&page=1&results=12&q.birthLikeDate.from=1900&q.surname=Rubin&q.givenName=Nellie&q.anyPlace=Rochester%2C%20Monroe%2C%20New%20York%2C%20United%20States"
+        },
+        {
+          "num": 84,
+          "title": "מדריכי העיר רוצ׳סטר 1931–1943 — Abram & Annie Rubin (33 / 18 / 31 Thomas St.)",
+          "url": "https://www.libraryweb.org/rochcitydir/images/1934/1934q-r.pdf"
         }
       ]
     },
@@ -760,13 +789,18 @@ export const eissenstatStoryHe: EissenstatStoryData = {
       "key": "eiss_fig_5",
       "group": "founders",
       "groupLabel": "דור המייסדים (נולדו ~1860–1875)",
-      "name": "זאב גורדון",
-      "dates": "נפטר 1918",
+      "name": "זאב (וולף) גורדון",
+      "dates": "1851–1916",
       "rel": "סב ג׳ודי מצד אביה",
-      "bio": "בעל הינדה ואבי מקס, ראובן, רוז וצ׳ארלס (לפי אילן MyHeritage).",
-      "certLevel": "mid",
-      "certLabel": "גבוהה (אילן)",
+      "bio": "אביו של מקס ובעלה של הינדה; שנות חייו 1851–1916 וקבורתו ב־Stone Road Cemetery אומתו ממקור ראשוני.",
+      "certLevel": "high",
+      "certLabel": "מאומתת",
       "links": [
+        {
+          "num": 82,
+          "title": "Monroe County Genealogy — תעתיקי מצבות Stone Road Cemetery (זאב 1851–1916, הינדה 1856–1940, מקס 1890–1928)",
+          "url": "https://mcnygenealogy.com/cem/stone-road-1.htm"
+        },
         {
           "num": 68,
           "title": "MyHeritage — אתר המשפחה Eissenstat Web Site (בניהול ריק אייזנשטט)",
@@ -779,16 +813,16 @@ export const eissenstatStoryHe: EissenstatStoryData = {
       "group": "founders",
       "groupLabel": "דור המייסדים (נולדו ~1860–1875)",
       "name": "הינדה גורדון",
-      "dates": "לא ידוע",
+      "dates": "1856–1940",
       "rel": "סבת ג׳ודי מצד אביה",
-      "bio": "אשת זאב גורדון ואם ארבעת ילדיהם (לפי אילן MyHeritage).",
-      "certLevel": "mid",
-      "certLabel": "גבוהה (אילן)",
+      "bio": "אשת זאב גורדון ואם מקס, ראובן, רוז וצ׳ארלס; שנות חייה 1856–1940 וקבורתה ב־Stone Road Cemetery אומתו ממקור ראשוני.",
+      "certLevel": "high",
+      "certLabel": "מאומתת",
       "links": [
         {
-          "num": 68,
-          "title": "MyHeritage — אתר המשפחה Eissenstat Web Site (בניהול ריק אייזנשטט)",
-          "url": "https://www.myheritage.co.il/family-sites/eissenstat/OYYV6QQ4GYFAWTJTLUCCWVXJS2ZC7NA"
+          "num": 82,
+          "title": "Monroe County Genealogy — תעתיקי מצבות Stone Road Cemetery (זאב 1851–1916, הינדה 1856–1940, מקס 1890–1928)",
+          "url": "https://mcnygenealogy.com/cem/stone-road-1.htm"
         }
       ]
     },
@@ -2873,6 +2907,27 @@ export const eissenstatStoryHe: EissenstatStoryData = {
       "host": "encyclopedia.yivo.org",
       "url": "https://encyclopedia.yivo.org/article/2003",
       "category": "shtetl"
+    },
+    {
+      "id": 82,
+      "title": "Monroe County Genealogy — תעתיקי מצבות Stone Road Cemetery (זאב 1851–1916, הינדה 1856–1940, מקס 1890–1928)",
+      "host": "mcnygenealogy.com",
+      "url": "https://mcnygenealogy.com/cem/stone-road-1.htm",
+      "category": "archive"
+    },
+    {
+      "id": 83,
+      "title": "טבלת מהגרי ראדושקוביץ׳ באליס איילנד (Peretz 1905, Abram 1907, Neche/Berl/Jankel 1910)",
+      "host": "eilatgordinlevitan.com",
+      "url": "http://www.eilatgordinlevitan.com/radoshkovichi/r_pages/r_ellis.html",
+      "category": "archive"
+    },
+    {
+      "id": 84,
+      "title": "מדריכי העיר רוצ׳סטר 1931–1943 — Abram & Annie Rubin (33 / 18 / 31 Thomas St.)",
+      "host": "libraryweb.org",
+      "url": "https://www.libraryweb.org/rochcitydir/images/1934/1934q-r.pdf",
+      "category": "archive"
     }
   ],
   "colophon": "הופק מתוך family_tree_DB (תצלום מאומת: 558 צמתים, 919 קשרים; ענף אייזנשטט: 197 דמויות — 107 היסטוריות ו־90 חיות; 77 מקורות ארכיון + 4 מקורות היסטוריים על עיירות המוצא), דצמבר 2026. שלושת האיורים בכרוניקה הם איורי עריכה מקוריים ולא תצלומי ארכיון.",
@@ -2884,8 +2939,8 @@ export const eissenstatStoryHe: EissenstatStoryData = {
       "historical": 33,
       "living": 13,
       "years": "1827–2024",
-      "summary": "משה מאיר ובלומה שטארפה, זאב והינדה גורדון (?–1918, ?–1940), לייב/יודל וינטה קאדר, מקס ובלאנש (94), זבל ודורה, לסר ושרה (1890–1961), אירבינג ורוי, משפחות לאונרד, ליליאן גודמן וויויאן.",
-      "cemeteries": "Mount Hope · Britton Rd"
+      "summary": "משה מאיר ובלומה שטארפה, זאב והינדה גורדון (1851–1916, 1856–1940), לייב/יודל וינטה קאדר, מקס (1890–1928) ובלאנש (94), זבל ודורה, לסר ושרה (1890–1961), אירבינג ורוי, משפחות לאונרד, ליליאן גודמן וויויאן.",
+      "cemeteries": "Mount Hope · Britton Rd · Stone Rd"
     },
     {
       "id": "core_paul_bernie",
@@ -2954,8 +3009,8 @@ export const eissenstatStoryHe: EissenstatStoryData = {
       "historical": 9,
       "living": 6,
       "years": "1900–הווה",
-      "summary": "אברהם ואנה רובין מרוצ׳סטר (מפקדי 1915/1920; באילן ריק: Peretz & Rive); בארני/בערל (+ מרי), ג׳ייקוב/יענקל (+ מרי; ג׳יין, הארווי, סנדי לוי), איזידור (+ שרה) וסנה.",
-      "cemeteries": "בבדיקה"
+      "summary": "אברהם (1872–1947) ואנה (1877–1948) רובין מראדושקוביץ׳ ורוצ׳סטר (33/18 Thomas St., מפקדי 1915/1920; באילן ריק: Peretz & Rive — נבחן ללא מיזוג); בארני/בערל (+ מרי), ג׳ייקוב/יענקל (+ מרי; 31 Thomas St.), איזידור (+ שרה) וסנה.",
+      "cemeteries": "Britton Rd (Gideon Lodge #785)"
     },
     {
       "id": "kaplan",

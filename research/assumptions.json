@@ -297,14 +297,17 @@
       "src-zenou-balouka-mzab",
       "src-zenou-geneanet-dgordon-chekroun",
       "src-zenou-stein-ana-ghardaia-343",
-      "src-zenou-gdocs-report-2026"
+      "src-zenou-gdocs-report-2026",
+      "src-zenou-ghardaia-onomastics-pdf-1895",
+      "src-brickwalls-gdocs-report-2026"
     ],
     "nextSteps": [
-      "פנייה למנהלי balouka.net לבירור מקור הנתונים ב־IND=14795 ובכרטיס ביהי זנו (~1820).",
-      "בדיקת תיק ANA-Ghardaïa Box 343 ו־Box 361 בארכיון גרדאיה (באמצעות חוקר מקומי)."
+      "חיפוש ב־ANOM (Ghardaïa 1882–1905, כולל registre 11984 ל־1887 ו־Laghouat) אחר פטירת מרדכי לחיאני (1886), ביהי זנו (~1897) ומסעודה בת־עמר (1907).",
+      "הגשת בקשת עותק פטירה ל־SCEC בנאנט (מתחת לסף 100 שנה) עבור Abraham ZENOU (19.1.1930) ו־Nina SEBBAN (1935).",
+      "פנייה לחוקרי Geneanet ומנהלי balouka.net לבירור מקור הנתונים (פנקסי רבנות / מרשם 1962) ובדיקת תיקי ANOM Oasis 87, GGA 1H 85 ו־ANA-Ghardaïa 343."
     ],
     "createdAt": "2026-12-12",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13"
   },
   {
     "id": "asm-elbaz-006",
@@ -543,14 +546,17 @@
     ],
     "sourceIds": [
       "src-pudlowski-piotrkow-archive",
-      "src-pudlowski-gdocs-report-2026"
+      "src-pudlowski-gdocs-report-2026",
+      "src-pudlowski-jri-ujazd-tomaszow-lowicz",
+      "src-brickwalls-gdocs-report-2026"
     ],
     "nextSteps": [
-      "חיפוש ב־JRI-Poland עבור Łowicz / Głowno / Skierniewice (PSA 39, 1850–1880).",
-      "הזמנת סריקת דף המשפחה בוולבוז׳ בית 131 (Unit 39, series 6) ובדיקת Fond 340 בטומשוב (1860–1875)."
+      "הזמנת סריקת אקטה 63/1873 באוייזד (Mosiek Lejzer Pudlowski, מיקרופילם FamilySearch 1,733,564 / Szukaj w Archiwach jednostka 10043926) — יעד #1 לשלמה זלמן.",
+      "הזמנת סריקות טומשוב (Fond 340: נישואי 1892/24, לידות 1894/8–9), ספר תושבי בלחטוב עמ׳ 110 (בית 265), ווולבוז׳ עמ׳ 262 ו־374 (בתים 131 ו־198).",
+      "בדיקת אוסף לישקוביץ (1868–1878) בסניף AP Warszawa - Oddział w Łowiczu ו־12 רשומות Warszawa Gubernia ב־JRI-Poland."
     ],
     "createdAt": "2026-12-12",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13"
   },
   {
     "id": "asm-chriqui-001",
@@ -633,6 +639,109 @@
     ],
     "nextSteps": [
       "הצלבה מול בני המשפחה (צאצאי הרב אברהם אלבז וצאצאי רבי עמראן צבאן) או מול עמ׳ 148 בספר 'ויקח עמרם'."
+    ],
+    "createdAt": "2026-12-13",
+    "updatedAt": "2026-12-13"
+  },
+  {
+    "id": "asm-eissenstat-002",
+    "title": "אימות עיירת המוצא בבלארוס (רמז פאריצ׳י), שמות הורי פיליפ ואנה ותעודות פטירה (1951–1962)",
+    "statement": "רמז עץ המשפחה על לידת הארי בפאריצ׳י (אזור בוברויסק–רוגצ׳וב) מתיישב עם חברות ג׳ייקוב ב־Congregation Nusach Ari ועם משפחות אייזנשטט בשצ׳דרין, אך ממתין לאימות ממניפסטים (1912–1914) או מתיקי התאזרחות; במקביל נדרש אימות תעודות פטירה מדינתיות לימי היארצייט של אנה (29.7.1951), סופי (9.10.1951) והארי (31.5.1962), וצילומי מצבות ה־[Hebrew] ב־Mount Hope Range 9a/9c.",
+    "status": "open",
+    "confidence": "lead",
+    "personIds": [
+      "eissenstat-philip-1860",
+      "eissenstat-anna-1865",
+      "eissenstat-harry-1895",
+      "eissenstat-jacob-1892",
+      "eissenstat-sophie-miller-1895",
+      "eissenstat-william-1900",
+      "eissenstat-lena",
+      "rogachefsky-nathan-1890"
+    ],
+    "storySlugs": ["paul-eissenstat", "bernard-eissenstat"],
+    "evidenceFor": [
+      "תעתיקי Mount Hope Range 9a/9c ולוחות Beth Sholom מאמתים שנות חיים (אנה 1867–1951, הארי 1895–1962, ג׳ייקוב 1892–7.4.1955) ואת סמן [Hebrew] אצל הארי, ויליאם, מרסיה, לינה ונתן.",
+      "פאריצ׳י סמוכה למחוז רוגצ׳וב ומהווה מרכז חב״ד התואם ל־Nusach Ari."
+    ],
+    "evidenceAgainst": [
+      "טרם נשלפו מניפסטים של אליס איילנד (1912–1914), תיקי התאזרחות של מחוז מונרו, או תעודות הפטירה של ניו יורק / סדרת הקבורה A4760."
+    ],
+    "sourceIds": [
+      "src-eissenstat-mthope-range9-bethsholom",
+      "src-brickwalls-gdocs-report-2026"
+    ],
+    "nextSteps": [
+      "הזמנת תעודת פטירה מדינתית של אנה (1951) ובדיקת סדרת הקבורה Mount Hope A4760 (גליל 7 ו־8) בארכיון מדינת ניו יורק.",
+      "איתור צילומי מצבות ה־[Hebrew] של הארי, ויליאם פ., לינה ונתן רוגצ׳בסקי לחילוץ הפטרונימיקונים.",
+      "בדיקת מניפסטים (1912–1914), כרטיסי גיוס WWI ותיקי התאזרחות מונרו לאימות פאריצ׳י."
+    ],
+    "createdAt": "2026-12-13",
+    "updatedAt": "2026-12-13"
+  },
+  {
+    "id": "asm-rubin-001",
+    "title": "הכרעת הקשר בין Peretz & Riwe Rubin (1905/1910) ל־Abram & Annie Rubin (1907 / 33 Thomas St.)",
+    "statement": "אינדקס אליס איילנד של ראדושקוביץ׳ מאמת שני מהגרים בני 35 — Peretz Rubin (1905) ו־Abram Rubin (1907) — וכן את הילדים Neche (9), Berl (7) ו־Jankel (3) ב־1910; מדריכי רוצ׳סטר (1931–1943) מתעדים את Abram & Annie Rubin, Isadore ו־Jacob ברחוב 33/18/31 Thomas St. נותר להכריע בין נישואין שניים של אלמנת פרץ לאברם לבין החלפת שם אזרחי.",
+    "status": "investigating",
+    "confidence": "prob",
+    "personIds": [
+      "rubin-abraham",
+      "rubin-anna",
+      "rubin-barney",
+      "rubin-jacob",
+      "rubin-isadore",
+      "eissenstat-nellie-1900"
+    ],
+    "storySlugs": ["paul-eissenstat", "bernard-eissenstat"],
+    "evidenceFor": [
+      "טבלת ראדושקוביץ׳ מאמתת את אשכול השמות והגילאים (Peretz 1905, Abram 1907, Neche/Berl/Jankel 1910).",
+      "מדריכי רוצ׳סטר 1931–1943 מאמתים את Abram & Annie Rubin עם Isadore ו־Jacob ב־33/18/31 Thomas St. (סמוך ל־50 Pryor St., תיקון ל־50 Hyer St.)."
+    ],
+    "evidenceAgainst": [
+      "סריקות המניפסט המלאות (T715-0599, T715-0951, T715-1563) ותצלום המצבה העברית ([Hebrew]) של נלי אייזנשטט טרם נבדקו ישירות."
+    ],
+    "sourceIds": [
+      "src-rubin-radoshkovichi-ellis-rochester",
+      "src-brickwalls-gdocs-report-2026"
+    ],
+    "nextSteps": [
+      "צפייה ישירה בסריקות המניפסט (Abram 25.7.1907 T715-0951-265; Peretz 13.7.1905 T715-0599-685; Riwe & children 26.9.1910 T715-1563-261/262) לפענוח שם החם David.",
+      "איתור צילום מצבת נלי אייזנשטט (Mount Hope Range 9a) המכריע אם רשומה כבת אברהם או בת פרץ.",
+      "הזמנת תעודות הפטירה של אברהם (1947, תעודה 66103) ואנה (1948), ובדיקת פטירת Peretz Rubin ברוצ׳סטר בשנים 1910–1915."
+    ],
+    "createdAt": "2026-12-13",
+    "updatedAt": "2026-12-13"
+  },
+  {
+    "id": "asm-kader-gordon-001",
+    "title": "אימות ישיר ב־LitvakSIG 1887 של נשות לייב קאדר ומעבר Starpe ← Gordon בתעודת זאב גורדון (1916)",
+    "statement": "תעתיק Stone Road מאמת את Wolf (1851–1916), Hinda (1856–1940) ו־Max (1890–1928) גורדון ברוצ׳סטר, ופרופיל Geni של Josel David Kader מצטט רשימת פומפיאן 1887 ב־LitvakSIG לצד 4 נשים סביב לייב קאדר (No Name, Etta Leah, Beylya Chasya, Khaiai Mera Aizman); נדרשת שליפה ישירה מ־ALD והזמנת תעודת הפטירה המדינתית של זאב (1916).",
+    "status": "investigating",
+    "confidence": "prob",
+    "personIds": [
+      "gordon-zeev",
+      "gordon-hinda",
+      "gordon-max",
+      "kader-leib",
+      "kader-beylya-chasya-1844"
+    ],
+    "storySlugs": ["paul-eissenstat"],
+    "evidenceFor": [
+      "תעתיק מצבות Stone Road מאמת ממקור ראשוני את שלושת התאריכים (1851–1916, 1856–1940, 1890–1928) ומוכיח שזאב נפטר במדינת ניו יורק.",
+      "קיום פרופיל Geni 6000000005953491022 וציטוט פומפיאן 1887 אומת ישירות."
+    ],
+    "evidenceAgainst": [
+      "רשומת LitvakSIG 1887 טרם נשלפה ישירות מתוך מאגר ALD, ותעודת הפטירה של זאב גורדון (1916) טרם הוזמנה."
+    ],
+    "sourceIds": [
+      "src-gordon-kader-stoneroad-geni",
+      "src-brickwalls-gdocs-report-2026"
+    ],
+    "nextSteps": [
+      "הזמנת תעודות הפטירה של זאב (1916), מקס (1928) והינדה (1940) מ־NY State Dept. of Health לאימות שמות ההורים (Starpe).",
+      "שליפה ישירה ב־LitvakSIG ALD של רשימת פומפיאן 1887 ופטירת ביילה חסיה (10.4.1892), וחיפוש Aizman ו־Starpe.",
+      "פנייה ל־BHBI / Brighton Memorial Chapel לצילומי מצבות Stone Road."
     ],
     "createdAt": "2026-12-13",
     "updatedAt": "2026-12-13"

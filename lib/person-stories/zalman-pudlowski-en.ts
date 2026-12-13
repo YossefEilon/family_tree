@@ -356,16 +356,16 @@ export const zalmanPudlowskiStoryEn: PersonStoryData = personStoryDataSchema.par
           "Order the scan of Ruchla and daughter Rywka Pudlowska (AJA MS-361, Box J1, item 87) and check the Piotrków exhibition photo at Yad Vashem.",
       },
       {
-        title: "Completing siblings & Generation 4 (Łowicz PSA 39)",
+        title: "Completing siblings & Generation 4 (Ujazd 1873/63, Tomaszów 1892/24 & Łowicz)",
         detail:
-          "Search Łowicz / Głowno / Skierniewice records (PSA 39) for Moshe Eliezer's birth (c. 1872), Wolbórz house 131 (Gołda 1849 & Beniamin Boruch 1858), and identify the eldest drowned brother and third sister.",
+          "JRI-Poland locates Moshe Eliezer & Ruchla Glajs's marriage in Tomaszów (1892/24), Zalma Dawid's birth (1894/9), and the leading candidate for Moshe Eliezer's birth in Ujazd (1873, Akta 63, microfilm 1,733,564 verified on JewishGen) — alongside Łyszkowice records at AP Warszawa Łowicz and Wolbórz house 131 (Berek 1820 × Hana d. 1851, unmerged).",
       },
     ],
     nextStepsHeading: "Next Steps for Verification",
     nextSteps: [
       "Retrieve the June 13, 1970 Forverts obituary scan (JPress) and file a FOIA request for Zalmen Pudlowski's SS-5 form.",
       "Inspect the SS President Pierce manifest scan (NARA M1410 roll 368) and 1940 Census for 6409 Enright Ave, St. Louis.",
-      "Order AJA MS-361 Box J1 item 87 (Rachel & Rivka) and Piotrków archive scans for Wolbórz (Unit 39) and Bełchatów (Units 175–176).",
+      "Order Ujazd 1873/63 scan (microfilm 1,733,564), Tomaszów 1892/24 marriage, AJA MS-361 Box J1 item 87, and Piotrków archive scans for Wolbórz house 131 & Bełchatów house 265 (p. 110).",
     ],
   },
   sources: {

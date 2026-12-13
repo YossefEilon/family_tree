@@ -99,7 +99,7 @@ export const avrahamNinaZenouStoryEn: PersonStoryData = personStoryDataSchema.pa
       },
     ],
     footnote:
-      "Methodological note: The exact life years of Avraham (1848–1930) and Nina (1855–1935), their parents' names, and Najma's six siblings derive from secondary M'zab genealogical databases (balouka.net and Geneanet) rather than online civil certificates. Every fact is graded transparently in the findings table below.",
+      "Methodological note: The exact life years of Avraham (1848–1930) and Nina (1855–1935), their parents' names, and Najma's six siblings derive from secondary M'zab genealogical databases (balouka.net and Geneanet). Direct inspection of cards IND=16935 and IND=14780 on balouka.net confirmed that their Sources and Documents tabs are empty; accordingly, pre-1882 entries are graded as unverified secondary leads pending ANOM (including registre 11984) and SCEC Nantes verification.",
   },
   timeline: {
     heading: "Timeline",
@@ -465,8 +465,8 @@ export const avrahamNinaZenouStoryEn: PersonStoryData = personStoryDataSchema.pa
       'Axis 1 — Israel: Photograph Ben-Zion Elbaz\'s headstone in Bnei Brak, inspect "Vayikach Amram" (p. 148) & "Minhagei Ghardaïa" at NLI, request Najma\'s historical population-registry extract and 1957 Aliyah lists at ISA, and review CAHJP files AL5 & HM 2 5106.',
       "Axis 2 — Tree Maintainers & Family: Contact balouka.net maintainers (source of Dec 1, 1901 in IND=14795 and Bihi ~1820 card), Geneanet owners (dgordon, estellechekroun), and Rabbi Elazar & Eliyahu Elbaz's descendants.",
       "Axis 2b — INSEE Public Files: Retrieve full details for ZENOU Bihi (Aflou → Israel) and descendants of Bihi (1886), Yaakov (1891), and Sliman (1896).",
-      "Axis 3 — Nantes (Service central d'état civil): Order a full copy (copie intégrale) of Eliyahu Elbaz's Aflou birth certificate (Feb 26, 1923) to verify his mother's name and age.",
-      "Axis 3b — ANOM & CAC (France): Inspect ANOM 81F/1212 (1951 M'zab civil-registry correspondence), GGA 21J 1–8 (pre-1923 Aflou annex), and CAC 950236/9 (Law 61-805).",
+      "Axis 3 — Nantes (Service central d'état civil): Order a full copy (copie intégrale) of Eliyahu Elbaz's Aflou birth certificate (Feb 26, 1923) and death certificates for Avraham Zenou (Jan 19, 1930) and Nina Sebban (1935, within the 100-year window).",
+      "Axis 3b — ANOM (France): Search Ghardaïa indexes (1882–1905, incl. registre 11984) for deaths of Mordechai Lahyani (1886, distinct from 1915 Mardochée ben Aron Lahayni), Bihi Zenou (c. 1897), and Messaouda Bat-Amar (1907), plus files Oasis 87, GGA 1H 85, and 81F/1212.",
       "Axis 4 — Ghardaïa Archives (via local researcher): Check ANA-Ghardaïa Box 343 and post-1898 rabbinical registers / Box 361 for birth entries of Zarika Zouka (1899), Mezoza (1901), Eliyahou (1903), and deaths of Avraham (1930) & Nina (1935).",
     ],
   },
@@ -534,9 +534,9 @@ export const avrahamNinaZenouStoryEn: PersonStoryData = personStoryDataSchema.pa
         note: 'Family-tree source for "Rachel Zano" (Ben-Zion\'s sister); physical check required to resolve discrepancy with balouka.net (Rachel × Avraham Oubay Lahyani).',
       },
       {
-        title: "Archives nationales d'outre-mer (ANOM) — Aflou & Ghardaïa Finding Aids",
-        url: "https://francearchives.gouv.fr/fr/findingaid/03e028e1dc50d634c91b0ea7fc41000763a3e9ab",
-        note: "Maps Sous-préfecture d'Aflou (1942–1960), ANOM 81F/1212, and GGA 21J 1–8 for follow-up archival queries.",
+        title: "Archives nationales d'outre-mer (ANOM) & Ghardaïa Early Civil Records (info_800_ghardaia.pdf)",
+        url: "https://notrejournal.info/IMG/pdf/info_800_ghardaia.pdf",
+        note: "Proves that (1895) ZENOU Samuel is a birth entry (Naissances relevées, father's occupation Commerçant) rather than a death, and maps ANOM Ghardaïa registers (1882–1905, incl. registre 11984).",
       },
     ],
   },

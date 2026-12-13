@@ -771,6 +771,11 @@ export const podlowskiStoryHe: PodlowskiStoryData = {
       status: "רמז 'אח Reiter' בסנט לואיס (קובה #262) ובן־דוד בברוקלין; אוטוביוגרפיית YIVO #532",
       source: "מפקד 1940 (6409 Enright Ave, St. Louis) + מניפסט SS President Pierce + Yugfor #532",
     },
+    {
+      item: "לידת משה אליעזר (Ujazd 1873/63) ונישואי טומשוב (1892/24)",
+      status: "אותרו באינדקס JRI-Poland (מיקרופילם 1,733,564 מאומת ב־JewishGen) — סריקת אקטה 63 תחשוף את שם אשת שלמה זלמן",
+      source: "JRI-Poland (Ujazd 1873/63; Tomaszów 1892/24, 1894/9) + AP Warszawa Łowicz (לישקוביץ)",
+    },
   ],
   sources: [
     { id: 1, title: "יד ושם — דף עד: משה אליעזר פודלובסקי (1872–1942)", linkLabel: "collections.yadvashem.org/en/names/847877", url: "https://collections.yadvashem.org/en/names/847877" },
@@ -811,6 +816,8 @@ export const podlowskiStoryHe: PodlowskiStoryData = {
     { id: 36, title: "הארכיון היהודי האמריקאי (AJA) — MS-361, Box J1, item 87 (Ruchla and daughter Rywka)", linkLabel: "collections.americanjewisharchives.org/ms0361j", url: "http://collections.americanjewisharchives.org/ms/ms0361/ms0361j.html" },
     { id: 37, title: "יד ושם — תערוכת פיוטרקוב טריבונלסקי (תצלום Ruchla Rywka Pudlowska)", linkLabel: "yadvashem.org/piotrkow-trybunalski", url: "https://www.yadvashem.org/communities/piotrkow-trybunalski/german-occupation.html" },
     { id: 38, title: "ארכיון YIVO — אינדקס אוטוביוגרפיות נוער (Pudlowski, פיוטרקוב 1939, Yugfor #532)", linkLabel: "YIVO Yugfor #532 (j-roots)", url: "https://forum.j-roots.info/download/file.php?id=58793" },
+    { id: 39, title: "רשימת מיקרופילמים JewishGen — אימות אוסף Ujazd (Łódź) BMD 1871–1877 (מיקרופילם 1,733,564)", linkLabel: "jewishgen.org/infofiles/Poland/NewMicrofilms", url: "https://www.jewishgen.org/infofiles/Poland/NewMicrofilms.htm" },
+    { id: 40, title: "ארכיון פיוטרקוב — ספר תושבי וולבוז׳ 131 (Berek נ׳ 1820, פטירת Hana 1851) ו־198", linkLabel: "AP Piotrków — Wolbórz Residents", url: "https://www.piotrkow-tryb.ap.gov.pl/index.php?c=getfile&id=155" },
   ],
   colophon:
     "תיק תוכן זה הופק מדגימה מאומתת של family_tree_DB (דצמבר 2026) בשילוב עדות משפחתית מפי רחל (רושל) אייזנשטט ואימותי ארכיון ישירים.",

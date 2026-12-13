@@ -604,5 +604,132 @@
     "storySlugs": ["yosef-elbaz", "bentzion-elbaz"],
     "notes": "תרשים משפחתי ידני המפרט את שלושת נישואי הרב יוסף אלבז (אישה ממרוקו, גמורה, ונג׳מה) ואת ענפי ילדי גמורה: רחל וזנו, עישה ורבי עמראן צבאן/סבן, בן ציון ונג׳מה זנו, מרדכי ולבנה, והרב אברהם אלבז משתי נשותיו (דדה/דרה ועזיזה). כולל הערות כתב יד הטעונות אימות: זלו/עלי זנו, דדה/דרה אלבז, אשר/אושר אלבז.",
     "tags": ["elbaz", "saban", "zano", "family-chart", "oral-history"]
+  },
+  {
+    "id": "src-brickwalls-gdocs-report-2026",
+    "title": "מחקר גנאלוגי מבוסס־מקורות לפריצת חמשת קירות הלבנים המשפחתיים — דוח מקור (Google Docs)",
+    "kind": "other",
+    "archive": "Google Docs (מחקר פנימי)",
+    "date": "2026-12-13",
+    "url": "https://docs.google.com/document/d/15cYmDVrl-8AnfCXb6oMqsHlXe5zhnXngnsD2HYYrLuE/edit",
+    "personIds": [
+      "eissenstat-anna-1865",
+      "eissenstat-harry-1895",
+      "eissenstat-jacob-1892",
+      "eissenstat-sophie-miller-1895",
+      "rubin-abraham",
+      "rubin-anna",
+      "gordon-zeev",
+      "gordon-hinda",
+      "gordon-max",
+      "kader-leib",
+      "tomaszower-moishe-luzer",
+      "pudlowski-shlomo-zalman",
+      "pudlowski-zalman",
+      "481d8d88-0209-49ad-8d06-6601689f7b34",
+      "nina-zenou-sebban"
+    ],
+    "storySlugs": [
+      "paul-eissenstat",
+      "bernard-eissenstat",
+      "zalman-pudlowski",
+      "avraham-nina-zenou",
+      "najma-elbaz"
+    ],
+    "notes": "דוח מחקר רוחבי משולב בקרת עמיתים הממפה חמישה ענפים: אייזנשטט–רוגצ׳בסקי, רובין (ראדושקוביץ׳), קאדר–שטארף–גורדון, פודלובסקי ושורשי גרדאיה.",
+    "tags": ["brick-walls", "deep-research", "report", "peer-review"]
+  },
+  {
+    "id": "src-eissenstat-mthope-range9-bethsholom",
+    "title": "תעתיקי מצבות Mount Hope Range 9a/9c (Karen E. Dau), לוחות יארצייט Beth Sholom ומדריכי רוצ׳סטר (1932–1943)",
+    "kind": "archive_record",
+    "archive": "Monroe County NY Genealogy / Beth Sholom Rochester / National Jewish Post",
+    "date": "1932–1983",
+    "url": "https://mcnygenealogy.com/cem/mthope-range-9a.htm",
+    "personIds": [
+      "eissenstat-anna-1865",
+      "eissenstat-harry-1895",
+      "eissenstat-jacob-1892",
+      "eissenstat-sophie-miller-1895",
+      "eissenstat-william-1900",
+      "eissenstat-marcia-1902",
+      "eissenstat-lena",
+      "rogachefsky-nathan-1890"
+    ],
+    "storySlugs": ["paul-eissenstat", "bernard-eissenstat"],
+    "notes": "מאמת שנות חיים במצבות Mount Hope Range 9a/9c (אנה 1867–1951, ג׳ייקוב 1892–1955, סופי 1895–1951 ללא [Hebrew]; הארי 1895–1962, ויליאם 1900–1983, מרסיה 1902–1971, לינה 1894–1982 ונתן 1890–1955 עם [Hebrew]), יארצייט סופי 9.10.1951 ואנה 29.7.1951 ב־Beth Sholom, ושם נעורי סופי Miller.",
+    "tags": ["eissenstat", "rogachefsky", "mount-hope", "beth-sholom", "rochester"]
+  },
+  {
+    "id": "src-rubin-radoshkovichi-ellis-rochester",
+    "title": "אשכול מהגרי ראדושקוביץ׳ באליס איילנד (1905–1910), מדריכי רוצ׳סטר (33/18/31 Thomas St.) וחלקת Gideon Lodge #785",
+    "kind": "archive_record",
+    "archive": "Eilat Gordin Levitan Radoshkovichi Table / Rochester City Directories / MCNY Britton Road",
+    "date": "1905–1948",
+    "url": "http://www.eilatgordinlevitan.com/radoshkovichi/r_pages/r_ellis.html",
+    "personIds": [
+      "rubin-abraham",
+      "rubin-anna",
+      "rubin-barney",
+      "rubin-jacob",
+      "rubin-isadore",
+      "eissenstat-nellie-1900"
+    ],
+    "storySlugs": ["paul-eissenstat", "bernard-eissenstat"],
+    "notes": "מאמת את Peretz Rubin (1905, בן 35), Abram Rubin (1907, בן 35) והילדים Neche (9), Berl (7) ו־Jankel (3) ב־1910 מראדושקוביץ׳; מאתר את Abram & Annie Rubin, Isadore ו־Jacob ברחוב 33/18/31 Thomas St. ברוצ׳סטר (1931–1943); ומתקן 50 Hyer St. ל־50 Pryor St.",
+    "tags": ["rubin", "radoshkovichi", "ellis-island", "rochester", "britton-road"]
+  },
+  {
+    "id": "src-gordon-kader-stoneroad-geni",
+    "title": "תעתיקי מצבות Stone Road Cemetery (רוצ׳סטר) ופרופיל Geni: Josel David Kader (ציטוט LitvakSIG 1887)",
+    "kind": "archive_record",
+    "archive": "MCNY Genealogy (Stone Road) / Geni.com",
+    "date": "1887–1940",
+    "url": "https://mcnygenealogy.com/cem/stone-road-1.htm",
+    "personIds": [
+      "gordon-zeev",
+      "gordon-hinda",
+      "gordon-max",
+      "kader-leib",
+      "kader-beylya-chasya-1844"
+    ],
+    "storySlugs": ["paul-eissenstat"],
+    "notes": "תעתיק מצבות Stone Road מאמת ממקור ראשוני: Wolf Gordon (1851–1916), Hinda Gordon (1856–1940) ו־Max Gordon (1890–1928). פרופיל Geni (6000000005953491022) מצטט את רשימת פומפיאן 1887 ומתעד 4 נשים סביב לייב קאדר (כולל Khaiai Mera Aizman ו־No Name) — כרמז משני עד שליפה מ־ALD.",
+    "tags": ["gordon", "kader", "stone-road", "pumpenai", "geni"]
+  },
+  {
+    "id": "src-pudlowski-jri-ujazd-tomaszow-lowicz",
+    "title": "אינדקס JRI-Poland (אוייזד 1873/63, טומשוב 1892/24 ו־1894/8–9), מיקרופילם 1,733,564, ארכיון פיוטרקוב וולבוז׳ 131 ו־EHRI לוביץ׳",
+    "kind": "archive_record",
+    "archive": "JRI-Poland / JewishGen Microfilms / AP Piotrków / Szukaj w Archiwach / EHRI",
+    "date": "1820–1939",
+    "url": "https://www.jewishgen.org/infofiles/Poland/NewMicrofilms.htm",
+    "personIds": [
+      "tomaszower-moishe-luzer",
+      "tomaszower-rochel-glaezer",
+      "pudlowski-shlomo-zalman",
+      "pudlowski-zalman"
+    ],
+    "storySlugs": ["zalman-pudlowski"],
+    "notes": "אומת ישירות כי מיקרופילם 1,733,564 מכיל את Ujazd BMD 1871–1877 (אקטה 63/1873: Mosiek Lejzer Pudlowski). אינדקס JRI-Poland מתעד נישואי משה אליעזר ורוחלה גלייס בטומשוב 1892/24 ולידת זלמן דוד 1894/9. הצלבת וולבוז׳ 131 (Berek 1820 × Hana נפ׳ 13.6.1851), תיק לודז׳ 39/221/0/4.19/111392, וארכיון לישקוביץ בסניף לוביץ׳.",
+    "tags": ["pudlowski", "ujazd", "tomaszow", "wolborz", "lowicz", "jri-poland"]
+  },
+  {
+    "id": "src-zenou-ghardaia-onomastics-pdf-1895",
+    "title": "מחקר אונומסטי (Hamsa / VitaminEDZ), רישומי גרדאיה המוקדמים (info_800_ghardaia.pdf) וביקורת balouka.net",
+    "kind": "book",
+    "archive": "OpenEdition Hamsa / notrejournal.info / ANOM / balouka.net",
+    "date": "1882–1915",
+    "url": "https://notrejournal.info/IMG/pdf/info_800_ghardaia.pdf",
+    "personIds": [
+      "zenou-leghouati-yehouda-1795",
+      "bat-bihi-1795",
+      "481d8d88-0209-49ad-8d06-6601689f7b34",
+      "nina-zenou-sebban",
+      "lahyani-mordechai-1813"
+    ],
+    "storySlugs": ["avraham-nina-zenou", "najma-elbaz"],
+    "notes": "מאמת אונומסטית ש־Bihi = קיצור של אברהם (Bat-Bihi = פטרונים) ו־Leghouati = מלגואט; מוכיח ש־(1895) ZENOU Samuel הוא רישום לידה (לא פטירה); ומתעד חילוץ ישיר של balouka.net IND=16935/14780 שבו לשוניות Sources/Documents ריקות.",
+    "tags": ["zenou", "ghardaia", "onomastics", "anom", "balouka"]
   }
 ]

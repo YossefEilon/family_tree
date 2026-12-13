@@ -4,7 +4,7 @@ status: active
 personIds: [481d8d88-0209-49ad-8d06-6601689f7b34, nina-zenou-sebban, 60c70add-70a8-4f2f-a193-b255a0a042d4, 1a6bd34c-547f-468f-9562-79ebaf8f6a5c, a7b8534c-3aa2-46ff-871e-c23188b33393, caecd87a-f36b-4061-ba73-2cdd1b0683b4, c7e3984a-4082-4c2a-901f-f5f6b8b10c6c, zenou-bihi-1820, bat-amar-messaouda, sebban-babi-nissim-1835, lahyani-aicha-alice-1842]
 storySlugs: [avraham-nina-zenou, najma-elbaz, bentzion-elbaz, yosef-elbaz]
 tags: [zenou, sebban, elbaz, ghardaia, mzab, aflou, bnei-brak, deep-research]
-updatedAt: 2026-12-12
+updatedAt: 2026-12-13
 summary: "סיכום מלא של דוח המחקר הארכיוני־גנאלוגי (12.12.2026) על אברהם זנו־ביהי ונינה סבן־בבי: שחזור 4 דורות בגרדאיה, 7 ילדיהם, פתרון 3 סתירות (ANA-Ghardaïa 343, נג׳מה = זריקה זוקה + מצבת פוניבז׳, הפרדת אברהם ברהים זנו מאפלו), סתירת רחל אלבז ומפת דרכים."
 ---
 
@@ -42,3 +42,9 @@ summary: "סיכום מלא של דוח המחקר הארכיוני־גנאלו�
 - `asm-elbaz-003` (**בבדיקה / `prob`**) — פער תשי״ד (1954) מול תשי״ז (1957) אצל סעדה (כעת עם גיל כ״ז / לידה ~1926–1927).
 - `asm-elbaz-011` (**פתוח / `lead`**) — סתירת רחל אלבז (`"רחל זנו"` מול אברהם אובאי לחיאני).
 - `asm-elbaz-012` (**פתוח / `prob`**) — אימות ראשוני לשנות חיי אברהם (1848–1930) ונינה (1855–1935) ולדור הסבים יהודה זנו לגואטי (`~1795`) ובת־ביהי.
+
+## 6. עדכון דוח חמשת קירות הלבנים (13.12.2026 — `src-brickwalls-gdocs-report-2026`, `src-zenou-ghardaia-onomastics-pdf-1895`)
+- **אימות אונומסטי מלא**: `Bihi` הוא קיצור אמזיגי/ברברי־ערבי של `Ibrāhīm` (אברהם) — ולכן **`Bat-Bihi` היא פטרונים ("בת אברהם") ולא שם משפחה** (*Hamsa Journal*, *VitaminEDZ*); `Leghouati` מציין מוצא מהנווה/העיר **לגואט (Laghouat)**.
+- **ביקורת מקורות על `balouka.net`**: חילוץ ישיר של הכרטיסיות **`IND=16935`** ו־**`IND=14780`** אימת כי לשוניות `Sources` ו־`Documents` ריקות לחלוטין; לכן כל נתוני טרום־1882 מ־`balouka.net` מסווגים כ**רמז משני לא ממוסמך** עד לאימותם ב־ANOM (`registre 11984` ל־1887 ומקביליו) וב־SCEC נאנט (פטירות 1930, 1935).
+- **תיקון רישום `ZENOU Samuel (1895)`**: חילוץ ישיר של `info_800_ghardaia.pdf` הוכיח כי הרשומה `(1895) ZENOU Samuel (Commerçant)` היא **רישום לידה** (`Naissances relevées`, מקצוע האב סוחר) ולא פטירה.
+- **תיעוד ועד הקהילה בגרדאיה (1915)**: `Youda ben Bihi Zenou` כיהן לצד הנשיא `Mardochée ben Aron Lahayni` (נפרד לחלוטין ממרדכי לחיאני שנפטר ב־1886).
