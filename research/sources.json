@@ -197,6 +197,7 @@
       "36107051-6bd9-4023-8519-476a39bce9e2",
       "7b1824e6-d733-45d8-9ebc-853acbdf273f",
       "16414753-7297-44c3-8e30-e7e0243033a5",
+      "peretz-saban",
       "eliyahu-ben-amran-tzaban"
     ],
     "storySlugs": ["yosef-elbaz", "bentzion-elbaz"],
@@ -514,5 +515,53 @@
     "storySlugs": [],
     "notes": "משוב ישיר מן המשפחה המאשר כי שלום וסולטנה שריקי (הוריה של פרלה אמזלג בקזבלנקה) לא עלו לישראל ואינם קבורים בבית העלמין באשדוד; רשומות הקבורה מ'בזיכרון' (כולל פטירת סולטנה ב־02.03.1981) ותיק Geni של מרדכי ועיישה-אליס שריקי שויכו בטעות עקב דמיון שמות.",
     "tags": ["chriqui", "casablanca", "correction", "family-testimony"]
+  },
+  {
+    "id": "src-chelouche-wikipedia-david-yosef",
+    "title": "ויקיפדיה העברית — הרב דוד שלוש (מרקש) והרב יוסף שלוש",
+    "kind": "web",
+    "archive": "Wikipedia (he.wikipedia.org)",
+    "url": "https://he.wikipedia.org/wiki/%D7%93%D7%95%D7%93_%D7%A9%D7%9C%D7%95%D7%A9_(%D7%9E%D7%A8%D7%A7%D7%A9)",
+    "personIds": [
+      "rabbi-yehiya-ben-chelouche",
+      "rabbi-david-chelouche-marrakesh",
+      "sultana-chelouche",
+      "rabbi-yosef-chelouche"
+    ],
+    "storySlugs": ["yosef-elbaz"],
+    "notes": "מתעד את אביו של הרב דוד שלוש (ר׳ יחיא בן־שלוש מריסאני שבתאפילאלת), לידתו (~1803), פטירתו בי״ג בכסלו תרנ״ג (2.12.1892) וקבורתו במרקש, וכן את עליית אלמנתו סולטנה לירושלים ב־1903 עם הרב יוסף יצחק שלוש ודדה.",
+    "tags": ["chelouche", "marrakesh", "tafilalt", "wikipedia"]
+  },
+  {
+    "id": "src-azran-tidhar-vol10-p3620",
+    "title": "אנציקלופדיה לחלוצי הישוב ובוניו, דוד תדהר — כרך 10 עמ׳ 3620 (משפחת הרב שמואל ונסים דוד עזראן)",
+    "kind": "book",
+    "archive": "ספריית תורו (Touro College Libraries — Tidhar)",
+    "url": "https://www.tidhar.tourolib.org/tidhar/view/10/3620",
+    "personIds": [
+      "rabbi-mordechai-azran",
+      "yair-ezra",
+      "rabbi-shmuel-azran",
+      "rika-azran",
+      "rabbi-nissim-azran"
+    ],
+    "storySlugs": [],
+    "notes": "מתעד את הרב שמואל עזראן (בן הרב מרדכי עזראן, חבר בית דין ביפו) ואת אשתו ריקה (בת יאיר עזרא), עלייתם ממראקש לארץ ישראל ב־1902, לימודיו בבית אל וכהונתו כאב בית־דין לעדת המערבים בירושלים וכאביו של הרב נסים דוד עזראן.",
+    "tags": ["azran", "ezra", "marrakesh", "jerusalem", "tidhar"]
+  },
+  {
+    "id": "src-eliyahu-wikipedia-salman-mordechai",
+    "title": "ויקיפדיה העברית — הרב סלמאן אליהו והראשון לציון הרב מרדכי אליהו",
+    "kind": "web",
+    "archive": "Wikipedia (he.wikipedia.org)",
+    "url": "https://he.wikipedia.org/wiki/%D7%A1%D7%9C%D7%9E%D7%90%D7%9F_%D7%90%D7%9C%D7%99%D7%94%D7%95",
+    "personIds": [
+      "rabbi-salman-eliyahu",
+      "mazal-eliyahu",
+      "rabbi-mordechai-eliyahu"
+    ],
+    "storySlugs": [],
+    "notes": "מתעד את הרב סלמאן אליהו (1872 / ח׳ בסיוון תרל״ב – 4.10.1940 / ב׳ בתשרי תש״א), תלמיד הבן איש חי בבגדאד ומחבר 'כרם שלמה', עלייתו ב־1919 לישיבת 'רחובות הנהר', ואת אשתו מזל לבית צדקה (אחות הרב יהודה צדקה ונכדת אחות הבן איש חי), הורי הרב מרדכי אליהו.",
+    "tags": ["eliyahu", "baghdad", "jerusalem", "wikipedia"]
   }
 ]

@@ -386,5 +386,42 @@
       "research/assumptions.json",
       "research/changelog.json"
     ]
+  },
+  {
+    "id": "chg-2026-12-13-brick-walls-ancestors",
+    "date": "2026-12-13",
+    "type": "tree_update",
+    "title": "חיבור שורשי הורים וסבים מאומתים ל־4 דמויות 'קירות לבנים' (שלוש, עזראן, אליהו, צבאן)",
+    "summary": "נוספו 10 צמתי הורים וסבים מאומתים ו־13 קשרי משפחה ל־Google Sheet החי עבור הרב יוסף שלוש (3 צמתים: ר׳ יחיא בן־שלוש, הרב דוד שלוש ממרקש, סולטנה שלוש), הרב נסים דוד עזראן (4 צמתים: הרב מרדכי עזראן, יאיר עזרא, הרב שמואל עזראן, ריקה עזראן), הרב מרדכי אליהו (2 צמתים: הרב סלמאן אליהו, מזל אליהו) ורבי עמראן צבאן (פרץ צבאן), עם תרגום דו־לשוני מלא ורישום מקורות בכספת המחקר.",
+    "personIds": [
+      "rabbi-yosef-chelouche",
+      "rabbi-yehiya-ben-chelouche",
+      "rabbi-david-chelouche-marrakesh",
+      "sultana-chelouche",
+      "rabbi-nissim-azran",
+      "rabbi-mordechai-azran",
+      "yair-ezra",
+      "rabbi-shmuel-azran",
+      "rika-azran",
+      "rabbi-mordechai-eliyahu",
+      "rabbi-salman-eliyahu",
+      "mazal-eliyahu",
+      "16414753-7297-44c3-8e30-e7e0243033a5",
+      "peretz-saban"
+    ],
+    "storySlugs": [
+      "yosef-elbaz"
+    ],
+    "assumptionIds": [],
+    "sourceIds": [
+      "src-chelouche-wikipedia-david-yosef",
+      "src-azran-tidhar-vol10-p3620",
+      "src-eliyahu-wikipedia-salman-mordechai",
+      "src-elbaz-vayikach-amram-nli"
+    ],
+    "affectedFiles": [
+      "research/sources.json",
+      "research/changelog.json"
+    ]
   }
 ]
