@@ -89,4 +89,45 @@ describe("deterministic layout", () => {
 
     expect(layout.people.find(person => person.id === "partner-a-parent")!.y).toBe(layout.people.find(person => person.id === "partner-b-parent")!.y);
   });
+
+  it("places a person with two spouses in the center and anchors each child to its specific couple", () => {
+    const graph = {
+      people: [
+        { id: "husband", familyId: "default", name: "בעל", birthYear: 1860, isAlive: false, gender: "male" as const },
+        { id: "wife1", familyId: "default", name: "אישה א", birthYear: 1865, isAlive: false, gender: "female" as const },
+        { id: "wife2", familyId: "default", name: "אישה ב", birthYear: 1875, isAlive: false, gender: "female" as const },
+        { id: "child-w1", familyId: "default", name: "ילד מאישה א", birthYear: 1890, isAlive: false, gender: "male" as const },
+        { id: "child-w2", familyId: "default", name: "ילד מאישה ב", birthYear: 1900, isAlive: false, gender: "female" as const },
+      ],
+      relationships: [
+        { familyId: "default", sourceId: "husband", targetId: "wife1", type: "spouse" as const },
+        { familyId: "default", sourceId: "husband", targetId: "wife2", type: "spouse" as const },
+        { familyId: "default", sourceId: "husband", targetId: "child-w1", type: "parent" as const },
+        { familyId: "default", sourceId: "wife1", targetId: "child-w1", type: "parent" as const },
+        { familyId: "default", sourceId: "husband", targetId: "child-w2", type: "parent" as const },
+        { familyId: "default", sourceId: "wife2", targetId: "child-w2", type: "parent" as const },
+      ],
+    };
+
+    const layout = calculateFamilyLayout(graph, 1200);
+    const byId = new Map(layout.people.map(p => [p.id, p]));
+    const husband = byId.get("husband")!;
+    const wife1 = byId.get("wife1")!;
+    const wife2 = byId.get("wife2")!;
+    const childW1 = byId.get("child-w1")!;
+    const childW2 = byId.get("child-w2")!;
+
+    expect(wife1.y).toBe(husband.y);
+    expect(wife2.y).toBe(husband.y);
+    expect(wife1.x).toBeLessThan(husband.x);
+    expect(husband.x).toBeLessThan(wife2.x);
+    expect(childW1.x).toBeLessThan(childW2.x);
+
+    const edgeW1 = layout.relationships.find(r => r.type === "parent" && r.targetId === "child-w1")!;
+    const edgeW2 = layout.relationships.find(r => r.type === "parent" && r.targetId === "child-w2")!;
+    expect(edgeW1.parentIds?.slice().sort()).toEqual(["husband", "wife1"]);
+    expect(edgeW2.parentIds?.slice().sort()).toEqual(["husband", "wife2"]);
+    expect(edgePath(edgeW1, layout.people)).toContain(`M ${(husband.x + wife1.x) / 2}`);
+    expect(edgePath(edgeW2, layout.people)).toContain(`M ${(husband.x + wife2.x) / 2}`);
+  });
 });

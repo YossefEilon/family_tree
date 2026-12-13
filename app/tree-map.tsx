@@ -1519,12 +1519,17 @@ export default function TreeMap({
             if (!path) return null;
 
             const edgeKey = `${r.sourceId}|${r.targetId}`;
-            const onPath = highlightedPath !== null && highlightedPath.edgeKeys.has(edgeKey);
+            const candidateKeys = r.type === "parent" && r.parentIds?.length
+              ? r.parentIds.map(pid => `${pid}|${r.targetId}`)
+              : [edgeKey];
+            const hasAnyEdgeKey = (set?: Set<string>) => Boolean(set && candidateKeys.some(key => set.has(key)));
+
+            const onPath = highlightedPath !== null && hasAnyEdgeKey(highlightedPath.edgeKeys);
             const pathDimmed = highlightedPath !== null && !onPath;
 
-            const isAncestorEdge = lineageTrace !== null && lineageTrace.ancestorEdgeKeys.has(edgeKey);
-            const isDescendantEdge = lineageTrace !== null && lineageTrace.descendantEdgeKeys.has(edgeKey);
-            const isSpouseEdge = lineageTrace !== null && lineageTrace.spouseEdgeKeys.has(edgeKey);
+            const isAncestorEdge = lineageTrace !== null && hasAnyEdgeKey(lineageTrace.ancestorEdgeKeys);
+            const isDescendantEdge = lineageTrace !== null && hasAnyEdgeKey(lineageTrace.descendantEdgeKeys);
+            const isSpouseEdge = lineageTrace !== null && hasAnyEdgeKey(lineageTrace.spouseEdgeKeys);
             const isLineageHighlighted = isAncestorEdge || isDescendantEdge || isSpouseEdge;
             const lineageDimmed = lineageTrace !== null && !isLineageHighlighted;
 
@@ -1543,7 +1548,7 @@ export default function TreeMap({
                     lineageDimmed ? "lineage-dimmed" : "",
                     onPath ? "path-highlighted" : "",
                     pathDimmed ? "path-dimmed" : "",
-                    pendingRelationshipKeys?.has(edgeKey) ? "pending-edge" : "",
+                    candidateKeys.some(key => pendingRelationshipKeys?.has(key)) ? "pending-edge" : "",
                   ]
                     .filter(Boolean)
                     .join(" ")}

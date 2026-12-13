@@ -423,5 +423,28 @@
       "research/sources.json",
       "research/changelog.json"
     ]
+  },
+  {
+    "id": "chg-2026-12-13-yosef-elbaz-multi-spouse-split",
+    "date": "2026-12-13",
+    "type": "tree_update",
+    "title": "פיצול משה ישן אלבאז (הבן) מגמורה אלבז אל אשתו הראשונה של רבי יוסף אלבאז",
+    "summary": "ב־Google Sheet החי הוסף צומת 'אשתו הראשונה (מרוקו)' (yosef-elbaz-first-wife) כבת זוגו של המקובל רבי יוסף אלבאז (60756090-6629-4f88-a2d9-5ef24f4c0953), והועבר קשר האימהות של משה ישן אלבאז (הבן) (moshe-yeshan-elbaz-jr) מגמורה אלבז אל אשתו הראשונה במרוקו, בהתאם למסורת השושלת המתועדת בסיפור החיים yosef-elbaz.",
+    "personIds": [
+      "60756090-6629-4f88-a2d9-5ef24f4c0953",
+      "74a0f66c-10b9-4e9d-8e45-37ef034d68c6",
+      "yosef-elbaz-first-wife",
+      "moshe-yeshan-elbaz-jr"
+    ],
+    "storySlugs": [
+      "yosef-elbaz"
+    ],
+    "assumptionIds": [],
+    "sourceIds": [
+      "src-elbaz-vayikach-amram-nli"
+    ],
+    "affectedFiles": [
+      "research/changelog.json"
+    ]
   }
 ]

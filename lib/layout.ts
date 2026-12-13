@@ -98,6 +98,38 @@ function assignLevels(units: Unit[]): void {
   });
 }
 
+function orderUnitPeople(people: Person[], relationships: Relationship[]): Person[] {
+  const byBirth = [...people].sort((a, b) => (a.birthYear ?? 9999) - (b.birthYear ?? 9999) || a.id.localeCompare(b.id));
+  if (byBirth.length <= 2) return byBirth;
+
+  const memberIds = new Set(byBirth.map(p => p.id));
+  const spouseDegree = new Map<string, number>();
+  for (const r of relationships) {
+    if (r.type !== "spouse") continue;
+    if (memberIds.has(r.sourceId) && memberIds.has(r.targetId)) {
+      spouseDegree.set(r.sourceId, (spouseDegree.get(r.sourceId) ?? 0) + 1);
+      spouseDegree.set(r.targetId, (spouseDegree.get(r.targetId) ?? 0) + 1);
+    }
+  }
+
+  // Place the shared hub person in the center with spouses on either side so
+  // each marriage arc stays adjacent without crossing intermediate cards.
+  const pivot = [...byBirth].sort(
+    (a, b) =>
+      (spouseDegree.get(b.id) ?? 0) - (spouseDegree.get(a.id) ?? 0) ||
+      (a.birthYear ?? 9999) - (b.birthYear ?? 9999) ||
+      a.id.localeCompare(b.id),
+  )[0];
+  const others = byBirth.filter(p => p.id !== pivot.id);
+  const left: Person[] = [];
+  const right: Person[] = [];
+  others.forEach((person, index) => {
+    if (index % 2 === 0) left.unshift(person);
+    else right.push(person);
+  });
+  return [...left, pivot, ...right];
+}
+
 /** Deterministic family-unit layout: spouses share a row, descendants flow downward. */
 export function calculateFamilyLayout(graph: FamilyGraph, viewportWidth = 1200): LayoutResult {
   const units: Unit[] = [], byPerson = new Map<string, Unit>();
@@ -105,10 +137,27 @@ export function calculateFamilyLayout(graph: FamilyGraph, viewportWidth = 1200):
     if (byPerson.has(person.id)) continue;
     const members = new Set<string>([person.id]), queue = [person.id];
     while (queue.length) { const current = queue.shift()!; graph.relationships.filter(r => r.type === "spouse" && (r.sourceId === current || r.targetId === current)).forEach(r => { const other = r.sourceId === current ? r.targetId : r.sourceId; if (!members.has(other) && graph.people.some(p => p.id === other)) { members.add(other); queue.push(other); } }); }
-    const people = [...members].map(id => graph.people.find(p => p.id === id)!).sort((a,b) => (a.birthYear ?? 9999) - (b.birthYear ?? 9999));
+    const people = orderUnitPeople([...members].map(id => graph.people.find(p => p.id === id)!), graph.relationships);
     const unit: Unit = { people, children: [], parents: [], level: 0, width: people.length * SPOUSE_GAP, treeWidth: 0, centerX: 0 }; people.forEach(p => byPerson.set(p.id, unit)); units.push(unit);
   }
   for (const r of graph.relationships.filter(r => r.type === "parent")) { const parent = byPerson.get(r.sourceId), child = byPerson.get(r.targetId); if (parent && child && parent !== child && !child.parents.includes(parent)) { child.parents.push(parent); parent.children.push(child); } }
+
+  // Order children of multi-spouse units by the horizontal position of their
+  // specific parents within the unit so each spouse's branch stays on her side.
+  for (const unit of units) {
+    if (unit.people.length <= 2 || unit.children.length <= 1) continue;
+    const indexInUnit = new Map(unit.people.map((p, idx) => [p.id, idx]));
+    const parentAnchorIndex = (childUnit: Unit): number => {
+      const childIds = new Set(childUnit.people.map(p => p.id));
+      const indices = graph.relationships
+        .filter(r => r.type === "parent" && indexInUnit.has(r.sourceId) && childIds.has(r.targetId))
+        .map(r => indexInUnit.get(r.sourceId)!);
+      if (!indices.length) return (unit.people.length - 1) / 2;
+      return indices.reduce((sum, idx) => sum + idx, 0) / indices.length;
+    };
+    unit.children.sort((a, b) => parentAnchorIndex(a) - parentAnchorIndex(b));
+  }
+
   assignLevels(units);
   const roots = units.filter(u => !u.parents.length);
   const width = (u: Unit): number => { if (!u.children.length) return u.treeWidth = u.width; const children = u.children.filter(c => c.parents[0] === u); const total = children.reduce((n,c) => n + width(c), 0) + Math.max(0, children.length - 1) * 40; return u.treeWidth = Math.max(u.width, total); }; roots.forEach(width);
@@ -147,6 +196,7 @@ export function calculateFamilyLayout(graph: FamilyGraph, viewportWidth = 1200):
   const min = Math.min(...raw.map(p => p.x)), max = Math.max(...raw.map(p => p.x)); const shift = viewportWidth/2 - (min+max)/2; raw.forEach(p => p.x += shift);
   // Render one connector per parent unit and child. The persisted graph still
   // keeps both parent relationships; parentIds only describes the visual edge.
+  // For multi-spouse units (3+ people), anchor only to the child's actual parents.
   const groupedParents = new Map<string, LayoutRelationship>();
   for (const relationship of graph.relationships.filter(r => r.type === "parent")) {
     const parentUnit = byPerson.get(relationship.sourceId);
@@ -157,7 +207,10 @@ export function calculateFamilyLayout(graph: FamilyGraph, viewportWidth = 1200):
     if (existing) {
       existing.parentIds = [...new Set([...(existing.parentIds ?? []), relationship.sourceId])];
     } else {
-      groupedParents.set(key, { ...relationship, parentIds: [...parentUnit.people.map(p => p.id)] });
+      const parentIds = parentUnit.people.length <= 2
+        ? [...parentUnit.people.map(p => p.id)]
+        : [relationship.sourceId];
+      groupedParents.set(key, { ...relationship, parentIds });
     }
   }
   const relationships: LayoutRelationship[] = [];
@@ -181,11 +234,12 @@ export function edgePath(r: LayoutRelationship, people: PositionedPerson[], styl
   const s = people.find(p => p.id === r.sourceId), t = people.find(p => p.id === r.targetId);
   if (!s || !t) return null;
   if (r.type === "spouse") {
+    const hopOffset = Math.max(0, Math.round(Math.abs(s.x - t.x) / SPOUSE_GAP) - 1) * 32;
     if (style === "orthogonal") {
-      const y = s.y + 36;
+      const y = s.y + 36 + hopOffset;
       return `M ${s.x} ${s.y} L ${s.x} ${y} L ${t.x} ${y} L ${t.x} ${t.y}`;
     }
-    return `M ${s.x} ${s.y} Q ${(s.x+t.x)/2} ${s.y+70} ${t.x} ${t.y}`;
+    return `M ${s.x} ${s.y} Q ${(s.x+t.x)/2} ${s.y + 70 + hopOffset * 2} ${t.x} ${t.y}`;
   }
   const parentPeople = (r.parentIds ?? [r.sourceId]).map(id => people.find(p => p.id === id)).filter((p): p is PositionedPerson => Boolean(p));
   const sourceX = parentPeople.reduce((sum, person) => sum + person.x, 0) / parentPeople.length;
@@ -203,8 +257,9 @@ export function spouseConnectorMidpoint(r: LayoutRelationship, people: Positione
   if (r.type !== "spouse") return null;
   const s = people.find(p => p.id === r.sourceId), t = people.find(p => p.id === r.targetId);
   if (!s || !t) return null;
+  const hopOffset = Math.max(0, Math.round(Math.abs(s.x - t.x) / SPOUSE_GAP) - 1) * 32;
   return {
     x: (s.x + t.x) / 2,
-    y: style === "orthogonal" ? s.y + 36 : s.y + 35,
+    y: style === "orthogonal" ? s.y + 36 + hopOffset : s.y + 35 + hopOffset,
   };
 }

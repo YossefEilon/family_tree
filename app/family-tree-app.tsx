@@ -55,7 +55,7 @@ import PersonSearchSheet, { searchResultSubtitle } from "./person-search-sheet";
 import ResearchWorkbench from "./research/research-workbench";
 import { CloseIcon, ResearchIcon, UiIcon } from "./ui-icon";
 
-type RelationshipDetails = { hebrewMarriageDate?: string };
+type RelationshipDetails = { hebrewMarriageDate?: string; coParentId?: string };
 
 function newPersonId(): string {
   if (typeof crypto !== "undefined" && "randomUUID" in crypto) return crypto.randomUUID();
@@ -1708,11 +1708,13 @@ function ManagePasswordPanel({ onClose, onSuccess }: { onClose: () => void; onSu
 function AddRelationshipPanel({
   source,
   people,
+  sourceSpouses,
   onClose,
   onCreate,
 }: {
   source: Person;
   people: Person[];
+  sourceSpouses: Person[];
   onClose: () => void;
   onCreate: (
     type: "partner" | "child" | "parent",
@@ -1728,6 +1730,7 @@ function AddRelationshipPanel({
   const [existingFilter, setExistingFilter] = useState("");
   const [draft, setDraft] = useState<NewPersonDetails>({ name: "", gender: "neutral", isAlive: true });
   const [hebrewMarriageDate, setHebrewMarriageDate] = useState("");
+  const [coParentId, setCoParentId] = useState<string>(() => sourceSpouses[0]?.id ?? "");
   const update = <K extends keyof NewPersonDetails>(key: K, value: NewPersonDetails[K]) => setDraft(current => ({ ...current, [key]: value }));
 
   const sourceDisplayName = personName(source, locale);
@@ -1916,6 +1919,20 @@ function AddRelationshipPanel({
           </>
         )}
 
+        {type === "child" && sourceSpouses.length > 1 && (
+          <div className="editor-card">
+            <label className="field full">
+              <span>{t.addRelation.coParentLabel}</span>
+              <select value={coParentId} onChange={e => setCoParentId(e.target.value)}>
+                {sourceSpouses.map(spouse => (
+                  <option key={spouse.id} value={spouse.id}>{personName(spouse, locale)}</option>
+                ))}
+                <option value="">{t.addRelation.noCoParent}</option>
+              </select>
+            </label>
+          </div>
+        )}
+
         <div className="panel-actions full sticky-actions">
           <button type="button" className="button" onClick={onClose}>
             {t.editor.cancel}
@@ -1930,7 +1947,11 @@ function AddRelationshipPanel({
                 type,
                 mode === "existing" ? targetId : null,
                 mode === "new" ? { ...draft, name: (draft.name.trim() || draft.nameEn?.trim() || "") } : null,
-                type === "partner" ? { hebrewMarriageDate: hebrewMarriageDate.trim() || undefined } : undefined
+                type === "partner"
+                  ? { hebrewMarriageDate: hebrewMarriageDate.trim() || undefined }
+                  : type === "child" && sourceSpouses.length > 1
+                    ? { coParentId: coParentId || undefined }
+                    : undefined
               );
             }}
           >
@@ -2575,14 +2596,38 @@ export default function HomePage() {
   }, [activeGraph]);
 
   const marriageDatesByPerson = useMemo(() => {
-    const dates = new Map<string, string>();
+    const byPerson = new Map<string, Array<{ spouseId: string; date: string }>>();
+    const peopleById = new Map(activeGraph.people.map(p => [p.id, p]));
+    const pushDate = (personId: string, spouseId: string, date: string) => {
+      const list = byPerson.get(personId) ?? [];
+      if (!list.some(item => item.spouseId === spouseId && item.date === date)) {
+        list.push({ spouseId, date });
+        byPerson.set(personId, list);
+      }
+    };
     for (const relationship of activeGraph.relationships) {
       if (relationship.type !== "spouse" || !relationship.hebrewMarriageDate) continue;
-      if (!dates.has(relationship.sourceId)) dates.set(relationship.sourceId, relationship.hebrewMarriageDate);
-      if (!dates.has(relationship.targetId)) dates.set(relationship.targetId, relationship.hebrewMarriageDate);
+      pushDate(relationship.sourceId, relationship.targetId, relationship.hebrewMarriageDate);
+      pushDate(relationship.targetId, relationship.sourceId, relationship.hebrewMarriageDate);
     }
-    return dates;
-  }, [activeGraph]);
+    const formatted = new Map<string, string>();
+    for (const [personId, entries] of byPerson) {
+      if (entries.length === 1) {
+        formatted.set(personId, entries[0].date);
+      } else {
+        formatted.set(
+          personId,
+          entries
+            .map(entry => {
+              const spouse = peopleById.get(entry.spouseId);
+              return spouse ? `${entry.date} (${personName(spouse, locale)})` : entry.date;
+            })
+            .join(" · "),
+        );
+      }
+    }
+    return formatted;
+  }, [activeGraph, locale]);
 
   const generationById = useMemo(() => {
     const map = new Map<string, number>();
@@ -2678,7 +2723,12 @@ export default function HomePage() {
     if (!source) return;
     const id = newPerson ? newPersonId() : targetId!;
     const person = newPerson ? { id, familyId: source.familyId, ...newPerson } satisfies Person : null;
-    const parentIds = type === "child" ? [source.id, ...spouses(liveGraph, source.id)] : [];
+    const sourceSpouses = [...spouses(liveGraph, source.id)];
+    const parentIds = type === "child"
+      ? (sourceSpouses.length > 1
+          ? [source.id, ...(relationship.coParentId ? [relationship.coParentId] : [])]
+          : [source.id, ...sourceSpouses])
+      : [];
     const relationships = type === "child"
       ? parentIds.map(sourceId => ({ familyId: source.familyId, sourceId, targetId: id, type: "parent" as const }))
       : [type === "partner" ? { familyId: source.familyId, sourceId: source.id, targetId: id, type: "spouse" as const, ...relationship } : { familyId: source.familyId, sourceId: id, targetId: source.id, type: "parent" as const }];
@@ -3127,6 +3177,9 @@ export default function HomePage() {
       <AddRelationshipPanel
         source={graph.people.find(person => person.id === addMemberForId)!}
         people={graph.people}
+        sourceSpouses={[...spouses(graph, addMemberForId)]
+          .map(id => graph.people.find(p => p.id === id))
+          .filter((p): p is Person => Boolean(p))}
         onClose={() => setAddMemberForId(null)}
         onCreate={createRelationship}
       />

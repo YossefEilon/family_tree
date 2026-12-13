@@ -296,12 +296,41 @@ export function parseGoogleSheetGraph(data: { nodes?: SheetPerson[]; links?: Rec
     console.warn(`[family-tree] skipped ${skippedPeople} invalid people and ${skippedRelationships} invalid relationships from the sheet data`);
   }
   const allRelationships = [...relationships];
-  const hasRelationship = (sourceId: string, targetId: string, type: "parent" | "spouse") => allRelationships.some(link => link.sourceId === sourceId && link.targetId === targetId && link.type === type);
+  const hasRelationship = (sourceId: string, targetId: string, type: "parent" | "spouse") =>
+    allRelationships.some(link => link.sourceId === sourceId && link.targetId === targetId && link.type === type);
+
+  const spouseCount = new Map<string, number>();
+  for (const rel of relationships) {
+    if (rel.type !== "spouse") continue;
+    spouseCount.set(rel.sourceId, (spouseCount.get(rel.sourceId) ?? 0) + 1);
+    spouseCount.set(rel.targetId, (spouseCount.get(rel.targetId) ?? 0) + 1);
+  }
+
+  const explicitParentCount = new Map<string, number>();
+  for (const rel of relationships) {
+    if (rel.type !== "parent") continue;
+    explicitParentCount.set(rel.targetId, (explicitParentCount.get(rel.targetId) ?? 0) + 1);
+  }
+
+  // Only infer a missing co-parent for monogamous couples (1 spouse each) when
+  // the child does not already have two explicit parents, so children of
+  // multi-spouse parents are never assigned to the wrong spouse.
   for (const spouse of relationships.filter(link => link.type === "spouse")) {
+    if ((spouseCount.get(spouse.sourceId) ?? 0) !== 1 || (spouseCount.get(spouse.targetId) ?? 0) !== 1) {
+      continue;
+    }
     const sharedChildren = allRelationships.filter(link => link.type === "parent" && link.sourceId === spouse.sourceId).map(link => link.targetId);
-    for (const childId of sharedChildren) if (!hasRelationship(spouse.targetId, childId, "parent")) allRelationships.push({ familyId: spouse.familyId, sourceId: spouse.targetId, targetId: childId, type: "parent" });
+    for (const childId of sharedChildren) {
+      if ((explicitParentCount.get(childId) ?? 0) < 2 && !hasRelationship(spouse.targetId, childId, "parent")) {
+        allRelationships.push({ familyId: spouse.familyId, sourceId: spouse.targetId, targetId: childId, type: "parent" });
+      }
+    }
     const reverseChildren = allRelationships.filter(link => link.type === "parent" && link.sourceId === spouse.targetId).map(link => link.targetId);
-    for (const childId of reverseChildren) if (!hasRelationship(spouse.sourceId, childId, "parent")) allRelationships.push({ familyId: spouse.sourceId, sourceId: spouse.sourceId, targetId: childId, type: "parent" });
+    for (const childId of reverseChildren) {
+      if ((explicitParentCount.get(childId) ?? 0) < 2 && !hasRelationship(spouse.sourceId, childId, "parent")) {
+        allRelationships.push({ familyId: spouse.familyId, sourceId: spouse.sourceId, targetId: childId, type: "parent" });
+      }
+    }
   }
   return { people, relationships: uniqueRelationships(allRelationships) };
 }

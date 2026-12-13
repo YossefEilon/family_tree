@@ -108,6 +108,41 @@ describe("parseGoogleSheetGraph", () => {
     expect(byId.get("p-empty-alive")?.isAlive).toBe(true);
     expect(byId.get("p-empty-dead")?.isAlive).toBe(false);
   });
+
+  it("infers missing co-parent for monogamous couples without cross-assigning children of multiple spouses", () => {
+    const graph = parseGoogleSheetGraph({
+      nodes: [
+        { id: "husband", name: "בעל", gender: "male" },
+        { id: "wife1", name: "אישה א", gender: "female" },
+        { id: "wife2", name: "אישה ב", gender: "female" },
+        { id: "child1", name: "ילד מאישה א" },
+        { id: "child2", name: "ילד מאישה ב" },
+        { id: "child-only-dad", name: "ילד עם אב בלבד" },
+        { id: "mono-dad", name: "אב יחידני זוגי", gender: "male" },
+        { id: "mono-mom", name: "אם יחידנית זוגית", gender: "female" },
+        { id: "mono-child", name: "ילד לזוג יחיד" },
+      ],
+      links: [
+        { source: "husband", target: "wife1", type: "spouse" },
+        { source: "husband", target: "wife2", type: "spouse" },
+        { source: "husband", target: "child1", type: "parent" },
+        { source: "wife1", target: "child1", type: "parent" },
+        { source: "husband", target: "child2", type: "parent" },
+        { source: "wife2", target: "child2", type: "parent" },
+        { source: "husband", target: "child-only-dad", type: "parent" },
+        { source: "mono-dad", target: "mono-mom", type: "spouse" },
+        { source: "mono-dad", target: "mono-child", type: "parent" },
+      ],
+    });
+
+    const parentsOf = (childId: string) =>
+      graph.relationships.filter(r => r.type === "parent" && r.targetId === childId).map(r => r.sourceId).sort();
+
+    expect(parentsOf("child1")).toEqual(["husband", "wife1"]);
+    expect(parentsOf("child2")).toEqual(["husband", "wife2"]);
+    expect(parentsOf("child-only-dad")).toEqual(["husband"]);
+    expect(parentsOf("mono-child")).toEqual(["mono-dad", "mono-mom"]);
+  });
 });
 
 describe("parseGoogleSheetChangeRequests", () => {

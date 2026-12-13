@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { spouses, type FamilyGraph, type Person, type Relationship } from "@/lib/domain";
 import { computePersonPatch, type ChangeRequest } from "@/lib/changes";
 import { submitChangeRequest } from "@/lib/google-sheet";
@@ -485,6 +485,11 @@ export function SuggestRelativeModal({
   const [relType, setRelType] = useState<"child" | "partner" | "parent">("child");
   const [mode, setMode] = useState<"new" | "existing">("new");
   const [existingId, setExistingId] = useState("");
+  const sourceSpouses = useMemo(
+    () => [...spouses(graph, source.id)].map(id => graph.people.find(p => p.id === id)).filter((p): p is Person => Boolean(p)),
+    [graph, source.id],
+  );
+  const [coParentId, setCoParentId] = useState<string>(() => sourceSpouses[0]?.id ?? "");
   const [draft, setDraft] = useState<DraftFields>({
     name: "",
     gender: "neutral",
@@ -522,7 +527,11 @@ export function SuggestRelativeModal({
     const targetPersonId = mode === "new" ? generateId() : existingId;
     if (!targetPersonId) return;
 
-    const parentIds = relType === "child" ? [source.id, ...spouses(graph, source.id)] : [];
+    const parentIds = relType === "child"
+      ? (sourceSpouses.length > 1
+          ? [source.id, ...(coParentId ? [coParentId] : [])]
+          : [source.id, ...spouses(graph, source.id)])
+      : [];
     const relationships: Relationship[] =
       relType === "child"
         ? parentIds.map(sourceId => ({ familyId: source.familyId, sourceId, targetId: targetPersonId, type: "parent" as const }))
@@ -613,6 +622,18 @@ export function SuggestRelativeModal({
               {otherPeople.map(p => (
                 <option key={p.id} value={p.id}>{personName(p, locale)}</option>
               ))}
+            </select>
+          </label>
+        )}
+
+        {relType === "child" && sourceSpouses.length > 1 && (
+          <label className="field full">
+            <span>{t.addRelation.coParentLabel}</span>
+            <select value={coParentId} onChange={e => setCoParentId(e.target.value)}>
+              {sourceSpouses.map(spouse => (
+                <option key={spouse.id} value={spouse.id}>{personName(spouse, locale)}</option>
+              ))}
+              <option value="">{t.addRelation.noCoParent}</option>
             </select>
           </label>
         )}
