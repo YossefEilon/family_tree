@@ -82,11 +82,20 @@ export function MonographRail({
     return () => observer.disconnect();
   }, [sections]);
 
+  const isFirstActiveRef = useRef(true);
+
   useEffect(() => {
+    if (isFirstActiveRef.current) {
+      isFirstActiveRef.current = false;
+      return;
+    }
     const container = linksRef.current;
     if (!container || !activeId) return;
     const activeBtn = container.querySelector<HTMLElement>(`[data-section-id="${activeId}"]`);
-    activeBtn?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    if (!activeBtn) return;
+    const targetLeft =
+      activeBtn.offsetLeft - container.clientWidth / 2 + activeBtn.clientWidth / 2;
+    container.scrollTo({ left: targetLeft, behavior: "smooth" });
   }, [activeId]);
 
   const jumpTo = (id: string) => {

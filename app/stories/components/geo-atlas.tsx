@@ -45,11 +45,20 @@ export function GeoAtlas({
   const safeIdx = Math.min(Math.max(activeIndex, 0), Math.max(stations.length - 1, 0));
   const current = stations[safeIdx];
 
+  const isFirstMountRef = useRef(true);
+
   useEffect(() => {
+    if (isFirstMountRef.current) {
+      isFirstMountRef.current = false;
+      return;
+    }
     const rail = railListRef.current;
     if (!rail) return;
     const activeBtn = rail.querySelector<HTMLElement>(".geo-btn.active");
-    activeBtn?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    if (!activeBtn) return;
+    const targetLeft =
+      activeBtn.offsetLeft - rail.clientWidth / 2 + activeBtn.clientWidth / 2;
+    rail.scrollTo({ left: targetLeft, behavior: "smooth" });
   }, [safeIdx]);
   const atlas = storyId ? buildAtlasForStory(storyId, stations) : null;
   const activeStop = atlas?.stops[safeIdx];
