@@ -96,10 +96,6 @@ export default function ElbazStoryView({
     return { pathname: `/stories/people/${slug}`, search: search ? `?${search}` : "" };
   };
 
-  const jumpToSection = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
   return (
     <div className={`${styles.monograph} ${scaleClass}`}>
       {/* ACT 1: UNIFIED OPENING HERO CARD */}
@@ -114,30 +110,6 @@ export default function ElbazStoryView({
             <p className={styles.heroSubtitle}>{renderBidiText(story.subtitle)}</p>
 
             <p className={styles.heroThesis}>{renderBidiText(story.leadVerdict)}</p>
-
-            <div className={styles.actionRow}>
-              <button
-                type="button"
-                className={styles.btnPrimary}
-                onClick={() => jumpToSection("elbaz-chapters")}
-              >
-                {isEn ? "Start reading (6 chapters) →" : "התחל קריאה (6 פרקים) ←"}
-              </button>
-              <button
-                type="button"
-                className={styles.btnSecondary}
-                onClick={() => jumpToSection("elbaz-directory")}
-              >
-                {isEn ? "👥 Lineage & 14 Figures" : "👥 שושלת ו־14 דמויות"}
-              </button>
-              <button
-                type="button"
-                className={styles.btnSecondary}
-                onClick={() => jumpToSection("elbaz-memorial")}
-              >
-                {isEn ? "🕯️ Tombstones & Yahrzeits" : "🕯️ מצבות ויארצייט"}
-              </button>
-            </div>
           </div>
 
           <div className={styles.heroMediaCol}>
