@@ -263,8 +263,8 @@ export function ArchiveDirectory({
         )}
       </div>
 
-      {/* Collapsible Sources Accordion */}
-      <details className={styles.sourcesDrawer}>
+      {/* Sources Accordion (open by default so all source links are immediately visible) */}
+      <details className={styles.sourcesDrawer} open>
         <summary className={styles.sourcesSummary}>
           <span>
             {isEn
