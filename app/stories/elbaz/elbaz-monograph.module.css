@@ -1,0 +1,1373 @@
+/* ==========================================================================
+   Elbaz & Zenou Dynasty — Warm Archival Monograph (POC Design System)
+   Scoped CSS Module using logical properties for seamless RTL (HE) & LTR (EN).
+   ========================================================================== */
+
+.monograph {
+  --mono-paper: #faf6ee;
+  --mono-folio: #fffdf9;
+  --mono-tint: #f2e9db;
+  --mono-tint-deep: #e8dac5;
+  --mono-border: #e3d5c1;
+  --mono-border-strong: #cfb899;
+  --mono-ink: #241a13;
+  --mono-ink-soft: #4e3d30;
+  --mono-muted: #705c4c;
+  --mono-accent: #9a471e;
+  --mono-accent-hover: #7f3815;
+  --mono-accent-soft: #f7e6da;
+  --mono-gold: #b8832e;
+  --mono-cedar: #2b5b44;
+  --mono-cedar-soft: #e6f0eb;
+  --mono-crimson: #9b2c2c;
+  --mono-memorial-bg: #221515;
+  --mono-memorial-surface: #2d1d1d;
+  --mono-memorial-border: rgba(245, 198, 170, 0.2);
+  --mono-shadow-sm: 0 2px 10px rgba(36, 26, 19, 0.05);
+  --mono-shadow-md: 0 12px 32px rgba(36, 26, 19, 0.08);
+  --mono-shadow-lg: 0 20px 50px rgba(36, 26, 19, 0.14);
+  --mono-radius-sm: 0.65rem;
+  --mono-radius-md: 1rem;
+  --mono-radius-lg: 1.4rem;
+  --mono-serif: var(--font-display-serif), Georgia, "Times New Roman", serif;
+
+  color: var(--mono-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+  padding-bottom: 3rem;
+}
+
+.monograph h1,
+.monograph h2,
+.monograph h3,
+.serifDisplay {
+  font-family: var(--mono-serif);
+  letter-spacing: -0.01em;
+}
+
+/* Reading Scale Modifiers */
+.scaleSm {
+  --mono-prose-size: 0.96rem;
+  --mono-prose-lead: 1.04rem;
+}
+
+.scaleMd {
+  --mono-prose-size: 1.07rem;
+  --mono-prose-lead: 1.18rem;
+}
+
+.scaleLg {
+  --mono-prose-size: 1.2rem;
+  --mono-prose-lead: 1.32rem;
+}
+
+/* ==========================================================================
+   1. Opening Hero Spread
+   ========================================================================== */
+.heroSpread {
+  position: relative;
+  border-radius: var(--mono-radius-lg);
+  overflow: hidden;
+  background: linear-gradient(135deg, #2d1a11 0%, #5c2b14 55%, #84411e 100%);
+  color: #fffaf3;
+  padding: clamp(1.6rem, 3.6vw, 2.85rem);
+  box-shadow: var(--mono-shadow-lg);
+  border: 1px solid rgba(255, 224, 185, 0.18);
+}
+
+.heroSpread::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(232, 184, 110, 0.18), transparent 45%),
+    radial-gradient(circle at 88% 82%, rgba(255, 232, 204, 0.1), transparent 48%);
+  pointer-events: none;
+}
+
+.heroGrid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(260px, 1fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: center;
+}
+
+.heroEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(255, 245, 230, 0.13);
+  border: 1px solid rgba(255, 224, 185, 0.28);
+  color: #fce4c4;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 0.9rem;
+}
+
+.heroTitle {
+  margin: 0 0 0.85rem;
+  font-size: clamp(1.85rem, 3.8vw, 2.85rem);
+  line-height: 1.15;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.heroSubtitle {
+  margin: 0;
+  font-size: clamp(0.98rem, 1.5vw, 1.12rem);
+  line-height: 1.72;
+  color: rgba(255, 245, 232, 0.9);
+  max-width: 62ch;
+}
+
+.heroStatsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.heroStatCard {
+  background: rgba(255, 250, 243, 0.09);
+  border: 1px solid rgba(255, 224, 185, 0.2);
+  border-radius: var(--mono-radius-md);
+  padding: 0.9rem 1rem;
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.heroStatCard b {
+  font-family: var(--mono-serif);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #ffdcb0;
+  line-height: 1.15;
+}
+
+.heroStatCard span {
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: rgba(255, 245, 232, 0.84);
+}
+
+/* Editorial Media + Verdict Split */
+.openingMediaBand {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.openingVideoFrame {
+  background: var(--mono-folio);
+  border: 1px solid var(--mono-border);
+  border-radius: var(--mono-radius-lg);
+  padding: 0.75rem;
+  box-shadow: var(--mono-shadow-md);
+}
+
+.openingVideoFrame :global(.podlowski-figure) {
+  margin: 0;
+}
+
+.verdictFolio {
+  background: var(--mono-folio);
+  border: 1px solid var(--mono-border);
+  border-inline-start: 4px solid var(--mono-accent);
+  border-radius: var(--mono-radius-lg);
+  padding: clamp(1.35rem, 2.5vw, 2rem);
+  box-shadow: var(--mono-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.verdictKicker {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--mono-accent);
+  margin-bottom: 0.5rem;
+}
+
+.verdictLead {
+  margin: 0;
+  font-size: var(--mono-prose-lead, 1.12rem);
+  line-height: 1.78;
+  color: var(--mono-ink);
+}
+
+.actionRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.btnPrimary,
+.btnSecondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.62rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  border: 1px solid transparent;
+}
+
+.btnPrimary {
+  background: var(--mono-accent);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(154, 71, 30, 0.24);
+}
+
+.btnPrimary:hover {
+  background: var(--mono-accent-hover);
+  transform: translateY(-1px);
+}
+
+.btnSecondary {
+  background: var(--mono-tint);
+  color: var(--mono-ink);
+  border-color: var(--mono-border-strong);
+}
+
+.btnSecondary:hover {
+  background: var(--mono-tint-deep);
+}
+
+/* ==========================================================================
+   2. Sticky Monograph Rail (Scroll Progress + Section Jump + Scale)
+   ========================================================================== */
+.railWrap {
+  position: sticky;
+  top: 0.5rem;
+  z-index: 25;
+  background: rgba(255, 253, 249, 0.92);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--mono-border);
+  border-radius: var(--mono-radius-md);
+  box-shadow: var(--mono-shadow-md);
+  overflow: hidden;
+}
+
+.railProgressTrack {
+  height: 3px;
+  width: 100%;
+  background: var(--mono-tint);
+}
+
+.railProgressFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--mono-accent), var(--mono-gold));
+  transition: width 0.12s linear;
+}
+
+.railInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.85rem;
+}
+
+.railLinks {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding-block: 0.1rem;
+}
+
+.railLinks::-webkit-scrollbar {
+  display: none;
+}
+
+.railPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--mono-muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.16s ease;
+}
+
+.railPill:hover {
+  background: var(--mono-tint);
+  color: var(--mono-ink);
+}
+
+.railPillActive {
+  background: var(--mono-accent);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(154, 71, 30, 0.25);
+}
+
+.railPillActive:hover {
+  background: var(--mono-accent-hover);
+  color: #ffffff;
+}
+
+.railBadge {
+  font-size: 0.72rem;
+  padding: 0.08rem 0.42rem;
+  border-radius: 999px;
+  background: rgba(36, 26, 19, 0.08);
+  color: inherit;
+}
+
+.railPillActive .railBadge {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.scaleGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  background: var(--mono-tint);
+  padding: 0.2rem;
+  border-radius: 999px;
+  border: 1px solid var(--mono-border);
+  flex-shrink: 0;
+}
+
+.scaleBtn {
+  border: 0;
+  background: transparent;
+  color: var(--mono-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.26rem 0.55rem;
+  border-radius: 999px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.scaleBtnActive {
+  background: var(--mono-folio);
+  color: var(--mono-accent);
+  box-shadow: 0 1px 4px rgba(36, 26, 19, 0.12);
+}
+
+/* ==========================================================================
+   Section Frame & Headings
+   ========================================================================== */
+.sectionBand {
+  scroll-margin-top: 4.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.sectionHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.85rem;
+  border-bottom: 1px solid var(--mono-border);
+  padding-bottom: 0.75rem;
+}
+
+.sectionEyebrow {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--mono-accent);
+  margin-bottom: 0.25rem;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: clamp(1.45rem, 2.6vw, 2rem);
+  font-weight: 800;
+  color: var(--mono-ink);
+  line-height: 1.2;
+}
+
+.sectionSubtitle {
+  margin: 0.3rem 0 0;
+  color: var(--mono-muted);
+  font-size: 0.94rem;
+  line-height: 1.55;
+  max-width: 68ch;
+}
+
+/* ==========================================================================
+   3. Origins & Etymology
+   ========================================================================== */
+.filterChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.filterChip {
+  padding: 0.4rem 0.88rem;
+  border-radius: 999px;
+  border: 1px solid var(--mono-border-strong);
+  background: var(--mono-folio);
+  color: var(--mono-ink-soft);
+  font-size: 0.83rem;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+
+.filterChip:hover {
+  background: var(--mono-tint);
+}
+
+.filterChipActive {
+  background: var(--mono-accent);
+  border-color: var(--mono-accent);
+  color: #ffffff;
+}
+
+.originsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.originCard {
+  background: var(--mono-folio);
+  border: 1px solid var(--mono-border);
+  border-top: 4px solid var(--mono-accent);
+  border-radius: var(--mono-radius-md);
+  padding: 1.25rem;
+  box-shadow: var(--mono-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.originCard[data-origin="ghardaia"] {
+  border-top-color: var(--mono-cedar);
+}
+
+.originCard[data-origin="aflou"] {
+  border-top-color: var(--mono-gold);
+}
+
+.originCardDimmed {
+  opacity: 0.36;
+  transform: scale(0.985);
+}
+
+.originStat {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--mono-accent);
+  background: var(--mono-accent-soft);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  margin-bottom: 0.55rem;
+}
+
+.originCard[data-origin="ghardaia"] .originStat {
+  color: var(--mono-cedar);
+  background: var(--mono-cedar-soft);
+}
+
+.originCard h3 {
+  margin: 0 0 0.2rem;
+  font-size: 1.28rem;
+  color: var(--mono-ink);
+}
+
+.originRegion {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--mono-muted);
+  margin-bottom: 0.65rem;
+}
+
+.originDesc {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--mono-ink-soft);
+}
+
+.pillList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.pillList li {
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.26rem 0.6rem;
+  border-radius: 999px;
+  background: var(--mono-tint);
+  color: var(--mono-ink-soft);
+  border: 1px solid var(--mono-border);
+}
+
+.etymologyGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.etymologyCard {
+  background: var(--mono-tint);
+  border: 1px solid var(--mono-border);
+  border-radius: var(--mono-radius-md);
+  padding: 1.2rem 1.35rem;
+}
+
+.etymologyCard h4 {
+  margin: 0 0 0.45rem;
+  font-family: var(--mono-serif);
+  font-size: 1.15rem;
+  color: var(--mono-accent);
+}
+
+.etymologyCard p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.68;
+  color: var(--mono-ink-soft);
+}
+
+/* ==========================================================================
+   4. Interactive Lineage Diagram & Portraits Strip
+   ========================================================================== */
+.lineageFolio {
+  background: var(--mono-folio);
+  border: 1px solid var(--mono-border);
+  border-radius: var(--mono-radius-lg);
+  padding: clamp(1rem, 2.2vw, 1.65rem);
+  box-shadow: var(--mono-shadow-sm);
+}
+
+.lineageHint {
+  font-size: 0.83rem;
+  color: var(--mono-muted);
+  margin: 0 0 0.9rem;
+}
+
+.lineageNode {
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.lineageNode rect {
+  transition: stroke-width 0.15s ease, filter 0.15s ease;
+}
+
+.lineageNode:hover rect,
+.lineageNode:focus-visible rect {
+  filter: drop-shadow(0 4px 10px rgba(154, 71, 30, 0.22));
+  stroke-width: 2.5px;
+}
+
+.lineageNode:focus-visible {
+  outline: none;
+}
+
+.portraitsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.portraitCard {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  text-align: start;
+  background: var(--mono-folio);
+  border: 1px solid var(--mono-border);
+  border-radius: var(--mono-radius-md);
+  padding: 0.85rem 1rem;
+  box-shadow: var(--mono-shadow-sm);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.portraitCard:hover {
+  transform: translateY(-2px);
+  border-color: var(--mono-accent);
+  box-shadow: var(--mono-shadow-md);
+}
+
+.portraitImg {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--mono-border-strong);
+  flex-shrink: 0;
+}
+
+.portraitCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.portraitCopy strong {
+  font-size: 0.95rem;
+  color: var(--mono-ink);
+}
+
+.portraitCopy span {
+  font-size: 0.8rem;
+  color: var(--mono-muted);
+}
+
+.portraitCopy em {
+  font-style: normal;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--mono-accent);
+  margin-top: 0.15rem;
+}
+
+/* ==========================================================================
+   5. Narrative Chapters (Continuous Scrollytelling Spreads)
+   ========================================================================== */
+.chapterJumpStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  background: var(--mono-tint);
+  border: 1px solid var(--mono-border);
+  border-radius: var(--mono-radius-md);
+  padding: 0.55rem 0.75rem;
+}
+
+.chapterJumpBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--mono-border-strong);
+  background: var(--mono-folio);
+  color: var(--mono-ink-soft);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.chapterJumpBtn:hover {
+  background: var(--mono-accent);
+  border-color: var(--mono-accent);
+  color: #ffffff;
+}
+
+.chaptersStack {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.chapterSpread {
+  scroll-margin-top: 5.2rem;
+  background: var(--mono-folio);
+  border: 1px solid var(--mono-border);
+  border-radius: var(--mono-radius-lg);
+  padding: clamp(1.35rem, 3vw, 2.35rem);
+  box-shadow: var(--mono-shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.chapterSpreadMemorial {
+  background: linear-gradient(160deg, #2a1818 0%, #1d1212 100%);
+  border-color: rgba(245, 198, 170, 0.25);
+  color: #f8ece6;
+}
+
+.chapterTopBar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--mono-border);
+  padding-bottom: 1rem;
+}
+
+.chapterSpreadMemorial .chapterTopBar {
+  border-bottom-color: rgba(245, 198, 170, 0.2);
+}
+
+.chapterMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.chapterNumBadge {
+  font-family: var(--mono-serif);
+  font-size: 0.88rem;
+  font-weight: 800;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: var(--mono-accent);
+  color: #ffffff;
+}
+
+.chapterSpreadMemorial .chapterNumBadge {
+  background: var(--mono-crimson);
+}
+
+.chapterEraPill {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--mono-accent);
+}
+
+.chapterSpreadMemorial .chapterEraPill {
+  color: #f6b89e;
+}
+
+.chapterLocPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.82rem;
+  color: var(--mono-muted);
+}
+
+.chapterSpreadMemorial .chapterLocPill {
+  color: rgba(248, 236, 230, 0.78);
+}
+
+.chapterTitle {
+  margin: 0;
+  font-size: clamp(1.38rem, 2.5vw, 1.9rem);
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--mono-ink);
+}
+
+.chapterSpreadMemorial .chapterTitle {
+  color: #ffffff;
+}
+
+.chapterBodyGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(250px, 0.9fr);
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.chapterProse {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  max-width: 70ch;
+}
+
+.chapterProse p {
+  margin: 0;
+  font-size: var(--mono-prose-size, 1.07rem);
+  line-height: 1.84;
+  color: var(--mono-ink-soft);
+}
+
+.chapterSpreadMemorial .chapterProse p {
+  color: rgba(255, 244, 238, 0.92);
+}
+
+.chapterLeadPara::first-letter {
+  font-family: var(--mono-serif);
+  font-size: 2.35em;
+  font-weight: 800;
+  float: inline-start;
+  line-height: 0.88;
+  padding-inline-end: 0.45rem;
+  padding-top: 0.1rem;
+  color: var(--mono-accent);
+}
+
+.chapterSpreadMemorial .chapterLeadPara::first-letter {
+  color: #f6b89e;
+}
+
+.chapterPlate {
+  margin: 0;
+  background: var(--mono-tint);
+  border: 1px solid var(--mono-border);
+  border-radius: var(--mono-radius-md);
+  overflow: hidden;
+  box-shadow: var(--mono-shadow-sm);
+}
+
+.chapterSpreadMemorial .chapterPlate {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(245, 198, 170, 0.22);
+}
+
+.chapterPlateImg {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.chapterPlateCap {
+  padding: 0.7rem 0.9rem;
+  font-size: 0.81rem;
+  line-height: 1.5;
+  color: var(--mono-muted);
+}
+
+.chapterSpreadMemorial .chapterPlateCap {
+  color: rgba(248, 236, 230, 0.8);
+}
+
+.emphasisCallout {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.15rem;
+  border-radius: var(--mono-radius-md);
+  background: rgba(197, 48, 48, 0.18);
+  border: 1px solid rgba(245, 198, 170, 0.28);
+}
+
+.emphasisNumeral {
+  font-family: var(--mono-serif);
+  font-size: 2rem;
+  font-weight: 900;
+  color: #ffd5c2;
+  line-height: 1;
+}
+
+.emphasisCallout p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: #fff4ee;
+}
+
+.chapterQuote {
+  margin: 0;
+  padding: 1.05rem 1.3rem;
+  border-inline-start: 4px solid var(--mono-gold);
+  background: var(--mono-tint);
+  border-radius: var(--mono-radius-sm);
+  font-family: var(--mono-serif);
+  font-size: 1.12rem;
+  line-height: 1.65;
+  color: var(--mono-ink);
+}
+
+.chapterSpreadMemorial .chapterQuote {
+  background: rgba(255, 255, 255, 0.07);
+  color: #fffaf3;
+  border-inline-start-color: #f6b89e;
+}
+
+.chapterQuote cite {
+  display: block;
+  margin-top: 0.5rem;
+  font-family: Heebo, system-ui, sans-serif;
+  font-style: normal;
+  font-size: 0.82rem;
+  color: var(--mono-muted);
+}
+
+.chapterSpreadMemorial .chapterQuote cite {
+  color: rgba(248, 236, 230, 0.78);
+}
+
+.highlightsRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.75rem;
+}
+
+.highlightCell {
+  background: var(--mono-paper);
+  border: 1px solid var(--mono-border);
+  border-radius: var(--mono-radius-sm);
+  padding: 0.75rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.chapterSpreadMemorial .highlightCell {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(245, 198, 170, 0.2);
+}
+
+.highlightCell span {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--mono-accent);
+}
+
+.chapterSpreadMemorial .highlightCell span {
+  color: #f6b89e;
+}
+
+.highlightCell strong {
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--mono-ink);
+}
+
+.chapterSpreadMemorial .highlightCell strong {
+  color: #ffffff;
+}
+
+.inlineBiosStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  padding-top: 0.35rem;
+}
+
+.inlineBioPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  background: var(--mono-accent-soft);
+  border: 1px solid rgba(154, 71, 30, 0.25);
+  color: var(--mono-accent);
+  font-size: 0.83rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.inlineBioPill:hover {
+  background: #f0d7c5;
+  transform: translateY(-1px);
+}
+
+.chapterSpreadMemorial .inlineBioPill {
+  background: rgba(255, 245, 235, 0.12);
+  border-color: rgba(245, 198, 170, 0.32);
+  color: #ffe3d3;
+}
+
+/* ==========================================================================
+   6. Atlas Frame
+   ========================================================================== */
+.atlasFrame {
+  background: var(--mono-folio);
+  border: 1px solid var(--mono-border);
+  border-radius: var(--mono-radius-lg);
+  padding: clamp(1rem, 2vw, 1.5rem);
+  box-shadow: var(--mono-shadow-sm);
+}
+
+/* ==========================================================================
+   7. Memorial Sanctuary & Tombstone Gallery
+   ========================================================================== */
+.memorialSanctuary {
+  scroll-margin-top: 4.8rem;
+  background: linear-gradient(155deg, #241515 0%, #170e0e 100%);
+  color: #faf0ea;
+  border-radius: var(--mono-radius-lg);
+  padding: clamp(1.4rem, 3.2vw, 2.5rem);
+  border: 1px solid var(--mono-memorial-border);
+  box-shadow: var(--mono-shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.memorialHeroBanner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  border-bottom: 1px solid var(--mono-memorial-border);
+  padding-bottom: 1.5rem;
+}
+
+.memorialTag {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 0.28rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(197, 48, 48, 0.26);
+  border: 1px solid rgba(252, 165, 165, 0.35);
+  color: #fecaca;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.memorialHeroBanner h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+  color: #ffffff;
+}
+
+.memorialHeroBanner p {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: rgba(250, 240, 234, 0.9);
+  max-width: 72ch;
+}
+
+.memorialSubHeading {
+  margin: 0 0 0.85rem;
+  font-family: var(--mono-serif);
+  font-size: 1.32rem;
+  color: #fde4cf;
+}
+
+.tombstoneGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.tombstoneCard {
+  background: var(--mono-memorial-surface);
+  border: 1px solid var(--mono-memorial-border);
+  border-radius: var(--mono-radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.tombstoneImgBtn {
+  position: relative;
+  border: 0;
+  padding: 0;
+  background: #120b0b;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+}
+
+.tombstoneImg {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+
+.tombstoneImgBtn:hover .tombstoneImg {
+  transform: scale(1.03);
+}
+
+.tombstoneZoomHint {
+  position: absolute;
+  bottom: 0.6rem;
+  inset-inline-end: 0.6rem;
+  background: rgba(18, 11, 11, 0.78);
+  color: #fff3e6;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid rgba(255, 224, 185, 0.25);
+}
+
+.tombstoneBody {
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.tombstoneMeta {
+  font-size: 0.76rem;
+  color: #f6b89e;
+  font-weight: 700;
+}
+
+.tombstoneBody h4 {
+  margin: 0;
+  font-family: var(--mono-serif);
+  font-size: 1.12rem;
+  color: #ffffff;
+}
+
+.tombstoneBody p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.58;
+  color: rgba(250, 240, 234, 0.82);
+}
+
+.yahrzeitGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.85rem;
+}
+
+.yahrzeitCard {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--mono-memorial-border);
+  border-radius: var(--mono-radius-md);
+  padding: 0.95rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.yahrzeitHeb {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #ffd5a8;
+}
+
+.yahrzeitCard h4 {
+  margin: 0;
+  font-size: 0.98rem;
+  color: #ffffff;
+}
+
+.yahrzeitCard small {
+  font-size: 0.78rem;
+  color: rgba(250, 240, 234, 0.7);
+}
+
+.yahrzeitCard p {
+  margin: 0.2rem 0 0;
+  font-size: 0.81rem;
+  line-height: 1.45;
+  color: rgba(250, 240, 234, 0.82);
+}
+
+.cemeteriesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.95rem;
+}
+
+.cemeteryCard {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--mono-memorial-border);
+  border-radius: var(--mono-radius-md);
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.cemeteryLoc {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #f6b89e;
+}
+
+.cemeteryCard strong {
+  font-family: var(--mono-serif);
+  font-size: 1.08rem;
+  color: #ffffff;
+}
+
+.cemeteryCard p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: rgba(250, 240, 234, 0.84);
+}
+
+.cemeteryPills {
+  list-style: none;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+}
+
+.cemeteryPills li {
+  font-size: 0.76rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffefe5;
+}
+
+/* ==========================================================================
+   8. Archive Directory: Name Chains, Personal Bios, Figures, Sources
+   ========================================================================== */
+.biosShelfGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.bioShelfCard {
+  background: var(--mono-folio);
+  border: 1px solid var(--mono-border);
+  border-radius: var(--mono-radius-md);
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--mono-shadow-sm);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.bioShelfCard:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--mono-shadow-md);
+  border-color: var(--mono-accent);
+}
+
+.bioShelfImg {
+  display: block;
+  width: 100%;
+  height: 132px;
+  object-fit: cover;
+}
+
+.bioShelfBody {
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1;
+}
+
+.bioShelfEyebrow {
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--mono-accent);
+}
+
+.bioShelfBody strong {
+  font-family: var(--mono-serif);
+  font-size: 1.05rem;
+  color: var(--mono-ink);
+}
+
+.bioShelfBody p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--mono-muted);
+}
+
+.bioShelfCta {
+  margin-top: auto;
+  padding-top: 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--mono-accent);
+}
+
+/* ==========================================================================
+   9. Union Bridge Epilogue & Lightbox
+   ========================================================================== */
+.unionEpilogue {
+  background: linear-gradient(135deg, var(--mono-tint) 0%, #f9efe2 100%);
+  border: 1px solid var(--mono-border-strong);
+  border-radius: var(--mono-radius-lg);
+  padding: clamp(1.35rem, 2.8vw, 2.1rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  box-shadow: var(--mono-shadow-sm);
+}
+
+.unionEpilogue h2 {
+  margin: 0.35rem 0 0.5rem;
+  font-size: clamp(1.35rem, 2.3vw, 1.75rem);
+  color: var(--mono-ink);
+}
+
+.unionEpilogue p {
+  margin: 0;
+  max-width: 64ch;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--mono-ink-soft);
+}
+
+.lightboxImg {
+  display: block;
+  width: 100%;
+  max-height: 66vh;
+  object-fit: contain;
+  border-radius: var(--mono-radius-sm);
+  background: #140f0c;
+}
+
+.lightboxCaption {
+  margin: 0.85rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--mono-ink-soft);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 960px) {
+  .heroGrid,
+  .openingMediaBand,
+  .chapterBodyGrid,
+  .originsGrid,
+  .portraitsGrid,
+  .biosShelfGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .tombstoneGrid,
+  .cemeteriesGrid,
+  .etymologyGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .monograph {
+    gap: 1.6rem;
+  }
+
+  .railInner {
+    padding: 0.45rem 0.6rem;
+  }
+
+  .heroStatsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chapterTopBar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
