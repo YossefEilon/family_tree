@@ -70,6 +70,9 @@ describe("renderBidiText", () => {
     expect(toMarkup(renderBidiText("05.10.1927 (תרפ״ח)"))).toBe(
       '<span class="bidi-run"><bdi dir="ltr">05.10.1927</bdi> (תרפ״ח)</span>'
     );
+    expect(toMarkup(renderBidiText("67054 ו־67730"))).toBe(
+      '<span class="bidi-run">67054 ו־<bdi dir="ltr">67730</bdi></span>'
+    );
     expect(toMarkup(renderBidiText("From 1785 to 2026", false))).toBe("From 1785 to 2026");
   });
 });

@@ -10372,12 +10372,13 @@ body:not([data-time-travel="true"]):has(.pwa-install) .app-shell {
   }
   .geo-btn {
     flex: 0 1 auto;
+    width: auto;
     min-width: 0;
     min-height: 44px;
     padding: 6px 12px;
     border-radius: 999px;
   }
-  .geo-btn-copy span {
+  .geo-btn-copy > span {
     display: none;
   }
   .geo-btn-arrow {
@@ -16386,23 +16387,28 @@ body[data-time-travel="true"] .pwa-install {
 }
 
 @media (max-width: 640px) {
-  /* Edge fade scroll hint on horizontal tab & filter strips */
+  /* Edge fade scroll hint on horizontal tab strips; wrap filter chips cleanly */
   .flow-tabs,
-  .branch-chips-scroll,
   .person-stories-dynasty-filters {
     flex-wrap: nowrap;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    padding-inline: 2px 18px;
-    -webkit-mask-image: linear-gradient(to left, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
-    mask-image: linear-gradient(to left, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
+    padding-inline: 12px;
+    -webkit-mask-image: linear-gradient(to left, transparent 0, #000 10px, #000 calc(100% - 10px), transparent 100%);
+    mask-image: linear-gradient(to left, transparent 0, #000 10px, #000 calc(100% - 10px), transparent 100%);
+  }
+
+  .branch-chips-scroll {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    gap: 6px;
+    padding-inline: 0;
   }
 
   [dir="ltr"] .flow-tabs,
-  [dir="ltr"] .branch-chips-scroll,
   [dir="ltr"] .person-stories-dynasty-filters {
-    padding-inline: 2px 18px;
+    padding-inline: 12px;
   }
 
   .flow-tabs::-webkit-scrollbar,

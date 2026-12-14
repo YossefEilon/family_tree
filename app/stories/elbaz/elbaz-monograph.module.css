@@ -312,9 +312,9 @@
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
   padding-block: 0.1rem;
-  padding-inline-end: 1rem;
-  -webkit-mask-image: linear-gradient(to left, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
-  mask-image: linear-gradient(to left, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+  padding-inline: 8px;
+  -webkit-mask-image: linear-gradient(to left, transparent 0, #000 8px, #000 calc(100% - 8px), transparent 100%);
+  mask-image: linear-gradient(to left, transparent 0, #000 8px, #000 calc(100% - 8px), transparent 100%);
 }
 
 .railLinks::-webkit-scrollbar {
@@ -1932,5 +1932,10 @@
   .storyFooter .btnSecondary {
     min-height: 44px;
     justify-content: center;
+  }
+
+  .searchFieldWrap {
+    flex: 0 0 auto;
+    width: 100%;
   }
 }
