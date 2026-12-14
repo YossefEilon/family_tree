@@ -16,6 +16,28 @@ export interface BranchSummary {
 }
 
 /**
+ * Returns all person IDs belonging to a branch rooted at `rootId`:
+ * the root, their spouse(s), all descendants of the root/couple,
+ * and every spouse of any descendant in that branch.
+ */
+export function branchSubtreeIds(graph: FamilyGraph, rootId: string): Set<string> {
+  const ids = descendants(graph, rootId);
+  for (const rootSpouseId of spouses(graph, rootId)) {
+    ids.add(rootSpouseId);
+    for (const dId of descendants(graph, rootSpouseId)) {
+      ids.add(dId);
+    }
+  }
+  const coreIds = Array.from(ids);
+  for (const id of coreIds) {
+    for (const spouseId of spouses(graph, id)) {
+      ids.add(spouseId);
+    }
+  }
+  return ids;
+}
+
+/**
  * Deterministically identifies major family branches from the graph.
  * Prefers root ancestors (people with no recorded parents in the tree)
  * who have at least `minMembers` descendants+spouses, deduplicating spouses
@@ -40,15 +62,7 @@ export function discoverMajorBranches(
     const coupleRootSet = new Set<string>(coupleIds);
     for (const id of coupleIds) visited.add(id);
 
-    const memberIds = new Set<string>();
-    for (const id of coupleIds) {
-      for (const dId of descendants(graph, id)) {
-        memberIds.add(dId);
-      }
-      for (const sId of spouses(graph, id)) {
-        memberIds.add(sId);
-      }
-    }
+    const memberIds = branchSubtreeIds(graph, person.id);
 
     if (memberIds.size < minMembers) continue;
 

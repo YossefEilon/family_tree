@@ -17,7 +17,7 @@ import {
 } from "@/lib/i18n";
 import { hasPersonFullStory } from "@/lib/person-stories";
 import { resolveInitialFocusPerson } from "@/lib/perspective";
-import { buildBranchShareUrl, type BranchSummary } from "@/lib/branches";
+import { branchSubtreeIds, buildBranchShareUrl, type BranchSummary } from "@/lib/branches";
 import { copyTextToClipboard } from "@/lib/relationship-share";
 import {
   calculateFamilyLayout,
@@ -541,8 +541,7 @@ export default function TreeMap({
   const { visibleGraph, hiddenCountByPersonId } = useMemo(() => {
     let base: FamilyGraph = graph;
     if (filter) {
-      const ids = descendants(graph, filter);
-      spouses(graph, filter).forEach(id => ids.add(id));
+      const ids = branchSubtreeIds(graph, filter);
       base = {
         people: graph.people.filter(p => ids.has(p.id)),
         relationships: graph.relationships.filter(r => ids.has(r.sourceId) && ids.has(r.targetId)),

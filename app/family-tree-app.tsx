@@ -927,7 +927,7 @@ function ProfileViewPanel({
             </>
           )}
           <SharePersonButton person={person} />
-          {onToggleMe && (
+          {onToggleMe && (!hasMe || isMe) && (
             <button
               type="button"
               className={`button small-btn ${isMe ? "primary" : "ghost"}`}

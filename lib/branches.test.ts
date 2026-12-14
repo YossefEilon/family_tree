@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { FamilyGraph, Person } from "./domain";
-import { buildBranchShareUrl, discoverMajorBranches } from "./branches";
+import { branchSubtreeIds, buildBranchShareUrl, discoverMajorBranches } from "./branches";
 
 function makePerson(id: string, name: string, birthYear?: number): Person {
   return {
@@ -40,6 +40,26 @@ describe("branches helpers", () => {
     expect(branches[0]?.rootId).toBe("r1");
     expect(branches[0]?.label).toContain("אליעזר לוי");
     expect(branches[0]?.memberCount).toBeGreaterThanOrEqual(4);
+  });
+
+  it("includes spouses of all descendants in branchSubtreeIds", () => {
+    const withDescendantSpouse: FamilyGraph = {
+      people: [
+        ...graph.people,
+        makePerson("l1-spouse", "רחל לוי", 1932),
+      ],
+      relationships: [
+        ...graph.relationships,
+        { familyId: "test", sourceId: "l1", targetId: "l1-spouse", type: "spouse" },
+      ],
+    };
+    const ids = branchSubtreeIds(withDescendantSpouse, "r1");
+    expect(ids.has("r1")).toBe(true);
+    expect(ids.has("r2")).toBe(true);
+    expect(ids.has("l1")).toBe(true);
+    expect(ids.has("l1-spouse")).toBe(true);
+    expect(ids.has("l2")).toBe(true);
+    expect(ids.has("b1")).toBe(false);
   });
 
   it("builds clean branch share URLs", () => {
