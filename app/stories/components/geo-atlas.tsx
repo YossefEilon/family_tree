@@ -199,10 +199,8 @@ export function GeoAtlas({
           >
             {isEn ? "← Previous Station" : "→ תחנה קודמת"}
           </button>
-          <span className="stage-nav-counter">
-            {isEn
-              ? `${safeIdx + 1} / ${stations.length}`
-              : `${safeIdx + 1} מתוך ${stations.length}`}
+          <span className="stage-nav-counter" dir="ltr">
+            {safeIdx + 1} / {stations.length}
           </span>
           <button
             type="button"

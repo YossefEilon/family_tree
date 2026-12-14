@@ -9,11 +9,20 @@ export interface StoryHeroImage {
   caption: string;
 }
 
+export interface VideoCaptionCue {
+  /** Normalized progress start [0..1] */
+  from: number;
+  /** Normalized progress end [0..1] */
+  to: number;
+  text: string;
+}
+
 interface StoryHeroMediaProps {
   heroImage: StoryHeroImage;
   heroVideo?: string;
   transcriptTitle?: string;
   transcriptText?: string;
+  captions?: VideoCaptionCue[];
 }
 
 function VolumeXIcon() {
@@ -105,15 +114,16 @@ function RestartIcon() {
 }
 
 /**
- * Renders the story overview hero media: an animated video player with
- * localized heritage audio/playback controls, progress bar, and optional
- * text transcript when `heroVideo` is provided, or a static editorial illustration.
+ * Renders the story overview hero media: an autoplaying (muted) video player
+ * with synchronized live captions, an unobstructed control bar below the video,
+ * progress bar, and optional text transcript when `heroVideo` is provided.
  */
 export function StoryHeroMedia({
   heroImage,
   heroVideo,
   transcriptTitle,
   transcriptText,
+  captions = [],
 }: StoryHeroMediaProps) {
   const { locale, dir } = useLanguage();
   const isEn = locale === "en";
@@ -121,6 +131,7 @@ export function StoryHeroMedia({
   const [isMuted, setIsMuted] = useState(true);
   const [isPlaying, setIsPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [showCaptions, setShowCaptions] = useState(true);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
   // Sync Safari/iOS muted property and respect prefers-reduced-motion.
@@ -207,6 +218,12 @@ export function StoryHeroMedia({
     setProgress(Math.min(100, Math.max(0, (video.currentTime / video.duration) * 100)));
   };
 
+  const norm = progress / 100;
+  const activeCaption =
+    showCaptions && captions.length > 0
+      ? (captions.find((c) => norm >= c.from && norm < c.to)?.text ?? captions[0]?.text)
+      : null;
+
   const muteLabel = isMuted
     ? isEn
       ? "Play music"
@@ -216,6 +233,7 @@ export function StoryHeroMedia({
       : "השתק";
   const playLabel = isPlaying ? (isEn ? "Pause" : "השהה") : isEn ? "Play" : "נגן";
   const restartLabel = isEn ? "Restart" : "התחל מהתחלה";
+  const captionsLabel = isEn ? "Captions" : "כתוביות";
 
   return (
     <figure className="podlowski-figure">
@@ -253,50 +271,71 @@ export function StoryHeroMedia({
           </button>
         )}
 
-        <div
-          className="story-hero-controls"
-          dir={dir}
-          role="group"
-          aria-label={isEn ? "Video and audio controls" : "פקדי סרטון ושמע"}
-        >
-          <button
-            type="button"
-            className="story-hero-ctrl-btn story-hero-ctrl-primary"
-            onClick={handleToggleMute}
-            aria-pressed={!isMuted}
-            aria-label={muteLabel}
-            title={muteLabel}
-          >
-            {isMuted ? <VolumeXIcon /> : <Volume2Icon />}
-            <span>{muteLabel}</span>
-          </button>
-
-          <button
-            type="button"
-            className="story-hero-ctrl-btn story-hero-ctrl-icon"
-            onClick={handleTogglePlay}
-            aria-pressed={isPlaying}
-            aria-label={playLabel}
-            title={playLabel}
-          >
-            {isPlaying ? <PauseIcon /> : <PlayIcon size={15} />}
-          </button>
-
-          <button
-            type="button"
-            className="story-hero-ctrl-btn story-hero-ctrl-icon"
-            onClick={handleRestart}
-            aria-label={restartLabel}
-            title={restartLabel}
-          >
-            <RestartIcon />
-          </button>
-        </div>
+        {activeCaption && (
+          <div className="story-hero-caption-overlay" dir={dir} aria-live="off">
+            <span>{activeCaption}</span>
+          </div>
+        )}
 
         <div className="story-hero-progress-track" aria-hidden="true">
           <div className="story-hero-progress-fill" style={{ width: `${progress.toFixed(1)}%` }} />
         </div>
       </div>
+
+      <div
+        className="story-hero-controls-bar"
+        dir={dir}
+        role="group"
+        aria-label={isEn ? "Video and audio controls" : "פקדי סרטון ושמע"}
+      >
+        <button
+          type="button"
+          className="story-hero-bar-btn story-hero-bar-primary"
+          onClick={handleToggleMute}
+          aria-pressed={!isMuted}
+          aria-label={muteLabel}
+          title={muteLabel}
+        >
+          {isMuted ? <VolumeXIcon /> : <Volume2Icon />}
+          <span>{muteLabel}</span>
+        </button>
+
+        <button
+          type="button"
+          className="story-hero-bar-btn"
+          onClick={handleTogglePlay}
+          aria-pressed={isPlaying}
+          aria-label={playLabel}
+          title={playLabel}
+        >
+          {isPlaying ? <PauseIcon /> : <PlayIcon size={15} />}
+          <span>{playLabel}</span>
+        </button>
+
+        <button
+          type="button"
+          className="story-hero-bar-btn story-hero-bar-icon"
+          onClick={handleRestart}
+          aria-label={restartLabel}
+          title={restartLabel}
+        >
+          <RestartIcon />
+        </button>
+
+        {captions.length > 0 && (
+          <button
+            type="button"
+            className={`story-hero-bar-btn ${showCaptions ? "is-active" : ""}`}
+            onClick={() => setShowCaptions((prev) => !prev)}
+            aria-pressed={showCaptions}
+            aria-label={captionsLabel}
+            title={captionsLabel}
+          >
+            <span aria-hidden="true">CC</span>
+          </button>
+        )}
+      </div>
+
       <figcaption>{heroImage.caption}</figcaption>
       {transcriptText && (
         <details className="story-hero-transcript">

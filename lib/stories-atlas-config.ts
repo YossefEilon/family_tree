@@ -43,11 +43,11 @@ interface StationPlacement {
  */
 export const STORY_STATION_PLACEMENTS: Record<StoryId, Record<string, StationPlacement>> = {
   elbaz: {
-    demnate: { x: 50.5, y: 76.0, region: "morocco" },
-    ghardaia: { x: 54.5, y: 77.5, region: "morocco" },
-    aflou: { x: 53.2, y: 74.0, region: "morocco" },
-    jerusalem: { x: 86.2, y: 73.0, region: "israel" },
-    kiryat_ata_bnei_brak: { x: 85.0, y: 69.5, region: "israel" },
+    demnate: { x: 47.5, y: 76.5, region: "morocco" },
+    ghardaia: { x: 56.5, y: 79.5, region: "morocco" },
+    aflou: { x: 52.5, y: 70.5, region: "morocco" },
+    jerusalem: { x: 87.2, y: 75.5, region: "israel" },
+    kiryat_ata_bnei_brak: { x: 83.0, y: 66.5, region: "israel" },
   },
   amzalag: {
     jerica_spain: { x: 51.0, y: 58.0, region: "morocco" },

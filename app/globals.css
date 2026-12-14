@@ -8375,6 +8375,71 @@ body:not([data-time-travel="true"]):has(.pwa-install) .app-shell {
   transition: width 150ms linear;
 }
 
+.story-hero-caption-overlay {
+  position: absolute;
+  inset-inline: 10px;
+  bottom: 10px;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.story-hero-caption-overlay span {
+  background: rgba(18, 12, 8, 0.8);
+  color: #fffaf0;
+  padding: 0.3rem 0.7rem;
+  border-radius: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  max-width: 100%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.story-hero-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.75rem;
+  background: #f2e9db;
+  border-bottom: 1px solid #e3d5c1;
+}
+
+.story-hero-bar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border-radius: 999px;
+  border: 1px solid #cfb899;
+  background: #fffdf9;
+  color: #241a13;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.story-hero-bar-btn.story-hero-bar-primary {
+  background: #9a471e;
+  border-color: #9a471e;
+  color: #ffffff;
+}
+
+.story-hero-bar-btn.is-active {
+  background: #241a13;
+  border-color: #241a13;
+  color: #fffdf9;
+}
+
+.story-hero-bar-btn.story-hero-bar-icon {
+  min-width: 44px;
+  padding: 0;
+}
+
 .story-hero-transcript {
   padding: 0.45rem 0.9rem 0.7rem;
   border-top: 1px solid rgba(154, 71, 30, 0.14);

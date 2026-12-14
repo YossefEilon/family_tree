@@ -177,6 +177,7 @@ export default function StoriesPage() {
     <div className="stories-shell" dir={dir} lang={locale}>
       <div className="stories-heritage-backdrop" aria-hidden="true" />
       <StoriesHeader
+        activeStory={activeStory}
         canEdit={false}
         isCurrentStoryEditable={false}
         hasUnsavedChanges={false}

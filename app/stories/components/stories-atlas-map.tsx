@@ -118,7 +118,7 @@ export const StoriesAtlasMap: React.FC<StoriesAtlasMapProps> = ({
               className="stories-atlas-zoom-btn stories-atlas-zoom-reset"
               onClick={() => setZoomIdx(0)}
             >
-              {isEn ? "Reset" : "איפוס"}
+              {isEn ? "Show all" : "הצג הכל"}
             </button>
           )}
         </div>

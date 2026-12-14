@@ -170,6 +170,24 @@ export default function ElbazStoryView({
     return { pathname: `/stories/people/${slug}`, search: search ? `?${search}` : "" };
   };
 
+  const videoCaptions = useMemo(
+    () =>
+      isEn
+        ? [
+            { from: 0, to: 0.25, text: "Demnate, High Atlas (~1785–1860) · Rabbi Moshe & Rabbi Yosef Elbaz" },
+            { from: 0.25, to: 0.5, text: "Ghardaïa, M'zab Valley (1860–1924) · Elbaz & Zenou Alliance" },
+            { from: 0.5, to: 0.75, text: "Aflou, Djebel Amour (1920–1957) · Al-Qaïd Ben-Zion & Eliyahu hy\"d" },
+            { from: 0.75, to: 1.01, text: "Jerusalem (1924) & Kiryat Ata · Bnei Brak · 1981 Dynasty Union" },
+          ]
+        : [
+            { from: 0, to: 0.25, text: "דמנאת, הרי האטלס (~1785–1860) · רבי משה ורבי יוסף אלבז" },
+            { from: 0.25, to: 0.5, text: "גרדאיה, עמק המזאב (1860–1924) · ברית אלבז וזנו" },
+            { from: 0.5, to: 0.75, text: "אפלו, ג׳בל עמור (1920–1957) · ה״אל־קאייד״ בן ציון ואליהו הי״ד" },
+            { from: 0.75, to: 1.01, text: "ירושלים (1924) וקריית אתא · בני ברק · איחוד 1981" },
+          ],
+    [isEn],
+  );
+
   const videoTranscript = isEn
     ? "Timeline overview: Demnate (~1785–1860, Rabbi Moshe & Rabbi Yosef Elbaz) → Ghardaïa M'zab Valley (1860–1924, Elbaz & Zenou alliance) → Aflou Djebel Amour (1920–1957, Al-Qaïd Rabbi Ben-Zion & Eliyahu hy\"d) → Jerusalem (1924, Mt. of Olives) → Kiryat Ata, Bnei Brak & Giv'at Shmuel (1957–1981 union)."
     : "תקציר ציר הזמן בסרטון: דמנאת (~1785–1860, רבי משה והמקובל רבי יוסף אלבז) ← גרדאיה בעמק המזאב (1860–1924, ברית אלבז וזנו) ← אפלו ברכס ג׳בל עמור (1920–1957, ה״אל־קאייד״ בן ציון ואליהו הי״ד) ← ירושלים (1924, הר הזיתים) ← קריית אתא, בני ברק וגבעת שמואל (1957–1981 איחוד השושלות).";
@@ -192,6 +210,7 @@ export default function ElbazStoryView({
             <StoryHeroMedia
               heroImage={story.heroImage}
               heroVideo={story.heroVideo}
+              captions={videoCaptions}
               transcriptTitle={isEn ? "Read video timeline summary" : "תקציר ציר הזמן בסרטון"}
               transcriptText={videoTranscript}
             />

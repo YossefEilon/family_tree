@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { submitChangeRequest } from "@/lib/google-sheet";
 import type { Locale } from "@/lib/i18n";
 
@@ -54,6 +55,11 @@ export function PersonStorySuggestModal({
   const [website, setWebsite] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -64,7 +70,7 @@ export function PersonStorySuggestModal({
     return () => window.removeEventListener("keydown", onKey);
   }, [open, onClose]);
 
-  if (!open) return null;
+  if (!open || !mounted) return null;
 
   const topicLabels: Record<SuggestTopic, string> = isEn
     ? {
@@ -140,9 +146,11 @@ export function PersonStorySuggestModal({
     }
   };
 
-  return (
+  return createPortal(
     <div
       className="overlay"
+      dir={isEn ? "ltr" : "rtl"}
+      lang={locale}
       role="dialog"
       aria-modal="true"
       aria-labelledby="person-story-suggest-title"
@@ -261,6 +269,7 @@ export function PersonStorySuggestModal({
           </button>
         </div>
       </form>
-    </div>
+    </div>,
+    document.body,
   );
 }

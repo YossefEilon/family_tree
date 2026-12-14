@@ -8,6 +8,7 @@ import { LanguageToggle } from "../../language-toggle";
 import { ResearchIcon, UiIcon } from "../../ui-icon";
 
 interface StoriesHeaderProps {
+  activeStory?: string | null;
   canEdit: boolean;
   isCurrentStoryEditable: boolean;
   hasUnsavedChanges: boolean;
@@ -18,6 +19,7 @@ interface StoriesHeaderProps {
 }
 
 export function StoriesHeader({
+  activeStory,
   canEdit,
   isCurrentStoryEditable,
   hasUnsavedChanges,
@@ -30,6 +32,9 @@ export function StoriesHeader({
 
   const routeHref = (pathname: "/" | "/canvas" | "/explorer" | "/directory" | "/world" | "/research", extra: Record<string, string> = {}) => {
     const params = new URLSearchParams(extra);
+    if (pathname === "/" && activeStory) {
+      params.set("fromStory", activeStory);
+    }
     withLocaleParam(params, locale);
     const search = params.toString();
     return { pathname, search: search ? `?${search}` : "" };

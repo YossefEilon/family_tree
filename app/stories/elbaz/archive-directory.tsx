@@ -29,6 +29,42 @@ interface ArchiveDirectoryProps {
   onChangeGroupFilter?: (filter: ElbazGroupFilter) => void;
 }
 
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function renderHighlightedText(
+  text: string,
+  query: string,
+  isRtl: boolean,
+  highlightClass: string,
+  withLinks = false,
+): React.ReactNode {
+  const base = withLinks ? renderWithLinks(text, isRtl) : renderBidiText(text, isRtl);
+  const q = query.trim();
+  if (!q || q.length < 2) return base;
+  // Highlight plain text segments directly when no markdown links are present
+  if (withLinks && /\[[^\]]+\]\(https?:\/\/[^\s)]+\)/.test(text)) {
+    return base;
+  }
+  const re = new RegExp(`(${escapeRegExp(q)})`, "gi");
+  const parts = text.split(re);
+  if (parts.length <= 1) return base;
+  return (
+    <span className="bidi-run">
+      {parts.map((part, idx) =>
+        idx % 2 === 1 ? (
+          <mark key={`hl-${idx}`} className={highlightClass}>
+            {renderBidiText(part, isRtl)}
+          </mark>
+        ) : (
+          <React.Fragment key={`seg-${idx}`}>{renderBidiText(part, isRtl)}</React.Fragment>
+        ),
+      )}
+    </span>
+  );
+}
+
 export function ArchiveDirectory({
   locale,
   nameChains,
@@ -115,9 +151,15 @@ export function ArchiveDirectory({
       <div className="story-section-heading story-section-heading-row">
         <h3>{isEn ? "Figures & Personal Biographies" : "דמויות השושלת וביוגרפיות אישיות"}</h3>
         <span className="story-results-count">
-          {isEn
-            ? `Showing ${filteredFigures.length} of ${figures.length}`
-            : `מציג ${filteredFigures.length} מתוך ${figures.length}`}
+          {isEn ? (
+            <>
+              Showing <bdi dir="ltr">{filteredFigures.length} / {figures.length}</bdi>
+            </>
+          ) : (
+            <>
+              מציג <bdi dir="ltr">{filteredFigures.length} / {figures.length}</bdi>
+            </>
+          )}
         </span>
       </div>
 
@@ -205,16 +247,20 @@ export function ArchiveDirectory({
                     )}
                     <div className={styles.figureCardTitles}>
                       <span className="wing-tag member-branch-tag">{renderBidiText(f.groupLabel, isRtl)}</span>
-                      <h4>{renderBidiText(f.name, isRtl)}</h4>
+                      <h4>{renderHighlightedText(f.name, trimmedQuery, isRtl, styles.searchHighlight)}</h4>
                     </div>
                   </div>
-                  <div className="member-dates">{renderBidiText(f.dates, isRtl)}</div>
+                  <div className="member-dates">
+                    {renderHighlightedText(f.dates, trimmedQuery, isRtl, styles.searchHighlight)}
+                  </div>
                   {matchedInBioOnly && (
                     <span className={styles.bioMatchTag}>
                       {isEn ? "Matched in biography" : "נמצא בביוגרפיה"}
                     </span>
                   )}
-                  <p className="member-bio">{renderWithLinks(f.bio, isRtl)}</p>
+                  <p className="member-bio">
+                    {renderHighlightedText(f.bio, trimmedQuery, isRtl, styles.searchHighlight, true)}
+                  </p>
                 </button>
 
                 <div className={`member-foot ${styles.memberCardFoot}`}>
@@ -223,7 +269,8 @@ export function ArchiveDirectory({
                       <>{renderBidiText(f.burial, isRtl)}</>
                     ) : (
                       <>
-                        <UiIcon name="location" size="xs" /> {renderWithLinks(f.burial, isRtl)}
+                        <UiIcon name="location" size="xs" />{" "}
+                        {renderHighlightedText(f.burial, trimmedQuery, isRtl, styles.searchHighlight, true)}
                       </>
                     )}
                   </span>
