@@ -80,6 +80,20 @@ export default function StoriesPage() {
     return () => window.removeEventListener("popstate", onPopState);
   }, [applyUrlState]);
 
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    if (activeStory) {
+      const entry = STORIES_CATALOG.find((s) => s.id === activeStory);
+      if (entry) {
+        document.title = isEn
+          ? `${entry.title.en} — Eilon Family Chronicles`
+          : `${entry.title.he} — כרוניקות משפחת אילון`;
+        return;
+      }
+    }
+    document.title = isEn ? "Eilon Family Chronicles" : "כרוניקות משפחת אילון";
+  }, [activeStory, isEn]);
+
   const buildHref = (pathname: string, extra: Record<string, string> = {}) => {
     const params = new URLSearchParams(extra);
     withLocaleParam(params, locale);

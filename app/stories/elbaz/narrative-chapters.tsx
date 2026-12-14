@@ -19,6 +19,14 @@ interface NarrativeChaptersProps {
 
 const HEBREW_CHAPTER_NUMS = ["א׳", "ב׳", "ג׳", "ד׳", "ה׳", "ו׳"];
 
+/**
+ * Strips redundant leading chapter labels (e.g. "פרק ב׳ · " or "Chapter II · ")
+ * since the chapter badge pill immediately precedes the era eyebrow.
+ */
+export function stripChapterPrefix(era: string): string {
+  return era.replace(/^(?:פרק\s+[^\s·]+|Chapter\s+[IVX\d]+)\s*·\s*/i, "").trim();
+}
+
 export function NarrativeChapters({ locale, chapters, etymologies = [] }: NarrativeChaptersProps) {
   const isEn = locale === "en";
   const isRtl = !isEn;
@@ -80,7 +88,9 @@ export function NarrativeChapters({ locale, chapters, etymologies = [] }: Narrat
                   <span className={styles.chapterNumBadge}>
                     {isEn ? `Chapter ${idx + 1}` : `פרק ${HEBREW_CHAPTER_NUMS[idx] ?? idx + 1}`}
                   </span>
-                  <span className={styles.chapterEraPill}>{renderBidiText(chapter.era, isRtl)}</span>
+                  <span className={styles.chapterEraPill}>
+                    {renderBidiText(stripChapterPrefix(chapter.era), isRtl)}
+                  </span>
                   <span className={styles.chapterLocPill}>
                     <UiIcon name="location" size="xs" /> {renderBidiText(chapter.loc, isRtl)}
                   </span>

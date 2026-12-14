@@ -271,16 +271,16 @@ export function StoryHeroMedia({
           </button>
         )}
 
-        {activeCaption && (
-          <div className="story-hero-caption-overlay" dir={dir} aria-live="off">
-            <span>{activeCaption}</span>
-          </div>
-        )}
-
         <div className="story-hero-progress-track" aria-hidden="true">
           <div className="story-hero-progress-fill" style={{ width: `${progress.toFixed(1)}%` }} />
         </div>
       </div>
+
+      {activeCaption && (
+        <div className="story-hero-caption-bar" dir={dir} aria-live="off">
+          <span>{activeCaption}</span>
+        </div>
+      )}
 
       <div
         className="story-hero-controls-bar"

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { ElbazFigure, ElbazSource } from "@/lib/elbaz-story-data";
 import type { NameChain } from "@/lib/stories-data";
@@ -87,6 +87,23 @@ export function ArchiveDirectory({
   const [localSearch, setLocalSearch] = useState("");
   const [localFilter, setLocalFilter] = useState<ElbazGroupFilter>("all");
   const [showAllFigures, setShowAllFigures] = useState(false);
+
+  const nameSelectorsRef = useRef<HTMLDivElement | null>(null);
+  const isFirstChainRef = useRef(true);
+
+  useEffect(() => {
+    if (isFirstChainRef.current) {
+      isFirstChainRef.current = false;
+      return;
+    }
+    const container = nameSelectorsRef.current;
+    if (!container) return;
+    const activeBtn = container.querySelector<HTMLElement>(`[data-chain-key="${activeNameChainKey}"]`);
+    if (!activeBtn) return;
+    const targetLeft =
+      activeBtn.offsetLeft - container.clientWidth / 2 + activeBtn.clientWidth / 2;
+    container.scrollTo({ left: targetLeft, behavior: "smooth" });
+  }, [activeNameChainKey]);
 
   const figureSearch = controlledSearch ?? localSearch;
   const setFigureSearch = onChangeFigureSearch ?? setLocalSearch;
@@ -328,11 +345,12 @@ export function ArchiveDirectory({
             : "הערה: מספרי הדורות משקפים את מנהג הקריאה ע״ש סבים וסבתות (לעיתים בדילוג של דור או שניים, למשל דור 1 ← 3 ← 4 ← 6)."}
         </p>
 
-        <div className={`name-selectors ${styles.nameSelectorsEdge}`}>
+        <div ref={nameSelectorsRef} className={`name-selectors ${styles.nameSelectorsEdge}`}>
           {Object.keys(nameChains).map((k) => (
             <button
               key={k}
               type="button"
+              data-chain-key={k}
               className={`name-btn ${styles.nameBtnTouch} ${activeNameChainKey === k ? "active" : ""}`}
               onClick={() => setActiveNameChainKey(k)}
               aria-pressed={activeNameChainKey === k}

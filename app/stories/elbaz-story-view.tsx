@@ -44,6 +44,7 @@ const TAB_TO_SECTION_ID: Record<ElbazTab, string> = {
 };
 
 const ELBAZ_STATE_STORAGE_KEY = "story_state_elbaz";
+const HEBREW_CHAPTER_NUMS = ["א׳", "ב׳", "ג׳", "ד׳", "ה׳", "ו׳"];
 
 export default function ElbazStoryView({
   locale,
@@ -80,7 +81,12 @@ export default function ElbazStoryView({
       if (typeof saved.geoIdx === "number") setGeoIdx(saved.geoIdx);
       if (saved.groupFilter) setGroupFilter(saved.groupFilter);
       if (typeof saved.figureSearch === "string") setFigureSearch(saved.figureSearch);
-      if (activeTab === "overview" && typeof saved.scrollY === "number" && saved.scrollY > 120) {
+      if (
+        activeTab === "overview" &&
+        !window.location.hash &&
+        typeof saved.scrollY === "number" &&
+        saved.scrollY > 120
+      ) {
         const y = saved.scrollY;
         window.requestAnimationFrame(() => {
           window.scrollTo({ top: y, behavior: "auto" });
@@ -132,6 +138,54 @@ export default function ElbazStoryView({
     return () => window.clearTimeout(timer);
   }, [activeTab]);
 
+  // Post-hydration URL hash scroll (#elbaz-ch2, #elbaz-atlas, etc.) and hashchange support
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    let rafId = 0;
+    let timerId = 0;
+
+    const scrollToHash = (behavior: ScrollBehavior) => {
+      const rawHash = window.location.hash;
+      if (!rawHash || rawHash.length <= 1) return;
+      let targetId = rawHash.slice(1);
+      try {
+        targetId = decodeURIComponent(targetId);
+      } catch {
+        // Keep raw hash if malformed
+      }
+      if (!targetId) return;
+      if (targetId === "elbaz-sources") {
+        setSourcesOpen(true);
+      }
+
+      let attempts = 0;
+      const tryScroll = () => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior, block: "start" });
+          return;
+        }
+        attempts += 1;
+        if (attempts < 4) {
+          rafId = window.requestAnimationFrame(tryScroll);
+        }
+      };
+
+      timerId = window.setTimeout(() => {
+        rafId = window.requestAnimationFrame(tryScroll);
+      }, targetId === "elbaz-sources" ? 60 : 20);
+    };
+
+    scrollToHash("auto");
+    const onHashChange = () => scrollToHash("smooth");
+    window.addEventListener("hashchange", onHashChange);
+    return () => {
+      window.clearTimeout(timerId);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("hashchange", onHashChange);
+    };
+  }, []);
+
   const scaleClass =
     readingScale === "sm"
       ? styles.scaleSm
@@ -148,6 +202,16 @@ export default function ElbazStoryView({
       { id: "elbaz-memorial", label: isEn ? "Memory" : "זיכרון", badge: story.yahrzeits.length },
     ],
     [isEn, story.chapters.length, story.figures.length, story.geoStations.length, story.sources.length, story.yahrzeits.length],
+  );
+
+  const railChapters = useMemo(
+    () =>
+      story.chapters.map((ch, idx) => ({
+        id: ch.id,
+        shortLabel: isEn ? `Ch. ${idx + 1}` : `פרק ${HEBREW_CHAPTER_NUMS[idx] ?? idx + 1}`,
+        title: ch.title,
+      })),
+    [isEn, story.chapters],
   );
 
   const jumpToSection = (id: string, openSources = false) => {
@@ -257,6 +321,7 @@ export default function ElbazStoryView({
       <MonographRail
         locale={locale}
         sections={sections}
+        chapters={railChapters}
         readingScale={readingScale}
         onChangeReadingScale={onChangeReadingScale}
         onSelectSection={(id) => {
