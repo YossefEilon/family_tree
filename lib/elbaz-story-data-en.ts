@@ -562,12 +562,14 @@ export const elbazStoryEn: ElbazStoryData = {
       id: 3,
       title: "Ghardaïa Ketubah 5671 (1911) Witnessed by Rabbi Yosef Elbaz",
       host: "Ben-Zvi Institute / NLI (KET 800)",
+      url: "https://www.nli.org.il/he/manuscripts/NNL_YBZ990003021620205171/NLI",
       category: "archive",
     },
     {
       id: 4,
       title: "'Seder Pesach u-Milah ke-Minhag Ghardaïa' (Tunis 5692 Edition)",
       host: "National Library of Israel / Otzar HaTorah",
+      url: "https://www.nli.org.il/he/books/NNL_ALEPH990013724000205171/NLI",
       category: "archive",
     },
     {
@@ -581,6 +583,7 @@ export const elbazStoryEn: ElbazStoryData = {
       id: 6,
       title: "Tombstones of Ben-Zion, Nedjma & Rabbi Elazar Elbaz — Ponevezh Section, Bnei Brak",
       host: "Ponevezh Cemetery / BillionGraves",
+      url: "https://billiongraves.com/grave/%D7%91%D7%9F-%D7%A6%D7%99%D7%95%D7%9F-%D7%90%D7%9C%D7%91%D7%96/21058599",
       category: "archive",
     },
     {

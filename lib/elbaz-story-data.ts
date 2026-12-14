@@ -674,12 +674,14 @@ export const elbazStoryHe: ElbazStoryData = {
       id: 3,
       title: "כתובת גרדאיה תרע״א (1911) בחתימת העד רבי יוסף אלבז",
       host: "מכון בן־צבי / הספרייה הלאומית (KET 800)",
+      url: "https://www.nli.org.il/he/manuscripts/NNL_YBZ990003021620205171/NLI",
       category: "archive",
     },
     {
       id: 4,
       title: "חיבור ׳סדר פסח ומילה כמנהג ק״ק גרדאייא׳ (מהדורת תוניס תרצ״ב)",
       host: "הספרייה הלאומית / אוצר התורה",
+      url: "https://www.nli.org.il/he/books/NNL_ALEPH990013724000205171/NLI",
       category: "archive",
     },
     {
@@ -693,6 +695,7 @@ export const elbazStoryHe: ElbazStoryData = {
       id: 6,
       title: "מצבות בן־ציון, נג׳מה והרב אלעזר אלבז — חלקת פוניבז׳, בני ברק",
       host: "בית החיים פוניבז׳ / BillionGraves",
+      url: "https://billiongraves.com/grave/%D7%91%D7%9F-%D7%A6%D7%99%D7%95%D7%9F-%D7%90%D7%9C%D7%91%D7%96/21058599",
       category: "archive",
     },
     {
