@@ -9185,9 +9185,57 @@ body:not([data-time-travel="true"]):has(.pwa-install) .app-shell {
 
 .review-tabs {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
   gap: 8px;
   border-bottom: 1px solid rgba(100, 116, 139, 0.2);
   padding-bottom: 10px;
+}
+
+.review-tabs-group {
+  display: flex;
+  gap: 8px;
+}
+
+.review-bulk-tools {
+  display: flex;
+  gap: 6px;
+}
+
+.review-card.staged-approve {
+  border-color: rgba(22, 163, 74, 0.55);
+  background: #f0fdf4;
+}
+
+.review-card.staged-reject {
+  border-color: rgba(220, 38, 38, 0.5);
+  background: #fef2f2;
+}
+
+.review-batch-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid rgba(100, 116, 139, 0.25);
+  margin-top: auto;
+}
+
+.review-batch-summary {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.review-batch-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
 }
 
 .review-list {

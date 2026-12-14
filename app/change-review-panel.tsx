@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { FamilyGraph, Person } from "@/lib/domain";
 import { diffPersonFields, type ChangeRequest } from "@/lib/changes";
-import { reviewChangeRequest } from "@/lib/google-sheet";
+import { reviewChangeRequest, reviewChangeRequestsBatch } from "@/lib/google-sheet";
 import { personName } from "@/lib/i18n";
 import { useLanguage } from "./language-provider";
 import { UiIcon } from "./ui-icon";
@@ -63,13 +63,17 @@ export default function ChangeReviewPanel({
 
   const [tab, setTab] = useState<"pending" | "history">(() => (pending.length > 0 ? "pending" : "history"));
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [stagedDecisions, setStagedDecisions] = useState<Record<string, "approve" | "reject">>({});
+  const [isSubmittingBatch, setIsSubmittingBatch] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !isSubmittingBatch) onClose();
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  }, [onClose, isSubmittingBatch]);
 
   const peopleById = useMemo(
     () => new Map<string, Person>(liveGraph.people.map(p => [p.id, p])),
@@ -102,13 +106,71 @@ export default function ChangeReviewPanel({
     }
   };
 
-  const handleDecision = async (req: ChangeRequest, decision: "approve" | "reject" | "revert") => {
-    if (decision === "reject" && !window.confirm(t.changes.rejectConfirm)) return;
-    if (decision === "revert" && !window.confirm(t.changes.revertConfirm)) return;
+  const pendingIds = useMemo(() => new Set(pending.map(r => r.id)), [pending]);
+
+  const stagedItems = useMemo(() => {
+    const result: Array<{ id: string; decision: "approve" | "reject" }> = [];
+    for (const [id, decision] of Object.entries(stagedDecisions)) {
+      if (pendingIds.has(id)) {
+        result.push({ id, decision });
+      }
+    }
+    return result;
+  }, [stagedDecisions, pendingIds]);
+
+  const approveCount = stagedItems.filter(item => item.decision === "approve").length;
+  const rejectCount = stagedItems.filter(item => item.decision === "reject").length;
+
+  const toggleStagedDecision = (id: string, decision: "approve" | "reject") => {
+    setError(null);
+    setStagedDecisions(prev => {
+      if (prev[id] === decision) {
+        const next = { ...prev };
+        delete next[id];
+        return next;
+      }
+      return { ...prev, [id]: decision };
+    });
+  };
+
+  const selectAllApprove = () => {
+    setError(null);
+    const next: Record<string, "approve" | "reject"> = {};
+    for (const req of pending) {
+      next[req.id] = "approve";
+    }
+    setStagedDecisions(next);
+  };
+
+  const clearSelection = () => {
+    setError(null);
+    setStagedDecisions({});
+  };
+
+  const handleSubmitBatch = async () => {
+    if (stagedItems.length === 0 || isSubmittingBatch) return;
+    if (rejectCount > 0 && !window.confirm(t.changes.batchRejectConfirm(rejectCount, approveCount))) {
+      return;
+    }
+    setError(null);
+    setIsSubmittingBatch(true);
+    try {
+      const updated = await reviewChangeRequestsBatch(stagedItems);
+      setStagedDecisions({});
+      onUpdated(updated);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : t.loading.saveFailed);
+    } finally {
+      setIsSubmittingBatch(false);
+    }
+  };
+
+  const handleRevert = async (req: ChangeRequest) => {
+    if (!window.confirm(t.changes.revertConfirm)) return;
     setError(null);
     setBusyId(req.id);
     try {
-      const updated = await reviewChangeRequest(req.id, decision);
+      const updated = await reviewChangeRequest(req.id, "revert");
       onUpdated(updated);
     } catch (err) {
       setError(err instanceof Error ? err.message : t.loading.saveFailed);
@@ -120,35 +182,57 @@ export default function ChangeReviewPanel({
   const items = tab === "pending" ? pending : history;
 
   return (
-    <div className="overlay" role="dialog" aria-modal="true" onPointerDown={e => { if (e.target === e.currentTarget) onClose(); }}>
+    <div className="overlay" role="dialog" aria-modal="true" onPointerDown={e => { if (e.target === e.currentTarget && !isSubmittingBatch) onClose(); }}>
       <div className="panel review-modal">
         <div className="panel-header">
           <div>
             <h2>{t.changes.reviewsModalTitle}</h2>
             <p className="modal-subtitle">{t.changes.reviewsModalSubtitle}</p>
           </div>
-          <button type="button" className="button ghost" onClick={onClose} aria-label={t.profile.closeAria}>✕</button>
+          <button type="button" className="button ghost" onClick={onClose} disabled={isSubmittingBatch} aria-label={t.profile.closeAria}>✕</button>
         </div>
 
         <div className="review-tabs" role="tablist">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={tab === "pending"}
-            className={`button small-btn ${tab === "pending" ? "primary" : "ghost"}`}
-            onClick={() => setTab("pending")}
-          >
-            {t.changes.tabPending(pending.length)}
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={tab === "history"}
-            className={`button small-btn ${tab === "history" ? "primary" : "ghost"}`}
-            onClick={() => setTab("history")}
-          >
-            {t.changes.tabHistory(history.length)}
-          </button>
+          <div className="review-tabs-group">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={tab === "pending"}
+              className={`button small-btn ${tab === "pending" ? "primary" : "ghost"}`}
+              onClick={() => setTab("pending")}
+            >
+              {t.changes.tabPending(pending.length)}
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={tab === "history"}
+              className={`button small-btn ${tab === "history" ? "primary" : "ghost"}`}
+              onClick={() => setTab("history")}
+            >
+              {t.changes.tabHistory(history.length)}
+            </button>
+          </div>
+          {tab === "pending" && pending.length > 0 && (
+            <div className="review-bulk-tools">
+              <button
+                type="button"
+                className="button small-btn ghost"
+                disabled={isSubmittingBatch || approveCount === pending.length}
+                onClick={selectAllApprove}
+              >
+                {t.changes.selectAllApproveBtn}
+              </button>
+              <button
+                type="button"
+                className="button small-btn ghost"
+                disabled={isSubmittingBatch || stagedItems.length === 0}
+                onClick={clearSelection}
+              >
+                {t.changes.clearSelectionBtn}
+              </button>
+            </div>
+          )}
         </div>
 
         {error && <p role="alert" className="field-error">{error}</p>}
@@ -167,9 +251,11 @@ export default function ChangeReviewPanel({
                   ? diffPersonFields(diffBase, req.payload.patch)
                   : [];
               const isBusy = busyId === req.id;
+              const stagedDecision = req.status === "pending" ? stagedDecisions[req.id] : undefined;
+              const stagedClass = stagedDecision ? ` staged-${stagedDecision}` : "";
 
               return (
-                <article key={req.id} className={`review-card status-${req.status}`}>
+                <article key={req.id} className={`review-card status-${req.status}${stagedClass}`}>
                   <div className="review-card-head">
                     <div className="review-card-title-group">
                       <span className={`review-status-pill status-${req.status}`}>
@@ -256,19 +342,21 @@ export default function ChangeReviewPanel({
                       <>
                         <button
                           type="button"
-                          className="button small-btn primary"
-                          disabled={isBusy}
-                          onClick={() => handleDecision(req, "approve")}
+                          className={`button small-btn ${stagedDecision === "approve" ? "primary" : "ghost"}`}
+                          aria-pressed={stagedDecision === "approve"}
+                          disabled={isSubmittingBatch}
+                          onClick={() => toggleStagedDecision(req.id, "approve")}
                         >
-                          {isBusy ? t.changes.workingBtn : t.changes.approveBtn}
+                          {stagedDecision === "approve" ? t.changes.markedApproveBtn : t.changes.approveBtn}
                         </button>
                         <button
                           type="button"
-                          className="button small-btn danger-outline"
-                          disabled={isBusy}
-                          onClick={() => handleDecision(req, "reject")}
+                          className={`button small-btn ${stagedDecision === "reject" ? "danger" : "danger-outline"}`}
+                          aria-pressed={stagedDecision === "reject"}
+                          disabled={isSubmittingBatch}
+                          onClick={() => toggleStagedDecision(req.id, "reject")}
                         >
-                          {t.changes.rejectBtn}
+                          {stagedDecision === "reject" ? t.changes.markedRejectBtn : t.changes.rejectBtn}
                         </button>
                       </>
                     )}
@@ -277,7 +365,7 @@ export default function ChangeReviewPanel({
                         type="button"
                         className="button small-btn"
                         disabled={isBusy}
-                        onClick={() => handleDecision(req, "revert")}
+                        onClick={() => handleRevert(req)}
                       >
                         {isBusy ? t.changes.workingBtn : t.changes.revertBtn}
                       </button>
@@ -288,6 +376,34 @@ export default function ChangeReviewPanel({
             })
           )}
         </div>
+
+        {tab === "pending" && stagedItems.length > 0 && (
+          <div className="review-batch-footer">
+            <span className="review-batch-summary">
+              {t.changes.batchSummary(approveCount, rejectCount)}
+            </span>
+            <div className="review-batch-actions">
+              <button
+                type="button"
+                className="button small-btn ghost"
+                disabled={isSubmittingBatch}
+                onClick={clearSelection}
+              >
+                {t.changes.clearSelectionBtn}
+              </button>
+              <button
+                type="button"
+                className="button small-btn primary"
+                disabled={isSubmittingBatch}
+                onClick={handleSubmitBatch}
+              >
+                {isSubmittingBatch
+                  ? t.changes.submittingBatchBtn(stagedItems.length)
+                  : t.changes.submitBatchBtn(stagedItems.length)}
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

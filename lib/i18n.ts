@@ -838,6 +838,22 @@ export const translations = {
       submittedByLabel: (name: string) => `הוצע על ידי ${name}`,
       approveBtn: "✅ אשר",
       rejectBtn: "❌ דחה",
+      markedApproveBtn: "✅ סומן לאישור",
+      markedRejectBtn: "❌ סומן לדחייה",
+      selectAllApproveBtn: "סמן הכל לאישור",
+      clearSelectionBtn: "נקה סימון",
+      batchSummary: (approveCount: number, rejectCount: number) => {
+        const parts: string[] = [];
+        if (approveCount > 0) parts.push(`${approveCount} לאישור`);
+        if (rejectCount > 0) parts.push(`${rejectCount} לדחייה`);
+        return `סומנו: ${parts.join(" · ")}`;
+      },
+      submitBatchBtn: (count: number) => `שלח לבסיס הנתונים (${count})`,
+      submittingBatchBtn: (count: number) => `שולח ${count} שינויים…`,
+      batchRejectConfirm: (rejectCount: number, approveCount: number) =>
+        approveCount > 0
+          ? `לאשר ${approveCount} הצעות ולדחות ${rejectCount} הצעות?`
+          : `לדחות ${rejectCount} הצעות ולהסיר אותן מהתצוגה?`,
       revertBtn: "↩️ שחזר",
       workingBtn: "מעבד…",
       revertConfirm: "לשחזר את השינוי הזה ולהחזיר את המצב הקודם?",
@@ -1914,6 +1930,22 @@ export const translations = {
       submittedByLabel: (name: string) => `Submitted by ${name}`,
       approveBtn: "✅ Approve",
       rejectBtn: "❌ Reject",
+      markedApproveBtn: "✅ Marked to approve",
+      markedRejectBtn: "❌ Marked to reject",
+      selectAllApproveBtn: "Select all to approve",
+      clearSelectionBtn: "Clear selection",
+      batchSummary: (approveCount: number, rejectCount: number) => {
+        const parts: string[] = [];
+        if (approveCount > 0) parts.push(`${approveCount} to approve`);
+        if (rejectCount > 0) parts.push(`${rejectCount} to reject`);
+        return `Selected: ${parts.join(" · ")}`;
+      },
+      submitBatchBtn: (count: number) => `Send to database (${count})`,
+      submittingBatchBtn: (count: number) => `Sending ${count} changes…`,
+      batchRejectConfirm: (rejectCount: number, approveCount: number) =>
+        approveCount > 0
+          ? `Approve ${approveCount} suggestions and reject ${rejectCount} suggestions?`
+          : `Reject ${rejectCount} suggestions and remove them from view?`,
       revertBtn: "↩️ Revert",
       workingBtn: "Working…",
       revertConfirm: "Revert this change and restore the previous state?",

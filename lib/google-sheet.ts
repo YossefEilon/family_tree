@@ -422,3 +422,24 @@ export async function reviewChangeRequest(
   setCachedChangeRequests(body.changeRequests);
   return { graph: body.graph, changeRequests: body.changeRequests };
 }
+
+export async function reviewChangeRequestsBatch(
+  items: Array<{ id: string; decision: "approve" | "reject" | "revert" }>,
+): Promise<{ graph: FamilyGraph; changeRequests: ChangeRequest[] }> {
+  const response = await fetch("/api/changes/batch-review", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ items }),
+  });
+  const body = await response.json().catch(() => ({})) as {
+    graph?: FamilyGraph;
+    changeRequests?: ChangeRequest[];
+    error?: string;
+  };
+  if (!response.ok || !body.graph || !body.changeRequests) {
+    throw new Error(body.error || `Failed to submit batch review (${response.status})`);
+  }
+  setCachedGoogleSheetGraph(body.graph);
+  setCachedChangeRequests(body.changeRequests);
+  return { graph: body.graph, changeRequests: body.changeRequests };
+}
