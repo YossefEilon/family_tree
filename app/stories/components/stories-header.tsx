@@ -160,6 +160,17 @@ export function StoriesHeader({
           )}
 
           <Link
+            href={routeHref("/", { modal: "contact" })}
+            prefetch
+            className="button ghost"
+            aria-label={t.contactDeveloper.btnLabel}
+            title={t.contactDeveloper.btnLabel}
+            style={{ textDecoration: "none" }}
+          >
+            💬 <span className="btn-label">{t.contactDeveloper.btnLabel}</span>
+          </Link>
+
+          <Link
             href={routeHref("/", { modal: "help" })}
             prefetch
             className="button ghost help-trigger"

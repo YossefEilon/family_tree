@@ -16,6 +16,9 @@ import {
   personRole,
 } from "@/lib/i18n";
 import { hasPersonFullStory } from "@/lib/person-stories";
+import { resolveInitialFocusPerson } from "@/lib/perspective";
+import { buildBranchShareUrl, type BranchSummary } from "@/lib/branches";
+import { copyTextToClipboard } from "@/lib/relationship-share";
 import {
   calculateFamilyLayout,
   edgePath,
@@ -81,6 +84,8 @@ type TreeMapProps = {
   graph: FamilyGraph;
   personStats: Map<string, PersonStats>;
   selectedId: string | null;
+  myPersonId?: string | null;
+  branches?: BranchSummary[];
   focusRequest: MapFocusRequest | null;
   filter: string | null;
   onSetFilter: (personId: string | null) => void;
@@ -430,6 +435,8 @@ export default function TreeMap({
   graph,
   personStats,
   selectedId,
+  myPersonId,
+  branches,
   focusRequest,
   filter,
   onSetFilter,
@@ -458,6 +465,7 @@ export default function TreeMap({
   const [showMinimap, setShowMinimap] = useState<boolean>(() => !isMobile);
   const [genRulerMinimized, setGenRulerMinimized] = useState(false);
   const [zenMode, setZenMode] = useState(false);
+  const [branchCopied, setBranchCopied] = useState(false);
   const [displayMenuOpen, setDisplayMenuOpen] = useState(false);
   const [mobileLegendOpen, setMobileLegendOpen] = useState(true);
   const [lensFade, setLensFade] = useState<{ start: boolean; end: boolean }>({ start: false, end: false });
@@ -708,8 +716,9 @@ export default function TreeMap({
 
   const focusRootCouple = useCallback(
     (instant = false) => {
+      const preferred = resolveInitialFocusPerson(graph, { myPersonId });
       const rootPerson =
-        layout.people.find(p => p.name.trim() === "יצחק אילון") ??
+        (preferred ? layout.people.find(p => p.id === preferred.id) : undefined) ??
         layout.people[0];
       if (!rootPerson) return;
       setPinnedGenerationLevel(null);
@@ -731,7 +740,7 @@ export default function TreeMap({
       setFocusedId(rootPerson.id);
       onFocusChange?.(rootPerson.id);
     },
-    [layout.people, visibleGraph, svgSize.width, svgSize.height, isMobile, animateCameraTo, onFocusChange]
+    [graph, myPersonId, layout.people, visibleGraph, svgSize.width, svgSize.height, isMobile, animateCameraTo, onFocusChange]
   );
 
   const fitTreeToScreen = useCallback(
@@ -787,13 +796,13 @@ export default function TreeMap({
 
   const focusRoot = useCallback(() => {
     const rootPerson =
-      graph.people.find(p => p.name.trim() === "יצחק אילון") ??
+      resolveInitialFocusPerson(graph, { myPersonId }) ??
       layout.people[0];
     if (!rootPerson) return;
     if (filter) onSetFilter(null);
     if (collapsedIds.size > 0) setCollapsedIds(new Set());
     focusRootCouple(false);
-  }, [graph.people, layout.people, filter, onSetFilter, collapsedIds.size, focusRootCouple]);
+  }, [graph, myPersonId, layout.people, filter, onSetFilter, collapsedIds.size, focusRootCouple]);
 
   const jumpToGeneration = useCallback(
     (level: number) => {
@@ -1274,6 +1283,30 @@ export default function TreeMap({
                 <UiIcon name="hourglass" size="xs" eager />
                 <span>{t.canvas.timeTravelBtn}</span>
               </button>
+
+              {branches && branches.length > 0 && (
+                <>
+                  <span className="studio-pill-divider" aria-hidden="true" />
+                  <select
+                    className="studio-lens-pill"
+                    aria-label={t.branches.jumpLabel}
+                    value={filter ?? ""}
+                    onChange={e => {
+                      const next = e.target.value || null;
+                      onSetFilter(next);
+                      if (!next) fitTreeToScreen();
+                    }}
+                    style={{ cursor: "pointer" }}
+                  >
+                    <option value="">🌿 {t.branches.allTree}</option>
+                    {branches.map(b => (
+                      <option key={b.rootId} value={b.rootId}>
+                        {b.label} ({b.memberCount})
+                      </option>
+                    ))}
+                  </select>
+                </>
+              )}
             </div>
           </div>
 
@@ -1309,13 +1342,30 @@ export default function TreeMap({
                 {t.canvas.filterBanner(personName(filterPerson, locale))}
                 <strong>{personName(filterPerson, locale)}</strong>
               </span>
-              <button
-                type="button"
-                className="button small-btn primary"
-                onClick={() => { onSetFilter(null); fitTreeToScreen(); }}
-              >
-                {t.canvas.showAllTree}
-              </button>
+              <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                <button
+                  type="button"
+                  className="button small-btn ghost"
+                  onClick={async () => {
+                    if (typeof window === "undefined") return;
+                    const url = buildBranchShareUrl(window.location.href, filterPerson.id, locale);
+                    const ok = await copyTextToClipboard(url);
+                    if (ok) {
+                      setBranchCopied(true);
+                      window.setTimeout(() => setBranchCopied(false), 2400);
+                    }
+                  }}
+                >
+                  🔗 {branchCopied ? t.branches.shareBranchCopied : t.branches.shareBranchBtn}
+                </button>
+                <button
+                  type="button"
+                  className="button small-btn primary"
+                  onClick={() => { onSetFilter(null); fitTreeToScreen(); }}
+                >
+                  {t.canvas.showAllTree}
+                </button>
+              </div>
             </div>
           )}
 

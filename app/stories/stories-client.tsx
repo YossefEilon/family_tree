@@ -2,12 +2,14 @@
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { BRAND } from "@/lib/brand";
 import { withLocaleParam } from "@/lib/i18n";
 import { PERSON_STORIES_CATALOG } from "@/lib/person-stories";
 import { matchesSearchQuery } from "@/lib/search";
 import { parseStoryId, STORIES_CATALOG, type StoryId } from "@/lib/stories-catalog";
 import { useLanguage } from "../language-provider";
 import MobileBottomNav from "../mobile-nav";
+import ContactDeveloperModal from "../contact-developer-modal";
 import ElbazStoryView, { type ElbazTab } from "./elbaz-story-view";
 import AmzalagStoryView, { type AmzalagTab } from "./amzalag-story-view";
 import PodlowskiStoryView, { type PodlowskiTab } from "./podlowski-story-view";
@@ -45,6 +47,7 @@ export default function StoriesPage() {
   const isEn = locale === "en";
 
   const [activeStory, setActiveStory] = useState<StoryId | null>(null);
+  const [requestStoryOpen, setRequestStoryOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [elbazTab, setElbazTab] = useState<ElbazTab>("overview");
   const [amzalagTab, setAmzalagTab] = useState<AmzalagTab>("overview");
@@ -86,13 +89,13 @@ export default function StoriesPage() {
       const entry = STORIES_CATALOG.find((s) => s.id === activeStory);
       if (entry) {
         document.title = isEn
-          ? `${entry.title.en} — Eilon Family Chronicles`
-          : `${entry.title.he} — כרוניקות משפחת אילון`;
+          ? `${entry.title.en} — ${BRAND.en.chroniclesTitle}`
+          : `${entry.title.he} — ${BRAND.he.chroniclesTitle}`;
         return;
       }
     }
-    document.title = isEn ? "Eilon Family Chronicles" : "כרוניקות משפחת אילון";
-  }, [activeStory, isEn]);
+    document.title = BRAND[locale].chroniclesTitle;
+  }, [activeStory, isEn, locale]);
 
   const buildHref = (pathname: string, extra: Record<string, string> = {}) => {
     const params = new URLSearchParams(extra);
@@ -203,9 +206,9 @@ export default function StoriesPage() {
 
       {activeStory === null ? (
         <main className="stories-content-wrap person-stories-index-page">
-          {PERSON_STORIES_CATALOG.length > 0 && (
-            <div className="person-story-action-bar">
-              <div className="person-story-breadcrumbs">
+          <div className="person-story-action-bar">
+            <div className="person-story-breadcrumbs">
+              {PERSON_STORIES_CATALOG.length > 0 && (
                 <Link href={buildHref("/stories/people")} className="story-switcher-biographies-link">
                   <span aria-hidden="true">📜</span>
                   <span>{t.stories.personalBiographiesLabel}</span>
@@ -214,9 +217,17 @@ export default function StoriesPage() {
                   </span>
                   <span aria-hidden="true">{t.profile.relArrow}</span>
                 </Link>
-              </div>
+              )}
+              <button
+                type="button"
+                className="person-story-pill-link"
+                onClick={() => setRequestStoryOpen(true)}
+              >
+                <span aria-hidden="true">✍️</span>
+                <span>{t.stories.requestStoryBtn}</span>
+              </button>
             </div>
-          )}
+          </div>
 
           <section className="person-stories-index-hero">
             <span className="person-stories-index-eyebrow">
@@ -327,6 +338,15 @@ export default function StoriesPage() {
                   <span>{t.stories.personalBiographiesLabel}</span>
                 </Link>
               )}
+
+              <button
+                type="button"
+                className="person-story-pill-link"
+                onClick={() => setRequestStoryOpen(true)}
+              >
+                <span aria-hidden="true">✍️</span>
+                <span>{t.stories.requestStoryBtn}</span>
+              </button>
             </div>
           </div>
 
@@ -366,6 +386,17 @@ export default function StoriesPage() {
             />
           )}
         </main>
+      )}
+
+      {requestStoryOpen && (
+        <ContactDeveloperModal
+          initialCategory="new_branch"
+          titleOverride={t.stories.requestStoryModalTitle}
+          subtitleOverride={t.stories.requestStoryModalSubtitle}
+          messagePlaceholderOverride={t.stories.requestStoryPlaceholder}
+          pageContext={`stories:${activeStory ?? "index"}`}
+          onClose={() => setRequestStoryOpen(false)}
+        />
       )}
 
       <MobileBottomNav active="stories" />

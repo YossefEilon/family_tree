@@ -14,6 +14,7 @@ export const changeActionSchema = z.enum([
   "add_relationship",
   "delete_person",
   "suggest_biography_note",
+  "contact_developer",
 ]);
 
 export const changeStatusSchema = z.enum([
@@ -37,11 +38,19 @@ export const biographyNotePayloadSchema = z.object({
   details: z.string().min(1).max(1000),
 });
 
+export const developerMessagePayloadSchema = z.object({
+  category: z.enum(["bug", "suggestion", "new_branch", "question"]),
+  contact: z.string().trim().max(120).optional(),
+  message: z.string().trim().min(2).max(1500),
+  pageContext: z.string().trim().max(200).optional(),
+});
+
 export const changePayloadSchema = z.object({
   person: personSchema.optional(),
   patch: personPatchSchema.optional(),
   relationships: z.array(relationshipSchema).optional(),
   biographyNote: biographyNotePayloadSchema.optional(),
+  developerMessage: developerMessagePayloadSchema.optional(),
 });
 
 export const changeBeforeSchema = z.object({
@@ -66,7 +75,7 @@ export const changeRequestSchema = z.object({
 });
 
 export const submitChangeRequestInputSchema = z.object({
-  action: z.enum(["create_person", "update_person", "add_relationship", "suggest_biography_note"]),
+  action: z.enum(["create_person", "update_person", "add_relationship", "suggest_biography_note", "contact_developer"]),
   targetId: z.string().min(1).optional(),
   submittedBy: z.string().trim().min(1, "יש להזין את שמך").max(80),
   note: z.string().trim().max(500).optional(),
@@ -316,7 +325,7 @@ export function applyChangeRequest(
     };
   }
 
-  if (request.action === "suggest_biography_note") {
+  if (request.action === "suggest_biography_note" || request.action === "contact_developer") {
     return {
       graph: graphSchema.parse({
         people,
@@ -398,7 +407,7 @@ export function revertChangeRequest(
     relationships = relationships.filter(
       link => !toRemove.some(created => sameRelationship(link, created)),
     );
-  } else if (request.action === "suggest_biography_note") {
+  } else if (request.action === "suggest_biography_note" || request.action === "contact_developer") {
     return graphSchema.parse({
       people,
       relationships: dedupeRelationships(relationships),

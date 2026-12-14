@@ -8,6 +8,7 @@ import { PERSON_STORIES_CATALOG } from "@/lib/person-stories";
 import { getStoryCatalogEntry, type StoryId } from "@/lib/stories-catalog";
 import { useLanguage } from "../../language-provider";
 import MobileBottomNav from "../../mobile-nav";
+import ContactDeveloperModal from "../../contact-developer-modal";
 import { renderBidiText } from "../components/render-links";
 import { StoriesHeader } from "../components/stories-header";
 
@@ -16,6 +17,7 @@ export default function PersonStoriesIndexClient() {
   const isEn = locale === "en";
   const [query, setQuery] = useState("");
   const [dynastyFilter, setDynastyFilter] = useState<StoryId | "all">("all");
+  const [requestStoryOpen, setRequestStoryOpen] = useState(false);
 
   const buildHref = (pathname: string, extra: Record<string, string> = {}) => {
     const params = new URLSearchParams(extra);
@@ -75,6 +77,14 @@ export default function PersonStoriesIndexClient() {
               <span aria-hidden="true">{isEn ? "←" : "→"}</span>
               <span>{isEn ? "Back to Family Chronicles" : "חזרה לכרוניקות המשפחה"}</span>
             </Link>
+            <button
+              type="button"
+              className="person-story-pill-link"
+              onClick={() => setRequestStoryOpen(true)}
+            >
+              <span aria-hidden="true">✍️</span>
+              <span>{t.stories.requestStoryBtn}</span>
+            </button>
           </div>
         </div>
 
@@ -201,6 +211,17 @@ export default function PersonStoriesIndexClient() {
           </section>
         )}
       </main>
+
+      {requestStoryOpen && (
+        <ContactDeveloperModal
+          initialCategory="new_branch"
+          titleOverride={t.stories.requestStoryModalTitle}
+          subtitleOverride={t.stories.requestStoryModalSubtitle}
+          messagePlaceholderOverride={t.stories.requestStoryPlaceholder}
+          pageContext="stories:people-index"
+          onClose={() => setRequestStoryOpen(false)}
+        />
+      )}
 
       <MobileBottomNav active="stories" />
     </div>

@@ -5,28 +5,9 @@ import { spouses, type FamilyGraph, type Person, type Relationship } from "@/lib
 import { computePersonPatch, type ChangeRequest } from "@/lib/changes";
 import { submitChangeRequest } from "@/lib/google-sheet";
 import { personName, type Locale } from "@/lib/i18n";
+import { loadSavedSubmitter, saveSubmitter } from "@/lib/perspective";
 import { BirthDateFields, HebrewDateFields, ProfileImageField } from "./person-form-fields";
 import { useLanguage } from "./language-provider";
-
-const SUBMITTER_STORAGE_KEY = "family_tree_submitter_name";
-
-function loadSavedSubmitter(): string {
-  if (typeof window === "undefined") return "";
-  try {
-    return localStorage.getItem(SUBMITTER_STORAGE_KEY) || "";
-  } catch {
-    return "";
-  }
-}
-
-function saveSubmitter(name: string): void {
-  if (typeof window === "undefined") return;
-  try {
-    localStorage.setItem(SUBMITTER_STORAGE_KEY, name.trim());
-  } catch {
-    // ignore storage errors
-  }
-}
 
 function generateId(): string {
   if (typeof crypto !== "undefined" && "randomUUID" in crypto) return crypto.randomUUID();
@@ -301,6 +282,7 @@ function SimplePersonFields({
 
 function SubmitterSection({
   submittedBy,
+  hasPresetName,
   note,
   website,
   onSubmittedByChange,
@@ -308,6 +290,7 @@ function SubmitterSection({
   onWebsiteChange,
 }: {
   submittedBy: string;
+  hasPresetName?: boolean;
   note: string;
   website: string;
   onSubmittedByChange: (val: string) => void;
@@ -316,18 +299,35 @@ function SubmitterSection({
 }) {
   const { locale, t } = useLanguage();
   const isEn = locale === "en";
+  const [editingName, setEditingName] = useState(() => !hasPresetName);
   return (
     <div className="suggest-submitter-box form-grid">
-      <label className="field">
-        <span>{t.changes.yourNameLabel}</span>
-        <input
-          type="text"
-          placeholder={t.changes.yourNamePlaceholder}
-          value={submittedBy}
-          onChange={e => onSubmittedByChange(e.target.value)}
-          required
-        />
-      </label>
+      {!editingName && submittedBy.trim() ? (
+        <div className="field" style={{ display: "flex", flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
+          <span>
+            {isEn ? "Submitting as: " : "שולח בשם: "}
+            <strong>{submittedBy.trim()}</strong>
+          </span>
+          <button
+            type="button"
+            className="button small-btn ghost"
+            onClick={() => setEditingName(true)}
+          >
+            {isEn ? "Change" : "שינוי"}
+          </button>
+        </div>
+      ) : (
+        <label className="field">
+          <span>{t.changes.yourNameLabel}</span>
+          <input
+            type="text"
+            placeholder={t.changes.yourNamePlaceholder}
+            value={submittedBy}
+            onChange={e => onSubmittedByChange(e.target.value)}
+            required
+          />
+        </label>
+      )}
       <label className="field">
         <span>{t.changes.noteLabel}</span>
         <input
@@ -354,10 +354,12 @@ function SubmitterSection({
 
 export function SuggestEditModal({
   person,
+  defaultSubmitterName,
   onClose,
   onSubmitted,
 }: {
   person: Person;
+  defaultSubmitterName?: string;
   onClose: () => void;
   onSubmitted: (request: ChangeRequest) => void;
 }) {
@@ -384,7 +386,8 @@ export function SuggestEditModal({
     lifeStoryEn: person.lifeStoryEn,
     profileImageUrl: person.profileImageUrl,
   });
-  const [submittedBy, setSubmittedBy] = useState(loadSavedSubmitter);
+  const [initialPresetName] = useState(() => (defaultSubmitterName?.trim() || loadSavedSubmitter()));
+  const [submittedBy, setSubmittedBy] = useState(initialPresetName);
   const [note, setNote] = useState("");
   const [website, setWebsite] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -451,6 +454,7 @@ export function SuggestEditModal({
 
         <SubmitterSection
           submittedBy={submittedBy}
+          hasPresetName={Boolean(initialPresetName)}
           note={note}
           website={website}
           onSubmittedByChange={setSubmittedBy}
@@ -474,11 +478,13 @@ export function SuggestEditModal({
 export function SuggestRelativeModal({
   source,
   graph,
+  defaultSubmitterName,
   onClose,
   onSubmitted,
 }: {
   source: Person;
   graph: FamilyGraph;
+  defaultSubmitterName?: string;
   onClose: () => void;
   onSubmitted: (request: ChangeRequest) => void;
 }) {
@@ -496,7 +502,8 @@ export function SuggestRelativeModal({
     gender: "neutral",
     isAlive: true,
   });
-  const [submittedBy, setSubmittedBy] = useState(loadSavedSubmitter);
+  const [initialPresetName] = useState(() => (defaultSubmitterName?.trim() || loadSavedSubmitter()));
+  const [submittedBy, setSubmittedBy] = useState(initialPresetName);
   const [note, setNote] = useState("");
   const [website, setWebsite] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -641,6 +648,7 @@ export function SuggestRelativeModal({
 
         <SubmitterSection
           submittedBy={submittedBy}
+          hasPresetName={Boolean(initialPresetName)}
           note={note}
           website={website}
           onSubmittedByChange={setSubmittedBy}
@@ -666,9 +674,11 @@ export function SuggestRelativeModal({
 }
 
 export function SuggestNewPersonModal({
+  defaultSubmitterName,
   onClose,
   onSubmitted,
 }: {
+  defaultSubmitterName?: string;
   onClose: () => void;
   onSubmitted: (request: ChangeRequest) => void;
 }) {
@@ -678,7 +688,8 @@ export function SuggestNewPersonModal({
     gender: "neutral",
     isAlive: true,
   });
-  const [submittedBy, setSubmittedBy] = useState(loadSavedSubmitter);
+  const [initialPresetName] = useState(() => (defaultSubmitterName?.trim() || loadSavedSubmitter()));
+  const [submittedBy, setSubmittedBy] = useState(initialPresetName);
   const [note, setNote] = useState("");
   const [website, setWebsite] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -738,6 +749,7 @@ export function SuggestNewPersonModal({
 
         <SubmitterSection
           submittedBy={submittedBy}
+          hasPresetName={Boolean(initialPresetName)}
           note={note}
           website={website}
           onSubmittedByChange={setSubmittedBy}

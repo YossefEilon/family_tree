@@ -3,6 +3,9 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { BRAND } from "@/lib/brand";
+import { discoverMajorBranches } from "@/lib/branches";
+import { loadMyPersonId, resolveInitialFocusPerson, saveMyPersonId, saveSubmitter } from "@/lib/perspective";
 import { ageLabel, currentHebrewMonth, findPersonInGraph, formatBirthDate, isBirthdayInCurrentHebrewMonth, isEffectivelyDeceased, monthlyEvents, spouses, type FamilyGraph, type Person } from "@/lib/domain";
 import { parseLegacyViewParam, pathForTab, pathForView, viewModeFromPathname, type NavTab, type ViewMode } from "@/lib/routes";
 import { buildEffectiveGraph, computePersonPatch, type ChangeRequest } from "@/lib/changes";
@@ -47,6 +50,7 @@ import { calculateFamilyLayout } from "@/lib/layout";
 import { getRealPortraitCandidates } from "@/lib/portraits";
 import MobileBottomNav from "./mobile-nav";
 import RelationshipFinderModal from "./relationship-finder";
+import ContactDeveloperModal from "./contact-developer-modal";
 import TreeMap, { type HighlightedPathState, type MapFocusRequest, type PersonStats } from "./tree-map";
 import ChangeReviewPanel from "./change-review-panel";
 import { SuggestEditModal, SuggestNewPersonModal, SuggestRelativeModal } from "./suggest-change-modals";
@@ -111,23 +115,29 @@ function eventTypeLabel(type: "birthday" | "anniversary" | "memorial" | "signifi
 function MobileMoreSheet({
   canEdit,
   pendingCount,
+  myPersonLabel,
   onClose,
+  onOpenSelectMe,
   onOpenRelationshipFinder,
   onOpenNewEntity,
   onOpenSuggestNew,
   onOpenReviewQueue,
   onToggleEdit,
   onOpenHelp,
+  onOpenContactDeveloper,
 }: {
   canEdit: boolean;
   pendingCount: number;
+  myPersonLabel?: string | null;
   onClose: () => void;
+  onOpenSelectMe: () => void;
   onOpenRelationshipFinder: () => void;
   onOpenNewEntity: () => void;
   onOpenSuggestNew: () => void;
   onOpenReviewQueue: () => void;
   onToggleEdit: () => void;
   onOpenHelp: () => void;
+  onOpenContactDeveloper: () => void;
 }) {
   const { t, toggleLocale } = useLanguage();
   useEffect(() => {
@@ -145,6 +155,21 @@ function MobileMoreSheet({
         </div>
 
         <div className="mobile-more-list">
+          <button
+            type="button"
+            className="mobile-more-item"
+            onClick={() => {
+              onClose();
+              onOpenSelectMe();
+            }}
+          >
+            <span className="mobile-more-icon" aria-hidden="true">👤</span>
+            <div className="mobile-more-text">
+              <strong>{myPersonLabel ? t.perspective.meBadge(myPersonLabel) : t.perspective.whoAmIBtn}</strong>
+              <small>{t.perspective.whoAmITitle}</small>
+            </div>
+          </button>
+
           <button
             type="button"
             className="mobile-more-item"
@@ -245,6 +270,21 @@ function MobileMoreSheet({
             className="mobile-more-item"
             onClick={() => {
               onClose();
+              onOpenContactDeveloper();
+            }}
+          >
+            <span className="mobile-more-icon" aria-hidden="true">💬</span>
+            <div className="mobile-more-text">
+              <strong>{t.contactDeveloper.btnLabel}</strong>
+              <small>{t.contactDeveloper.subtitle}</small>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            className="mobile-more-item"
+            onClick={() => {
+              onClose();
               onOpenHelp();
             }}
           >
@@ -265,11 +305,13 @@ function QuickHelpPanel({
   onClose,
   onSelectMode,
   onToggleEdit,
+  onContactDeveloper,
 }: {
   canEdit: boolean;
   onClose: () => void;
   onSelectMode: (mode: ViewMode) => void;
   onToggleEdit: () => void;
+  onContactDeveloper: () => void;
 }) {
   const { t } = useLanguage();
   useEffect(() => {
@@ -326,6 +368,16 @@ function QuickHelpPanel({
             title={canEdit ? t.topbar.leaveEditTitle : t.topbar.enterEditTitle}
           >
             {canEdit ? t.topbar.leaveEdit : t.topbar.enterEdit}
+          </button>
+          <button
+            type="button"
+            className="button ghost"
+            onClick={() => {
+              onClose();
+              onContactDeveloper();
+            }}
+          >
+            💬 {t.contactDeveloper.btnLabel}
           </button>
           <span className="panel-actions-spacer" />
           <button type="button" className="button primary" onClick={onClose}>{t.help.cta}</button>
@@ -696,11 +748,8 @@ function buildPersonSharePayload(person: Person, locale: Locale): { title: strin
   const years = person.birthYear
     ? ` (${person.birthYear}${person.deathYear ? `–${person.deathYear}` : ""})`
     : "";
-  const title = locale === "en" ? `${displayName} — Eilon Family Tree` : `${displayName} — עץ משפחת אילון`;
-  const text =
-    locale === "en"
-      ? `🌳 ${displayName}${years} in the Eilon Family Tree`
-      : `🌳 ${displayName}${years} בעץ משפחת אילון`;
+  const title = `${displayName} — ${BRAND[locale].treeTitle}`;
+  const text = `🌳 ${displayName}${years} — ${BRAND[locale].siteName}`;
   return { title, text, url };
 }
 
@@ -759,6 +808,9 @@ function ProfileViewPanel({
   canEdit,
   pendingRequests,
   isPendingNew,
+  isMe,
+  hasMe,
+  onToggleMe,
   onClose,
   onSelectRelative,
   onFocusOnMap,
@@ -779,6 +831,9 @@ function ProfileViewPanel({
   canEdit: boolean;
   pendingRequests?: ChangeRequest[];
   isPendingNew?: boolean;
+  isMe?: boolean;
+  hasMe?: boolean;
+  onToggleMe?: () => void;
   onClose: () => void;
   onSelectRelative: (id: string) => void;
   onFocusOnMap: () => void;
@@ -872,6 +927,16 @@ function ProfileViewPanel({
             </>
           )}
           <SharePersonButton person={person} />
+          {onToggleMe && (
+            <button
+              type="button"
+              className={`button small-btn ${isMe ? "primary" : "ghost"}`}
+              onClick={onToggleMe}
+              title={isMe ? t.perspective.clearMeBtn : t.perspective.whoAmITitle}
+            >
+              👤 {isMe ? t.perspective.isMeBadge : t.perspective.setAsMeBtn}
+            </button>
+          )}
           <button className="button ghost close-btn" onClick={onClose} aria-label={t.profile.closeAria}><CloseIcon /></button>
         </div>
       </div>
@@ -1169,7 +1234,9 @@ function ProfileViewPanel({
         <div className="profile-action-grid">
           <button className="button primary" onClick={onFocusOnMap}>{t.profile.focusOnMap}</button>
           <button className="button" onClick={onOpenInExplorer}>{t.profile.openInExplorer}</button>
-          <button className="button" onClick={onFindRelationship}>{t.profile.findRelationship}</button>
+          <button className="button" onClick={onFindRelationship}>
+            {hasMe && !isMe ? t.perspective.howRelatedToMeBtn : t.profile.findRelationship}
+          </button>
           {childrenCount > 0 && <button className="button" onClick={onFilter}>{t.profile.showDescendantsOnly}</button>}
         </div>
       </div>
@@ -1667,6 +1734,9 @@ function PersonPanel({
   marriageDate,
   pendingRequests,
   isPendingNew,
+  isMe,
+  hasMe,
+  onToggleMe,
   onClose,
   onSave,
   onDelete,
@@ -1687,6 +1757,9 @@ function PersonPanel({
   marriageDate?: string;
   pendingRequests?: ChangeRequest[];
   isPendingNew?: boolean;
+  isMe?: boolean;
+  hasMe?: boolean;
+  onToggleMe?: () => void;
   onClose: () => void;
   onSave: (p: Person) => void;
   onDelete: (personId: string) => void;
@@ -1726,6 +1799,9 @@ function PersonPanel({
       canEdit={canEdit}
       pendingRequests={pendingRequests}
       isPendingNew={isPendingNew}
+      isMe={isMe}
+      hasMe={hasMe}
+      onToggleMe={onToggleMe}
       onClose={onClose}
       onSelectRelative={onSelectRelative}
       onFocusOnMap={onFocusOnMap}
@@ -2274,8 +2350,11 @@ export default function HomePage() {
   const { locale, t } = useLanguage();
   const [, refreshDate] = useState(() => Date.now());
   const [helpOpen, setHelpOpen] = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
   const [calendarOpen, setCalendarOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+  const [selectMeOpen, setSelectMeOpen] = useState(false);
+  const [myPersonId, setMyPersonId] = useState<string | null>(null);
   const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
   const [relationshipFinderOpen, setRelationshipFinderOpen] = useState(false);
   const [relationshipPair, setRelationshipPair] = useState<{ fromId: string | null; toId: string | null }>({
@@ -2515,6 +2594,7 @@ export default function HomePage() {
       }
       else if (modal === "events") setCalendarOpen(true);
       else if (modal === "help") setHelpOpen(true);
+      else if (modal === "contact") setContactOpen(true);
       else if (modal === "search") setMobileSearchOpen(true);
     }
     didInitRelationFromUrl.current = true;
@@ -2532,15 +2612,33 @@ export default function HomePage() {
   }, [graph]);
 
   useEffect(() => {
+    setMyPersonId(loadMyPersonId());
+  }, []);
+
+  useEffect(() => {
     if (!graph) return;
-    const urlPersonParam = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("person") : null;
+    const searchParams = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
+    const urlPersonParam = searchParams?.get("person") ?? null;
+    const urlBranchParam = searchParams?.get("branch") ?? null;
+
+    if (!didInitialFocus.current && urlBranchParam) {
+      const branchPerson = findPersonInGraph(graph, urlBranchParam);
+      if (branchPerson) {
+        setFilter(branchPerson.id);
+        setExplorerPersonId(branchPerson.id);
+        requestMapFocus({ fitAll: true });
+        didInitialFocus.current = true;
+        return;
+      }
+    }
+
     if (didInitialFocus.current && (!urlPersonParam || urlPersonParam === lastFocusedPersonParam.current)) {
       return;
     }
 
-    const person = (urlPersonParam && findPersonInGraph(graph, urlPersonParam)) ||
-      graph.people.find(candidate => candidate.name.trim() === "יצחק אילון") ||
-      graph.people[0];
+    const urlPerson = urlPersonParam ? findPersonInGraph(graph, urlPersonParam) : null;
+    const storedMe = myPersonId ?? loadMyPersonId();
+    const person = resolveInitialFocusPerson(graph, { urlPerson, myPersonId: storedMe });
     if (!person) return;
 
     requestMapFocus({
@@ -2845,8 +2943,26 @@ export default function HomePage() {
     requestMapFocus({ personId });
   };
 
+  const handleSetMyPersonId = (nextId: string | null) => {
+    saveMyPersonId(nextId);
+    setMyPersonId(nextId);
+    if (nextId && graph) {
+      const found = graph.people.find(p => p.id === nextId);
+      if (found) {
+        const display = personName(found, locale);
+        saveSubmitter(display);
+        setToastMessage(t.perspective.toastSetMe(display));
+        setExplorerPersonId(found.id);
+        if (viewMode === "canvas") requestMapFocus({ personId: found.id });
+      }
+    } else {
+      setToastMessage(t.perspective.toastClearedMe);
+    }
+  };
+
   const openRelationshipFinder = (fromId?: string | null, toId?: string | null) => {
-    setRelationshipPair({ fromId: fromId ?? null, toId: toId ?? null });
+    const resolvedFrom = fromId !== undefined ? fromId : myPersonId;
+    setRelationshipPair({ fromId: resolvedFrom ?? null, toId: toId ?? null });
     setRelationshipFinderOpen(true);
   };
 
@@ -3092,6 +3208,20 @@ export default function HomePage() {
 
           <button
             type="button"
+            className="button ghost"
+            onClick={() => setSelectMeOpen(true)}
+            title={t.perspective.whoAmITitle}
+          >
+            👤 <span className="btn-label">
+              {(() => {
+                const me = myPersonId ? graph.people.find(p => p.id === myPersonId) : undefined;
+                return me ? t.perspective.meBadge(personName(me, locale)) : t.perspective.whoAmIBtn;
+              })()}
+            </span>
+          </button>
+
+          <button
+            type="button"
             className="button relation-trigger"
             onClick={() => openRelationshipFinder()}
             title={t.topbar.relationTitle}
@@ -3139,6 +3269,7 @@ export default function HomePage() {
       <MobileFamilyTree
         graph={graph}
         initialId={explorerPersonId ?? selectedId ?? undefined}
+        myPersonId={myPersonId}
         canEdit={canEdit}
         pendingPersonIds={pendingPersonIds}
         onSelectPerson={id => { setSelectedId(id); setExplorerPersonId(id); }}
@@ -3187,6 +3318,8 @@ export default function HomePage() {
         graph={graph}
         personStats={personStats}
         selectedId={selectedId}
+        myPersonId={myPersonId}
+        branches={discoverMajorBranches(graph, locale)}
         focusRequest={mapFocusRequest}
         filter={filter}
         onSetFilter={personId => {
@@ -3225,6 +3358,9 @@ export default function HomePage() {
         canEdit={canEdit}
         pendingRequests={pendingByPersonId.get(selected.id)}
         isPendingNew={pendingNewPersonIds.has(selected.id)}
+        isMe={myPersonId === selected.id}
+        hasMe={Boolean(myPersonId && graph.people.some(p => p.id === myPersonId))}
+        onToggleMe={() => handleSetMyPersonId(myPersonId === selected.id ? null : selected.id)}
         onClose={() => setSelectedId(null)}
         onDelete={deletePerson}
         onSelectRelative={id => {
@@ -3238,7 +3374,16 @@ export default function HomePage() {
         onSuggestEdit={() => { const person = selected; setSelectedId(null); setSuggestEditPerson(person); }}
         onSuggestRelative={() => { const id = selected.id; setSelectedId(null); setSuggestRelativeForId(id); }}
         onOpenReviewQueue={() => { setSelectedId(null); setReviewQueueOpen(true); }}
-        onFindRelationship={() => { const id = selected.id; setSelectedId(null); openRelationshipFinder(id); }}
+        onFindRelationship={() => {
+          const id = selected.id;
+          const validMe = myPersonId && graph.people.some(p => p.id === myPersonId) ? myPersonId : null;
+          setSelectedId(null);
+          if (validMe && validMe !== id) {
+            openRelationshipFinder(validMe, id);
+          } else {
+            openRelationshipFinder(id);
+          }
+        }}
         onFilter={() => {
           setFilter(selected.id);
           navigateToView("canvas", { clearPerson: true });
@@ -3299,6 +3444,7 @@ export default function HomePage() {
         onClose={() => setHelpOpen(false)}
         onSelectMode={mode => navigateToView(mode)}
         onToggleEdit={() => (canEdit ? leaveManageMode() : setManagePasswordOpen(true))}
+        onContactDeveloper={() => setContactOpen(true)}
       />
     )}
 
@@ -3307,6 +3453,7 @@ export default function HomePage() {
         graph={graph}
         fromId={relationshipPair.fromId}
         toId={relationshipPair.toId}
+        myPersonId={myPersonId}
         onChangePair={setRelationshipPair}
         onClose={() => setRelationshipFinderOpen(false)}
         onSelectPerson={id => {
@@ -3321,8 +3468,21 @@ export default function HomePage() {
     {mobileSearchOpen && (
       <PersonSearchSheet
         graph={graph}
+        myPersonId={myPersonId}
         onClose={() => setMobileSearchOpen(false)}
         onSelectPerson={selectSearchMatch}
+      />
+    )}
+
+    {selectMeOpen && (
+      <PersonSearchSheet
+        graph={graph}
+        myPersonId={myPersonId}
+        title={t.perspective.whoAmISearchTitle}
+        placeholder={t.perspective.whoAmISearchPlaceholder}
+        extraAction={myPersonId ? { label: t.perspective.clearMeBtn, onClick: () => handleSetMyPersonId(null) } : undefined}
+        onClose={() => setSelectMeOpen(false)}
+        onSelectPerson={id => handleSetMyPersonId(id)}
       />
     )}
 
@@ -3330,13 +3490,37 @@ export default function HomePage() {
       <MobileMoreSheet
         canEdit={canEdit}
         pendingCount={pendingCount}
+        myPersonLabel={(() => {
+          const me = myPersonId ? graph.people.find(p => p.id === myPersonId) : undefined;
+          return me ? personName(me, locale) : null;
+        })()}
         onClose={() => setMobileMoreOpen(false)}
+        onOpenSelectMe={() => setSelectMeOpen(true)}
         onOpenRelationshipFinder={() => openRelationshipFinder()}
         onOpenNewEntity={() => setNewEntityOpen(true)}
         onOpenSuggestNew={() => setSuggestNewOpen(true)}
         onOpenReviewQueue={() => setReviewQueueOpen(true)}
         onToggleEdit={() => (canEdit ? leaveManageMode() : setManagePasswordOpen(true))}
         onOpenHelp={() => setHelpOpen(true)}
+        onOpenContactDeveloper={() => setContactOpen(true)}
+      />
+    )}
+
+    {contactOpen && (
+      <ContactDeveloperModal
+        defaultName={(() => {
+          const me = myPersonId ? graph.people.find(p => p.id === myPersonId) : undefined;
+          return me ? personName(me, locale) : "";
+        })()}
+        pageContext={`view:${viewMode}${filter ? ` branch:${filter}` : ""}`}
+        onClose={() => setContactOpen(false)}
+        onSubmitted={created => {
+          setChangeRequests(prev => {
+            const next = [...prev, created];
+            setCachedChangeRequests(next);
+            return next;
+          });
+        }}
       />
     )}
 
@@ -3355,6 +3539,10 @@ export default function HomePage() {
     {suggestEditPerson && (
       <SuggestEditModal
         person={suggestEditPerson}
+        defaultSubmitterName={(() => {
+          const me = myPersonId ? graph.people.find(p => p.id === myPersonId) : undefined;
+          return me ? personName(me, locale) : undefined;
+        })()}
         onClose={() => setSuggestEditPerson(null)}
         onSubmitted={handleChangeSubmitted}
       />
@@ -3364,6 +3552,10 @@ export default function HomePage() {
       <SuggestRelativeModal
         source={graph.people.find(p => p.id === suggestRelativeForId)!}
         graph={graph}
+        defaultSubmitterName={(() => {
+          const me = myPersonId ? graph.people.find(p => p.id === myPersonId) : undefined;
+          return me ? personName(me, locale) : undefined;
+        })()}
         onClose={() => setSuggestRelativeForId(null)}
         onSubmitted={handleChangeSubmitted}
       />
@@ -3371,6 +3563,10 @@ export default function HomePage() {
 
     {suggestNewOpen && (
       <SuggestNewPersonModal
+        defaultSubmitterName={(() => {
+          const me = myPersonId ? graph.people.find(p => p.id === myPersonId) : undefined;
+          return me ? personName(me, locale) : undefined;
+        })()}
         onClose={() => setSuggestNewOpen(false)}
         onSubmitted={handleChangeSubmitted}
       />

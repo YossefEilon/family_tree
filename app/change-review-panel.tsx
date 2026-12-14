@@ -94,6 +94,7 @@ export default function ChangeReviewPanel({
       case "add_relationship": return t.changes.actionAddRelationship;
       case "delete_person": return t.changes.actionDeletePerson;
       case "suggest_biography_note": return t.changes.actionSuggestBiographyNote;
+      case "contact_developer": return t.changes.actionContactDeveloper;
     }
   };
 
@@ -302,6 +303,21 @@ export default function ChangeReviewPanel({
                         📜 <strong>{req.payload.biographyNote.topic}</strong> ({req.payload.biographyNote.slug})
                       </p>
                       <p style={{ margin: "4px 0 0" }}>{req.payload.biographyNote.details}</p>
+                    </div>
+                  )}
+
+                  {req.action === "contact_developer" && req.payload.developerMessage && (
+                    <div className="review-summary-box">
+                      <p className="review-summary-heading">
+                        💬 <strong>{t.contactDeveloper.categories[req.payload.developerMessage.category]}</strong>
+                        {req.payload.developerMessage.contact ? ` · ${req.payload.developerMessage.contact}` : ""}
+                      </p>
+                      <p style={{ margin: "4px 0 0", whiteSpace: "pre-wrap" }}>{req.payload.developerMessage.message}</p>
+                      {req.payload.developerMessage.pageContext && (
+                        <small style={{ display: "block", marginTop: "4px", opacity: 0.75 }}>
+                          {req.payload.developerMessage.pageContext}
+                        </small>
+                      )}
                     </div>
                   )}
 
