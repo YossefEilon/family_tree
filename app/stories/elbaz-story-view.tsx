@@ -102,68 +102,65 @@ export default function ElbazStoryView({
 
   return (
     <div className={`${styles.monograph} ${scaleClass}`}>
-      {/* ACT 1: OPENING HERO SPREAD + FILM */}
+      {/* ACT 1: UNIFIED OPENING HERO CARD */}
       <section className={styles.heroSpread}>
-        <div className={styles.heroGrid}>
-          <div>
-            <span className={styles.heroEyebrow}>{renderBidiText(story.heroBadge)}</span>
+        <div className={styles.heroMainGrid}>
+          <div className={styles.heroCopyCol}>
+            <span className={styles.heroEyebrow}>
+              <span className={styles.heroEyebrowDot} aria-hidden="true" />
+              {renderBidiText(story.heroBadge)}
+            </span>
             <h1 className={styles.heroTitle}>{renderBidiText(story.title)}</h1>
             <p className={styles.heroSubtitle}>{renderBidiText(story.subtitle)}</p>
-          </div>
-          <div className={styles.heroStatsGrid} aria-label={story.title}>
-            <div className={styles.heroStatCard}>
-              <b>{renderBidiText(story.stats.generations)}</b>
-              <span>{renderBidiText(story.stats.generationsDesc)}</span>
-            </div>
-            <div className={styles.heroStatCard}>
-              <b>{renderBidiText(story.stats.hubs)}</b>
-              <span>{renderBidiText(story.stats.hubsDesc)}</span>
-            </div>
-            <div className={styles.heroStatCard}>
-              <b dir="ltr">{story.stats.aliyahWaves}</b>
-              <span>{renderBidiText(story.stats.aliyahWavesDesc)}</span>
-            </div>
-            <div className={styles.heroStatCard}>
-              <b>{renderBidiText(story.stats.sourcesCount)}</b>
-              <span>{renderBidiText(story.stats.sourcesCountDesc)}</span>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      <section className={styles.openingMediaBand}>
-        <div className={styles.openingVideoFrame}>
-          <StoryHeroMedia heroImage={story.heroImage} heroVideo={story.heroVideo} />
-        </div>
-        <div className={styles.verdictFolio}>
-          <div>
-            <span className={styles.verdictKicker}>
-              {isEn ? "Chronicle Thesis" : "תמצית הכרוניקה"}
-            </span>
-            <p className={styles.verdictLead}>{renderBidiText(story.leadVerdict)}</p>
+            <p className={styles.heroThesis}>{renderBidiText(story.leadVerdict)}</p>
+
+            <div className={styles.actionRow}>
+              <button
+                type="button"
+                className={styles.btnPrimary}
+                onClick={() => jumpToSection("elbaz-chapters")}
+              >
+                {isEn ? "Start reading (6 chapters) →" : "התחל קריאה (6 פרקים) ←"}
+              </button>
+              <button
+                type="button"
+                className={styles.btnSecondary}
+                onClick={() => jumpToSection("elbaz-directory")}
+              >
+                {isEn ? "👥 Lineage & 14 Figures" : "👥 שושלת ו־14 דמויות"}
+              </button>
+              <button
+                type="button"
+                className={styles.btnSecondary}
+                onClick={() => jumpToSection("elbaz-memorial")}
+              >
+                {isEn ? "🕯️ Tombstones & Yahrzeits" : "🕯️ מצבות ויארצייט"}
+              </button>
+            </div>
           </div>
-          <div className={styles.actionRow}>
-            <button
-              type="button"
-              className={styles.btnPrimary}
-              onClick={() => jumpToSection("elbaz-chapters")}
-            >
-              {isEn ? "Start reading (6 chapters) →" : "התחל קריאה (6 פרקים) ←"}
-            </button>
-            <button
-              type="button"
-              className={styles.btnSecondary}
-              onClick={() => jumpToSection("elbaz-directory")}
-            >
-              {isEn ? "👥 Lineage & 14 Figures" : "👥 שושלת ו־14 דמויות"}
-            </button>
-            <button
-              type="button"
-              className={styles.btnSecondary}
-              onClick={() => jumpToSection("elbaz-memorial")}
-            >
-              {isEn ? "🕯️ Tombstones & Yahrzeits" : "🕯️ מצבות ויארצייט"}
-            </button>
+
+          <div className={styles.heroMediaCol}>
+            <StoryHeroMedia heroImage={story.heroImage} heroVideo={story.heroVideo} />
+          </div>
+        </div>
+
+        <div className={styles.heroStatsLedger} aria-label={story.title}>
+          <div className={styles.heroStatCell}>
+            <b>{renderBidiText(story.stats.generations)}</b>
+            <span>{renderBidiText(story.stats.generationsDesc)}</span>
+          </div>
+          <div className={styles.heroStatCell}>
+            <b>{renderBidiText(story.stats.hubs)}</b>
+            <span>{renderBidiText(story.stats.hubsDesc)}</span>
+          </div>
+          <div className={styles.heroStatCell}>
+            <b dir="ltr">{story.stats.aliyahWaves}</b>
+            <span>{renderBidiText(story.stats.aliyahWavesDesc)}</span>
+          </div>
+          <div className={styles.heroStatCell}>
+            <b>{renderBidiText(story.stats.sourcesCount)}</b>
+            <span>{renderBidiText(story.stats.sourcesCountDesc)}</span>
           </div>
         </div>
       </section>

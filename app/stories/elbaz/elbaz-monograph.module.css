@@ -63,130 +63,118 @@
 }
 
 /* ==========================================================================
-   1. Opening Hero Spread
+   1. Unified Opening Hero Card
    ========================================================================== */
 .heroSpread {
   position: relative;
   border-radius: var(--mono-radius-lg);
   overflow: hidden;
-  background: linear-gradient(135deg, #2d1a11 0%, #5c2b14 55%, #84411e 100%);
-  color: #fffaf3;
-  padding: clamp(1.6rem, 3.6vw, 2.85rem);
-  box-shadow: var(--mono-shadow-lg);
-  border: 1px solid rgba(255, 224, 185, 0.18);
+  background: linear-gradient(180deg, #fffdf9 0%, #f6efe3 100%);
+  color: var(--mono-ink);
+  box-shadow: var(--mono-shadow-md);
+  border: 1px solid var(--mono-border-strong);
+  border-top: 4px solid var(--mono-accent);
 }
 
-.heroSpread::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at 12% 18%, rgba(232, 184, 110, 0.18), transparent 45%),
-    radial-gradient(circle at 88% 82%, rgba(255, 232, 204, 0.1), transparent 48%);
-  pointer-events: none;
-}
-
-.heroGrid {
-  position: relative;
-  z-index: 1;
+.heroMainGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(260px, 1fr);
-  gap: clamp(1.25rem, 3vw, 2.5rem);
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 1fr);
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+  padding: clamp(1.35rem, 3vw, 2.25rem);
   align-items: center;
+}
+
+.heroCopyCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
 }
 
 .heroEyebrow {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.35rem 0.85rem;
-  border-radius: 999px;
-  background: rgba(255, 245, 230, 0.13);
-  border: 1px solid rgba(255, 224, 185, 0.28);
-  color: #fce4c4;
-  font-size: 0.82rem;
-  font-weight: 600;
-  margin-bottom: 0.9rem;
+  color: var(--mono-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.heroEyebrowDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mono-gold);
+  flex-shrink: 0;
 }
 
 .heroTitle {
-  margin: 0 0 0.85rem;
-  font-size: clamp(1.85rem, 3.8vw, 2.85rem);
-  line-height: 1.15;
+  margin: 0;
+  font-size: clamp(1.7rem, 3.4vw, 2.55rem);
+  line-height: 1.14;
   font-weight: 900;
-  color: #ffffff;
+  color: var(--mono-ink);
 }
 
 .heroSubtitle {
   margin: 0;
-  font-size: clamp(0.98rem, 1.5vw, 1.12rem);
-  line-height: 1.72;
-  color: rgba(255, 245, 232, 0.9);
-  max-width: 62ch;
+  font-size: clamp(0.95rem, 1.35vw, 1.05rem);
+  line-height: 1.65;
+  color: var(--mono-ink-soft);
 }
 
-.heroStatsGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
+.heroThesis {
+  margin: 0.15rem 0 0.25rem;
+  padding-inline-start: 0.85rem;
+  border-inline-start: 3px solid var(--mono-gold);
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: var(--mono-muted);
 }
 
-.heroStatCard {
-  background: rgba(255, 250, 243, 0.09);
-  border: 1px solid rgba(255, 224, 185, 0.2);
-  border-radius: var(--mono-radius-md);
-  padding: 0.9rem 1rem;
-  backdrop-filter: blur(8px);
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.heroStatCard b {
-  font-family: var(--mono-serif);
-  font-size: 1.35rem;
-  font-weight: 800;
-  color: #ffdcb0;
-  line-height: 1.15;
-}
-
-.heroStatCard span {
-  font-size: 0.78rem;
-  line-height: 1.4;
-  color: rgba(255, 245, 232, 0.84);
-}
-
-/* Editorial Media + Verdict Split */
-.openingMediaBand {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: 1.5rem;
-  align-items: stretch;
-}
-
-.openingVideoFrame {
-  background: var(--mono-folio);
+.heroMediaCol {
+  background: var(--mono-paper);
   border: 1px solid var(--mono-border);
-  border-radius: var(--mono-radius-lg);
-  padding: 0.75rem;
-  box-shadow: var(--mono-shadow-md);
+  border-radius: var(--mono-radius-md);
+  padding: 0.55rem;
+  box-shadow: var(--mono-shadow-sm);
 }
 
-.openingVideoFrame :global(.podlowski-figure) {
+.heroMediaCol :global(.podlowski-figure) {
   margin: 0;
 }
 
-.verdictFolio {
-  background: var(--mono-folio);
-  border: 1px solid var(--mono-border);
-  border-inline-start: 4px solid var(--mono-accent);
-  border-radius: var(--mono-radius-lg);
-  padding: clamp(1.35rem, 2.5vw, 2rem);
-  box-shadow: var(--mono-shadow-sm);
+.heroStatsLedger {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--mono-border);
+  background: rgba(242, 233, 219, 0.55);
+}
+
+.heroStatCell {
+  padding: 0.95rem 1.15rem;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 1.25rem;
+  gap: 0.2rem;
+  border-inline-end: 1px solid var(--mono-border);
+}
+
+.heroStatCell:last-child {
+  border-inline-end: 0;
+}
+
+.heroStatCell b {
+  font-family: var(--mono-serif);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--mono-accent);
+  line-height: 1.15;
+}
+
+.heroStatCell span {
+  font-size: 0.77rem;
+  line-height: 1.4;
+  color: var(--mono-muted);
 }
 
 .verdictKicker {
@@ -1394,13 +1382,21 @@
    Responsive Breakpoints
    ========================================================================== */
 @media (max-width: 960px) {
-  .heroGrid,
-  .openingMediaBand,
-  .chapterBodyGrid,
-  .originsGrid,
-  .portraitsGrid,
-  .biosShelfGrid {
+  .heroMainGrid,
+  .chapterBodyGrid {
     grid-template-columns: 1fr;
+  }
+
+  .heroStatsLedger {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .heroStatCell:nth-child(2n) {
+    border-inline-end: 0;
+  }
+
+  .heroStatCell:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--mono-border);
   }
 
   .tombstoneGrid,
@@ -1416,62 +1412,46 @@
   }
 
   .heroSpread {
-    padding: 1.2rem 1rem;
     border-radius: var(--mono-radius-md);
   }
 
-  .heroEyebrow {
-    font-size: 0.74rem;
-    padding: 0.28rem 0.65rem;
-    margin-bottom: 0.6rem;
-  }
-
-  .heroTitle {
-    font-size: 1.55rem;
-    margin-bottom: 0.55rem;
-  }
-
-  .heroSubtitle {
-    font-size: 0.9rem;
-    line-height: 1.58;
-  }
-
-  .heroStatsGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.55rem;
-  }
-
-  .heroStatCard {
-    padding: 0.65rem 0.75rem;
-  }
-
-  .heroStatCard b {
-    font-size: 1.1rem;
-  }
-
-  .heroStatCard span {
-    font-size: 0.72rem;
-  }
-
-  .openingMediaBand {
+  .heroMainGrid {
+    padding: 1.1rem 1rem;
     gap: 1rem;
   }
 
-  .openingVideoFrame {
-    padding: 0.45rem;
-    border-radius: var(--mono-radius-md);
+  .heroEyebrow {
+    font-size: 0.73rem;
   }
 
-  .verdictFolio {
-    order: -1;
-    padding: 1.05rem;
-    border-radius: var(--mono-radius-md);
-    gap: 0.9rem;
+  .heroTitle {
+    font-size: 1.48rem;
   }
 
-  .verdictLead {
-    font-size: 0.98rem;
-    line-height: 1.65;
+  .heroSubtitle {
+    font-size: 0.88rem;
+    line-height: 1.56;
+  }
+
+  .heroThesis {
+    font-size: 0.85rem;
+    line-height: 1.52;
+  }
+
+  .heroMediaCol {
+    padding: 0.35rem;
+  }
+
+  .heroStatCell {
+    padding: 0.7rem 0.8rem;
+  }
+
+  .heroStatCell b {
+    font-size: 1.05rem;
+  }
+
+  .heroStatCell span {
+    font-size: 0.71rem;
   }
 
   .actionRow {
