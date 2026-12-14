@@ -5,12 +5,12 @@ description: >-
   family chronicle / dynasty story page under `app/stories/` (such as Amzallag,
   Pudlowski, Eissenstat, Elbaz, or any new family story). Defines the canonical
   5-Act Warm Archival Monograph UI, UX, mobile flow, CSS architecture, and
-  research-sync standard modeled on the Elbaz & Zenou reference implementation.
+  research-sync golden standard modeled on the Elbaz & Zenou implementation.
 ---
 
-# Family Story Monograph Standard (Elbaz Reference Architecture)
+# Family Story Monograph Standard (Elbaz Golden Standard)
 
-The **Elbaz & Zenou** family chronicle (`app/stories/elbaz-story-view.tsx` and `app/stories/elbaz/*`) is the canonical UI/UX, content-structure, and engineering standard for all family story pages in this repository.
+The **Elbaz & Zenou** family chronicle (`app/stories/elbaz-story-view.tsx` and `app/stories/elbaz/*`) is the **golden standard** UI/UX, mobile ergonomics, content-structure, and engineering architecture for all family story pages in this repository.
 
 When refactoring an existing family story (`amzalag`, `podlowski`, `eissenstat`) or authoring a new one, follow this specification rather than the legacy 5-tab layout or ad-hoc `globals.css` classes.
 
@@ -21,13 +21,15 @@ When refactoring an existing family story (`amzalag`, `podlowski`, `eissenstat`)
 1. **Continuous Editorial Scrollytelling (No Hard Tab Switching)**:
    - Present the family chronicle as one cohesive, magazine-grade vertical monograph instead of hiding sections behind 5 disconnected tabs.
    - Preserve legacy `?story=<id>&tab=<section>` deep-link compatibility by smoothly scrolling to the matching section anchor (`#...-chapters`, `#...-atlas`, `#...-directory`, `#...-memorial`) on mount when `activeTab !== "overview"`.
+   - **Post-Hydration URL Hash Deep-Linking**: Because story views hydrate on the client after `?story=<id>` resolution, always include a post-mount `useEffect` + `hashchange` listener that resolves `window.location.hash` (e.g., `#<family>-ch2`, `#<family>-atlas`, `#<family>-sources` — opening the collapsible sources drawer first when targeted) once chapters are in the DOM. Always **skip** `sessionStorage` scroll restoration whenever `window.location.hash` is non-empty.
 2. **Story First, Zero Preamble Bloat**:
    - Move the narrative chapters directly to the front right after the opening hero card and sticky rail.
    - Never repeat the same historical beat across multiple sections (e.g., do not duplicate a memorial chapter's essay in a separate Memorial Hero Banner, and do not repeat geographic stations in both "Origin Hubs" cards and a separate Atlas).
 3. **Start Cleanly at the Top**:
-   - **Never** call `Element.scrollIntoView()` on initial component mount (it hijacks vertical window scroll). For horizontal pill/station rails, skip initial mount and use container-only `container.scrollTo({ left, behavior: "smooth" })`.
+   - **Never** call `Element.scrollIntoView()` on initial component mount unless resolving an explicit URL hash or `?tab=` deep link (otherwise it hijacks vertical window scroll). For horizontal pill/station/name-selector rails, skip initial mount and use container-only `container.scrollTo({ left, behavior: "smooth" })`.
 4. **Bilingual & Symmetrical RTL/LTR**:
    - Support Hebrew (`dir="rtl"`) and English (`dir="ltr"`) seamlessly using CSS logical properties (`padding-inline`, `margin-inline`, `border-inline-start`, `inset-inline-end`) and `renderBidiText` / `renderWithLinks`.
+   - Keep `document.title` synchronized on client-side locale (`HE`/`EN`) and active story changes.
 
 ---
 
@@ -38,19 +40,22 @@ Every family story page must follow this exact 5-act sequence:
 ### Act 1 — Unified Opening Hero Card + Sticky Monograph Rail
 - **Single Unified Parchment Card** (no stacked hero + separate video box + separate verdict box):
   - **2-Column Desktop Grid**: `grid-template-columns: minmax(0, 0.95fr) minmax(420px, 1.45fr)` so the 16:9 media (animated timeline video or cover illustration via `StoryHeroMedia`) dominates ~60% of the card width, edge-to-edge (`padding: 0; overflow: hidden`).
+  - **Unobstructed Hero Media (`StoryHeroMedia`)**: Render synchronized live video captions in a dedicated bar **below** the video frame (`.story-hero-caption-bar`), never overlaid on top of the video's baked-in illustration/timeline art. Keep all media controls (`Play music` / `Pause` / `Restart` / `CC`) on a single non-wrapping row on mobile (`>= 44px` height), and keep the transcript `<summary>` `>= 44px` tall.
   - **Copy Column**: Concise inline eyebrow (dot + text, no cramped wrapping pill), `Frank Ruhl Libre` `h1`, subtitle, and a crisp 1–2 sentence thesis (`leadVerdict`) with an inline-start accent border. **Do not** place redundant section-shortcut buttons inside the hero card—the sticky rail directly below handles navigation.
   - **Bottom 4-Column Stat Ledger**: Hairline-divided 4-column summary bar along the bottom of the card (2×2 on tablet/phone).
 - **Sticky Monograph Rail (`monograph-rail.tsx`)**:
   - Top continuous reading-progress bar (`scrollY` ratio).
-  - **5 concise section pills** tracked via deterministic scroll-position spy (`Story`, `Atlas`, `Dynasty`, `Sources`, `Memory`).
-  - Inline segmented reading-scale control (`א-` / `א` / `א+` or `A-` / `A` / `A+`) on both desktop and mobile, scaling `--mono-scale-factor` across prose, sources, atlas, and cards.
+  - **5 concise section pills** (`Story`, `Atlas`, `Dynasty`, `Sources`, `Memory`) tracked via deterministic scrollspy measured dynamically from the live rail bottom (`railRef.current.getBoundingClientRect().bottom + 28`), with a brief (~700ms) programmatic-scroll lock on pill tap so intermediate smooth-scroll frames never revert the active pill.
+  - **Live Chapter Indicator & Quick Picker**: While reading inside the narrative chapters, the active Story pill dynamically shows the current chapter + chevron (e.g., `פרק ב׳ ▾` / `Ch. 2 ▾`) and toggles an accessible 6-chapter dropdown menu (`role="menu"`) for 1-tap chapter jumping.
+  - **Responsive Reading-Scale Control**: Inline segmented `א-` / `א` / `א+` (`A-` / `A` / `A+`) on desktop (`> 640px`), collapsing into a single `44×44px` `א` / `A` popover button on the same single row on phones (`<= 640px`), scaling `--mono-scale-factor` across prose, sources, atlas, and cards.
+  - **Unified Anchor Offset**: Define `--mono-rail-offset` (`5rem` desktop, `4.25rem` mobile) and apply `scroll-margin-top: var(--mono-rail-offset)` consistently to every anchor target (`.sectionBand`, `.chapterSpread`, `.lineageFolio`, `.sourcesDrawer`, `.memorialSanctuary`) so anchor jumps never clip badges or headings.
 
 ### Act 2 — The Story First (Continuous Narrative Chapters)
-- **Quick Chapter Jump Strip**: Single-row horizontal scrollable chapter anchors (`פרק א׳`..`ו׳`).
+- **Quick Chapter Jump Strip**: Single-row horizontal scrollable chapter anchors on desktop, wrapping to a 3-column grid on phones (`פרק א׳`..`ו׳`).
 - **Editorial Chapter Spreads**:
-  - Header with chapter badge, era, location pin, and `StoryChapterStamp`.
+  - Header with chapter badge (`פרק ב׳` / `Chapter 2`), era, location pin, and `StoryChapterStamp`. **Strip duplicate chapter prefixes** (`פרק ב׳ · ` / `Chapter II · `) from the era eyebrow (`stripChapterPrefix`) so the chapter number is never repeated directly beside the badge.
   - 2-column body grid: readable prose (`max-width: 70ch`, scalable via `readingScale`) paired with a curated heritage illustration plate (`aspect-ratio: 16/10`).
-  - Expressive serif pull-quote with citation and a compact Key Highlights grid.
+  - Expressive serif pull-quote with citation and a compact Key Highlights grid (single-column on `<= 480px`, and odd last card spanning `grid-column: 1 / -1` in 2-column mobile/tablet layouts so no orphan column appears).
   - **Inline Etymology Footnotes**: Fold surname etymologies into Chapters 1–2 as compact archival `<aside>` notes where those names first appear—do not create a standalone Etymology section.
   - **Inline Personal Biography Pills**: Link directly to relevant `/stories/people/[slug]` biographies right at the foot of the chapter where those figures appear.
   - **Memorial Chapter Treatment**: Chapters marked `isMemorial: true` use a solemn dark-parchment / candlelight surface (`#2a1818 → #1d1212`) with an optional year/numeral `emphasis` callout.
@@ -102,14 +107,17 @@ Every family story page must follow this exact 5-act sequence:
 
 ## 4. Mobile UX Checklist (`<= 640px`)
 
-Every family story must meet these phone ergonomics standards:
-- **Sticky Rail**: Concise section pills with edge-fade mask + compact segmented `א-` / `א` / `א+` control.
-- **Image-First Chapters**: On phones, set `.chapterPlate { order: -1; }` so each chapter opens visually above the prose.
+Every family story must meet these phone ergonomics standards (verified at `390×844` in both HE/RTL and EN/LTR):
+- **Full-Bleed Single-Row Sticky Rail (~54px)**: Flush at `top: 0` (`border-radius: 0; border-inline: 0; margin-inline: -12px; overflow: visible;`) so scrolled text never peeks above rounded corners. Place all 5 section pills + the collapsed `44×44px` `א`/`A` text-scale popover toggle on one single row, with the active Story pill doubling as a live chapter picker (`פרק ב׳ ▾` / `Ch. 2 ▾`).
+- **44×44px Minimum Touch Targets**: Ensure sticky section tabs, collapsed scale toggle & popover items, chapter picker rows, hero media controls & transcript `<summary>`, header `🌐 EN` toggle, back/biography breadcrumb pills, and carousel dots (via expanded transparent hit area around a `::before` dot) meet mobile touch ergonomics.
+- **Unobstructed Hero Video & Single-Row Controls**: Live captions sit in `.story-hero-caption-bar` below the video frame (never covering baked-in art); `Play music`, `Pause`, `Restart`, and `CC` stay on a single non-wrapping row.
+- **Image-First Chapters & Balanced Fact Cards**: On phones, set `.chapterPlate { order: -1; }` so each chapter opens visually above the prose. Stack `.highlightsRow` to 1 column at `<= 480px` and span odd last cards full-width (`grid-column: 1 / -1`) at `481px–640px`.
 - **Clean Hebrew Wrapping**: Reset floated `::first-letter` drop-caps on `<= 640px` (`float: none; font-size: inherit;`) to prevent awkward RTL line gaps or niqqud clipping.
-- **Horizontal Snap Carousels**: Multi-card collections (`tombstoneGrid`, `yahrzeitGrid`, `cemeteryStrip`, etc.) switch to `display: flex; overflow-x: auto; scroll-snap-type: x mandatory;` with `flex: 0 0 84%` cards and a visible `1 / N` + dot pagination indicator.
+- **Horizontal Snap Carousels & Scroller Affordances**: Multi-card collections (`tombstoneGrid`, `yahrzeitGrid`, `cemeteryStrip`, etc.) switch to `display: flex; overflow-x: auto; scroll-snap-type: x mandatory;` with `flex: 0 0 84%` cards, edge-fade `mask-image` cues, and a visible `1 / N` + dot pagination indicator. Apply edge-fade masks and tap auto-centering to horizontal Name Selector strips (`.nameSelectorsEdge`).
 - **Wide Diagrams**: Open `ResponsiveSvgScroll` in readable zoomed/scrollable mode by default with edge-fade cues and an action-labeled `"Fit to screen"` toggle (never `defaultFitOnMobile` shrinking nodes below 44px).
 - **Chapter Jump Grid**: Wrap chapter jump pills in a 3-column grid (`repeat(3, minmax(0, 1fr))`) on phones so Chapter 6 is never hidden off-screen.
 - **Non-Nested Person Cards & Stacked Sources**: Keep card-open button and biography link as siblings (never nested); render sources as stacked single-column cards ≥15px.
+- **Zero Document Overflow**: Confirm `document.documentElement.scrollWidth <= 390` in both Hebrew and English.
 
 ---
 
@@ -117,13 +125,14 @@ Every family story must meet these phone ergonomics standards:
 
 ### Recommended Module Layout
 ```text
-app/stories/<family>-story-view.tsx          # Orchestrator (preserves StoryViewProps & ?tab= deep links)
+app/stories/<family>-story-view.tsx          # Orchestrator (StoryViewProps, ?tab= & #hash deep links)
 app/stories/<family>/
-  ├── <family>-monograph.module.css          # Scoped CSS Module & theme tokens
+  ├── <family>-monograph.module.css          # Scoped CSS Module, theme tokens & --mono-rail-offset
   ├── <family>-media-map.ts                  # Maps chapters → local images, bio slugs, tombstones
   ├── <family>-media-map.test.ts             # Verifies every image exists on disk & every slug resolves
-  ├── monograph-rail.tsx                     # Sticky scroll-progress rail & text scale
-  ├── narrative-chapters.tsx                 # Continuous chapters + inline etymologies & bio pills
+  ├── monograph-rail.tsx                     # Full-bleed sticky rail, chapter picker, scrollspy & scale popover
+  ├── narrative-chapters.tsx                 # Continuous chapters, stripChapterPrefix, etymologies & bio pills
+  ├── narrative-chapters.test.ts             # Verifies chapter prefix stripping & chapter metadata
   ├── interactive-lineage.tsx                # Clickable SVG tree
   ├── archive-directory.tsx                  # Unified people grid, name chains & collapsible sources
   └── memorial-sanctuary.tsx                 # Compact tribute, tombstone lightbox, yahrzeits & cemeteries
