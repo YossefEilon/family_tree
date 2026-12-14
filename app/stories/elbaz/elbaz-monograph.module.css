@@ -78,9 +78,9 @@
 
 .heroMainGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 1fr);
-  gap: clamp(1.25rem, 3vw, 2.25rem);
-  padding: clamp(1.35rem, 3vw, 2.25rem);
+  grid-template-columns: minmax(0, 0.95fr) minmax(420px, 1.45fr);
+  gap: clamp(1.25rem, 2.8vw, 2.25rem);
+  padding: clamp(1.35rem, 3vw, 2.15rem);
   align-items: center;
 }
 
@@ -136,12 +136,20 @@
   background: var(--mono-paper);
   border: 1px solid var(--mono-border);
   border-radius: var(--mono-radius-md);
-  padding: 0.55rem;
+  overflow: hidden;
+  padding: 0;
   box-shadow: var(--mono-shadow-sm);
 }
 
 .heroMediaCol :global(.podlowski-figure) {
   margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.heroMediaCol :global(.podlowski-figure figcaption) {
+  padding: 0.65rem 0.9rem;
 }
 
 .heroStatsLedger {
@@ -1439,7 +1447,7 @@
   }
 
   .heroMediaCol {
-    padding: 0.35rem;
+    padding: 0;
   }
 
   .heroStatCell {
