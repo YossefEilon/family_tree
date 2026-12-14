@@ -1,6 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Noto_Sans_Arabic } from "next/font/google";
+import { Frank_Ruhl_Libre, Noto_Sans_Arabic } from "next/font/google";
 import "./globals.css";
+
+const frankRuhlLibre = Frank_Ruhl_Libre({
+  subsets: ["hebrew", "latin"],
+  weight: ["400", "500", "700", "900"],
+  variable: "--font-display-serif",
+  display: "swap",
+});
 
 const notoSansArabic = Noto_Sans_Arabic({
   subsets: ["arabic"],
@@ -50,7 +57,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="he" dir="rtl" className={notoSansArabic.variable} suppressHydrationWarning>
+    <html lang="he" dir="rtl" className={`${notoSansArabic.variable} ${frankRuhlLibre.variable}`} suppressHydrationWarning>
       <head>
         <link rel="preload" as="image" href="/assets/ui/eilon-tree-loader.gif" />
       </head>
