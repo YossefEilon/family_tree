@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ageLabel, findPersonInGraph, monthlyEvents, personSchema, type Person } from "./domain";
+import { ageLabel, findPersonInGraph, isEffectivelyDeceased, monthlyEvents, personSchema, type Person } from "./domain";
 
 const person = (fields: Partial<Person> = {}): Person => ({
   id: "person", familyId: "default", name: "אדם", birthYear: 2021,
@@ -97,5 +97,21 @@ describe("personSchema.profileImageUrl", () => {
     expect(personSchema.safeParse(person({ profileImageUrl: "//evil.example/a.webp" })).success).toBe(false);
     expect(personSchema.safeParse(person({ profileImageUrl: "/images/../secret.webp" })).success).toBe(false);
     expect(personSchema.safeParse(person({ profileImageUrl: "javascript:alert(1)" })).success).toBe(false);
+  });
+});
+
+describe("isEffectivelyDeceased", () => {
+  it("treats ancestors born over 120 years ago without deathYear as deceased and suppresses impossible age", () => {
+    const ancestor = person({ name: "רבי משה אלבז", birthYear: 1804, isAlive: true, deathYear: undefined });
+    const refDate = new Date("2026-12-14T12:00:00Z");
+    expect(isEffectivelyDeceased(ancestor, refDate)).toBe(true);
+    expect(ageLabel(ancestor, refDate, "he")).toBeUndefined();
+  });
+
+  it("keeps living people under 120 years old as alive", () => {
+    const living = person({ birthYear: 1990, isAlive: true, deathYear: undefined });
+    const refDate = new Date("2026-12-14T12:00:00Z");
+    expect(isEffectivelyDeceased(living, refDate)).toBe(false);
+    expect(ageLabel(living, refDate, "he")).toBe("36 שנים");
   });
 });

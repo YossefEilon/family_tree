@@ -314,7 +314,8 @@ function SubmitterSection({
   onNoteChange: (val: string) => void;
   onWebsiteChange: (val: string) => void;
 }) {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
+  const isEn = locale === "en";
   return (
     <div className="suggest-submitter-box form-grid">
       <label className="field">
@@ -331,7 +332,7 @@ function SubmitterSection({
         <span>{t.changes.noteLabel}</span>
         <input
           type="text"
-          placeholder={t.changes.notePlaceholder}
+          placeholder={isEn ? "Source, optional email, or context" : "מקור, אימייל לחזרה (רשות), או הסבר"}
           value={note}
           onChange={e => onNoteChange(e.target.value)}
         />

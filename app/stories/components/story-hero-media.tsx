@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { useLanguage } from "../../language-provider";
 
 export interface StoryHeroImage {
   src: string;
@@ -11,6 +12,8 @@ export interface StoryHeroImage {
 interface StoryHeroMediaProps {
   heroImage: StoryHeroImage;
   heroVideo?: string;
+  transcriptTitle?: string;
+  transcriptText?: string;
 }
 
 function VolumeXIcon() {
@@ -103,13 +106,21 @@ function RestartIcon() {
 
 /**
  * Renders the story overview hero media: an animated video player with
- * top-left heritage audio/playback controls when `heroVideo` is provided,
- * or the standard static editorial illustration otherwise.
+ * localized heritage audio/playback controls, progress bar, and optional
+ * text transcript when `heroVideo` is provided, or a static editorial illustration.
  */
-export function StoryHeroMedia({ heroImage, heroVideo }: StoryHeroMediaProps) {
+export function StoryHeroMedia({
+  heroImage,
+  heroVideo,
+  transcriptTitle,
+  transcriptText,
+}: StoryHeroMediaProps) {
+  const { locale, dir } = useLanguage();
+  const isEn = locale === "en";
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [isMuted, setIsMuted] = useState(true);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [progress, setProgress] = useState(0);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
   // Sync Safari/iOS muted property and respect prefers-reduced-motion.
@@ -190,6 +201,22 @@ export function StoryHeroMedia({ heroImage, heroVideo }: StoryHeroMediaProps) {
     video.play().catch(() => {});
   };
 
+  const handleTimeUpdate = () => {
+    const video = videoRef.current;
+    if (!video || !video.duration || !Number.isFinite(video.duration)) return;
+    setProgress(Math.min(100, Math.max(0, (video.currentTime / video.duration) * 100)));
+  };
+
+  const muteLabel = isMuted
+    ? isEn
+      ? "Play music"
+      : "הפעל מוזיקה"
+    : isEn
+      ? "Mute"
+      : "השתק";
+  const playLabel = isPlaying ? (isEn ? "Pause" : "השהה") : isEn ? "Play" : "נגן";
+  const restartLabel = isEn ? "Restart" : "התחל מהתחלה";
+
   return (
     <figure className="podlowski-figure">
       <div className="story-hero-video-wrap">
@@ -206,6 +233,7 @@ export function StoryHeroMedia({ heroImage, heroVideo }: StoryHeroMediaProps) {
           aria-label={heroImage.alt}
           onPlay={() => setIsPlaying(true)}
           onPause={() => setIsPlaying(false)}
+          onTimeUpdate={handleTimeUpdate}
           onVolumeChange={() => {
             if (videoRef.current) {
               setIsMuted(videoRef.current.muted);
@@ -218,24 +246,29 @@ export function StoryHeroMedia({ heroImage, heroVideo }: StoryHeroMediaProps) {
             type="button"
             className="story-hero-center-play"
             onClick={handleTogglePlay}
-            aria-label="הפעל סרטון"
-            title="הפעל סרטון"
+            aria-label={isEn ? "Play video" : "הפעל סרטון"}
+            title={isEn ? "Play video" : "הפעל סרטון"}
           >
             <PlayIcon size={28} />
           </button>
         )}
 
-        <div className="story-hero-controls" dir="rtl" role="group" aria-label="פקדי סרטון ושמע">
+        <div
+          className="story-hero-controls"
+          dir={dir}
+          role="group"
+          aria-label={isEn ? "Video and audio controls" : "פקדי סרטון ושמע"}
+        >
           <button
             type="button"
             className="story-hero-ctrl-btn story-hero-ctrl-primary"
             onClick={handleToggleMute}
             aria-pressed={!isMuted}
-            aria-label={isMuted ? "הפעל מוזיקה" : "השתק"}
-            title={isMuted ? "הפעל מוזיקה" : "השתק"}
+            aria-label={muteLabel}
+            title={muteLabel}
           >
             {isMuted ? <VolumeXIcon /> : <Volume2Icon />}
-            <span>{isMuted ? "הפעל מוזיקה" : "השתק"}</span>
+            <span>{muteLabel}</span>
           </button>
 
           <button
@@ -243,8 +276,8 @@ export function StoryHeroMedia({ heroImage, heroVideo }: StoryHeroMediaProps) {
             className="story-hero-ctrl-btn story-hero-ctrl-icon"
             onClick={handleTogglePlay}
             aria-pressed={isPlaying}
-            aria-label={isPlaying ? "השהה" : "נגן"}
-            title={isPlaying ? "השהה" : "נגן"}
+            aria-label={playLabel}
+            title={playLabel}
           >
             {isPlaying ? <PauseIcon /> : <PlayIcon size={15} />}
           </button>
@@ -253,14 +286,24 @@ export function StoryHeroMedia({ heroImage, heroVideo }: StoryHeroMediaProps) {
             type="button"
             className="story-hero-ctrl-btn story-hero-ctrl-icon"
             onClick={handleRestart}
-            aria-label="התחל מהתחלה"
-            title="התחל מהתחלה"
+            aria-label={restartLabel}
+            title={restartLabel}
           >
             <RestartIcon />
           </button>
         </div>
+
+        <div className="story-hero-progress-track" aria-hidden="true">
+          <div className="story-hero-progress-fill" style={{ width: `${progress.toFixed(1)}%` }} />
+        </div>
       </div>
       <figcaption>{heroImage.caption}</figcaption>
+      {transcriptText && (
+        <details className="story-hero-transcript">
+          <summary>{transcriptTitle ?? (isEn ? "Read video timeline summary" : "תקציר ציר הזמן בסרטון")}</summary>
+          <p>{transcriptText}</p>
+        </details>
+      )}
     </figure>
   );
 }

@@ -12,6 +12,8 @@ import { UiIcon } from "../../ui-icon";
 import { renderBidiText, renderWithLinks } from "../components/render-links";
 import styles from "./elbaz-monograph.module.css";
 
+export type ElbazGroupFilter = "all" | "with_bio" | "founders" | "algeria" | "aliyah_gen" | "union_gen";
+
 interface ArchiveDirectoryProps {
   locale: Locale;
   nameChains: Record<string, NameChain>;
@@ -19,9 +21,13 @@ interface ArchiveDirectoryProps {
   sources: ElbazSource[];
   onSelectFigure: (figure: ElbazFigure) => void;
   lineageNode: React.ReactNode;
+  sourcesOpen?: boolean;
+  onToggleSourcesOpen?: (open: boolean) => void;
+  figureSearch?: string;
+  onChangeFigureSearch?: (q: string) => void;
+  groupFilter?: ElbazGroupFilter;
+  onChangeGroupFilter?: (filter: ElbazGroupFilter) => void;
 }
-
-type GroupFilter = "all" | "with_bio" | "founders" | "algeria" | "aliyah_gen" | "union_gen";
 
 export function ArchiveDirectory({
   locale,
@@ -30,19 +36,33 @@ export function ArchiveDirectory({
   sources,
   onSelectFigure,
   lineageNode,
+  sourcesOpen,
+  onToggleSourcesOpen,
+  figureSearch: controlledSearch,
+  onChangeFigureSearch,
+  groupFilter: controlledFilter,
+  onChangeGroupFilter,
 }: ArchiveDirectoryProps) {
   const { t } = useLanguage();
   const isEn = locale === "en";
+  const isRtl = !isEn;
 
   const [activeNameChainKey, setActiveNameChainKey] = useState("yosef");
-  const [figureSearch, setFigureSearch] = useState("");
-  const [groupFilter, setGroupFilter] = useState<GroupFilter>("all");
+  const [localSearch, setLocalSearch] = useState("");
+  const [localFilter, setLocalFilter] = useState<ElbazGroupFilter>("all");
   const [showAllFigures, setShowAllFigures] = useState(false);
+
+  const figureSearch = controlledSearch ?? localSearch;
+  const setFigureSearch = onChangeFigureSearch ?? setLocalSearch;
+  const groupFilter = controlledFilter ?? localFilter;
+  const setGroupFilter = onChangeGroupFilter ?? setLocalFilter;
 
   const activeChain = nameChains[activeNameChainKey] ?? nameChains.yosef;
   const archiveSources = sources.filter((s) => s.category === "archive");
   const oralSources = sources.filter((s) => s.category === "oral_history");
   const bioCount = figures.filter((f) => Boolean(f.storySlug)).length;
+
+  const trimmedQuery = figureSearch.trim();
 
   const filteredFigures = figures.filter((f) => {
     const matchesGroup =
@@ -58,7 +78,7 @@ export function ArchiveDirectory({
     return matchesGroup && matchesQuery;
   });
 
-  const isFiltered = figureSearch.trim() !== "" || groupFilter !== "all";
+  const isFiltered = trimmedQuery !== "" || groupFilter !== "all";
   const displayedFigures =
     isFiltered || showAllFigures ? filteredFigures : filteredFigures.slice(0, 6);
 
@@ -67,6 +87,12 @@ export function ArchiveDirectory({
     withLocaleParam(params, locale);
     const search = params.toString();
     return { pathname: `/stories/people/${slug}`, search: search ? `?${search}` : "" };
+  };
+
+  const handleResetFilters = () => {
+    setFigureSearch("");
+    setGroupFilter("all");
+    setShowAllFigures(false);
   };
 
   return (
@@ -96,19 +122,32 @@ export function ArchiveDirectory({
       </div>
 
       <div className="story-filter-bar">
-        <input
-          type="search"
-          className="story-search-input"
-          placeholder={t.stories.rosterSearchPlaceholder}
-          value={figureSearch}
-          onChange={(e) => setFigureSearch(e.target.value)}
-          aria-label={t.stories.rosterSearchPlaceholder}
-        />
+        <div className={styles.searchFieldWrap}>
+          <input
+            type="text"
+            inputMode="search"
+            className={`story-search-input ${styles.searchFieldInput}`}
+            placeholder={t.stories.rosterSearchPlaceholder}
+            value={figureSearch}
+            onChange={(e) => setFigureSearch(e.target.value)}
+            aria-label={t.stories.rosterSearchPlaceholder}
+          />
+          {figureSearch !== "" && (
+            <button
+              type="button"
+              className={styles.searchClearBtn}
+              onClick={() => setFigureSearch("")}
+              aria-label={isEn ? "Clear search" : "נקה חיפוש"}
+            >
+              ✕
+            </button>
+          )}
+        </div>
         <div className="branch-chips-scroll">
           {(
             [
               { id: "all", label: isEn ? `All (${figures.length})` : `הכל (${figures.length})` },
-              { id: "with_bio", label: isEn ? `📜 Full Biographies (${bioCount})` : `📜 ביוגרפיות מלאות (${bioCount})` },
+              { id: "with_bio", label: isEn ? `Full Biographies (${bioCount})` : `ביוגרפיות מלאות (${bioCount})` },
               { id: "founders", label: isEn ? "Demnate & Ghardaïa" : "דמנאת וגרדאיה" },
               { id: "algeria", label: isEn ? "Aflou Generation" : "דור אפלו" },
               { id: "aliyah_gen", label: isEn ? "Aliyah & Valor" : "דור העלייה והגבורה" },
@@ -134,10 +173,7 @@ export function ArchiveDirectory({
           <button
             type="button"
             className="wing-cta"
-            onClick={() => {
-              setFigureSearch("");
-              setGroupFilter("all");
-            }}
+            onClick={handleResetFilters}
           >
             {isEn ? "Clear search & filters" : "איפוס חיפוש וסינון"}
           </button>
@@ -146,21 +182,18 @@ export function ArchiveDirectory({
         <div className="roster-grid">
           {displayedFigures.map((f) => {
             const portrait = storyPortraits[f.key];
+            const matchedInName =
+              trimmedQuery !== "" && matchesSearchQuery(f.name, trimmedQuery);
+            const matchedInBioOnly =
+              trimmedQuery !== "" && !matchedInName && matchesSearchQuery(`${f.bio} ${f.rel}`, trimmedQuery);
+
             return (
-              <article
-                key={f.key}
-                className="member-card"
-                onClick={() => onSelectFigure(f)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    onSelectFigure(f);
-                  }
-                }}
-              >
-                <div>
+              <article key={f.key} className={`member-card ${styles.memberCard}`}>
+                <button
+                  type="button"
+                  className={styles.memberCardMain}
+                  onClick={() => onSelectFigure(f)}
+                >
                   <div className={styles.figureCardTop}>
                     {portrait && (
                       <img
@@ -171,21 +204,26 @@ export function ArchiveDirectory({
                       />
                     )}
                     <div className={styles.figureCardTitles}>
-                      <span className="wing-tag member-branch-tag">{renderBidiText(f.groupLabel)}</span>
-                      <h4>{renderBidiText(f.name)}</h4>
+                      <span className="wing-tag member-branch-tag">{renderBidiText(f.groupLabel, isRtl)}</span>
+                      <h4>{renderBidiText(f.name, isRtl)}</h4>
                     </div>
                   </div>
-                  <div className="member-dates">{renderBidiText(f.dates)}</div>
-                  <p className="member-bio">{renderWithLinks(f.bio)}</p>
-                </div>
+                  <div className="member-dates">{renderBidiText(f.dates, isRtl)}</div>
+                  {matchedInBioOnly && (
+                    <span className={styles.bioMatchTag}>
+                      {isEn ? "Matched in biography" : "נמצא בביוגרפיה"}
+                    </span>
+                  )}
+                  <p className="member-bio">{renderWithLinks(f.bio, isRtl)}</p>
+                </button>
 
-                <div className="member-foot">
-                  <span>
+                <div className={`member-foot ${styles.memberCardFoot}`}>
+                  <span className={styles.memberBurial}>
                     {f.burial === "יבדל״א" || f.burial === "May they live long lives" ? (
-                      <>{renderBidiText(f.burial)}</>
+                      <>{renderBidiText(f.burial, isRtl)}</>
                     ) : (
                       <>
-                        <UiIcon name="location" size="xs" /> {renderWithLinks(f.burial)}
+                        <UiIcon name="location" size="xs" /> {renderWithLinks(f.burial, isRtl)}
                       </>
                     )}
                   </span>
@@ -194,14 +232,19 @@ export function ArchiveDirectory({
                       href={bioHref(f.storySlug)}
                       prefetch
                       className={styles.figureBioBadge}
-                      onClick={(e) => e.stopPropagation()}
                     >
-                      {isEn ? "📜 Full Bio →" : "📜 סיפור חיים ←"}
+                      <span>{isEn ? "Full Bio" : "לסיפור החיים"}</span>
+                      <span aria-hidden="true">{isEn ? "→" : "←"}</span>
                     </Link>
                   ) : (
-                    <strong className="member-foot-cta">
-                      {isEn ? "Profile →" : "לכרטיס ←"}
-                    </strong>
+                    <button
+                      type="button"
+                      className={styles.figureProfileBtn}
+                      onClick={() => onSelectFigure(f)}
+                    >
+                      <span>{isEn ? "Profile" : "לכרטיס"}</span>
+                      <span aria-hidden="true">{isEn ? "→" : "←"}</span>
+                    </button>
                   )}
                 </div>
               </article>
@@ -232,30 +275,35 @@ export function ArchiveDirectory({
       <div className="names-lab">
         <h3 className="names-lab-heading">{t.stories.nameChainsHeading}</h3>
         <p className="names-lab-sub">{t.stories.nameChainsSub}</p>
+        <p className={styles.nameChainNote}>
+          {isEn
+            ? "Note: Generation numbers reflect Sephardic naming across grandparents/great-grandparents, so non-consecutive generations (e.g. Gen 1 → 3 → 4 → 6) appear naturally."
+            : "הערה: מספרי הדורות משקפים את מנהג הקריאה ע״ש סבים וסבתות (לעיתים בדילוג של דור או שניים, למשל דור 1 ← 3 ← 4 ← 6)."}
+        </p>
 
-        <div className="name-selectors">
+        <div className={`name-selectors ${styles.nameSelectorsEdge}`}>
           {Object.keys(nameChains).map((k) => (
             <button
               key={k}
               type="button"
-              className={`name-btn ${activeNameChainKey === k ? "active" : ""}`}
+              className={`name-btn ${styles.nameBtnTouch} ${activeNameChainKey === k ? "active" : ""}`}
               onClick={() => setActiveNameChainKey(k)}
               aria-pressed={activeNameChainKey === k}
             >
-              {nameChains[k].label}
+              {renderBidiText(nameChains[k].label, isRtl)}
             </button>
           ))}
         </div>
 
         {activeChain && (
           <div>
-            <h4 className="chain-active-title">{renderBidiText(activeChain.title)}</h4>
+            <h4 className="chain-active-title">{renderBidiText(activeChain.title, isRtl)}</h4>
             <div className="chain-flow">
               {activeChain.nodes.map((node, nIdx) => (
                 <div key={nIdx} className="chain-node">
-                  <small>{renderBidiText(node.gen)}</small>
-                  <strong>{renderWithLinks(node.name)}</strong>
-                  <span>{renderWithLinks(node.info)}</span>
+                  <small>{renderBidiText(node.gen, isRtl)}</small>
+                  <strong>{renderWithLinks(node.name, isRtl)}</strong>
+                  <span>{renderWithLinks(node.info, isRtl)}</span>
                 </div>
               ))}
             </div>
@@ -264,7 +312,12 @@ export function ArchiveDirectory({
       </div>
 
       {/* Collapsible Sources Accordion */}
-      <details className={styles.sourcesDrawer}>
+      <details
+        id="elbaz-sources"
+        className={styles.sourcesDrawer}
+        open={sourcesOpen}
+        onToggle={(e) => onToggleSourcesOpen?.(e.currentTarget.open)}
+      >
         <summary className={styles.sourcesSummary}>
           <span>
             {isEn
@@ -277,42 +330,62 @@ export function ArchiveDirectory({
         </summary>
 
         <div className={styles.sourcesDrawerBody}>
-          <h4 className="eissenstat-sub-sources-head">
+          <h4 className={styles.sourcesSubHead}>
             {isEn
               ? `Archival & Primary Records (${archiveSources.length})`
               : `תיעוד ארכיוני וראשוני (${archiveSources.length})`}
           </h4>
-          <ol className="podlowski-sources-list">
-            {archiveSources.map((src) => (
-              <li key={src.id}>
-                {src.url ? (
-                  <a href={src.url} target="_blank" rel="noopener noreferrer">
-                    {renderBidiText(src.title)} ↗
-                  </a>
-                ) : (
-                  <span>{renderBidiText(src.title)}</span>
-                )}
-                <span className="eissenstat-src-host"> — {renderBidiText(src.host)}</span>
+          <ol className={styles.sourcesCardList}>
+            {archiveSources.map((src, sIdx) => (
+              <li key={src.id} className={styles.sourceCard}>
+                <span className={styles.sourceCardNum} dir="ltr">
+                  {sIdx + 1}.
+                </span>
+                <div className={styles.sourceCardBody}>
+                  {src.url ? (
+                    <a
+                      href={src.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.sourceCardLink}
+                    >
+                      {renderBidiText(`${src.title} ↗`, isRtl)}
+                    </a>
+                  ) : (
+                    <span className={styles.sourceCardTitle}>{renderBidiText(src.title, isRtl)}</span>
+                  )}
+                  <span className={styles.sourceCardHost}>{renderBidiText(src.host, isRtl)}</span>
+                </div>
               </li>
             ))}
           </ol>
 
-          <h4 className="eissenstat-sub-sources-head">
+          <h4 className={styles.sourcesSubHead}>
             {isEn
               ? `Oral Histories & Community Works (${oralSources.length})`
               : `עדויות מצולמות וספרי קהילה (${oralSources.length})`}
           </h4>
-          <ol className="podlowski-sources-list" start={archiveSources.length + 1}>
-            {oralSources.map((src) => (
-              <li key={src.id}>
-                {src.url ? (
-                  <a href={src.url} target="_blank" rel="noopener noreferrer">
-                    {renderBidiText(src.title)} ↗
-                  </a>
-                ) : (
-                  <span>{renderBidiText(src.title)}</span>
-                )}
-                <span className="eissenstat-src-host"> — {renderBidiText(src.host)}</span>
+          <ol className={styles.sourcesCardList}>
+            {oralSources.map((src, sIdx) => (
+              <li key={src.id} className={styles.sourceCard}>
+                <span className={styles.sourceCardNum} dir="ltr">
+                  {archiveSources.length + sIdx + 1}.
+                </span>
+                <div className={styles.sourceCardBody}>
+                  {src.url ? (
+                    <a
+                      href={src.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.sourceCardLink}
+                    >
+                      {renderBidiText(`${src.title} ↗`, isRtl)}
+                    </a>
+                  ) : (
+                    <span className={styles.sourceCardTitle}>{renderBidiText(src.title, isRtl)}</span>
+                  )}
+                  <span className={styles.sourceCardHost}>{renderBidiText(src.host, isRtl)}</span>
+                </div>
               </li>
             ))}
           </ol>

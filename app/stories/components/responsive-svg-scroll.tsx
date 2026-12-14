@@ -27,8 +27,16 @@ export function ResponsiveSvgScroll({
 }: ResponsiveSvgScrollProps) {
   const isEn = locale === "en";
   const scrollerRef = useRef<HTMLDivElement | null>(null);
-  const dragRef = useRef<{ active: boolean; startX: number; scrollLeft: number }>({
+  const dragRef = useRef<{
+    pending: boolean;
+    active: boolean;
+    pointerId: number | null;
+    startX: number;
+    scrollLeft: number;
+  }>({
+    pending: false,
     active: false,
+    pointerId: null,
     startX: 0,
     scrollLeft: 0,
   });
@@ -55,30 +63,54 @@ export function ResponsiveSvgScroll({
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (fitToScreen || e.button !== 0) return;
+    // Never intercept taps on interactive nodes inside the SVG
+    if ((e.target as Element | null)?.closest('[role="button"], a, button')) {
+      return;
+    }
     const el = scrollerRef.current;
     if (!el || el.scrollWidth <= el.clientWidth) return;
     dragRef.current = {
-      active: true,
+      pending: true,
+      active: false,
+      pointerId: e.pointerId,
       startX: e.clientX,
       scrollLeft: el.scrollLeft,
     };
-    setIsDragging(true);
-    el.setPointerCapture?.(e.pointerId);
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!dragRef.current.active) return;
+    const drag = dragRef.current;
+    if (!drag.pending && !drag.active) return;
     const el = scrollerRef.current;
     if (!el) return;
-    const dx = e.clientX - dragRef.current.startX;
-    el.scrollLeft = dragRef.current.scrollLeft - dx;
+    const dx = e.clientX - drag.startX;
+    if (!drag.active) {
+      if (Math.abs(dx) <= 8) return;
+      drag.active = true;
+      drag.pending = false;
+      setIsDragging(true);
+      if (drag.pointerId !== null) {
+        el.setPointerCapture?.(drag.pointerId);
+      }
+    }
+    el.scrollLeft = drag.scrollLeft - dx;
   };
 
   const endDrag = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!dragRef.current.active) return;
-    dragRef.current.active = false;
-    setIsDragging(false);
-    scrollerRef.current?.releasePointerCapture?.(e.pointerId);
+    const drag = dragRef.current;
+    if (!drag.pending && !drag.active) return;
+    const wasActive = drag.active;
+    dragRef.current = {
+      pending: false,
+      active: false,
+      pointerId: null,
+      startX: 0,
+      scrollLeft: 0,
+    };
+    if (wasActive) {
+      setIsDragging(false);
+      scrollerRef.current?.releasePointerCapture?.(e.pointerId);
+    }
   };
 
   return (
@@ -87,11 +119,11 @@ export function ResponsiveSvgScroll({
         <span className="responsive-svg-hint">
           {fitToScreen
             ? isEn
-              ? "Showing full diagram"
-              : "תצוגה מותאמת למסך"
+              ? "Fitted to screen"
+              : "מוצג בהתאמה למסך"
             : isEn
-              ? "Swipe or drag horizontally to explore"
-              : "החליקו או גררו לצדדים לצפייה בכל התרשים"}
+              ? "Swipe horizontally to explore"
+              : "החליקו לצדדים לצפייה בכל התרשים"}
         </span>
         <button
           type="button"
@@ -101,11 +133,11 @@ export function ResponsiveSvgScroll({
         >
           {fitToScreen
             ? isEn
-              ? "🔍 Readable Zoom"
-              : "🔍 גודל קריא"
+              ? "Zoom to readable"
+              : "הגדל לקריאה"
             : isEn
-              ? "⛶ Fit to Screen"
-              : "⛶ התאם למסך"}
+              ? "Fit to screen"
+              : "התאם למסך"}
         </button>
       </div>
 

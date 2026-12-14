@@ -21,6 +21,7 @@ const HEBREW_CHAPTER_NUMS = ["א׳", "ב׳", "ג׳", "ד׳", "ה׳", "ו׳"];
 
 export function NarrativeChapters({ locale, chapters, etymologies = [] }: NarrativeChaptersProps) {
   const isEn = locale === "en";
+  const isRtl = !isEn;
 
   const bioHref = (slug: string) => {
     const params = new URLSearchParams();
@@ -47,7 +48,7 @@ export function NarrativeChapters({ locale, chapters, etymologies = [] }: Narrat
         </div>
       </div>
 
-      {/* Quick Chapter Jump Strip */}
+      {/* Quick Chapter Jump Strip (3+3 wrap on phone so Chapter 6 is never hidden) */}
       <div className={styles.chapterJumpStrip} aria-label={isEn ? "Jump to chapter" : "קפיצה מהירה לפרק"}>
         {chapters.map((ch, idx) => (
           <a key={ch.id} href={`#${ch.id}`} className={styles.chapterJumpBtn}>
@@ -65,6 +66,8 @@ export function NarrativeChapters({ locale, chapters, etymologies = [] }: Narrat
             .map((slug) => getPersonStoryCatalogBySlug(slug))
             .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
           const inlineEtymology = idx === 0 ? etymologies[0] : idx === 1 ? etymologies[1] : undefined;
+          const prevChapter = idx > 0 ? chapters[idx - 1] : null;
+          const nextChapter = idx < chapters.length - 1 ? chapters[idx + 1] : null;
 
           return (
             <article
@@ -77,22 +80,22 @@ export function NarrativeChapters({ locale, chapters, etymologies = [] }: Narrat
                   <span className={styles.chapterNumBadge}>
                     {isEn ? `Chapter ${idx + 1}` : `פרק ${HEBREW_CHAPTER_NUMS[idx] ?? idx + 1}`}
                   </span>
-                  <span className={styles.chapterEraPill}>{renderBidiText(chapter.era)}</span>
+                  <span className={styles.chapterEraPill}>{renderBidiText(chapter.era, isRtl)}</span>
                   <span className={styles.chapterLocPill}>
-                    <UiIcon name="location" size="xs" /> {renderBidiText(chapter.loc)}
+                    <UiIcon name="location" size="xs" /> {renderBidiText(chapter.loc, isRtl)}
                   </span>
                 </div>
                 <StoryChapterStamp region={stampRegion} size="sm" />
               </header>
 
-              <h3 className={styles.chapterTitle}>{renderBidiText(chapter.title)}</h3>
+              <h3 className={styles.chapterTitle}>{renderBidiText(chapter.title, isRtl)}</h3>
 
               {chapter.emphasis && (
                 <div className={styles.emphasisCallout}>
                   <span className={styles.emphasisNumeral} dir="ltr">
                     {chapter.emphasis.numeral}
                   </span>
-                  <p>{renderBidiText(chapter.emphasis.caption)}</p>
+                  <p>{renderBidiText(chapter.emphasis.caption, isRtl)}</p>
                 </div>
               )}
 
@@ -100,7 +103,7 @@ export function NarrativeChapters({ locale, chapters, etymologies = [] }: Narrat
                 <div className={styles.chapterProse}>
                   {chapter.body.map((paragraph, pIdx) => (
                     <p key={pIdx} className={pIdx === 0 ? styles.chapterLeadPara : undefined}>
-                      {renderWithLinks(paragraph)}
+                      {renderWithLinks(paragraph, isRtl)}
                     </p>
                   ))}
                 </div>
@@ -114,7 +117,7 @@ export function NarrativeChapters({ locale, chapters, etymologies = [] }: Narrat
                       loading="lazy"
                     />
                     <figcaption className={styles.chapterPlateCap}>
-                      {renderBidiText(media.caption[locale])}
+                      {renderBidiText(media.caption[locale], isRtl)}
                     </figcaption>
                   </figure>
                 )}
@@ -122,8 +125,8 @@ export function NarrativeChapters({ locale, chapters, etymologies = [] }: Narrat
 
               {chapter.quote && (
                 <blockquote className={styles.chapterQuote}>
-                  {renderWithLinks(chapter.quote)}
-                  {chapter.cite && <cite>— {renderWithLinks(chapter.cite)}</cite>}
+                  {renderWithLinks(chapter.quote, isRtl)}
+                  {chapter.cite && <cite>— {renderWithLinks(chapter.cite, isRtl)}</cite>}
                 </blockquote>
               )}
 
@@ -131,8 +134,8 @@ export function NarrativeChapters({ locale, chapters, etymologies = [] }: Narrat
                 <div className={styles.highlightsRow}>
                   {chapter.highlights.map((h, hIdx) => (
                     <div key={hIdx} className={styles.highlightCell}>
-                      <span>{renderBidiText(h.label)}</span>
-                      <strong>{renderWithLinks(h.val)}</strong>
+                      <span>{renderBidiText(h.label, isRtl)}</span>
+                      <strong>{renderWithLinks(h.val, isRtl)}</strong>
                     </div>
                   ))}
                 </div>
@@ -144,8 +147,8 @@ export function NarrativeChapters({ locale, chapters, etymologies = [] }: Narrat
                     {isEn ? "Name Origin" : "מקור השם"}
                   </span>
                   <div>
-                    <strong>{renderBidiText(inlineEtymology.title)}</strong>
-                    <p>{renderBidiText(inlineEtymology.desc)}</p>
+                    <strong>{renderBidiText(inlineEtymology.title, isRtl)}</strong>
+                    <p>{renderBidiText(inlineEtymology.desc, isRtl)}</p>
                   </div>
                 </aside>
               )}
@@ -154,7 +157,7 @@ export function NarrativeChapters({ locale, chapters, etymologies = [] }: Narrat
                 <div className={styles.inlineBiosStrip}>
                   {linkedBios.map((bio) => (
                     <Link key={bio.slug} href={bioHref(bio.slug)} prefetch className={styles.inlineBioPill}>
-                      <span aria-hidden="true">📜</span>
+                      <UiIcon name="stories" size="xs" />
                       <span>
                         {isEn
                           ? `Full Biography: ${bio.title.en}`
@@ -164,6 +167,36 @@ export function NarrativeChapters({ locale, chapters, etymologies = [] }: Narrat
                     </Link>
                   ))}
                 </div>
+              )}
+
+              {(prevChapter || nextChapter) && (
+                <nav
+                  className={styles.chapterFooterNav}
+                  aria-label={isEn ? "Chapter navigation" : "מעבר בין פרקים"}
+                >
+                  {prevChapter ? (
+                    <a href={`#${prevChapter.id}`} className={styles.chapterFooterLink}>
+                      <span aria-hidden="true">{isEn ? "←" : "→"}</span>
+                      <span>
+                        {isEn
+                          ? `Ch. ${idx}: Previous`
+                          : `פרק ${HEBREW_CHAPTER_NUMS[idx - 1] ?? idx}: הקודם`}
+                      </span>
+                    </a>
+                  ) : (
+                    <span />
+                  )}
+                  {nextChapter && (
+                    <a href={`#${nextChapter.id}`} className={styles.chapterFooterLink}>
+                      <span>
+                        {isEn
+                          ? `Ch. ${idx + 2}: Next`
+                          : `פרק ${HEBREW_CHAPTER_NUMS[idx + 1] ?? idx + 2}: הבא`}
+                      </span>
+                      <span aria-hidden="true">{isEn ? "→" : "←"}</span>
+                    </a>
+                  )}
+                </nav>
               )}
             </article>
           );

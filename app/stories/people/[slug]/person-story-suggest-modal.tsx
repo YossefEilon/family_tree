@@ -47,6 +47,7 @@ export function PersonStorySuggestModal({
 }: PersonStorySuggestModalProps) {
   const isEn = locale === "en";
   const [submittedBy, setSubmittedBy] = useState(loadSavedSubmitter);
+  const [contactEmail, setContactEmail] = useState("");
   const [topic, setTopic] = useState<SuggestTopic>("open_question");
   const [burialPlace, setBurialPlace] = useState("");
   const [details, setDetails] = useState("");
@@ -100,7 +101,10 @@ export function PersonStorySuggestModal({
     }
 
     const notePrefix = `[${topicLabels[topic]}]`;
-    const combinedDetails = [trimmedBurial, trimmedDetails].filter(Boolean).join(" — ");
+    const trimmedEmail = contactEmail.trim();
+    const combinedDetails = [trimmedBurial, trimmedDetails, trimmedEmail ? `(${trimmedEmail})` : ""]
+      .filter(Boolean)
+      .join(" — ");
     const combinedNote = `${notePrefix} ${combinedDetails}`.trim().slice(0, 500);
 
     setSubmitting(true);
@@ -150,7 +154,7 @@ export function PersonStorySuggestModal({
         <div className="modal-head">
           <div>
             <h3 id="person-story-suggest-title">
-              {isEn ? `Suggest Update — ${personName}` : `הצעת תיקון או מידע — ${personName}`}
+              {isEn ? `Suggest Correction — ${personName}` : `הצע תיקון — ${personName}`}
             </h3>
             <p className="modal-subtitle">
               {isEn
@@ -178,6 +182,18 @@ export function PersonStorySuggestModal({
               value={submittedBy}
               onChange={(e) => setSubmittedBy(e.target.value)}
               placeholder={isEn ? "e.g. Yossef Eilon" : "לדוגמה: יוסף אילון"}
+            />
+          </label>
+
+          <label className="field full">
+            <span>{isEn ? "Email (optional, for follow-up)" : "אימייל לחזרה (רשות)"}</span>
+            <input
+              type="email"
+              dir="ltr"
+              maxLength={120}
+              value={contactEmail}
+              onChange={(e) => setContactEmail(e.target.value)}
+              placeholder="name@example.com"
             />
           </label>
 

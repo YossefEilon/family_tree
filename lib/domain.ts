@@ -158,7 +158,23 @@ function hebrewMonthIndex(month: string): number {
   return hebrewMonths.findIndex(candidate => normalizeHebrewDate(candidate) === normalized);
 }
 
+/**
+ * Returns true when a person is recorded as deceased OR was born more than
+ * 120 years ago without a recorded death year (preventing impossible "alive / age 222" UI).
+ */
+export function isEffectivelyDeceased(person: Person, date = new Date()): boolean {
+  if (!person.isAlive || person.deathYear !== undefined) return true;
+  const birthYear =
+    person.birthYear ??
+    (person.birthDate?.match(/^(\d{4})-/) ? Number(person.birthDate.slice(0, 4)) : undefined);
+  if (birthYear !== undefined && date.getFullYear() - birthYear > 120) return true;
+  return false;
+}
+
 export function ageLabel(person: Person, date = new Date(), locale: "he" | "en" = "he"): string | undefined {
+  if (isEffectivelyDeceased(person, date) && person.deathYear === undefined) {
+    return undefined;
+  }
   const preciseAge = fullDateAgeLabel(person, date, locale);
   if (preciseAge !== undefined) return preciseAge;
 

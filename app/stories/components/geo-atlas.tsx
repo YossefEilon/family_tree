@@ -71,12 +71,12 @@ export function GeoAtlas({
         )
       : "israel");
 
-  const handleSelect = (idx: number) => {
+  const handleSelect = (idx: number, fromMapPin = false) => {
     onSelectIndex(idx);
-    if (detailRef.current && typeof window !== "undefined") {
+    if (fromMapPin && detailRef.current && typeof window !== "undefined") {
       const rect = detailRef.current.getBoundingClientRect();
-      if (rect.top < 110 || rect.top > window.innerHeight * 0.7) {
-        detailRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (rect.top > window.innerHeight * 0.85 || rect.bottom < 0) {
+        detailRef.current.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
     }
   };
@@ -92,7 +92,7 @@ export function GeoAtlas({
           activeStopId={current.id}
           onSelectStop={(stopId) => {
             const idx = stations.findIndex((s) => s.id === stopId);
-            if (idx >= 0) handleSelect(idx);
+            if (idx >= 0) handleSelect(idx, true);
           }}
           lang={locale}
         />
@@ -143,11 +143,6 @@ export function GeoAtlas({
         <div className="geo-detail-head">
           <div className="stage-meta">
             <span className="stage-era">{renderBidiText(current.branch, !isEn)}</span>
-            <span className="stage-loc">
-              {isEn
-                ? `Station ${safeIdx + 1} of ${stations.length}`
-                : `תחנה ${safeIdx + 1} מתוך ${stations.length}`}
-            </span>
           </div>
 
           <div className="geo-detail-head-actions">
@@ -185,14 +180,14 @@ export function GeoAtlas({
           <strong>{figuresHeading}</strong>
           <ul>
             {current.figures.map((fig, fIdx) => (
-              <li key={fIdx}>{renderWithLinks(fig)}</li>
+              <li key={fIdx}>{renderWithLinks(fig, !isEn)}</li>
             ))}
           </ul>
         </div>
 
         <div className="geo-memorial-box">
           <strong>{memorialHeading}</strong>{" "}
-          <span>{renderWithLinks(current.memorial)}</span>
+          <span>{renderWithLinks(current.memorial, !isEn)}</span>
         </div>
 
         <nav className="stage-nav geo-stage-nav" aria-label={isEn ? "Station navigation" : "ניווט בין תחנות"}>

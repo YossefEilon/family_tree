@@ -16,17 +16,19 @@ interface MonographRailProps {
   sections: MonographSectionItem[];
   readingScale: ReadingScale;
   onChangeReadingScale: (scale: ReadingScale) => void;
+  onSelectSection?: (id: string) => void;
 }
 
 /**
- * Sticky editorial progress rail with IntersectionObserver section tracking,
- * smooth jump navigation, and inline text-size controls.
+ * Sticky editorial progress rail with deterministic scroll-position section tracking,
+ * smooth jump navigation, and segmented text-size controls.
  */
 export function MonographRail({
   locale,
   sections,
   readingScale,
   onChangeReadingScale,
+  onSelectSection,
 }: MonographRailProps) {
   const isEn = locale === "en";
   const [activeId, setActiveId] = useState(sections[0]?.id ?? "");
@@ -37,18 +39,33 @@ export function MonographRail({
     if (typeof window === "undefined") return;
     let rafId = 0;
 
-    const updateProgress = () => {
+    const updateScrollState = () => {
       rafId = 0;
       const doc = document.documentElement;
       const maxScroll = Math.max(doc.scrollHeight - window.innerHeight, 1);
       setScrollProgress(Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)));
+
+      // Deterministic scrollspy: find the last section whose top has passed the sticky rail offset
+      const threshold = 135;
+      let currentId = sections[0]?.id ?? "";
+      for (const sec of sections) {
+        const el = document.getElementById(sec.id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= threshold) {
+          currentId = sec.id;
+        }
+      }
+      if (currentId) {
+        setActiveId((prev) => (prev === currentId ? prev : currentId));
+      }
     };
 
     const onScroll = () => {
-      if (!rafId) rafId = window.requestAnimationFrame(updateProgress);
+      if (!rafId) rafId = window.requestAnimationFrame(updateScrollState);
     };
 
-    updateProgress();
+    updateScrollState();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
     return () => {
@@ -56,30 +73,6 @@ export function MonographRail({
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, []);
-
-  useEffect(() => {
-    if (typeof window === "undefined" || typeof IntersectionObserver === "undefined") return;
-    const elements = sections
-      .map((s) => document.getElementById(s.id))
-      .filter((el): el is HTMLElement => Boolean(el));
-
-    if (elements.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]?.target?.id) {
-          setActiveId(visible[0].target.id);
-        }
-      },
-      { rootMargin: "-22% 0px -65% 0px", threshold: 0 },
-    );
-
-    for (const el of elements) observer.observe(el);
-    return () => observer.disconnect();
   }, [sections]);
 
   const isFirstActiveRef = useRef(true);
@@ -100,17 +93,16 @@ export function MonographRail({
 
   const jumpTo = (id: string) => {
     setActiveId(id);
+    onSelectSection?.(id);
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
 
-  const cycleScale = () => {
-    const next: ReadingScale =
-      readingScale === "sm" ? "md" : readingScale === "md" ? "lg" : "sm";
-    onChangeReadingScale(next);
-  };
+  const scaleLabels = isEn
+    ? { sm: "A-", md: "A", lg: "A+" }
+    : { sm: "א-", md: "א", lg: "א+" };
 
   return (
     <nav
@@ -141,16 +133,6 @@ export function MonographRail({
           })}
         </div>
 
-        <button
-          type="button"
-          className={styles.scaleCycleBtn}
-          onClick={cycleScale}
-          aria-label={isEn ? "Cycle text size" : "שינוי גודל טקסט"}
-          title={isEn ? "Cycle text size" : "שינוי גודל טקסט"}
-        >
-          {readingScale === "sm" ? "א-" : readingScale === "md" ? "א" : "א+"}
-        </button>
-
         <div
           className={styles.scaleGroup}
           role="group"
@@ -177,7 +159,7 @@ export function MonographRail({
                       : "טקסט מוגדל"
               }
             >
-              {sz === "sm" ? "א-" : sz === "md" ? "א" : "א+"}
+              {scaleLabels[sz]}
             </button>
           ))}
         </div>

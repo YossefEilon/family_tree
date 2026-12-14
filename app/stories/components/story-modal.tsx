@@ -1,6 +1,8 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import { useLanguage } from "../../language-provider";
 import { renderBidiText } from "./render-links";
 
 interface StoryModalProps {
@@ -26,6 +28,14 @@ export function StoryModal({
   maxWidth,
   children,
 }: StoryModalProps) {
+  const { locale, dir } = useLanguage();
+  const isRtl = dir === "rtl";
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   useEffect(() => {
     if (!open) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -40,11 +50,13 @@ export function StoryModal({
     };
   }, [open, onClose]);
 
-  if (!open) return null;
+  if (!open || !mounted) return null;
 
-  return (
+  return createPortal(
     <div
       className="stories-modal-backdrop"
+      dir={dir}
+      lang={locale}
       role="dialog"
       aria-modal="true"
       aria-label={title}
@@ -58,9 +70,9 @@ export function StoryModal({
         {(title || badge) && (
           <div className="stories-modal-header">
             <div className="stories-modal-title-group">
-              {badge && <span className={`wing-tag ${badgeClassName ?? "story-modal-badge"}`}>{renderBidiText(badge)}</span>}
-              {title && <h3 className="stories-modal-title">{renderBidiText(title)}</h3>}
-              {subtitle && <small className="stories-modal-subtitle">{renderBidiText(subtitle)}</small>}
+              {badge && <span className={`wing-tag ${badgeClassName ?? "story-modal-badge"}`}>{renderBidiText(badge, isRtl)}</span>}
+              {title && <h3 className="stories-modal-title">{renderBidiText(title, isRtl)}</h3>}
+              {subtitle && <small className="stories-modal-subtitle">{renderBidiText(subtitle, isRtl)}</small>}
             </div>
             <button
               type="button"
@@ -85,6 +97,7 @@ export function StoryModal({
         )}
         {children}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

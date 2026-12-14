@@ -46,35 +46,23 @@ export default function MobileBottomNav({
     <nav className="mobile-bottom-nav" aria-label={t.nav.mainAriaLabel}>
       {TABS.map(tab => {
         const isActive = active === tab.id;
-        const content = (
-          <>
-            <span className="mobile-bottom-nav-icon" aria-hidden="true">
-              {tab.icon === "research" ? <ResearchIcon /> : <UiIcon name={tab.icon} size="md" eager />}
-            </span>
-            <span className="mobile-bottom-nav-label">{t.nav[tab.labelKey]}</span>
-          </>
-        );
-
-        if (isActive) {
-          return (
-            <span
-              key={tab.id}
-              className="mobile-bottom-nav-item active"
-              aria-current="page"
-            >
-              {content}
-            </span>
-          );
-        }
-
         return (
           <Link
             key={tab.id}
             href={tabHref(tab.id)}
             prefetch
-            className="mobile-bottom-nav-item"
+            className={`mobile-bottom-nav-item ${isActive ? "active" : ""}`.trim()}
+            aria-current={isActive ? "page" : undefined}
+            onClick={() => {
+              if (isActive && typeof window !== "undefined") {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }
+            }}
           >
-            {content}
+            <span className="mobile-bottom-nav-icon" aria-hidden="true">
+              {tab.icon === "research" ? <ResearchIcon /> : <UiIcon name={tab.icon} size="md" eager />}
+            </span>
+            <span className="mobile-bottom-nav-label">{t.nav[tab.labelKey]}</span>
           </Link>
         );
       })}

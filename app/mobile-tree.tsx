@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ageLabel, childrenOf, isBirthdayInCurrentHebrewMonth, spouses, type FamilyGraph, type Person } from "@/lib/domain";
+import { ageLabel, childrenOf, isBirthdayInCurrentHebrewMonth, isEffectivelyDeceased, spouses, type FamilyGraph, type Person } from "@/lib/domain";
 import {
   personBirthCountry,
   personLifeStory,
@@ -51,7 +51,7 @@ export function relativesOf(graph: FamilyGraph, id: string): Relatives {
 export function personMeta(person: Person, locale: Locale = "he"): string {
   const years = person.birthYear ? `${person.birthYear}${person.deathYear ? `–${person.deathYear}` : ""}` : "";
   const age = ageLabel(person, new Date(), locale);
-  if (!person.isAlive || person.deathYear !== undefined) {
+  if (isEffectivelyDeceased(person)) {
     const deceasedLabel = locale === "en"
       ? (age ? `Passed at ${age}` : "Deceased")
       : (age ? `נפטר/ה בגיל ${age}` : "נפטר/ה");
@@ -81,7 +81,7 @@ function PersonTile({
 }) {
   const { locale, t } = useLanguage();
   const hasBirthday = isBirthdayInCurrentHebrewMonth(person);
-  const isDeceased = !person.isAlive || person.deathYear !== undefined;
+  const isDeceased = isEffectivelyDeceased(person);
   const displayName = personName(person, locale);
   const prevLast = personPreviousLastName(person, locale);
   const meta = personMeta(person, locale);

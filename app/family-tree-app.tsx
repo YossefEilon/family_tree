@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ageLabel, currentHebrewMonth, findPersonInGraph, formatBirthDate, isBirthdayInCurrentHebrewMonth, monthlyEvents, spouses, type FamilyGraph, type Person } from "@/lib/domain";
+import { ageLabel, currentHebrewMonth, findPersonInGraph, formatBirthDate, isBirthdayInCurrentHebrewMonth, isEffectivelyDeceased, monthlyEvents, spouses, type FamilyGraph, type Person } from "@/lib/domain";
 import { parseLegacyViewParam, pathForTab, pathForView, viewModeFromPathname, type NavTab, type ViewMode } from "@/lib/routes";
 import { buildEffectiveGraph, computePersonPatch, type ChangeRequest } from "@/lib/changes";
 import {
@@ -811,7 +811,7 @@ function ProfileViewPanel({
   }, [lightboxOpen, tombstoneLightboxOpen, photoEditOpen, onClose]);
   const childrenCount = stats.children;
   const descendantsCount = stats.descendants;
-  const isDeceased = !person.isAlive || person.deathYear !== undefined;
+  const isDeceased = isEffectivelyDeceased(person);
   const status = isDeceased ? t.profile.deceasedStatus : t.profile.aliveStatus;
   const age = isDeceased && person.deathYear === undefined ? undefined : ageLabel(person, new Date(), locale);
   const rels = useMemo(() => relativesOf(graph, person.id), [graph, person.id]);
@@ -2321,7 +2321,14 @@ export default function HomePage() {
   const router = useRouter();
   const routeViewMode = viewModeFromPathname(pathname);
   const [defaultRootMode, setDefaultRootMode] = useState<ViewMode>("canvas");
+  const [fromStory, setFromStory] = useState<string | null>(null);
   const viewMode: ViewMode = routeViewMode ?? defaultRootMode;
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const param = new URLSearchParams(window.location.search).get("fromStory");
+    if (param) setFromStory(param);
+  }, []);
   const didSetInitialMobileMode = useRef(false);
   const suppressNextPersonUrlSync = useRef(false);
 
@@ -3104,6 +3111,22 @@ export default function HomePage() {
         </div>
       </div>
     </header>
+
+    {fromStory && (
+      <div className="back-to-story-bar">
+        <Link
+          href={(() => {
+            const p = new URLSearchParams({ story: fromStory });
+            withLocaleParam(p, locale);
+            return { pathname: "/stories", search: `?${p.toString()}` };
+          })()}
+          className="back-to-story-chip"
+        >
+          <span aria-hidden="true">{locale === "en" ? "←" : "→"}</span>
+          <span>{locale === "en" ? "Back to Story" : "חזרה לסיפור"}</span>
+        </Link>
+      </div>
+    )}
 
     {toastMessage && (
       <div className="toast-banner" role="status">

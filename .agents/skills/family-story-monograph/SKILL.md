@@ -42,8 +42,8 @@ Every family story page must follow this exact 5-act sequence:
   - **Bottom 4-Column Stat Ledger**: Hairline-divided 4-column summary bar along the bottom of the card (2×2 on tablet/phone).
 - **Sticky Monograph Rail (`monograph-rail.tsx`)**:
   - Top continuous reading-progress bar (`scrollY` ratio).
-  - **4 concise section pills** tracked via `IntersectionObserver` (`The Story`, `Journey & Atlas`, `Dynasty & People`, `Memory & Archive`).
-  - Inline reading-scale control (`א-` / `א` / `א+` on desktop; single compact cycle button on mobile `<= 640px`).
+  - **5 concise section pills** tracked via deterministic scroll-position spy (`Story`, `Atlas`, `Dynasty`, `Sources`, `Memory`).
+  - Inline segmented reading-scale control (`א-` / `א` / `א+` or `A-` / `A` / `A+`) on both desktop and mobile, scaling `--mono-scale-factor` across prose, sources, atlas, and cards.
 
 ### Act 2 — The Story First (Continuous Narrative Chapters)
 - **Quick Chapter Jump Strip**: Single-row horizontal scrollable chapter anchors (`פרק א׳`..`ו׳`).
@@ -103,12 +103,13 @@ Every family story page must follow this exact 5-act sequence:
 ## 4. Mobile UX Checklist (`<= 640px`)
 
 Every family story must meet these phone ergonomics standards:
-- **Sticky Rail**: Single compact `א` cycle button on the end, leaving ~85% width for horizontal-scrolling section pills.
+- **Sticky Rail**: Concise section pills with edge-fade mask + compact segmented `א-` / `א` / `א+` control.
 - **Image-First Chapters**: On phones, set `.chapterPlate { order: -1; }` so each chapter opens visually above the prose.
 - **Clean Hebrew Wrapping**: Reset floated `::first-letter` drop-caps on `<= 640px` (`float: none; font-size: inherit;`) to prevent awkward RTL line gaps or niqqud clipping.
-- **Horizontal Snap Carousels**: Multi-card collections (`tombstoneGrid`, `yahrzeitGrid`, `cemeteryStrip`, etc.) switch to `display: flex; overflow-x: auto; scroll-snap-type: x mandatory;` with `flex: 0 0 84%` cards so phones avoid endless vertical scrolling.
-- **Wide Diagrams**: Always enable `defaultFitOnMobile` on `ResponsiveSvgScroll`.
-- **Single-Row Jump Strips**: Keep chapter jump pills on one horizontally scrollable row (`flex-wrap: nowrap; overflow-x: auto;`).
+- **Horizontal Snap Carousels**: Multi-card collections (`tombstoneGrid`, `yahrzeitGrid`, `cemeteryStrip`, etc.) switch to `display: flex; overflow-x: auto; scroll-snap-type: x mandatory;` with `flex: 0 0 84%` cards and a visible `1 / N` + dot pagination indicator.
+- **Wide Diagrams**: Open `ResponsiveSvgScroll` in readable zoomed/scrollable mode by default with edge-fade cues and an action-labeled `"Fit to screen"` toggle (never `defaultFitOnMobile` shrinking nodes below 44px).
+- **Chapter Jump Grid**: Wrap chapter jump pills in a 3-column grid (`repeat(3, minmax(0, 1fr))`) on phones so Chapter 6 is never hidden off-screen.
+- **Non-Nested Person Cards & Stacked Sources**: Keep card-open button and biography link as siblings (never nested); render sources as stacked single-column cards ≥15px.
 
 ---
 

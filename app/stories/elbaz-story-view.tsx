@@ -16,11 +16,12 @@ import { GeoAtlas } from "./components/geo-atlas";
 import { renderBidiText, renderWithLinks } from "./components/render-links";
 import { StoryHeroMedia } from "./components/story-hero-media";
 import { StoryModal } from "./components/story-modal";
-import { ArchiveDirectory } from "./elbaz/archive-directory";
+import { ArchiveDirectory, type ElbazGroupFilter } from "./elbaz/archive-directory";
 import { InteractiveLineage } from "./elbaz/interactive-lineage";
 import { MemorialSanctuary } from "./elbaz/memorial-sanctuary";
 import { MonographRail, type MonographSectionItem } from "./elbaz/monograph-rail";
 import { NarrativeChapters } from "./elbaz/narrative-chapters";
+import { PersonStorySuggestModal } from "./people/[slug]/person-story-suggest-modal";
 import styles from "./elbaz/elbaz-monograph.module.css";
 
 export type ElbazTab = "overview" | "chapters" | "memorial" | "atlas" | "directory";
@@ -42,6 +43,8 @@ const TAB_TO_SECTION_ID: Record<ElbazTab, string> = {
   directory: "elbaz-directory",
 };
 
+const ELBAZ_STATE_STORAGE_KEY = "story_state_elbaz";
+
 export default function ElbazStoryView({
   locale,
   activeTab,
@@ -51,10 +54,73 @@ export default function ElbazStoryView({
 }: ElbazStoryViewProps) {
   const { t } = useLanguage();
   const isEn = locale === "en";
+  const isRtl = !isEn;
   const story: ElbazStoryData = isEn ? elbazStoryEn : elbazStoryHe;
 
   const [geoIdx, setGeoIdx] = useState(0);
+  const [groupFilter, setGroupFilter] = useState<ElbazGroupFilter>("all");
+  const [figureSearch, setFigureSearch] = useState("");
+  const [sourcesOpen, setSourcesOpen] = useState(false);
   const [selectedFigure, setSelectedFigure] = useState<ElbazFigure | null>(null);
+  const [suggestTarget, setSuggestTarget] = useState<{ id: string; name: string } | null>(null);
+  const [suggestToast, setSuggestToast] = useState(false);
+
+  // Restore station, filters, and scroll position when returning to the story
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    try {
+      const raw = sessionStorage.getItem(ELBAZ_STATE_STORAGE_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw) as {
+        geoIdx?: number;
+        groupFilter?: ElbazGroupFilter;
+        figureSearch?: string;
+        scrollY?: number;
+      };
+      if (typeof saved.geoIdx === "number") setGeoIdx(saved.geoIdx);
+      if (saved.groupFilter) setGroupFilter(saved.groupFilter);
+      if (typeof saved.figureSearch === "string") setFigureSearch(saved.figureSearch);
+      if (activeTab === "overview" && typeof saved.scrollY === "number" && saved.scrollY > 120) {
+        const y = saved.scrollY;
+        window.requestAnimationFrame(() => {
+          window.scrollTo({ top: y, behavior: "auto" });
+        });
+      }
+    } catch {
+      // Ignore storage parse issues
+    }
+  }, [activeTab]);
+
+  // Persist story state & scroll position
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const persist = () => {
+      try {
+        sessionStorage.setItem(
+          ELBAZ_STATE_STORAGE_KEY,
+          JSON.stringify({
+            geoIdx,
+            groupFilter,
+            figureSearch,
+            scrollY: window.scrollY,
+          }),
+        );
+      } catch {
+        // Ignore storage errors
+      }
+    };
+    persist();
+    let timer: number | undefined;
+    const onScroll = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(persist, 180);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [geoIdx, groupFilter, figureSearch]);
 
   // Preserve deep links (?story=elbaz&tab=memorial|chapters|atlas|directory)
   useEffect(() => {
@@ -75,16 +141,24 @@ export default function ElbazStoryView({
 
   const sections: MonographSectionItem[] = useMemo(
     () => [
-      { id: "elbaz-chapters", label: isEn ? "The Story" : "הסיפור", badge: story.chapters.length },
-      { id: "elbaz-atlas", label: isEn ? "Journey & Atlas" : "מסע ואטלס", badge: story.geoStations.length },
-      { id: "elbaz-directory", label: isEn ? "Dynasty & People" : "שושלת ודמויות", badge: story.figures.length },
-      { id: "elbaz-memorial", label: isEn ? "Memory & Archive" : "זיכרון וארכיון", badge: story.yahrzeits.length },
+      { id: "elbaz-chapters", label: isEn ? "Story" : "הסיפור", badge: story.chapters.length },
+      { id: "elbaz-atlas", label: isEn ? "Atlas" : "אטלס", badge: story.geoStations.length },
+      { id: "elbaz-directory", label: isEn ? "Dynasty" : "שושלת", badge: story.figures.length },
+      { id: "elbaz-sources", label: isEn ? "Sources" : "מקורות", badge: story.sources.length },
+      { id: "elbaz-memorial", label: isEn ? "Memory" : "זיכרון", badge: story.yahrzeits.length },
     ],
-    [isEn, story.chapters.length, story.figures.length, story.geoStations.length, story.yahrzeits.length],
+    [isEn, story.chapters.length, story.figures.length, story.geoStations.length, story.sources.length, story.yahrzeits.length],
   );
 
+  const jumpToSection = (id: string, openSources = false) => {
+    if (openSources) setSourcesOpen(true);
+    window.setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, openSources ? 50 : 0);
+  };
+
   const treeHref = (personQuery: string) => {
-    const params = new URLSearchParams({ person: personQuery });
+    const params = new URLSearchParams({ person: personQuery, fromStory: "elbaz" });
     withLocaleParam(params, locale);
     return { pathname: "/", search: `?${params.toString()}` };
   };
@@ -96,44 +170,67 @@ export default function ElbazStoryView({
     return { pathname: `/stories/people/${slug}`, search: search ? `?${search}` : "" };
   };
 
+  const videoTranscript = isEn
+    ? "Timeline overview: Demnate (~1785–1860, Rabbi Moshe & Rabbi Yosef Elbaz) → Ghardaïa M'zab Valley (1860–1924, Elbaz & Zenou alliance) → Aflou Djebel Amour (1920–1957, Al-Qaïd Rabbi Ben-Zion & Eliyahu hy\"d) → Jerusalem (1924, Mt. of Olives) → Kiryat Ata, Bnei Brak & Giv'at Shmuel (1957–1981 union)."
+    : "תקציר ציר הזמן בסרטון: דמנאת (~1785–1860, רבי משה והמקובל רבי יוסף אלבז) ← גרדאיה בעמק המזאב (1860–1924, ברית אלבז וזנו) ← אפלו ברכס ג׳בל עמור (1920–1957, ה״אל־קאייד״ בן ציון ואליהו הי״ד) ← ירושלים (1924, הר הזיתים) ← קריית אתא, בני ברק וגבעת שמואל (1957–1981 איחוד השושלות).";
+
   return (
-    <div className={`${styles.monograph} ${scaleClass}`}>
+    <div dir={isEn ? "ltr" : "rtl"} className={`${styles.monograph} ${scaleClass}`}>
       {/* ACT 1: UNIFIED OPENING HERO CARD */}
       <section className={styles.heroSpread}>
         <div className={styles.heroMainGrid}>
           <div className={styles.heroCopyCol}>
             <span className={styles.heroEyebrow}>
               <span className={styles.heroEyebrowDot} aria-hidden="true" />
-              {renderBidiText(story.heroBadge)}
+              {renderBidiText(story.heroBadge, isRtl)}
             </span>
-            <h1 className={styles.heroTitle}>{renderBidiText(story.title)}</h1>
-            <p className={styles.heroSubtitle}>{renderBidiText(story.subtitle)}</p>
-
-            <p className={styles.heroThesis}>{renderBidiText(story.leadVerdict)}</p>
+            <h1 className={styles.heroTitle}>{renderBidiText(story.title, isRtl)}</h1>
+            <p className={styles.heroSubtitle}>{renderBidiText(story.subtitle, isRtl)}</p>
           </div>
 
           <div className={styles.heroMediaCol}>
-            <StoryHeroMedia heroImage={story.heroImage} heroVideo={story.heroVideo} />
+            <StoryHeroMedia
+              heroImage={story.heroImage}
+              heroVideo={story.heroVideo}
+              transcriptTitle={isEn ? "Read video timeline summary" : "תקציר ציר הזמן בסרטון"}
+              transcriptText={videoTranscript}
+            />
           </div>
         </div>
 
         <div className={styles.heroStatsLedger} aria-label={story.title}>
-          <div className={styles.heroStatCell}>
-            <b>{renderBidiText(story.stats.generations)}</b>
-            <span>{renderBidiText(story.stats.generationsDesc)}</span>
-          </div>
-          <div className={styles.heroStatCell}>
-            <b>{renderBidiText(story.stats.hubs)}</b>
-            <span>{renderBidiText(story.stats.hubsDesc)}</span>
-          </div>
-          <div className={styles.heroStatCell}>
+          <button
+            type="button"
+            className={styles.heroStatCell}
+            onClick={() => jumpToSection("elbaz-lineage")}
+          >
+            <b>{renderBidiText(story.stats.generations, isRtl)}</b>
+            <span>{renderBidiText(story.stats.generationsDesc, isRtl)}</span>
+          </button>
+          <button
+            type="button"
+            className={styles.heroStatCell}
+            onClick={() => jumpToSection("elbaz-atlas")}
+          >
+            <b>{renderBidiText(story.stats.hubs, isRtl)}</b>
+            <span>{renderBidiText(story.stats.hubsDesc, isRtl)}</span>
+          </button>
+          <button
+            type="button"
+            className={styles.heroStatCell}
+            onClick={() => jumpToSection("elbaz-ch4")}
+          >
             <b dir="ltr">{story.stats.aliyahWaves}</b>
-            <span>{renderBidiText(story.stats.aliyahWavesDesc)}</span>
-          </div>
-          <div className={styles.heroStatCell}>
-            <b>{renderBidiText(story.stats.sourcesCount)}</b>
-            <span>{renderBidiText(story.stats.sourcesCountDesc)}</span>
-          </div>
+            <span>{renderBidiText(story.stats.aliyahWavesDesc, isRtl)}</span>
+          </button>
+          <button
+            type="button"
+            className={styles.heroStatCell}
+            onClick={() => jumpToSection("elbaz-sources", true)}
+          >
+            <b>{renderBidiText(story.stats.sourcesCount, isRtl)}</b>
+            <span>{renderBidiText(story.stats.sourcesCountDesc, isRtl)}</span>
+          </button>
         </div>
       </section>
 
@@ -143,6 +240,9 @@ export default function ElbazStoryView({
         sections={sections}
         readingScale={readingScale}
         onChangeReadingScale={onChangeReadingScale}
+        onSelectSection={(id) => {
+          if (id === "elbaz-sources") setSourcesOpen(true);
+        }}
       />
 
       {/* ACT 2: THE STORY FIRST (6 CHAPTERS + INLINE ETYMOLOGIES & BIO PILLS) */}
@@ -164,20 +264,6 @@ export default function ElbazStoryView({
                 ? "Five Historical Stations Across Morocco, Algeria & Israel"
                 : "חמש תחנות המסע: מדמנאת וגרדאיה אל אפלו, ירושלים וקריית אתא"}
             </h2>
-          </div>
-
-          <div className={styles.filterChips}>
-            {story.geoStations.map((st, idx) => (
-              <button
-                key={st.id}
-                type="button"
-                className={`${styles.filterChip} ${geoIdx === idx ? styles.filterChipActive : ""}`}
-                onClick={() => setGeoIdx(idx)}
-                aria-pressed={geoIdx === idx}
-              >
-                {renderBidiText(st.name)}
-              </button>
-            ))}
           </div>
         </div>
 
@@ -202,6 +288,12 @@ export default function ElbazStoryView({
         figures={story.figures}
         sources={story.sources}
         onSelectFigure={setSelectedFigure}
+        sourcesOpen={sourcesOpen}
+        onToggleSourcesOpen={setSourcesOpen}
+        figureSearch={figureSearch}
+        onChangeFigureSearch={setFigureSearch}
+        groupFilter={groupFilter}
+        onChangeGroupFilter={setGroupFilter}
         lineageNode={
           <InteractiveLineage
             locale={locale}
@@ -251,6 +343,37 @@ export default function ElbazStoryView({
         </div>
       </section>
 
+      {/* STORY FOOTER: BACK TO TOP & SUGGEST CORRECTION */}
+      <footer className={styles.storyFooter}>
+        <button
+          type="button"
+          className={styles.btnSecondary}
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        >
+          {isEn ? "↑ Back to top" : "↑ חזרה לראש הסיפור"}
+        </button>
+        <button
+          type="button"
+          className={styles.btnSecondary}
+          onClick={() =>
+            setSuggestTarget({
+              id: "elbaz-chronicle",
+              name: isEn ? "Elbaz & Zenou Chronicle" : "כרוניקת אלבז וזנו",
+            })
+          }
+        >
+          {isEn ? "Suggest Correction" : "הצע תיקון"}
+        </button>
+      </footer>
+
+      {suggestToast && (
+        <div className="stories-toast" role="status">
+          {isEn
+            ? "Thank you! Your correction suggestion was sent for review."
+            : "תודה! הצעת התיקון נשלחה לבדיקת מנהלי העץ."}
+        </div>
+      )}
+
       {/* PERSON DETAILS MODAL */}
       <StoryModal
         open={Boolean(selectedFigure)}
@@ -271,17 +394,17 @@ export default function ElbazStoryView({
               </div>
             )}
 
-            <p className="story-modal-dates">{renderBidiText(selectedFigure.dates)}</p>
-            <p className="story-modal-bio">{renderWithLinks(selectedFigure.bio)}</p>
+            <p className="story-modal-dates">{renderBidiText(selectedFigure.dates, isRtl)}</p>
+            <p className="story-modal-bio">{renderWithLinks(selectedFigure.bio, isRtl)}</p>
 
             <div className="story-modal-info-box">
               <strong>{t.stories.relationLabel}</strong>
-              <span>{renderWithLinks(selectedFigure.rel)}</span>
+              <span>{renderWithLinks(selectedFigure.rel, isRtl)}</span>
             </div>
 
             <div className="story-modal-info-box">
               <strong>{t.stories.burialLabel}</strong>
-              <span>{renderWithLinks(selectedFigure.burial)}</span>
+              <span>{renderWithLinks(selectedFigure.burial, isRtl)}</span>
             </div>
 
             <div className="story-modal-footer-actions">
@@ -301,10 +424,39 @@ export default function ElbazStoryView({
                   {isEn ? "Full Biography →" : "לסיפור החיים המלא ←"}
                 </Link>
               )}
+              <button
+                type="button"
+                className="wing-cta"
+                onClick={() => {
+                  const fig = selectedFigure;
+                  setSelectedFigure(null);
+                  setSuggestTarget({
+                    id: fig.personId || fig.key,
+                    name: fig.name,
+                  });
+                }}
+              >
+                {isEn ? "Suggest Correction" : "הצע תיקון"}
+              </button>
             </div>
           </>
         )}
       </StoryModal>
+
+      {/* IN-STORY SUGGEST CORRECTION MODAL */}
+      <PersonStorySuggestModal
+        open={Boolean(suggestTarget)}
+        slug="elbaz"
+        personId={suggestTarget?.id ?? "elbaz-chronicle"}
+        personName={suggestTarget?.name ?? (isEn ? "Elbaz & Zenou Chronicle" : "כרוניקת אלבז וזנו")}
+        locale={locale}
+        onClose={() => setSuggestTarget(null)}
+        onSubmitted={() => {
+          setSuggestTarget(null);
+          setSuggestToast(true);
+          window.setTimeout(() => setSuggestToast(false), 3800);
+        }}
+      />
     </div>
   );
 }

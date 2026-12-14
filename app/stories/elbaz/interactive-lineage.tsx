@@ -45,7 +45,7 @@ export function InteractiveLineage({
           ? "Tap any ancestor card in the tree to view their profile, family links, and full biography."
           : "לחצו על כל דמות בתרשים לפתיחת תעודת הדמות, קשרי המשפחה והביוגרפיה המלאה."}
       </p>
-      <ResponsiveSvgScroll locale={locale} diagramDir="rtl" defaultFitOnMobile>
+      <ResponsiveSvgScroll locale={locale} diagramDir={isEn ? "ltr" : "rtl"}>
         <svg
           className="podlowski-viz-svg"
           viewBox="0 0 720 340"
