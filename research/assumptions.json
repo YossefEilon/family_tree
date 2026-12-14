@@ -811,5 +811,68 @@
     ],
     "createdAt": "2026-12-13",
     "updatedAt": "2026-12-13"
+  },
+  {
+    "id": "asm-burial-001",
+    "title": "אימות התאמת קבר יצחק רחימי בבית העלמין הדרום (01/01/2000)",
+    "statement": "רשומת בית העלמין הדרום (גוש 24, אזור 1, שורה 34, מקום 1א, תאריך קבורה רשום 01/01/2000) שייכת ליצחק רחימי (rahimi-yitzhak-1913) שנפטר בכ״ב בטבת תש״ס (31.12.1999).",
+    "status": "open",
+    "confidence": "prob",
+    "personIds": ["rahimi-yitzhak-1913"],
+    "storySlugs": [],
+    "evidenceFor": [
+      "כ״ב בטבת תש״ס חל ב-31.12.1999 (ערב שבת), כך שקבורה ביום 01/01/2000 או רישום בתאריך זה תואמים כרונולוגית במדויק."
+    ],
+    "evidenceAgainst": [
+      "נדרש אימות של שם האב / גיל על המצבה או ברשומת חברה קדישא לפני עדכון סופי בעץ."
+    ],
+    "sourceIds": ["src-burial-evel-hadarom-2026"],
+    "nextSteps": [
+      "בדיקת שם האב ונוסח המצבה בכרטיס גוש 24, אזור 1, שורה 34, מקום 1א ושליחת ChangeRequest לאחר האימות."
+    ],
+    "createdAt": "2026-12-14",
+    "updatedAt": "2026-12-14"
+  },
+  {
+    "id": "asm-burial-002",
+    "title": "יישוב פער שנת הפטירה של זאב גורדון (1918 בעץ מול 1916 במצבה)",
+    "statement": "בתעתיק המצבה ב-Stone Road Cemetery מופיעה שנת הפטירה 1916 עבור זאב גורדון (gordon-zeev), בעוד שבעץ המשפחה רשומה שנת 1918.",
+    "status": "open",
+    "confidence": "lead",
+    "personIds": ["gordon-zeev"],
+    "storySlugs": [],
+    "evidenceFor": [
+      "תעתיק Monroe County GenWeb ל-Stone Road Cemetery מציין 1916."
+    ],
+    "evidenceAgainst": [
+      "נתון העץ הקיים מציין 1918; טרם נבדק צילום המצבה או תעודת פטירה של מדינת ניו יורק."
+    ],
+    "sourceIds": ["src-burial-monroe-genweb-2026"],
+    "nextSteps": [
+      "בדיקת תעודת פטירה בניו יורק (1916–1918) או צילום מצבה ב-Find a Grave ל-Stone Road Cemetery."
+    ],
+    "createdAt": "2026-12-14",
+    "updatedAt": "2026-12-14"
+  },
+  {
+    "id": "asm-burial-003",
+    "title": "אימות המצבה הסמוכה של בן־ציון אלבז בבני ברק",
+    "statement": "בתמונת המצבה של המשפחה בבית העלמין בבני ברק נראית מצבה סמוכה שעשויה להיות מצבתו של בן־ציון אלבז (1892–1974), ודרושה בדיקת צילום ברור או כרטיס חלקה ממוקד.",
+    "status": "open",
+    "confidence": "lead",
+    "personIds": ["1a6bd34c-547f-468f-9562-79ebaf8f6a5c"],
+    "storySlugs": ["bentzion-elbaz"],
+    "evidenceFor": [
+      "בן־ציון אלבז קבור באותו מתחם משפחתי בבני ברק שבו נקברו בני המשפחה."
+    ],
+    "evidenceAgainst": [
+      "טרם אומת הכיתוב המלא על המצבה הסמוכה."
+    ],
+    "sourceIds": ["src-elbaz-bnei-brak-cemetery"],
+    "nextSteps": [
+      "בדיקת כיתוב המצבה הסמוכה בתמונות בני ברק או איתור כרטיס הקבר המדויק ב-GraveZ / ח״ק תל אביב."
+    ],
+    "createdAt": "2026-12-14",
+    "updatedAt": "2026-12-14"
   }
 ]

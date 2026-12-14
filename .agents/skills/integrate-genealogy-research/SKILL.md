@@ -56,12 +56,12 @@ End-to-end runbook for turning genealogy research (Google Docs, archival reports
 3. **Assumptions**: Resolve confirmed assumptions in `research/assumptions.json` (`status: "confirmed"`, `confidence: "ok"`, `resolutionNote`) and open focused assumptions only for genuine remaining archival unknowns or new leads.
 4. **Changelog**: Append a dated entry (`YYYY-MM-DD`) to `research/changelog.json` listing affected `personIds`, `storySlugs`, `assumptionIds`, `sourceIds`, and `affectedFiles`.
 
-### 5. Update Live Google Sheet Records Safely
-When tree biographical details should be updated:
-1. Fetch the full live `{ nodes, links }` from `GOOGLE_SHEETS_API_URL`.
-2. Save a timestamped backup JSON to the conversation scratch folder before mutating anything.
-3. Update **only** the targeted fields (`lifeStory`, `lifeStoryEn`, and verified date/burial fields if needed) on matched `node.id` entries. Assert that all target IDs matched and that `nodes.length` and `links.length` are unchanged.
-4. `POST` `{ nodes, links }` back to `GOOGLE_SHEETS_API_URL` and confirm HTTP `200` with `{"ok":true}`.
+### 5. Submit Tree Updates via `ChangeRequests` Only (Never Mutate `Nodes`/`Links` Directly)
+When tree biographical details, dates, burial places, or relationships should be updated:
+1. **Never overwrite `Nodes` or `Links` directly** (do not `POST` `save_graph` or `{ nodes, links }`). All changes must go through the **`ChangeRequests`** tab for admin review.
+2. Fetch the live bundle (`{ nodes, links, changeRequests }`) from `GOOGLE_SHEETS_API_URL` (read-only) to verify exact `targetId`s and avoid duplicate pending requests, and save a timestamped snapshot JSON to the conversation scratch folder.
+3. Build a `ChangeRequest` (`status: "pending"`, `action: "update_person"` / `"create_person"` / `"add_relationship"`, `payload.patch` containing only the new/updated fields) validated against `changeRequestSchema` (`lib/changes.ts`) and serialized with `serializeChangeRequestForSheet` (`lib/google-sheet.ts`).
+4. `POST` `{ type: "submit_change_request", request }` to `GOOGLE_SHEETS_API_URL` for each change and confirm HTTP `200` with `{"ok":true}`.
 
 ### 6. BiDi, Mobile & UI Guardrails (Preventing Regressions in New Stories)
 Whenever adding or updating a person story, family story view, or research/story UI:

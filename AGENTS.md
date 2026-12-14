@@ -48,6 +48,7 @@ This repository maintains a private, Git-tracked genealogy Research Vault under 
 4. Keep graph layout deterministic; do not replace it with force-directed physics.
 5. Keep secrets in environment variables. Never expose database credentials or admin passwords in client code.
 6. After graph mutations, update the typed graph state and persist through the server API.
+7. **Google Sheets `ChangeRequests`-Only Policy**: Never write directly to the production `Nodes` or `Links` tabs in Google Sheets (never `POST` `save_graph` or overwrite `Nodes`/`Links` directly from scripts or agent workflows). All tree updates from research or agent workflows MUST be submitted as `"pending"` requests to the **`ChangeRequests`** tab (`type: "submit_change_request"`, formatted via `serializeChangeRequestForSheet` in `lib/google-sheet.ts` and validated against `changeRequestSchema` in `lib/changes.ts`) so an admin reviews and approves them in the Change Requests UI.
 
 ## Commands
 

@@ -811,5 +811,121 @@
     "storySlugs": ["moshe-yashan-elbaz", "yosef-elbaz"],
     "notes": "חיפוש טקסטואלי ב־JPress ודפדוף ויזואלי מלא בגיליונות דאר היום (אוקטובר 1927 ומאי–יוני 1931) לא העלו מודעות אבל; ב־balouka.net (IND=5759/5703) מופיע ELBAZ Moshe (<1814) עם אם בשם Saada ושישה אחים נוספים ללא אסמכתא ראשונית וללא ציון עישה/דימנאת.",
     "tags": ["jpress", "doar-hayom", "balouka", "disambiguation"]
+  },
+  {
+    "id": "src-burial-mount-of-olives-cards-2026",
+    "title": "מאגר הר הזיתים — כרטיסי קבורה ותמונות מצבה (93062, 53836, 41474, 67054)",
+    "kind": "archive_record",
+    "archive": "מרכז מידע הר הזיתים (mountofolives.co.il)",
+    "date": "1927–1940",
+    "url": "https://mountofolives.co.il/",
+    "personIds": [
+      "rabbi-mordechai-azran",
+      "rabbi-salman-eliyahu",
+      "sultana-chelouche",
+      "60756090-6629-4f88-a2d9-5ef24f4c0953"
+    ],
+    "storySlugs": ["yosef-elbaz"],
+    "notes": "כרטיס 93062 (הרב מרדכי עזראן, גוש תחתון, אור החיים א, שורה 17, קבר 10 + תמונה), כרטיס 53836 (הרב סלמאן אליהו, גוש תחתון, רש״ש, שורה י״ז, קבר 23 + תמונה), כרטיס 41474 (סולטנה שלוש, גוש 12, ברדוגו, שורה 8) וכרטיס 67054 (רבי יוסף אלבאז).",
+    "tags": ["burials", "har-hazeitim", "tombstones"]
+  },
+  {
+    "id": "src-burial-ck-maaravit-2026",
+    "title": "חברה קדישא המערבית ירושלים — חלקת רבנים א׳ בהר המנוחות",
+    "kind": "archive_record",
+    "archive": "חברה קדישא העדה המערבית ירושלים",
+    "date": "1956–2016",
+    "personIds": [
+      "rabbi-shmuel-azran",
+      "rika-azran",
+      "rabbi-yosef-chelouche",
+      "rabbi-david-chelouche"
+    ],
+    "storySlugs": [],
+    "notes": "רישומי גוש רבנים א׳, חלקה רבנים א׳, שורה 5: הרב שמואל עזראן (קבר 32), ריקה עזראן (קבר 33), הרב יוסף שלוש (קבר 22), הרב דוד שלוש (קבר 21ב).",
+    "tags": ["burials", "har-hamenuchot", "azran", "chelouche"]
+  },
+  {
+    "id": "src-burial-gravez-2026",
+    "title": "חברה קדישא המאוחדת / GraveZ — הר המנוחות גוש תלפיות-חדשה (מרים אלבז, 2009)",
+    "kind": "archive_record",
+    "archive": "GraveZ / חברה קדישא ירושלים",
+    "date": "2009",
+    "personIds": ["1783884446224"],
+    "storySlugs": [],
+    "notes": "גוש תלפיות-חדשה, חלקה ת.ח חלקה ב, שורה 27, קבר 7; תאריך פטירה כ״ו בתמוז תשס״ט.",
+    "tags": ["burials", "har-hamenuchot", "gravez"]
+  },
+  {
+    "id": "src-burial-evel-hadarom-2026",
+    "title": "Evel Info / חברה קדישא תל אביב — בית העלמין הדרום (לייבל פודלובסקי, 1972; חשד ליצחק רחימי, 2000)",
+    "kind": "archive_record",
+    "archive": "חברה קדישא תל אביב-יפו / Evel Info",
+    "date": "1972–2000",
+    "personIds": ["pudlowski-leibl-1899", "rahimi-yitzhak-1913"],
+    "storySlugs": ["zalman-pudlowski"],
+    "notes": "לייבל פודלובסקי: גוש 6, אזור 2, שורה 24, מקום 31. יצחק רחימי: מועמד לאימות בגוש 24, אזור 1, שורה 34, מקום 1א (01/01/2000).",
+    "tags": ["burials", "hadarom", "pudlowski", "rahimi"]
+  },
+  {
+    "id": "src-burial-yizkor-holon-2026",
+    "title": "אתר יזכור (משרד הביטחון) — בית העלמין הצבאי חולון (יובל שריר, 1973)",
+    "kind": "archive_record",
+    "archive": "אתר יזכור — משרד הביטחון",
+    "date": "1973",
+    "personIds": ["imp-yuval"],
+    "storySlugs": [],
+    "notes": "חלקה 8, שורה 4, קבר 11 בבית העלמין הצבאי חולון.",
+    "tags": ["burials", "holon", "yizkor"]
+  },
+  {
+    "id": "src-burial-monroe-genweb-2026",
+    "title": "Monroe County GenWeb Cemetery Transcriptions — Mount Hope (Range 9), Britton Road (Yellow section) ו-Stone Road",
+    "kind": "archive_record",
+    "archive": "Monroe County NYGenWeb",
+    "date": "1916–2003",
+    "personIds": [
+      "schwartz-dolores-gray-1930",
+      "gray-louis",
+      "pies-lester",
+      "vicker-fred",
+      "altman-pearl",
+      "eissenstat-lillian-1925",
+      "gordon-zeev",
+      "goldstein-belle-zakofsky-1922",
+      "sklar-becky-kader-1892",
+      "marcus-garson-1928",
+      "gordon-lesser-1890",
+      "sklar-mike-1886",
+      "marcus-edna-goldstein-1933",
+      "goldstein-perry-1927",
+      "marcus-kayla-ann-1955",
+      "gordon-sarah-lesser"
+    ],
+    "storySlugs": [],
+    "notes": "תעתיקי מצבות מאומתים ברוצ׳סטר, ניו יורק: חלקת Yellow section ב-Britton Road Cemetery, חלקת Range 9 ב-Mount Hope Cemetery ותעתיק Stone Road Cemetery (1916 עבור זאב גורדון).",
+    "tags": ["burials", "rochester", "mount-hope", "britton-road"]
+  },
+  {
+    "id": "src-burial-lakeview-ithaca-2026",
+    "title": "מודעת פטירה ורישומי Lakeview Cemetery, איתקה, ניו יורק (תמר רוגצ׳בסקי)",
+    "kind": "archive_record",
+    "archive": "Lakeview Cemetery, Ithaca NY",
+    "date": "2024",
+    "personIds": ["rogachefsky-tamar-goldman"],
+    "storySlugs": [],
+    "notes": "מאמת קבורה ב-Lakeview Cemetery, איתקה, ניו יורק.",
+    "tags": ["burials", "ithaca", "lakeview"]
+  },
+  {
+    "id": "src-burial-harav-mytzadik-2026",
+    "title": "harav.org / MyTzadik — ציון אוהל החיד״א והרב מרדכי אליהו בהר המנוחות",
+    "kind": "web",
+    "archive": "harav.org / MyTzadik",
+    "date": "2010",
+    "personIds": ["rabbi-mordechai-eliyahu"],
+    "storySlugs": [],
+    "notes": "מאמת את מיקום הציון באוהל החיד״א והרב מרדכי אליהו בהר המנוחות, ירושלים.",
+    "tags": ["burials", "har-hamenuchot", "eliyahu"]
   }
 ]

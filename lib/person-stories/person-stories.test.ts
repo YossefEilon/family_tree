@@ -3,10 +3,12 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   PERSON_STORIES_CATALOG,
+  STANDALONE_TOMBSTONE_PHOTOS,
   getAllPersonStorySlugs,
   getPersonStoryBySlug,
   getPersonStoryCatalogByPersonId,
   getPersonStoryCatalogBySlug,
+  getPersonTombstonePhoto,
   hasPersonFullStory,
   hasPersonStoryTranslation,
   personStoryDataSchema,
@@ -151,5 +153,24 @@ describe("person-stories registry", () => {
       expect(en.openQuestions.nextSteps.length).toBe(he.openQuestions.nextSteps.length);
       expect(en.sources.items.length).toBe(he.sources.items.length);
     }
+  });
+
+  it("resolves tombstone photos from both stories and standalone entries and verifies files exist", () => {
+    for (const [personId, photo] of Object.entries(STANDALONE_TOMBSTONE_PHOTOS)) {
+      const resolved = getPersonTombstonePhoto(personId);
+      expect(resolved).toEqual(photo);
+      const diskPath = path.join(process.cwd(), "public", photo.src.replace(/^\//, ""));
+      expect(fs.existsSync(diskPath)).toBe(true);
+    }
+
+    // Story-based tombstone photo remains intact for Yosef Elbaz (1844-1927, card 67054)
+    expect(getPersonTombstonePhoto("60756090-6629-4f88-a2d9-5ef24f4c0953")?.src).toBe(
+      "/assets/person-stories/yosef-elbaz/tombstone-har-hazeitim.jpg",
+    );
+
+    // Other Yosef Elbaz nodes must NOT receive card 67054's tombstone photo
+    expect(getPersonTombstonePhoto("yosef-ben-yosef-elbaz-wife3")).toBeNull();
+    expect(getPersonTombstonePhoto("yosef-ben-avraham-elbaz")).toBeNull();
+    expect(getPersonTombstonePhoto("yosef-elbaz-ben-mordechai")).toBeNull();
   });
 });

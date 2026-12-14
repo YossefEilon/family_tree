@@ -440,8 +440,35 @@ export function hasPersonFullStory(personId: string): boolean {
   return BY_PERSON_ID.has(personId);
 }
 
+export const STANDALONE_TOMBSTONE_PHOTOS: Record<string, PersonTombstonePhoto> = {
+  "rabbi-mordechai-azran": {
+    src: "/assets/tombstones/rabbi-mordechai-azran-har-hazeitim.jpg",
+    alt: {
+      he: "מצבת הרב מרדכי עזראן בהר הזיתים בירושלים",
+      en: "Tombstone of Rabbi Mordechai Azran on the Mount of Olives in Jerusalem",
+    },
+    caption: {
+      he: "הר הזיתים, ירושלים — גוש תחתון, חלקה אור החיים א, שורה 17, קבר 10 (מאגר הר הזיתים, כרטיס 93062)",
+      en: "Mount of Olives, Jerusalem — Lower Block, Or HaChaim A Plot, Row 17, Grave 10 (Mount of Olives database, card 93062)",
+    },
+  },
+  "rabbi-salman-eliyahu": {
+    src: "/assets/tombstones/rabbi-salman-eliyahu-har-hazeitim.jpg",
+    alt: {
+      he: "מצבת המקובל הרב סלמאן אליהו בהר הזיתים בירושלים",
+      en: "Tombstone of Kabbalist Rabbi Salman Eliyahu on the Mount of Olives in Jerusalem",
+    },
+    caption: {
+      he: "הר הזיתים, ירושלים — גוש תחתון, חלקה רש״ש, שורה י״ז, קבר 23 (מאגר הר הזיתים, כרטיס 53836)",
+      en: "Mount of Olives, Jerusalem — Lower Block, Rashash Plot, Row 17, Grave 23 (Mount of Olives database, card 53836)",
+    },
+  },
+};
+
 export function getPersonTombstonePhoto(personId: string): PersonTombstonePhoto | null {
   const entry = BY_PERSON_ID.get(personId);
-  if (!entry || entry.catalog.personId !== personId) return null;
-  return entry.catalog.tombstonePhoto ?? null;
+  if (entry && entry.catalog.personId === personId && entry.catalog.tombstonePhoto) {
+    return entry.catalog.tombstonePhoto;
+  }
+  return STANDALONE_TOMBSTONE_PHOTOS[personId] ?? null;
 }

@@ -737,5 +737,87 @@
       "lib/stories.test.ts",
       "research/changelog.json"
     ]
+  },
+  {
+    "id": "chg-2026-12-14-burial-and-tombstones-sync",
+    "date": "2026-12-14",
+    "type": "tree_update",
+    "title": "הטמעת סקר הקבורה והמצבות (39 בקשות ChangeRequests, 2 תמונות מצבה וקיבוע נוהל ChangeRequests)",
+    "summary": "שולב סקר הקבורה והמצבות (202 נפטרים, 14.12.2026): הוגשו 39 בקשות update_person בסטטוס pending ללשונית ChangeRequests (16 רשומות ללא מיקום קבורה, 15 שדרוגים לחלקה/שורה/קבר או שם אנגלי, ו-8 נספי שואה) מבלי לגעת בטבלאות הייצור Nodes/Links; נוהל ChangeRequests-only עוגן כסטנדרט קבוע ב-AGENTS.md וב-SKILL.md; חולצו 2 תמונות מצבה מהר הזיתים (הרב מרדכי עזראן והרב סלמאן אליהו) וחוברו ל-Lightbox בכרטיס האדם; נפתח דוסייה burial-and-tombstones-audit-2026 ונרשמו 8 מקורות ו-3 הנחות עבודה פתוחות.",
+    "personIds": [
+      "rabbi-mordechai-azran",
+      "rabbi-salman-eliyahu",
+      "rabbi-shmuel-azran",
+      "rika-azran",
+      "sultana-chelouche",
+      "rabbi-david-chelouche",
+      "rabbi-avraham-chelouche",
+      "rabbi-nissim-azran",
+      "avigail-azran-chelouche",
+      "imp-yuval",
+      "1783884446224",
+      "rabbi-yosef-chelouche",
+      "rabbi-mordechai-eliyahu",
+      "pudlowski-leibl-1899",
+      "eissenstat-lillian-1925",
+      "gordon-zeev",
+      "schwartz-dolores-gray-1930",
+      "gray-louis",
+      "pies-lester",
+      "vicker-fred",
+      "altman-pearl",
+      "rogachefsky-tamar-goldman",
+      "goldstein-belle-zakofsky-1922",
+      "sklar-becky-kader-1892",
+      "marcus-garson-1928",
+      "gordon-lesser-1890",
+      "sklar-mike-1886",
+      "marcus-edna-goldstein-1933",
+      "goldstein-perry-1927",
+      "marcus-kayla-ann-1955",
+      "gordon-sarah-lesser",
+      "pudlowski-yta-leib-1902",
+      "pudlowski-zysl",
+      "lejb-lea-1892",
+      "tomaszower-moishe-luzer",
+      "ajzen-fajga-1900",
+      "pudlowski-fridl-kohen",
+      "pudlowski-rivka",
+      "tomaszower-rochel-glaezer",
+      "rahimi-yitzhak-1913",
+      "1a6bd34c-547f-468f-9562-79ebaf8f6a5c"
+    ],
+    "storySlugs": [
+      "yosef-elbaz",
+      "bentzion-elbaz",
+      "zalman-pudlowski"
+    ],
+    "assumptionIds": [
+      "asm-burial-001",
+      "asm-burial-002",
+      "asm-burial-003"
+    ],
+    "sourceIds": [
+      "src-burial-mount-of-olives-cards-2026",
+      "src-burial-ck-maaravit-2026",
+      "src-burial-gravez-2026",
+      "src-burial-evel-hadarom-2026",
+      "src-burial-yizkor-holon-2026",
+      "src-burial-monroe-genweb-2026",
+      "src-burial-lakeview-ithaca-2026",
+      "src-burial-harav-mytzadik-2026"
+    ],
+    "affectedFiles": [
+      "AGENTS.md",
+      ".agents/skills/integrate-genealogy-research/SKILL.md",
+      "lib/person-stories/index.ts",
+      "lib/person-stories/person-stories.test.ts",
+      "public/assets/tombstones/rabbi-mordechai-azran-har-hazeitim.jpg",
+      "public/assets/tombstones/rabbi-salman-eliyahu-har-hazeitim.jpg",
+      "research/dossiers/burial-and-tombstones-audit-2026.md",
+      "research/sources.json",
+      "research/assumptions.json",
+      "research/changelog.json"
+    ]
   }
 ]
