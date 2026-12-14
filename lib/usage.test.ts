@@ -56,6 +56,7 @@ describe("usage tracking schema and helpers", () => {
       ],
       () => `id-${++seq}`,
       new Date("2026-12-14T12:00:00.000Z"),
+      { country: "IL", city: "Tel%20Aviv" },
     );
 
     expect(records).toHaveLength(1);
@@ -65,6 +66,8 @@ describe("usage tracking schema and helpers", () => {
       path: "/world",
       locale: "he",
       device: "mobile",
+      country: "IL",
+      city: "Tel Aviv",
       sessionHash: "sess-1",
     });
 
@@ -94,6 +97,8 @@ describe("usage tracking schema and helpers", () => {
         path: "/canvas",
         locale: "he",
         device: "mobile",
+        country: "IL",
+        city: "Haifa",
         referrerHost: "whatsapp.com",
         sessionHash: "s-1",
       },
@@ -134,6 +139,7 @@ describe("usage tracking schema and helpers", () => {
       { date: "2026-12-14", views: 2, uniqueSessions: 2 },
     ]);
     expect(last7.topReferrers).toEqual([{ host: "whatsapp.com", views: 1 }]);
+    expect(last7.topLocations).toEqual([{ label: "Haifa, IL", country: "IL", city: "Haifa", views: 1 }]);
   });
 
   it("detects common crawler user agents", () => {

@@ -233,6 +233,22 @@ export function UsagePanel({ canEdit }: UsagePanelProps) {
                 </div>
               </div>
 
+              {summary.topLocations.length > 0 && (
+                <>
+                  <h3>{u.locationsTitle}</h3>
+                  <div className="research-usage-kv-list">
+                    {summary.topLocations.map((loc) => (
+                      <div key={loc.label} className="research-usage-kv">
+                        <span dir="ltr" className="research-usage-mono">
+                          {loc.label}
+                        </span>
+                        <strong>{loc.views}</strong>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
+
               {summary.topReferrers.length > 0 && (
                 <>
                   <h3>{u.referrersTitle}</h3>
@@ -259,6 +275,7 @@ export function UsagePanel({ canEdit }: UsagePanelProps) {
                   <thead>
                     <tr>
                       <th>{u.colPath}</th>
+                      <th>{u.colLocation}</th>
                       <th>{u.localeTitle}</th>
                       <th>{u.deviceTitle}</th>
                       <th>{u.referrersTitle}</th>
@@ -266,19 +283,28 @@ export function UsagePanel({ canEdit }: UsagePanelProps) {
                     </tr>
                   </thead>
                   <tbody>
-                    {data.recentVisits.slice(0, 20).map((visit) => (
-                      <tr key={visit.id}>
-                        <td dir="ltr" className="research-usage-mono">
-                          {visit.path}
-                        </td>
-                        <td>{visit.locale === "he" ? u.hebrew : u.english}</td>
-                        <td>{u[visit.device]}</td>
-                        <td dir="ltr" className="research-usage-mono">
-                          {visit.referrerHost ?? "—"}
-                        </td>
-                        <td dir="ltr">{formatTimestamp(visit.timestamp)}</td>
-                      </tr>
-                    ))}
+                    {data.recentVisits.slice(0, 20).map((visit) => {
+                      const locationLabel =
+                        visit.city && visit.country
+                          ? `${visit.city}, ${visit.country}`
+                          : visit.city ?? visit.country ?? "—";
+                      return (
+                        <tr key={visit.id}>
+                          <td dir="ltr" className="research-usage-mono">
+                            {visit.path}
+                          </td>
+                          <td dir="ltr" className="research-usage-mono">
+                            {locationLabel}
+                          </td>
+                          <td>{visit.locale === "he" ? u.hebrew : u.english}</td>
+                          <td>{u[visit.device]}</td>
+                          <td dir="ltr" className="research-usage-mono">
+                            {visit.referrerHost ?? "—"}
+                          </td>
+                          <td dir="ltr">{formatTimestamp(visit.timestamp)}</td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>

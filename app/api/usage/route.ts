@@ -14,6 +14,7 @@ import {
   summarizeUsageVisits,
   usageBatchInputSchema,
 } from "@/lib/usage";
+import { resolveRequestGeo } from "@/lib/usage-geo";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -57,7 +58,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true, skipped: "bot" }, { status: 202 });
   }
 
-  if (isRateLimited(getClientIp(request))) {
+  const clientIp = getClientIp(request);
+  if (isRateLimited(clientIp)) {
     return NextResponse.json({ error: "Too many usage requests" }, { status: 429 });
   }
 
@@ -74,7 +76,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid usage payload" }, { status: 400 });
   }
 
-  const records = buildUsageVisitRecords(parsed.data.visits, randomUUID);
+  const geo = await resolveRequestGeo(request, clientIp);
+  const records = buildUsageVisitRecords(parsed.data.visits, randomUUID, new Date(), geo);
   if (records.length === 0) {
     return NextResponse.json({ ok: true, count: 0 }, { status: 202 });
   }

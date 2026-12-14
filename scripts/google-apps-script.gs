@@ -40,6 +40,8 @@ const USAGE_HEADERS = [
   "path",
   "locale",
   "device",
+  "country",
+  "city",
   "referrerHost",
   "sessionHash",
 ];
@@ -178,15 +180,36 @@ function updateChangeRequestRow(sheet, update) {
 
 function appendUsageVisitRows(sheet, visits) {
   if (!Array.isArray(visits) || visits.length === 0) return;
+  let headers = USAGE_HEADERS.slice();
+  const lastCol = sheet.getLastColumn();
+  if (lastCol > 0 && sheet.getLastRow() > 0) {
+    headers = sheet
+      .getRange(1, 1, 1, lastCol)
+      .getValues()[0]
+      .map(function (h) {
+        return String(h || "").trim();
+      })
+      .filter(Boolean);
+    let added = false;
+    for (let i = 0; i < USAGE_HEADERS.length; i++) {
+      if (headers.indexOf(USAGE_HEADERS[i]) === -1) {
+        headers.push(USAGE_HEADERS[i]);
+        added = true;
+      }
+    }
+    if (added) {
+      sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
+    }
+  }
   const rows = visits.map(function (visit) {
-    return USAGE_HEADERS.map(function (h) {
+    return headers.map(function (h) {
       const val = visit && visit[h];
       if (val === undefined || val === null) return "";
       return String(val);
     });
   });
   const startRow = Math.max(sheet.getLastRow() + 1, 2);
-  sheet.getRange(startRow, 1, rows.length, USAGE_HEADERS.length).setValues(rows);
+  sheet.getRange(startRow, 1, rows.length, headers.length).setValues(rows);
 }
 
 function doGet(e) {

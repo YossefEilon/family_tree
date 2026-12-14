@@ -65,8 +65,22 @@ export interface UsageVisit {
   path: string;
   locale: UsageLocale;
   device: UsageDevice;
+  country?: string;
+  city?: string;
   referrerHost?: string;
   sessionHash: string;
+}
+
+export interface UsageGeo {
+  country?: string;
+  city?: string;
+}
+
+export interface UsageLocationStat {
+  label: string;
+  country?: string;
+  city?: string;
+  views: number;
 }
 
 export interface UsagePageStat {
@@ -96,6 +110,23 @@ export interface UsageSummary {
   byLocale: Record<UsageLocale, number>;
   byDevice: Record<UsageDevice, number>;
   topReferrers: UsageReferrerStat[];
+  topLocations: UsageLocationStat[];
+}
+
+export function sanitizeGeoField(value: unknown, maxLen = 80): string | undefined {
+  if (typeof value !== "string") return undefined;
+  let cleaned = value.trim();
+  if (!cleaned) return undefined;
+  if (cleaned.includes("%")) {
+    try {
+      cleaned = decodeURIComponent(cleaned).trim();
+    } catch {
+      // Keep original string if percent-encoding is malformed
+    }
+  }
+  cleaned = cleaned.replace(/[\r\n\t]+/g, " ").slice(0, maxLen).trim();
+  if (!cleaned || cleaned === "XX" || cleaned === "T1" || cleaned === "unknown") return undefined;
+  return cleaned;
 }
 
 const BOT_UA_PATTERN =
@@ -119,8 +150,11 @@ export function buildUsageVisitRecords(
   inputs: UsageVisitInput[],
   createId: () => string,
   fallbackNow: Date = new Date(),
+  geo?: UsageGeo,
 ): UsageVisit[] {
   const fallbackIso = fallbackNow.toISOString();
+  const country = sanitizeGeoField(geo?.country, 40);
+  const city = sanitizeGeoField(geo?.city, 80);
   return inputs
     .filter((item) => isTrackableAppPath(item.path))
     .map((item) => {
@@ -133,6 +167,8 @@ export function buildUsageVisitRecords(
         path: normalizeUsagePath(item.path),
         locale: item.locale,
         device: item.device,
+        ...(country ? { country } : {}),
+        ...(city ? { city } : {}),
         ...(referrerHost ? { referrerHost } : {}),
         sessionHash: item.sessionHash,
       };
@@ -180,6 +216,8 @@ export function parseUsageVisits(raw: unknown): UsageVisit[] {
       : toIsoDate(timestamp);
     const referrerHost =
       typeof record.referrerHost === "string" ? sanitizeReferrerHost(record.referrerHost) : undefined;
+    const country = sanitizeGeoField(record.country, 40);
+    const city = sanitizeGeoField(record.city, 80);
 
     visits.push({
       id,
@@ -188,6 +226,8 @@ export function parseUsageVisits(raw: unknown): UsageVisit[] {
       path: normalizeUsagePath(rawPath),
       locale,
       device,
+      ...(country ? { country } : {}),
+      ...(city ? { city } : {}),
       ...(referrerHost ? { referrerHost } : {}),
       sessionHash,
     });
@@ -223,6 +263,7 @@ export function summarizeUsageVisits(
   const pageMap = new Map<string, { views: number; sessions: Set<string> }>();
   const dailyMap = new Map<string, { views: number; sessions: Set<string> }>();
   const referrerMap = new Map<string, number>();
+  const locationMap = new Map<string, UsageLocationStat>();
 
   for (const visit of filtered) {
     sessionSet.add(visit.sessionHash);
@@ -247,6 +288,25 @@ export function summarizeUsageVisits(
 
     if (visit.referrerHost) {
       referrerMap.set(visit.referrerHost, (referrerMap.get(visit.referrerHost) ?? 0) + 1);
+    }
+
+    if (visit.country || visit.city) {
+      const label = visit.city && visit.country
+        ? `${visit.city}, ${visit.country}`
+        : visit.city ?? visit.country ?? "";
+      if (label) {
+        const existing = locationMap.get(label);
+        if (existing) {
+          existing.views += 1;
+        } else {
+          locationMap.set(label, {
+            label,
+            ...(visit.country ? { country: visit.country } : {}),
+            ...(visit.city ? { city: visit.city } : {}),
+            views: 1,
+          });
+        }
+      }
     }
   }
 
@@ -273,6 +333,10 @@ export function summarizeUsageVisits(
     .sort((a, b) => b.views - a.views || a.host.localeCompare(b.host))
     .slice(0, 10);
 
+  const topLocations: UsageLocationStat[] = Array.from(locationMap.values())
+    .sort((a, b) => b.views - a.views || a.label.localeCompare(b.label))
+    .slice(0, 10);
+
   return {
     totalViews,
     uniqueSessions: sessionSet.size,
@@ -282,5 +346,6 @@ export function summarizeUsageVisits(
     byLocale,
     byDevice,
     topReferrers,
+    topLocations,
   };
 }
