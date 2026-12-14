@@ -17,6 +17,7 @@ import { ChapterReader, type ReadingScale } from "./components/chapter-reader";
 import { GeoAtlas } from "./components/geo-atlas";
 import { inferHeritageStampRegion } from "./components/story-chapter-ornament";
 import { StoryModal } from "./components/story-modal";
+import { StoryHeroMedia } from "./components/story-hero-media";
 import { renderBidiText, renderWithLinks } from "./components/render-links";
 import { ResponsiveSvgScroll } from "./components/responsive-svg-scroll";
 import { StoryTabBar, StorySectionFooter, type StoryTabItem } from "./components/story-tab-bar";
@@ -137,11 +138,8 @@ export default function AmzalagStoryView({
       {/* TAB 1: OVERVIEW & HERITAGE */}
       {activeTab === "overview" && (
         <section className="podlowski-section story-tab-panel">
-          {/* Editorial Hero Figure */}
-          <figure className="podlowski-figure">
-            <img src={story.heroImage.src} alt={story.heroImage.alt} className="podlowski-img" />
-            <figcaption>{story.heroImage.caption}</figcaption>
-          </figure>
+          {/* Editorial Hero Media */}
+          <StoryHeroMedia heroImage={story.heroImage} heroVideo={story.heroVideo} />
 
           {/* Lead Verdict & Quick CTAs */}
           <div className="podlowski-verdict-card amzalag-verdict-card">

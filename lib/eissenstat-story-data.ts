@@ -112,6 +112,7 @@ export const eissenstatStorySchema = z.object({
   heroBadge: z.string(),
   leadVerdict: z.string(),
   heroImage: eissenstatImageSchema,
+  heroVideo: z.string().optional(),
   stats: z.object({
     marriageYears: z.string(),
     marriageYearsDesc: z.string(),

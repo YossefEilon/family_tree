@@ -14,6 +14,7 @@ export const elbazStoryEn: ElbazStoryData = {
     caption:
       "From the Mellah of Demnate in the High Atlas and the oasis of Ghardaïa in the M'zab Valley, through the mountain town of Aflou, to the Mount of Olives and Kiryat Ata.",
   },
+  heroVideo: "/videos/elbaz_story_timeline.mp4",
   stats: {
     generations: "7 Generations",
     generationsDesc: "Documented lineage and naming chains from 1785 to 2026",

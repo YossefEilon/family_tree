@@ -80,6 +80,7 @@ export const amzalagStorySchema = z.object({
     alt: z.string(),
     caption: z.string(),
   }),
+  heroVideo: z.string().optional(),
   stats: z.object({
     generations: z.string(),
     generationsDesc: z.string(),

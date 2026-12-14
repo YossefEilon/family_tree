@@ -8273,6 +8273,124 @@ body:not([data-time-travel="true"]):has(.pwa-install) .app-shell {
   display: block;
 }
 
+.story-hero-video-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #140f0a;
+}
+
+.story-hero-video {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.story-hero-controls {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.story-hero-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  border-radius: 9999px;
+  background: rgba(20, 15, 10, 0.75);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(232, 197, 123, 0.4);
+  color: #fff8e8;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1;
+  box-shadow: 0 4px 14px rgba(10, 6, 3, 0.35);
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.story-hero-ctrl-btn:hover {
+  background: rgba(20, 15, 10, 0.9);
+  border-color: rgba(232, 197, 123, 0.75);
+}
+
+.story-hero-ctrl-btn:focus-visible {
+  outline: 2px solid #e8c57b;
+  outline-offset: 2px;
+}
+
+.story-hero-ctrl-primary {
+  padding: 0 12px;
+  white-space: nowrap;
+}
+
+.story-hero-ctrl-icon {
+  width: 34px;
+  padding: 0;
+}
+
+.story-hero-center-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  width: 64px;
+  height: 64px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(20, 15, 10, 0.75);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(232, 197, 123, 0.55);
+  color: #fff8e8;
+  box-shadow: 0 8px 24px rgba(10, 6, 3, 0.45);
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.story-hero-center-play:hover {
+  background: rgba(20, 15, 10, 0.9);
+  border-color: rgba(232, 197, 123, 0.85);
+  transform: translate(-50%, -50%) scale(1.04);
+}
+
+.story-hero-center-play:focus-visible {
+  outline: 2px solid #e8c57b;
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .story-hero-controls {
+    top: 12px;
+    left: 12px;
+    gap: 5px;
+  }
+
+  .story-hero-ctrl-btn {
+    height: 32px;
+    font-size: 0.76rem;
+  }
+
+  .story-hero-ctrl-primary {
+    padding: 0 10px;
+  }
+
+  .story-hero-ctrl-icon {
+    width: 32px;
+  }
+}
+
 .podlowski-figure figcaption {
   padding: 12px 18px;
   font-size: 0.86rem;

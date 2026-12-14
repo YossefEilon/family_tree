@@ -87,6 +87,7 @@ export const podlowskiStorySchema = z.object({
   heroBadge: z.string(),
   leadVerdict: z.string(),
   heroImage: podlowskiImageSchema,
+  heroVideo: z.string().optional(),
   stats: z.object({
     generations: z.string(),
     generationsDesc: z.string(),

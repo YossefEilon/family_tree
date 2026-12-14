@@ -81,6 +81,7 @@ export const elbazStorySchema = z.object({
     alt: z.string(),
     caption: z.string(),
   }),
+  heroVideo: z.string().optional(),
   stats: z.object({
     generations: z.string(),
     generationsDesc: z.string(),
@@ -124,6 +125,7 @@ export const elbazStoryHe: ElbazStoryData = {
     caption:
       "ממלאח דמנאת בהרי האטלס ונווה המדבר גרדאיה בעמק המזאב, דרך עיירת ההרים אפלו ועד הר הזיתים וקריית אתא.",
   },
+  heroVideo: "/videos/elbaz_story_timeline.mp4",
   stats: {
     generations: "7 דורות",
     generationsDesc: "רצף שמות ויוחסין מתועד מ־1785 ועד 2026",
