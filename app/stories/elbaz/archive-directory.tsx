@@ -35,6 +35,7 @@ export function ArchiveDirectory({
   const [groupFilter, setGroupFilter] = useState<
     "all" | "founders" | "algeria" | "aliyah_gen" | "union_gen"
   >("all");
+  const [showAllFigures, setShowAllFigures] = useState(false);
 
   const activeChain = nameChains[activeNameChainKey] ?? nameChains.yosef;
   const archiveSources = sources.filter((s) => s.category === "archive");
@@ -49,6 +50,10 @@ export function ArchiveDirectory({
     );
     return matchesGroup && matchesQuery;
   });
+
+  const isFiltered = figureSearch.trim() !== "" || groupFilter !== "all";
+  const displayedFigures =
+    isFiltered || showAllFigures ? filteredFigures : filteredFigures.slice(0, 6);
 
   const bioHref = (slug: string) => {
     const params = new URLSearchParams();
@@ -203,7 +208,7 @@ export function ArchiveDirectory({
         </div>
       ) : (
         <div className="roster-grid">
-          {filteredFigures.map((f) => (
+          {displayedFigures.map((f) => (
             <article
               key={f.key}
               className="member-card"
@@ -241,6 +246,24 @@ export function ArchiveDirectory({
               </div>
             </article>
           ))}
+        </div>
+      )}
+
+      {!isFiltered && filteredFigures.length > 6 && (
+        <div className={styles.showMoreWrap}>
+          <button
+            type="button"
+            className={styles.btnSecondary}
+            onClick={() => setShowAllFigures((prev) => !prev)}
+          >
+            {showAllFigures
+              ? isEn
+                ? "Show fewer figures"
+                : "הצג פחות דמויות"
+              : isEn
+                ? `Show all ${filteredFigures.length} figures`
+                : `הצג את כל ${filteredFigures.length} הדמויות`}
+          </button>
         </div>
       )}
 

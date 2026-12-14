@@ -339,6 +339,21 @@
   background: rgba(255, 255, 255, 0.22);
 }
 
+.scaleCycleBtn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.15rem;
+  height: 2.15rem;
+  border: 1px solid var(--mono-border-strong);
+  background: var(--mono-tint);
+  color: var(--mono-accent);
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
 .scaleGroup {
   display: inline-flex;
   align-items: center;
@@ -1333,6 +1348,12 @@
   color: var(--mono-ink-soft);
 }
 
+.showMoreWrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
@@ -1355,19 +1376,224 @@
 
 @media (max-width: 640px) {
   .monograph {
-    gap: 1.6rem;
+    gap: 1.4rem;
+    padding-bottom: 1.5rem;
   }
 
-  .railInner {
-    padding: 0.45rem 0.6rem;
+  .heroSpread {
+    padding: 1.2rem 1rem;
+    border-radius: var(--mono-radius-md);
+  }
+
+  .heroEyebrow {
+    font-size: 0.74rem;
+    padding: 0.28rem 0.65rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .heroTitle {
+    font-size: 1.55rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .heroSubtitle {
+    font-size: 0.9rem;
+    line-height: 1.58;
   }
 
   .heroStatsGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .heroStatCard {
+    padding: 0.65rem 0.75rem;
+  }
+
+  .heroStatCard b {
+    font-size: 1.1rem;
+  }
+
+  .heroStatCard span {
+    font-size: 0.72rem;
+  }
+
+  .openingMediaBand {
+    gap: 1rem;
+  }
+
+  .openingVideoFrame {
+    padding: 0.45rem;
+    border-radius: var(--mono-radius-md);
+  }
+
+  .verdictFolio {
+    order: -1;
+    padding: 1.05rem;
+    border-radius: var(--mono-radius-md);
+    gap: 0.9rem;
+  }
+
+  .verdictLead {
+    font-size: 0.98rem;
+    line-height: 1.65;
+  }
+
+  .actionRow {
+    gap: 0.5rem;
+  }
+
+  .btnPrimary,
+  .btnSecondary {
+    padding: 0.52rem 0.9rem;
+    font-size: 0.82rem;
+  }
+
+  /* Sticky Rail on Phone */
+  .railWrap {
+    top: 0.25rem;
+    border-radius: 0.85rem;
+  }
+
+  .railInner {
+    padding: 0.4rem 0.55rem;
+    gap: 0.45rem;
+  }
+
+  .railPill {
+    padding: 0.36rem 0.68rem;
+    font-size: 0.8rem;
+  }
+
+  .scaleGroup {
+    display: none;
+  }
+
+  .scaleCycleBtn {
+    display: inline-flex;
+  }
+
+  .sectionBand {
+    scroll-margin-top: 4rem;
+    gap: 1rem;
+  }
+
+  .sectionTitle {
+    font-size: 1.32rem;
+  }
+
+  /* Horizontal Snap Carousels on Phone */
+  .originsGrid,
+  .portraitsGrid,
+  .biosShelfGrid,
+  .tombstoneGrid,
+  .yahrzeitGrid,
+  .cemeteriesGrid {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 0.8rem;
+    padding-bottom: 0.25rem;
+  }
+
+  .originsGrid::-webkit-scrollbar,
+  .portraitsGrid::-webkit-scrollbar,
+  .biosShelfGrid::-webkit-scrollbar,
+  .tombstoneGrid::-webkit-scrollbar,
+  .yahrzeitGrid::-webkit-scrollbar,
+  .cemeteriesGrid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .originCard,
+  .portraitCard,
+  .bioShelfCard,
+  .tombstoneCard,
+  .yahrzeitCard,
+  .cemeteryCard {
+    flex: 0 0 84%;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  /* Chapters on Phone: Single-row jump strip + Image-first cards + Clean Hebrew wrapping */
+  .chapterJumpStrip {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 0.45rem 0.55rem;
+  }
+
+  .chapterJumpStrip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chapterJumpBtn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .chaptersStack {
+    gap: 1.25rem;
+  }
+
+  .chapterSpread {
+    scroll-margin-top: 4.1rem;
+    padding: 1.05rem;
+    border-radius: var(--mono-radius-md);
+    gap: 1rem;
   }
 
   .chapterTopBar {
-    flex-direction: column;
-    align-items: flex-start;
+    flex-direction: row;
+    align-items: center;
+    padding-bottom: 0.75rem;
+  }
+
+  .chapterTitle {
+    font-size: 1.26rem;
+  }
+
+  .chapterPlate {
+    order: -1;
+  }
+
+  .chapterBodyGrid {
+    gap: 1rem;
+  }
+
+  .chapterProse p {
+    line-height: 1.72;
+  }
+
+  .chapterLeadPara::first-letter {
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    float: none;
+    line-height: inherit;
+    padding-inline-end: 0;
+    padding-top: 0;
+    color: inherit;
+  }
+
+  .highlightsRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .memorialSanctuary {
+    padding: 1.15rem 1rem;
+    border-radius: var(--mono-radius-md);
+    gap: 1.35rem;
+  }
+
+  .unionEpilogue {
+    padding: 1.15rem 1rem;
+    border-radius: var(--mono-radius-md);
   }
 }

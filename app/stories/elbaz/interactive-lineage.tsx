@@ -85,7 +85,7 @@ export function InteractiveLineage({
       </div>
 
       <div className={styles.lineageFolio}>
-        <ResponsiveSvgScroll locale={locale} diagramDir="rtl">
+        <ResponsiveSvgScroll locale={locale} diagramDir="rtl" defaultFitOnMobile>
           <svg
             className="podlowski-viz-svg"
             viewBox="0 0 720 340"

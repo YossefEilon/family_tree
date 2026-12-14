@@ -97,6 +97,12 @@ export function MonographRail({
     }
   };
 
+  const cycleScale = () => {
+    const next: ReadingScale =
+      readingScale === "sm" ? "md" : readingScale === "md" ? "lg" : "sm";
+    onChangeReadingScale(next);
+  };
+
   return (
     <nav
       className={styles.railWrap}
@@ -125,6 +131,16 @@ export function MonographRail({
             );
           })}
         </div>
+
+        <button
+          type="button"
+          className={styles.scaleCycleBtn}
+          onClick={cycleScale}
+          aria-label={isEn ? "Cycle text size" : "שינוי גודל טקסט"}
+          title={isEn ? "Cycle text size" : "שינוי גודל טקסט"}
+        >
+          {readingScale === "sm" ? "א-" : readingScale === "md" ? "א" : "א+"}
+        </button>
 
         <div
           className={styles.scaleGroup}
