@@ -124,6 +124,7 @@ export const amzalagStoryHe: AmzalagStoryData = {
     caption:
       "מבעד לקשת המרוקאית בקזבלנקה אל נמל האטלנטי, הספינה העושה דרכה מזרחה ב״מבצע יכין״, תכשיט הצורפים ויומן הזיכרונות של פרלה.",
   },
+  heroVideo: "/videos/amzalag_story_timeline.mp4",
   stats: {
     generations: "5 דורות",
     generationsDesc: "שושלת מתועדת ממשה אמזלג הקדמון (1865) ועד דור הנינים",

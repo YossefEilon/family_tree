@@ -14,6 +14,7 @@ export const amzalagStoryEn: AmzalagStoryData = {
     caption:
       "Through a Moroccan archway in Casablanca toward the Atlantic port, the ship sailing eastward in Operation Yachin, a silversmith's pendant, and Perla's memoir.",
   },
+  heroVideo: "/videos/amzalag_story_timeline.mp4",
   stats: {
     generations: "5 Generations",
     generationsDesc: "Documented lineage from Moshe Amzallag the Elder (~1865) to great-grandchildren",
