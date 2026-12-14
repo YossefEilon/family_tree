@@ -35,7 +35,7 @@ interface ElbazStoryViewProps {
 }
 
 const TAB_TO_SECTION_ID: Record<ElbazTab, string> = {
-  overview: "elbaz-origins",
+  overview: "elbaz-chapters",
   chapters: "elbaz-chapters",
   memorial: "elbaz-memorial",
   atlas: "elbaz-atlas",
@@ -54,7 +54,6 @@ export default function ElbazStoryView({
   const story: ElbazStoryData = isEn ? elbazStoryEn : elbazStoryHe;
 
   const [geoIdx, setGeoIdx] = useState(0);
-  const [activeOrigin, setActiveOrigin] = useState<"all" | "demnate" | "ghardaia" | "aflou">("all");
   const [selectedFigure, setSelectedFigure] = useState<ElbazFigure | null>(null);
 
   // Preserve deep links (?story=elbaz&tab=memorial|chapters|atlas|directory)
@@ -76,14 +75,12 @@ export default function ElbazStoryView({
 
   const sections: MonographSectionItem[] = useMemo(
     () => [
-      { id: "elbaz-origins", label: isEn ? "Origins" : "מוצא ושורשים", badge: story.origins.length },
-      { id: "elbaz-lineage", label: isEn ? "Lineage" : "תרשים השושלת" },
-      { id: "elbaz-chapters", label: isEn ? "Chronicles" : "פרקי הסיפור", badge: story.chapters.length },
-      { id: "elbaz-atlas", label: isEn ? "Atlas" : "אטלס תחנות", badge: story.geoStations.length },
-      { id: "elbaz-memorial", label: isEn ? "Memorial" : "זיכרון ובתי עלמין", badge: story.yahrzeits.length },
-      { id: "elbaz-directory", label: isEn ? "Index & Sources" : "אלפון ומקורות", badge: story.figures.length },
+      { id: "elbaz-chapters", label: isEn ? "The Story" : "הסיפור", badge: story.chapters.length },
+      { id: "elbaz-atlas", label: isEn ? "Journey & Atlas" : "מסע ואטלס", badge: story.geoStations.length },
+      { id: "elbaz-directory", label: isEn ? "Dynasty & People" : "שושלת ודמויות", badge: story.figures.length },
+      { id: "elbaz-memorial", label: isEn ? "Memory & Archive" : "זיכרון וארכיון", badge: story.yahrzeits.length },
     ],
-    [isEn, story.chapters.length, story.figures.length, story.geoStations.length, story.origins.length, story.yahrzeits.length],
+    [isEn, story.chapters.length, story.figures.length, story.geoStations.length, story.yahrzeits.length],
   );
 
   const treeHref = (personQuery: string) => {
@@ -105,7 +102,7 @@ export default function ElbazStoryView({
 
   return (
     <div className={`${styles.monograph} ${scaleClass}`}>
-      {/* 1. OPENING HERO SPREAD */}
+      {/* ACT 1: OPENING HERO SPREAD + FILM */}
       <section className={styles.heroSpread}>
         <div className={styles.heroGrid}>
           <div>
@@ -134,7 +131,6 @@ export default function ElbazStoryView({
         </div>
       </section>
 
-      {/* OPENING MEDIA & VERDICT */}
       <section className={styles.openingMediaBand}>
         <div className={styles.openingVideoFrame}>
           <StoryHeroMedia heroImage={story.heroImage} heroVideo={story.heroVideo} />
@@ -142,7 +138,7 @@ export default function ElbazStoryView({
         <div className={styles.verdictFolio}>
           <div>
             <span className={styles.verdictKicker}>
-              {isEn ? "Archival Synthesis" : "תמצית הכרוניקה"}
+              {isEn ? "Chronicle Thesis" : "תמצית הכרוניקה"}
             </span>
             <p className={styles.verdictLead}>{renderBidiText(story.leadVerdict)}</p>
           </div>
@@ -152,27 +148,27 @@ export default function ElbazStoryView({
               className={styles.btnPrimary}
               onClick={() => jumpToSection("elbaz-chapters")}
             >
-              {isEn ? "Begin reading (6 chapters) →" : "לקריאת 6 פרקי הסיפור ←"}
-            </button>
-            <button
-              type="button"
-              className={styles.btnSecondary}
-              onClick={() => jumpToSection("elbaz-memorial")}
-            >
-              {isEn ? '🕯️ Eliyahu hy"d & Tombstones' : "🕯️ אליהו הי״ד ומצבות אבות"}
+              {isEn ? "Start reading (6 chapters) →" : "התחל קריאה (6 פרקים) ←"}
             </button>
             <button
               type="button"
               className={styles.btnSecondary}
               onClick={() => jumpToSection("elbaz-directory")}
             >
-              {isEn ? "📜 6 Personal Biographies" : "📜 6 ביוגרפיות אישיות"}
+              {isEn ? "👥 Lineage & 14 Figures" : "👥 שושלת ו־14 דמויות"}
+            </button>
+            <button
+              type="button"
+              className={styles.btnSecondary}
+              onClick={() => jumpToSection("elbaz-memorial")}
+            >
+              {isEn ? "🕯️ Tombstones & Yahrzeits" : "🕯️ מצבות ויארצייט"}
             </button>
           </div>
         </div>
       </section>
 
-      {/* 2. STICKY MONOGRAPH PROGRESS & NAVIGATION RAIL */}
+      {/* STICKY MONOGRAPH RAIL */}
       <MonographRail
         locale={locale}
         sections={sections}
@@ -180,98 +176,42 @@ export default function ElbazStoryView({
         onChangeReadingScale={onChangeReadingScale}
       />
 
-      {/* 3. THREE NORTH AFRICAN HUBS & ETYMOLOGY */}
-      <section id="elbaz-origins" className={styles.sectionBand}>
+      {/* ACT 2: THE STORY FIRST (6 CHAPTERS + INLINE ETYMOLOGIES & BIO PILLS) */}
+      <NarrativeChapters
+        locale={locale}
+        chapters={story.chapters}
+        etymologies={story.etymologies}
+      />
+
+      {/* ACT 3: UNIFIED GEOGRAPHIC JOURNEY & ATLAS */}
+      <section id="elbaz-atlas" className={styles.sectionBand}>
         <div className={styles.sectionHeader}>
           <div>
             <span className={styles.sectionEyebrow}>
-              {isEn ? "Section I · Ancestral Geography & Names" : "מדור א׳ · מוקדי השורשים ושמות המשפחה"}
+              {isEn ? "Act II · Geographic Journey" : "מערכה ב׳ · אטלס המסע הגיאוגרפי"}
             </span>
             <h2 className={styles.sectionTitle}>
               {isEn
-                ? "Three North African Hubs Leading to Jerusalem & Kiryat Ata"
-                : "שלושה מוקדי שורשים בצפון אפריקה בדרך לירושלים ולקריית אתא"}
+                ? "Five Historical Stations Across Morocco, Algeria & Israel"
+                : "חמש תחנות המסע: מדמנאת וגרדאיה אל אפלו, ירושלים וקריית אתא"}
             </h2>
           </div>
 
           <div className={styles.filterChips}>
-            {(["all", "demnate", "ghardaia", "aflou"] as const).map((orig) => (
+            {story.geoStations.map((st, idx) => (
               <button
-                key={orig}
+                key={st.id}
                 type="button"
-                className={`${styles.filterChip} ${activeOrigin === orig ? styles.filterChipActive : ""}`}
-                onClick={() => setActiveOrigin(orig)}
-                aria-pressed={activeOrigin === orig}
+                className={`${styles.filterChip} ${geoIdx === idx ? styles.filterChipActive : ""}`}
+                onClick={() => setGeoIdx(idx)}
+                aria-pressed={geoIdx === idx}
               >
-                {orig === "all"
-                  ? isEn
-                    ? "All 3 Hubs"
-                    : "כל 3 המוקדים"
-                  : story.origins.find((o) => o.id === orig)?.title}
+                {renderBidiText(st.name)}
               </button>
             ))}
           </div>
         </div>
 
-        <div className={styles.originsGrid}>
-          {story.origins.map((origin) => {
-            const dimmed = activeOrigin !== "all" && activeOrigin !== origin.id;
-            return (
-              <article
-                key={origin.id}
-                data-origin={origin.id}
-                className={`${styles.originCard} ${dimmed ? styles.originCardDimmed : ""}`}
-              >
-                <div>
-                  <span className={styles.originStat}>{renderBidiText(origin.stat)}</span>
-                  <h3>{renderBidiText(origin.title)}</h3>
-                  <small className={styles.originRegion}>{renderBidiText(origin.region)}</small>
-                  <p className={styles.originDesc}>{renderBidiText(origin.desc)}</p>
-                </div>
-                <ul className={styles.pillList}>
-                  {origin.members.map((m, idx) => (
-                    <li key={idx}>{renderBidiText(m)}</li>
-                  ))}
-                </ul>
-              </article>
-            );
-          })}
-        </div>
-
-        <div className={styles.etymologyGrid}>
-          {story.etymologies.map((ety, i) => (
-            <div key={i} className={styles.etymologyCard}>
-              <h4>{renderBidiText(ety.title)}</h4>
-              <p>{renderBidiText(ety.desc)}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 4. INTERACTIVE LINEAGE & FOUNDING PORTRAITS */}
-      <InteractiveLineage
-        locale={locale}
-        figures={story.figures}
-        onSelectFigure={setSelectedFigure}
-      />
-
-      {/* 5. SIX CONTINUOUS NARRATIVE CHAPTERS */}
-      <NarrativeChapters locale={locale} chapters={story.chapters} />
-
-      {/* 6. GEOGRAPHIC ATLAS */}
-      <section id="elbaz-atlas" className={styles.sectionBand}>
-        <div className={styles.sectionHeader}>
-          <div>
-            <span className={styles.sectionEyebrow}>
-              {isEn ? "Section IV · Geographic Atlas" : "מדור ד׳ · אטלס המסע הגיאוגרפי"}
-            </span>
-            <h2 className={styles.sectionTitle}>
-              {isEn
-                ? "Five Historical Stations Across Morocco, Algeria & Israel"
-                : "חמש תחנות המסע: ממרוקו ואלג׳יריה אל ירושלים וקריית אתא"}
-            </h2>
-          </div>
-        </div>
         <div className={styles.atlasFrame}>
           <GeoAtlas
             locale={locale}
@@ -286,23 +226,30 @@ export default function ElbazStoryView({
         </div>
       </section>
 
-      {/* 7. MEMORIAL SANCTUARY & ARCHIVAL TOMBSTONES */}
-      <MemorialSanctuary
-        locale={locale}
-        yahrzeits={story.yahrzeits}
-        cemeteries={story.cemeteries}
-      />
-
-      {/* 8. ARCHIVE DIRECTORY: NAME CHAINS, PERSONAL BIOS, FIGURES, SOURCES */}
+      {/* ACT 4: DYNASTY TREE, UNIFIED PEOPLE, NAME CHAINS & SOURCES */}
       <ArchiveDirectory
         locale={locale}
         nameChains={story.nameChains}
         figures={story.figures}
         sources={story.sources}
         onSelectFigure={setSelectedFigure}
+        lineageNode={
+          <InteractiveLineage
+            locale={locale}
+            figures={story.figures}
+            onSelectFigure={setSelectedFigure}
+          />
+        }
       />
 
-      {/* 9. 1981 UNION BRIDGE EPILOGUE */}
+      {/* ACT 5: LIVING MEMORY (TOMBSTONES, YAHRZEITS, CEMETERIES) */}
+      <MemorialSanctuary
+        locale={locale}
+        yahrzeits={story.yahrzeits}
+        cemeteries={story.cemeteries}
+      />
+
+      {/* 1981 UNION BRIDGE EPILOGUE */}
       <section className={styles.unionEpilogue}>
         <div>
           <span className={styles.verdictKicker}>
@@ -317,8 +264,8 @@ export default function ElbazStoryView({
           </h2>
           <p>
             {isEn
-              ? "In 1981, Livnat Elbaz (granddaughter of Rabbi Ben-Zion & Mordechai Elbaz) married Yitzhak Eilon (Amzallag), uniting the Elbaz-Zenou dynasty with the Amzallag-Chriqui dynasty of Casablanca."
-              : "בשנת תשמ״א (1981) נישאה לבנת אלבז (נכדתם של הרב בן ציון ומרדכי אלבז) ליצחק אילון (אמזלג), ואיחדה את שושלת אלבז וזנו עם שושלת אמזלג ושריקי מקזבלנקה."}
+              ? "In 1981, Livnat Elbaz (granddaughter of Ben-Zion & Mordechai Elbaz) married Yitzhak Eilon (Amzallag), uniting the Elbaz-Zenou dynasty with the Amzallag-Chriqui dynasty of Casablanca."
+              : "בשנת תשמ״א (1981) נישאה לבנת אלבז (נכדתם של בן ציון ומרדכי אלבז) ליצחק אילון (אמזלג), ואיחדה את שושלת אלבז וזנו עם שושלת אמזלג ושריקי מקזבלנקה."}
           </p>
         </div>
         <div className={styles.actionRow}>

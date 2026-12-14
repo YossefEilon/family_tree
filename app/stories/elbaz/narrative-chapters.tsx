@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import type { ElbazChapter } from "@/lib/elbaz-story-data";
+import type { ElbazChapter, ElbazStoryData } from "@/lib/elbaz-story-data";
 import { withLocaleParam, type Locale } from "@/lib/i18n";
 import { getPersonStoryCatalogBySlug } from "@/lib/person-stories";
 import { UiIcon } from "../../ui-icon";
@@ -14,11 +14,12 @@ import styles from "./elbaz-monograph.module.css";
 interface NarrativeChaptersProps {
   locale: Locale;
   chapters: ElbazChapter[];
+  etymologies?: ElbazStoryData["etymologies"];
 }
 
 const HEBREW_CHAPTER_NUMS = ["א׳", "ב׳", "ג׳", "ד׳", "ה׳", "ו׳"];
 
-export function NarrativeChapters({ locale, chapters }: NarrativeChaptersProps) {
+export function NarrativeChapters({ locale, chapters, etymologies = [] }: NarrativeChaptersProps) {
   const isEn = locale === "en";
 
   const bioHref = (slug: string) => {
@@ -33,7 +34,7 @@ export function NarrativeChapters({ locale, chapters }: NarrativeChaptersProps) 
       <div className={styles.sectionHeader}>
         <div>
           <span className={styles.sectionEyebrow}>
-            {isEn ? "Section III · The Six Chronicles" : "מדור ג׳ · ששת פרקי השושלת"}
+            {isEn ? "Act I · The Six Chronicles" : "מערכה א׳ · ששת פרקי השושלת"}
           </span>
           <h2 className={styles.sectionTitle}>
             {isEn ? "Chronicles of the Elbaz & Zenou Dynasty" : "כרוניקת שושלת אלבז וזנו"}
@@ -49,11 +50,7 @@ export function NarrativeChapters({ locale, chapters }: NarrativeChaptersProps) 
       {/* Quick Chapter Jump Strip */}
       <div className={styles.chapterJumpStrip} aria-label={isEn ? "Jump to chapter" : "קפיצה מהירה לפרק"}>
         {chapters.map((ch, idx) => (
-          <a
-            key={ch.id}
-            href={`#${ch.id}`}
-            className={styles.chapterJumpBtn}
-          >
+          <a key={ch.id} href={`#${ch.id}`} className={styles.chapterJumpBtn}>
             <span>{isEn ? `Ch. ${idx + 1}` : `פרק ${HEBREW_CHAPTER_NUMS[idx] ?? idx + 1}`}</span>
           </a>
         ))}
@@ -67,6 +64,7 @@ export function NarrativeChapters({ locale, chapters }: NarrativeChaptersProps) 
           const linkedBios = (media?.bioSlugs ?? [])
             .map((slug) => getPersonStoryCatalogBySlug(slug))
             .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
+          const inlineEtymology = idx === 0 ? etymologies[0] : idx === 1 ? etymologies[1] : undefined;
 
           return (
             <article
@@ -138,6 +136,18 @@ export function NarrativeChapters({ locale, chapters }: NarrativeChaptersProps) 
                     </div>
                   ))}
                 </div>
+              )}
+
+              {inlineEtymology && (
+                <aside className={styles.etymologyNote}>
+                  <span className={styles.etymologyNoteTag}>
+                    {isEn ? "Name Origin" : "מקור השם"}
+                  </span>
+                  <div>
+                    <strong>{renderBidiText(inlineEtymology.title)}</strong>
+                    <p>{renderBidiText(inlineEtymology.desc)}</p>
+                  </div>
+                </aside>
               )}
 
               {linkedBios.length > 0 && (

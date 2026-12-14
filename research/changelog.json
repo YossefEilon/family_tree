@@ -703,5 +703,39 @@
       "lib/person-stories/najma-elbaz.ts",
       "research/changelog.json"
     ]
+  },
+  {
+    "id": "chg-2026-12-14-elbaz-chronicle-research-sync",
+    "date": "2026-12-14",
+    "type": "story_update",
+    "title": "סנכרון כרוניקת שושלת אלבז וזנו עם מחקרי העומק המאומתים",
+    "summary": "עודכנו lib/elbaz-story-data.ts ו־lib/elbaz-story-data-en.ts כך שיתאמו את ממצאי המחקר המאומתים: תאריך הפטירה והיארצייט של בן ציון אלבז (31.12.1974 / י״ז בטבת תשל״ה), ששת ילדיו ונג׳מה (כולל ג׳ודית ז״ל), הבהרת תפקידו כראש קהילה ('אל־קאייד'), הוספת קישור לסיפור החיים של רבי משה ('ישן') ועישה אלבז וציון חלקת הקבורה המדויקת של רבי יוסף אלבז בהר הזיתים.",
+    "personIds": [
+      "1a6bd34c-547f-468f-9562-79ebaf8f6a5c",
+      "60c70add-70a8-4f2f-a193-b255a0a042d4",
+      "60756090-6629-4f88-a2d9-5ef24f4c0953",
+      "36107051-6bd9-4023-8519-476a39bce9e2"
+    ],
+    "storySlugs": [
+      "bentzion-elbaz",
+      "najma-elbaz",
+      "yosef-elbaz",
+      "moshe-yashan-elbaz"
+    ],
+    "assumptionIds": [
+      "asm-elbaz-001",
+      "asm-elbaz-002",
+      "asm-elbaz-003"
+    ],
+    "sourceIds": [
+      "src-elbaz-bnei-brak-cemetery",
+      "src-elbaz-elazar-interview-video"
+    ],
+    "affectedFiles": [
+      "lib/elbaz-story-data.ts",
+      "lib/elbaz-story-data-en.ts",
+      "lib/stories.test.ts",
+      "research/changelog.json"
+    ]
   }
 ]

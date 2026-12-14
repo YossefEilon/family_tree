@@ -36,10 +36,10 @@ describe("Elbaz & Zenou Family Story Data", () => {
     expect(elbazStorySchema.safeParse(elbazStoryEn).success).toBe(true);
   });
 
-  it("contains all 6 chapters, 3 origins, 6 yahrzeits, 4 cemeteries, 5 stations, 14 figures, and 12 sources", () => {
+  it("contains all 6 chapters, 3 origins, 7 yahrzeits, 4 cemeteries, 5 stations, 14 figures, and 12 sources", () => {
     expect(elbazStoryHe.chapters).toHaveLength(6);
     expect(elbazStoryHe.origins).toHaveLength(3);
-    expect(elbazStoryHe.yahrzeits).toHaveLength(6);
+    expect(elbazStoryHe.yahrzeits).toHaveLength(7);
     expect(elbazStoryHe.cemeteries).toHaveLength(4);
     expect(elbazStoryHe.geoStations).toHaveLength(5);
     expect(elbazStoryHe.figures).toHaveLength(14);

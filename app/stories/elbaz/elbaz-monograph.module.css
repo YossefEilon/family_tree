@@ -962,6 +962,41 @@
   color: #ffffff;
 }
 
+.etymologyNote {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--mono-radius-sm);
+  background: var(--mono-tint);
+  border: 1px solid var(--mono-border);
+}
+
+.etymologyNoteTag {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: var(--mono-folio);
+  border: 1px solid var(--mono-border-strong);
+  color: var(--mono-accent);
+}
+
+.etymologyNote strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--mono-ink);
+  margin-bottom: 0.2rem;
+}
+
+.etymologyNote p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--mono-ink-soft);
+}
+
 .inlineBiosStrip {
   display: flex;
   flex-wrap: wrap;
@@ -1022,12 +1057,20 @@
   gap: 2rem;
 }
 
-.memorialHeroBanner {
+.memorialCompactHead {
   display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
   border-bottom: 1px solid var(--mono-memorial-border);
-  padding-bottom: 1.5rem;
+  padding-bottom: 1.25rem;
+}
+
+.memorialCompactHead h2 {
+  margin: 0.55rem 0 0;
+  font-size: clamp(1.38rem, 2.5vw, 1.9rem);
+  color: #ffffff;
 }
 
 .memorialTag {
@@ -1180,126 +1223,119 @@
   color: rgba(250, 240, 234, 0.82);
 }
 
-.cemeteriesGrid {
+.cemeteryStrip {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.95rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
 }
 
-.cemeteryCard {
+.cemeteryPillCard {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--mono-memorial-border);
-  border-radius: var(--mono-radius-md);
-  padding: 1.1rem;
+  border-radius: var(--mono-radius-sm);
+  padding: 0.85rem 0.95rem;
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0.25rem;
 }
 
-.cemeteryLoc {
-  font-size: 0.76rem;
-  font-weight: 700;
-  color: #f6b89e;
-}
-
-.cemeteryCard strong {
-  font-family: var(--mono-serif);
-  font-size: 1.08rem;
+.cemeteryPillCard strong {
+  font-size: 0.9rem;
   color: #ffffff;
+  line-height: 1.35;
 }
 
-.cemeteryCard p {
-  margin: 0;
-  font-size: 0.86rem;
-  line-height: 1.6;
-  color: rgba(250, 240, 234, 0.84);
-}
-
-.cemeteryPills {
-  list-style: none;
-  margin: 0.25rem 0 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.38rem;
-}
-
-.cemeteryPills li {
+.cemeteryPillCard small {
   font-size: 0.76rem;
-  padding: 0.2rem 0.55rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffefe5;
+  color: rgba(250, 240, 234, 0.75);
+  line-height: 1.4;
 }
 
 /* ==========================================================================
-   8. Archive Directory: Name Chains, Personal Bios, Figures, Sources
+   8. Archive Directory: Unified People, Name Chains & Collapsible Sources
    ========================================================================== */
-.biosShelfGrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+.figureCardTop {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.45rem;
 }
 
-.bioShelfCard {
+.figureAvatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--mono-border-strong);
+  flex-shrink: 0;
+}
+
+.figureCardTitles {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.figureCardTitles h4 {
+  margin: 0;
+}
+
+.figureBioBadge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background: var(--mono-accent-soft);
+  color: var(--mono-accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.figureBioBadge:hover {
+  background: #f0d7c5;
+}
+
+.sourcesDrawer {
   background: var(--mono-folio);
   border: 1px solid var(--mono-border);
   border-radius: var(--mono-radius-md);
-  overflow: hidden;
-  text-decoration: none;
-  color: inherit;
-  display: flex;
-  flex-direction: column;
+  padding: 0.95rem 1.2rem;
   box-shadow: var(--mono-shadow-sm);
-  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
 }
 
-.bioShelfCard:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--mono-shadow-md);
-  border-color: var(--mono-accent);
-}
-
-.bioShelfImg {
-  display: block;
-  width: 100%;
-  height: 132px;
-  object-fit: cover;
-}
-
-.bioShelfBody {
-  padding: 0.9rem 1rem;
+.sourcesSummary {
   display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  flex: 1;
-}
-
-.bioShelfEyebrow {
-  font-size: 0.73rem;
-  font-weight: 700;
-  color: var(--mono-accent);
-}
-
-.bioShelfBody strong {
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  cursor: pointer;
+  list-style: none;
   font-family: var(--mono-serif);
-  font-size: 1.05rem;
+  font-size: 1.15rem;
+  font-weight: 800;
   color: var(--mono-ink);
 }
 
-.bioShelfBody p {
-  margin: 0;
-  font-size: 0.82rem;
-  line-height: 1.5;
-  color: var(--mono-muted);
+.sourcesSummary::-webkit-details-marker {
+  display: none;
 }
 
-.bioShelfCta {
-  margin-top: auto;
-  padding-top: 0.45rem;
-  font-size: 0.8rem;
+.sourcesToggleHint {
+  font-family: Heebo, system-ui, sans-serif;
+  font-size: 0.78rem;
   font-weight: 700;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background: var(--mono-tint);
   color: var(--mono-accent);
+}
+
+.sourcesDrawerBody {
+  margin-top: 1rem;
+  border-top: 1px solid var(--mono-border);
+  padding-top: 0.85rem;
 }
 
 /* ==========================================================================
@@ -1368,9 +1404,8 @@
   }
 
   .tombstoneGrid,
-  .cemeteriesGrid,
-  .etymologyGrid {
-    grid-template-columns: 1fr;
+  .cemeteryStrip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1483,12 +1518,9 @@
   }
 
   /* Horizontal Snap Carousels on Phone */
-  .originsGrid,
-  .portraitsGrid,
-  .biosShelfGrid,
   .tombstoneGrid,
   .yahrzeitGrid,
-  .cemeteriesGrid {
+  .cemeteryStrip {
     display: flex;
     flex-direction: row;
     overflow-x: auto;
@@ -1499,24 +1531,23 @@
     padding-bottom: 0.25rem;
   }
 
-  .originsGrid::-webkit-scrollbar,
-  .portraitsGrid::-webkit-scrollbar,
-  .biosShelfGrid::-webkit-scrollbar,
   .tombstoneGrid::-webkit-scrollbar,
   .yahrzeitGrid::-webkit-scrollbar,
-  .cemeteriesGrid::-webkit-scrollbar {
+  .cemeteryStrip::-webkit-scrollbar {
     display: none;
   }
 
-  .originCard,
-  .portraitCard,
-  .bioShelfCard,
   .tombstoneCard,
   .yahrzeitCard,
-  .cemeteryCard {
+  .cemeteryPillCard {
     flex: 0 0 84%;
     min-width: 0;
     scroll-snap-align: start;
+  }
+
+  .etymologyNote {
+    flex-direction: column;
+    gap: 0.4rem;
   }
 
   /* Chapters on Phone: Single-row jump strip + Image-first cards + Clean Hebrew wrapping */
