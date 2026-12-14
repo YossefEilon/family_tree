@@ -15,11 +15,12 @@ import { DemographicsPanel } from "./demographics-panel";
 import { GapsRadar } from "./gaps-radar";
 import { LinterPanel } from "./linter-panel";
 import { RelationshipLab } from "./relationship-lab";
+import { UsagePanel } from "./usage-panel";
 import { VaultPanel } from "./vault-panel";
 
-type ResearchSubTab = "gaps" | "linter" | "relationships" | "analytics" | "log";
+type ResearchSubTab = "gaps" | "linter" | "relationships" | "analytics" | "log" | "usage";
 const PUBLIC_SUB_TABS: readonly ResearchSubTab[] = ["gaps", "linter", "relationships", "analytics"];
-const ADMIN_SUB_TABS: readonly ResearchSubTab[] = [...PUBLIC_SUB_TABS, "log"];
+const ADMIN_SUB_TABS: readonly ResearchSubTab[] = [...PUBLIC_SUB_TABS, "log", "usage"];
 
 function parseResearchSubTab(value: string | null, canEdit: boolean): ResearchSubTab {
   const allowed = canEdit ? ADMIN_SUB_TABS : PUBLIC_SUB_TABS;
@@ -78,14 +79,14 @@ export default function ResearchWorkbench({
     if (!canEdit) {
       setVault(null);
       setVaultError(null);
-      setSubTab((current) => (current === "log" ? "gaps" : current));
+      setSubTab((current) => (current === "log" || current === "usage" ? "gaps" : current));
       return;
     }
     void loadVault();
   }, [canEdit, loadVault]);
 
   const handleChangeSubTab = (next: ResearchSubTab) => {
-    if (next === "log" && !canEdit) return;
+    if ((next === "log" || next === "usage") && !canEdit) return;
     setSubTab(next);
     if (typeof window === "undefined") return;
     const url = new URL(window.location.href);
@@ -191,7 +192,12 @@ export default function ResearchWorkbench({
                 ["linter", t.research.tabs.linter],
                 ["relationships", t.research.tabs.relationships],
                 ["analytics", t.research.tabs.analytics],
-                ...(canEdit ? ([["log", t.research.tabs.log]] as Array<[ResearchSubTab, string]>) : []),
+                ...(canEdit
+                  ? ([
+                      ["log", t.research.tabs.log],
+                      ["usage", t.research.tabs.usage],
+                    ] as Array<[ResearchSubTab, string]>)
+                  : []),
               ] as Array<[ResearchSubTab, string]>
             ).map(([tabKey, label]) => (
               <button
@@ -251,6 +257,8 @@ export default function ResearchWorkbench({
             onRefresh={() => void loadVault()}
           />
         )}
+
+        {canEdit && subTab === "usage" && <UsagePanel canEdit={canEdit} />}
       </div>
     </div>
   );

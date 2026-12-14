@@ -17,6 +17,7 @@ const notoSansArabic = Noto_Sans_Arabic({
 });
 import { LanguageProvider } from "./language-provider";
 import { PwaProvider } from "./pwa-provider";
+import { UsageTracker } from "./usage-tracker";
 import { PWA_THEME_COLOR } from "@/lib/pwa";
 import { getAppBaseUrl } from "@/lib/og-data";
 
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <LanguageProvider>
           <PwaProvider />
+          <UsageTracker />
           {children}
         </LanguageProvider>
       </body>

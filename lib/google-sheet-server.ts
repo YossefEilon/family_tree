@@ -1,4 +1,5 @@
 import { parseGoogleSheetChangeRequests, parseGoogleSheetGraph, type GoogleSheetBundle } from "./google-sheet";
+import { parseUsageVisits, type UsageVisit } from "./usage";
 
 const UPSTREAM_TIMEOUT_MS = 30_000;
 
@@ -25,6 +26,30 @@ export async function fetchUpstreamSheetBundle(): Promise<GoogleSheetBundle> {
     graph: parseGoogleSheetGraph(data),
     changeRequests: parseGoogleSheetChangeRequests(data.changeRequests),
   };
+}
+
+export async function fetchUpstreamUsageVisits(): Promise<UsageVisit[]> {
+  const apiUrl = getGoogleSheetsApiUrl();
+  if (!apiUrl) throw new Error("Google Sheets integration is not configured");
+  const url = new URL(apiUrl);
+  url.searchParams.set("view", "usage");
+  const response = await fetch(url.toString(), {
+    cache: "no-store",
+    signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
+  });
+  if (!response.ok) {
+    throw new Error(`Google Sheets usage fetch failed (${response.status})`);
+  }
+  const data = (await response.json()) as { usageVisits?: unknown[] };
+  return parseUsageVisits(data.usageVisits);
+}
+
+export async function postUpstreamUsageVisits(visits: UsageVisit[]): Promise<void> {
+  if (visits.length === 0) return;
+  await postUpstreamSheetPayload({
+    type: "record_usage_visits",
+    visits,
+  });
 }
 
 export async function postUpstreamSheetPayload(payload: Record<string, unknown>): Promise<void> {

@@ -11,11 +11,13 @@
  * - Nodes          (existing)
  * - Links          (existing)
  * - ChangeRequests (auto-created on first request)
+ * - UsageVisits    (auto-created on first page-visit batch)
  */
 
 const NODES_SHEET_NAME = "Nodes";
 const LINKS_SHEET_NAME = "Links";
 const CHANGES_SHEET_NAME = "ChangeRequests";
+const USAGE_SHEET_NAME = "UsageVisits";
 
 const CHANGE_HEADERS = [
   "id",
@@ -29,6 +31,17 @@ const CHANGE_HEADERS = [
   "createdAt",
   "reviewedAt",
   "reviewedBy",
+];
+
+const USAGE_HEADERS = [
+  "id",
+  "timestamp",
+  "date",
+  "path",
+  "locale",
+  "device",
+  "referrerHost",
+  "sessionHash",
 ];
 
 function jsonOut(obj) {
@@ -163,8 +176,28 @@ function updateChangeRequestRow(sheet, update) {
   throw new Error("Change request not found: " + update.id);
 }
 
-function doGet() {
+function appendUsageVisitRows(sheet, visits) {
+  if (!Array.isArray(visits) || visits.length === 0) return;
+  const rows = visits.map(function (visit) {
+    return USAGE_HEADERS.map(function (h) {
+      const val = visit && visit[h];
+      if (val === undefined || val === null) return "";
+      return String(val);
+    });
+  });
+  const startRow = Math.max(sheet.getLastRow() + 1, 2);
+  sheet.getRange(startRow, 1, rows.length, USAGE_HEADERS.length).setValues(rows);
+}
+
+function doGet(e) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (e && e.parameter && e.parameter.view === "usage") {
+    const usageSheet = getOrCreateSheet(ss, USAGE_SHEET_NAME, USAGE_HEADERS);
+    return jsonOut({
+      usageVisits: readSheetObjects(usageSheet),
+    });
+  }
+
   const nodesSheet = ss.getSheetByName(NODES_SHEET_NAME);
   const linksSheet = ss.getSheetByName(LINKS_SHEET_NAME);
   const changesSheet = getOrCreateSheet(ss, CHANGES_SHEET_NAME, CHANGE_HEADERS);
@@ -188,6 +221,12 @@ function doPost(e) {
       const changesSheet = getOrCreateSheet(ss, CHANGES_SHEET_NAME, CHANGE_HEADERS);
       appendChangeRequestRow(changesSheet, body.request);
       return jsonOut({ ok: true, id: body.request.id });
+    }
+
+    if (type === "record_usage_visits") {
+      const usageSheet = getOrCreateSheet(ss, USAGE_SHEET_NAME, USAGE_HEADERS);
+      appendUsageVisitRows(usageSheet, body.visits);
+      return jsonOut({ ok: true, count: Array.isArray(body.visits) ? body.visits.length : 0 });
     }
 
     if (type === "apply_admin_change") {
