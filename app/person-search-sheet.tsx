@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ageLabel, isBirthdayInCurrentHebrewMonth, type FamilyGraph, type Person } from "@/lib/domain";
 import { personName, personPreviousLastName, personRole, translations, type Locale } from "@/lib/i18n";
+import { computeQuickSuggestions } from "@/lib/perspective";
 import { searchPeople } from "@/lib/search";
 import { useLanguage } from "./language-provider";
 import { relativesOf } from "./mobile-tree";
@@ -29,16 +30,20 @@ export function searchResultSubtitle(person: Person, graph: FamilyGraph, locale:
 
 export default function PersonSearchSheet({
   graph,
+  myPersonId,
   onClose,
   onSelectPerson,
   title,
   placeholder,
+  extraAction,
 }: {
   graph: FamilyGraph;
+  myPersonId?: string | null;
   onClose: () => void;
   onSelectPerson: (id: string) => void;
   title?: string;
   placeholder?: string;
+  extraAction?: { label: string; onClick: () => void };
 }) {
   const { locale, t } = useLanguage();
   const [sheetQuery, setSheetQuery] = useState("");
@@ -60,18 +65,31 @@ export default function PersonSearchSheet({
     return searchPeople(graph.people, trimmed, 20);
   }, [graph.people, trimmed]);
 
-  const quickSuggestions = useMemo(() => {
-    const root = graph.people.find(p => p.name.trim() === "יצחק אילון");
-    const birthdays = graph.people.filter(p => isBirthdayInCurrentHebrewMonth(p) && p.id !== root?.id);
-    return [root, ...birthdays].filter((p): p is Person => Boolean(p)).slice(0, 6);
-  }, [graph.people]);
+  const quickSuggestions = useMemo(
+    () => computeQuickSuggestions(graph, myPersonId, 6),
+    [graph, myPersonId]
+  );
 
   return (
     <div className="overlay overlay-mobile-sheet" role="presentation" onPointerDown={e => { if (e.target === e.currentTarget) onClose(); }}>
       <section className="panel mobile-search-sheet" role="dialog" aria-modal="true" aria-labelledby="mobile-search-title">
         <div className="panel-header">
           <h2 id="mobile-search-title">{title ?? t.search.mobileTitle}</h2>
-          <button type="button" className="button ghost close-btn" onClick={onClose} aria-label={t.profile.closeAria}><CloseIcon /></button>
+          <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+            {extraAction && (
+              <button
+                type="button"
+                className="button small-btn ghost"
+                onClick={() => {
+                  extraAction.onClick();
+                  onClose();
+                }}
+              >
+                {extraAction.label}
+              </button>
+            )}
+            <button type="button" className="button ghost close-btn" onClick={onClose} aria-label={t.profile.closeAria}><CloseIcon /></button>
+          </div>
         </div>
 
         <div className="mobile-search-input-wrap">

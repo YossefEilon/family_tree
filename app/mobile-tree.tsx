@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ageLabel, childrenOf, isBirthdayInCurrentHebrewMonth, isEffectivelyDeceased, spouses, type FamilyGraph, type Person } from "@/lib/domain";
+import { resolveInitialFocusPerson } from "@/lib/perspective";
 import {
   personBirthCountry,
   personLifeStory,
@@ -190,9 +191,10 @@ function GenerationConnector() {
  * Interactive step-by-step family explorer: one person in focus, relatives grouped around them.
  * Works seamlessly on both mobile and desktop.
  */
-export default function MobileFamilyTree({ graph, initialId, canEdit, pendingPersonIds, onSelectPerson, onAddMember, onShowCanvas }: {
+export default function MobileFamilyTree({ graph, initialId, myPersonId, canEdit, pendingPersonIds, onSelectPerson, onAddMember, onShowCanvas }: {
   graph: FamilyGraph;
   initialId?: string;
+  myPersonId?: string | null;
   canEdit: boolean;
   pendingPersonIds?: Set<string>;
   onSelectPerson: (id: string) => void;
@@ -211,9 +213,8 @@ export default function MobileFamilyTree({ graph, initialId, canEdit, pendingPer
 
   const defaultId = useMemo(() => {
     if (initialId && peopleById.has(initialId)) return initialId;
-    const isaac = graph.people.find(person => person.name.trim() === "יצחק אילון");
-    return isaac?.id ?? graph.people[0]?.id;
-  }, [graph, initialId, peopleById]);
+    return resolveInitialFocusPerson(graph, { myPersonId })?.id;
+  }, [graph, initialId, myPersonId, peopleById]);
   const [focusId, setFocusId] = useState<string | undefined>(defaultId);
   const [history, setHistory] = useState<string[]>([]);
   const focusSectionRef = useRef<HTMLElement | null>(null);
@@ -273,10 +274,10 @@ export default function MobileFamilyTree({ graph, initialId, canEdit, pendingPer
     setFocusId(targetId);
   };
   const resetToRoot = () => {
-    const isaac = graph.people.find(person => person.name.trim() === "יצחק אילון") ?? graph.people[0];
-    if (!isaac || isaac.id === focus?.id) return;
+    const home = resolveInitialFocusPerson(graph, { myPersonId });
+    if (!home || home.id === focus?.id) return;
     setHistory([]);
-    setFocusId(isaac.id);
+    setFocusId(home.id);
   };
 
   if (!focus) return <div className="mobile-tree"><p className="mobile-empty">{t.explorer.empty}</p></div>;

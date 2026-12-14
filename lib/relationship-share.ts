@@ -1,3 +1,4 @@
+import { BRAND } from "./brand";
 import { personName, withLocaleParam, type Locale } from "./i18n";
 import type { RelationshipResult } from "./relationship";
 
@@ -87,16 +88,13 @@ export function buildRelationshipSharePayload(
   const fromName = personName(result.fromPerson, locale);
   const toName = personName(result.toPerson, locale);
 
-  const title =
-    locale === "en"
-      ? `${fromName} ↔ ${toName} — Eilon Family Tree`
-      : `${fromName} ↔ ${toName} — עץ משפחת אילון`;
+  const title = `${fromName} ↔ ${toName} — ${BRAND[locale].treeTitle}`;
 
   const text = result.connected
     ? `🔗 ${result.summary}`
     : locale === "en"
-      ? `🔗 ${fromName} & ${toName} — Eilon Family Tree`
-      : `🔗 ${fromName} ו־${toName} — בדיקת קשר בעץ משפחת אילון`;
+      ? `🔗 ${fromName} & ${toName} — ${BRAND.en.treeTitle}`
+      : `🔗 ${fromName} ו־${toName} — בדיקת קשר ב${BRAND.he.treeTitle}`;
 
   return { title, text, url };
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BRAND } from "./brand";
 import {
   computeOgStats,
   findOgPerson,
@@ -47,7 +48,7 @@ export async function buildTreeMetadata(
             : "";
         const description =
           [result.summary, stepsLabel].filter(Boolean).join(" · ") ||
-          "בדיקת קשר משפחתי בעץ משפחת אילון";
+          `בדיקת קשר משפחתי ב${BRAND.he.treeTitle}`;
         const imageUrl = `${baseUrl}/api/og?from=${encodeURIComponent(fromFound.person.id)}&to=${encodeURIComponent(toFound.person.id)}`;
         const pageUrl = `${baseUrl}/?modal=relation&from=${encodeURIComponent(fromFound.person.id)}&to=${encodeURIComponent(toFound.person.id)}`;
 
@@ -58,7 +59,7 @@ export async function buildTreeMetadata(
             title,
             description,
             url: pageUrl,
-            siteName: "משפחת אילון",
+            siteName: BRAND.he.siteName,
             locale: "he_IL",
             type: "website",
             images: [{ url: imageUrl, width: 1200, height: 630, alt: title }],
@@ -80,10 +81,10 @@ export async function buildTreeMetadata(
       const { person, generation } = found;
       const years = formatPersonYearsHe(person);
       const birthplace = person.birthCountry?.trim() ? `ארץ לידה: ${person.birthCountry.trim()}` : "";
-      const title = `${person.name} — עץ משפחה אילון`;
+      const title = `${person.name} — ${BRAND.he.siteName}`;
       const description =
-        [years, birthplace, `דור ${generation} במשפחת אילון`].filter(Boolean).join(" · ") ||
-        "פרופיל אישי בעץ משפחת אילון";
+        [years, birthplace, `דור ${generation} ב${BRAND.he.treeTitle}`].filter(Boolean).join(" · ") ||
+        `פרופיל אישי ב${BRAND.he.treeTitle}`;
       const imageUrl = `${baseUrl}/api/og?person=${encodeURIComponent(person.id)}`;
       const pageUrl = `${baseUrl}/?person=${encodeURIComponent(person.id)}`;
 
@@ -94,7 +95,7 @@ export async function buildTreeMetadata(
           title,
           description,
           url: pageUrl,
-          siteName: "משפחת אילון",
+          siteName: BRAND.he.siteName,
           locale: "he_IL",
           type: "profile",
           images: [{ url: imageUrl, width: 1200, height: 630, alt: person.name }],
@@ -110,7 +111,7 @@ export async function buildTreeMetadata(
   }
 
   const stats = computeOgStats(graph);
-  const title = options?.defaultTitle ?? "משפחת אילון · הסיפור שלנו";
+  const title = options?.defaultTitle ?? BRAND.he.tagline;
   const description = `עץ משפחה דיגיטלי · ${stats.personCount} בני משפחה · ${stats.generationCount} דורות`;
   const imageUrl = `${baseUrl}/api/og`;
 
@@ -121,7 +122,7 @@ export async function buildTreeMetadata(
       title,
       description,
       url: baseUrl,
-      siteName: "משפחת אילון",
+      siteName: BRAND.he.siteName,
       locale: "he_IL",
       type: "website",
       images: [{ url: imageUrl, width: 1200, height: 630, alt: title }],
@@ -143,7 +144,7 @@ export async function buildStoriesMetadata(searchParams: PageSearchParams): Prom
 
   if (resolved) {
     const { entry } = resolved;
-    const title = `${entry.title.he} — כרוניקות משפחת אילון`;
+    const title = `${entry.title.he} — ${BRAND.he.chroniclesTitle}`;
     const description = `${entry.eyebrow.he} · ${entry.subtitle.he}`;
     const queryId = storyParam || "elbaz";
     const imageUrl = `${baseUrl}/api/og?story=${encodeURIComponent(queryId)}`;
@@ -156,7 +157,7 @@ export async function buildStoriesMetadata(searchParams: PageSearchParams): Prom
         title,
         description,
         url: pageUrl,
-        siteName: "משפחת אילון",
+        siteName: BRAND.he.siteName,
         locale: "he_IL",
         type: "article",
         images: [{ url: imageUrl, width: 1200, height: 630, alt: entry.title.he }],
@@ -170,7 +171,7 @@ export async function buildStoriesMetadata(searchParams: PageSearchParams): Prom
     };
   }
 
-  const title = "כרוניקות משפחת אילון";
+  const title = BRAND.he.chroniclesTitle;
   const description = "סיפורי שושלות אלבז-אמזלג, פודלובסקי ואייזנשטט";
   const imageUrl = `${baseUrl}/api/og?story=elbaz`;
 
@@ -181,7 +182,7 @@ export async function buildStoriesMetadata(searchParams: PageSearchParams): Prom
       title,
       description,
       url: `${baseUrl}/stories`,
-      siteName: "משפחת אילון",
+      siteName: BRAND.he.siteName,
       locale: "he_IL",
       type: "article",
       images: [{ url: imageUrl, width: 1200, height: 630, alt: title }],
@@ -202,12 +203,12 @@ export function buildPersonStoryMetadata(slug: string): Metadata {
 
   if (!catalog || !story) {
     return {
-      title: "סיפור חיים — משפחת אילון",
-      description: "ביוגרפיה אישית מתוך כרוניקות משפחת אילון",
+      title: `סיפור חיים — ${BRAND.he.siteName}`,
+      description: `ביוגרפיה אישית מתוך ${BRAND.he.chroniclesTitle}`,
     };
   }
 
-  const title = `${story.hero.name} — סיפור חיים · משפחת אילון`;
+  const title = `${story.hero.name} — סיפור חיים · ${BRAND.he.shortName}`;
   const description = `${story.hero.dates} · ${story.hero.role}`;
   const imageUrl = story.hero.imageSrc.startsWith("http")
     ? story.hero.imageSrc
@@ -221,7 +222,7 @@ export function buildPersonStoryMetadata(slug: string): Metadata {
       title,
       description,
       url: pageUrl,
-      siteName: "משפחת אילון",
+      siteName: BRAND.he.siteName,
       locale: "he_IL",
       type: "article",
       images: [{ url: imageUrl, alt: story.hero.imageAlt }],
@@ -238,8 +239,8 @@ export function buildPersonStoryMetadata(slug: string): Metadata {
 export function buildPersonStoriesIndexMetadata(): Metadata {
   const baseUrl = getAppBaseUrl();
   const count = PERSON_STORIES_CATALOG.length;
-  const title = "סיפורי חיים אישיים — משפחת אילון";
-  const description = `ספריית ביוגרפיות אישיות מתועדות במשפחת אילון (${count} ${count === 1 ? "ביוגרפיה" : "ביוגרפיות"})`;
+  const title = `${BRAND.he.personalStoriesTitle} — ${BRAND.he.siteName}`;
+  const description = `ספריית ביוגרפיות אישיות מתועדות בענפי המשפחה (${count} ${count === 1 ? "ביוגרפיה" : "ביוגרפיות"})`;
   const firstCover = PERSON_STORIES_CATALOG[0]?.coverSrc;
   const imageUrl = firstCover
     ? firstCover.startsWith("http")
@@ -254,7 +255,7 @@ export function buildPersonStoriesIndexMetadata(): Metadata {
       title,
       description,
       url: `${baseUrl}/stories/people`,
-      siteName: "משפחת אילון",
+      siteName: BRAND.he.siteName,
       locale: "he_IL",
       type: "website",
       images: [{ url: imageUrl, alt: title }],

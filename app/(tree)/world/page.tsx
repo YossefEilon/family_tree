@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BRAND } from "@/lib/brand";
 import { buildTreeMetadata, type PageSearchParams } from "@/lib/og-metadata";
 
 export async function generateMetadata({
@@ -7,7 +8,7 @@ export async function generateMetadata({
   searchParams: PageSearchParams;
 }): Promise<Metadata> {
   return buildTreeMetadata(searchParams, {
-    defaultTitle: "מפת עולם - עץ משפחה אילון",
+    defaultTitle: `מפת עולם — ${BRAND.he.siteName}`,
   });
 }
 

@@ -20,27 +20,28 @@ import { PwaProvider } from "./pwa-provider";
 import { UsageTracker } from "./usage-tracker";
 import { PWA_THEME_COLOR } from "@/lib/pwa";
 import { getAppBaseUrl } from "@/lib/og-data";
+import { BRAND } from "@/lib/brand";
 
 export const metadata: Metadata = {
   metadataBase: new URL(getAppBaseUrl()),
-  title: "עץ משפחה - אילון",
-  description: "עץ משפחה דיגיטלי, נגיש ומאובטח",
-  applicationName: "עץ משפחה",
+  title: BRAND.he.siteName,
+  description: BRAND.he.description,
+  applicationName: BRAND.he.treeTitle,
   openGraph: {
-    title: "משפחת אילון · הסיפור שלנו",
-    description: "עץ משפחה דיגיטלי, נגיש ומאובטח",
-    siteName: "משפחת אילון",
+    title: BRAND.he.tagline,
+    description: BRAND.he.description,
+    siteName: BRAND.he.siteName,
     locale: "he_IL",
     type: "website",
-    images: [{ url: `${getAppBaseUrl()}/api/og`, width: 1200, height: 630, alt: "משפחת אילון · הסיפור שלנו" }],
+    images: [{ url: `${getAppBaseUrl()}/api/og`, width: 1200, height: 630, alt: BRAND.he.tagline }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "משפחת אילון · הסיפור שלנו",
-    description: "עץ משפחה דיגיטלי, נגיש ומאובטח",
+    title: BRAND.he.tagline,
+    description: BRAND.he.description,
     images: [`${getAppBaseUrl()}/api/og`],
   },
-  appleWebApp: { capable: true, title: "עץ משפחה", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: BRAND.he.treeTitle, statusBarStyle: "default" },
   formatDetection: { telephone: false },
   icons: {
     icon: [{ url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }],

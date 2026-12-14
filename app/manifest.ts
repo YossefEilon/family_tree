@@ -1,12 +1,13 @@
 import type { MetadataRoute } from "next";
+import { BRAND } from "@/lib/brand";
 import { PWA_BACKGROUND_COLOR, PWA_THEME_COLOR } from "@/lib/pwa";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "עץ משפחה - אילון",
-    short_name: "עץ משפחה",
-    description: "עץ משפחה דיגיטלי, נגיש ומאובטח",
+    name: BRAND.he.siteName,
+    short_name: BRAND.he.shortName,
+    description: BRAND.he.description,
     lang: "he",
     dir: "rtl",
     start_url: "/?source=pwa",

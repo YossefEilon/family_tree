@@ -3,6 +3,7 @@ import path from "node:path";
 import { ImageResponse } from "next/og";
 import sharp from "sharp";
 import { toVisualRtl, toVisualRtlLines } from "@/lib/bidi";
+import { BRAND } from "@/lib/brand";
 import {
   computeOgStats,
   findOgPerson,
@@ -397,7 +398,7 @@ export async function GET(request: Request) {
               </div>
             </div>
 
-            <BrandFooter treeDataUrl={treeDataUrl} label="כרוניקות משפחת אילון" />
+            <BrandFooter treeDataUrl={treeDataUrl} label={BRAND.he.chroniclesTitle} />
           </CardShell>
         ),
         {
@@ -602,7 +603,7 @@ export async function GET(request: Request) {
               </div>
             </div>
 
-            <BrandFooter treeDataUrl={treeDataUrl} label="משפחת אילון · בדיקת קשר משפחתי" />
+            <BrandFooter treeDataUrl={treeDataUrl} label={`${BRAND.he.shortName} · בדיקת קשר משפחתי`} />
           </CardShell>
         ),
         {
@@ -780,7 +781,7 @@ export async function GET(request: Request) {
               </div>
             </div>
 
-            <BrandFooter treeDataUrl={treeDataUrl} label="משפחת אילון · הסיפור שלנו" />
+            <BrandFooter treeDataUrl={treeDataUrl} label={BRAND.he.tagline} />
           </CardShell>
         ),
         {
@@ -843,7 +844,7 @@ export async function GET(request: Request) {
               lineHeight: 1.15,
             }}
           >
-            {toVisualRtl("משפחת אילון · הסיפור שלנו")}
+            {toVisualRtl(BRAND.he.tagline)}
           </div>
 
           <div

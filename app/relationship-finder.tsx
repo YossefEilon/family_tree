@@ -182,6 +182,7 @@ export default function RelationshipFinderModal({
   graph,
   fromId,
   toId,
+  myPersonId,
   onChangePair,
   onClose,
   onSelectPerson,
@@ -190,6 +191,7 @@ export default function RelationshipFinderModal({
   graph: FamilyGraph;
   fromId: string | null;
   toId: string | null;
+  myPersonId?: string | null;
   onChangePair: (next: { fromId: string | null; toId: string | null }) => void;
   onClose: () => void;
   onSelectPerson: (id: string) => void;
@@ -315,6 +317,22 @@ export default function RelationshipFinderModal({
             onSelect={nextToId => onChangePair({ fromId, toId: nextToId })}
           />
         </div>
+
+        {myPersonId && fromId !== myPersonId && toId !== myPersonId && (
+          <div style={{ display: "flex", justifyContent: "center", marginTop: "-6px", marginBottom: "8px" }}>
+            <button
+              type="button"
+              className="button small-btn ghost"
+              onClick={() => {
+                if (!fromId) onChangePair({ fromId: myPersonId, toId });
+                else if (!toId) onChangePair({ fromId, toId: myPersonId });
+                else onChangePair({ fromId: myPersonId, toId });
+              }}
+            >
+              👤 {t.perspective.pickMeInRelationBtn}
+            </button>
+          </div>
+        )}
 
         {!fromId || !toId ? (
           <div className="rel-placeholder">

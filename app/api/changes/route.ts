@@ -74,6 +74,9 @@ export async function POST(request: Request) {
   if (action === "suggest_biography_note" && (!targetId || (!note?.trim() && !payload.biographyNote?.details?.trim()))) {
     return NextResponse.json({ error: "יש להזין פרטי הצעה לביוגרפיה" }, { status: 400 });
   }
+  if (action === "contact_developer" && !payload.developerMessage?.message?.trim()) {
+    return NextResponse.json({ error: "יש להזין תוכן פנייה למפתח" }, { status: 400 });
+  }
 
   const changeRequest: ChangeRequest = {
     id: randomUUID(),
