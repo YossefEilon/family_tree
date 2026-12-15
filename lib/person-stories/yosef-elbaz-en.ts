@@ -203,14 +203,14 @@ export const yosefElbazStoryEn: PersonStoryData = personStoryDataSchema.parse({
       },
       {
         name: "Rabbi Avraham Elbaz",
-        dates: "Ghardaïa · Aflou · Strasbourg · Jerusalem",
-        note: "Accompanied his father to Jerusalem, served as Rabbi of Aflou and Ghardaïa until 1962, founded the Strasbourg-Meinau community, and settled in Neve Yaakov, Jerusalem (buried at Har HaMenuchot).",
+        dates: "1905–1991 · Ghardaïa · Aflou · Strasbourg · Jerusalem",
+        note: "Accompanied his father to Jerusalem, served as Rabbi of Aflou and Ghardaïa until 1962, founded the Strasbourg-Meinau community, and settled in Neve Yaakov, Jerusalem (Har HaMenuchot). Married Dada Partouche (1907–1935) and Razala Ghezala Sellam (1916–2014, INSEE SyElXwurODlz, sister of Daoud Sellam).",
         personId: "abraham-elbaz-rabbi",
       },
       {
         name: "Mordechai Elbaz",
-        dates: "Algeria – Kiryat Ata",
-        note: "Made Aliyah in 1948 and settled in Kiryat Ata with his wife Levana; his son Yaakov married his first cousin Miriam (daughter of Ben-Zion), reuniting two branches of Rabbi Yosef's descendants.",
+        dates: "1896–1971 · Ghardaïa – Kiryat Ata",
+        note: "Born in Ghardaïa (Feb 25, 1896), made Aliyah in 1948/1949 and settled in Kiryat Ata with his wife Levana Gamoura Partouche (1900–1972); his son Yaakov (1936–1985) married his first cousin Miriam (daughter of Ben-Zion).",
         personId: "5f2fbe9d-b876-419a-b0f3-2ae43feee45e",
       },
       {

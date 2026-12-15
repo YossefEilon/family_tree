@@ -1008,5 +1008,47 @@
       "research/dossiers/elbaz-aflou-ghardaia.md",
       "research/changelog.json"
     ]
+  },
+  {
+    "id": "chg-2026-12-15-avraham-mordechai-elbaz",
+    "date": "2026-12-15",
+    "type": "tree_update",
+    "title": "אימות ענפי הרב אברהם אלבז (דדה פרטוש ורזאלה גזאלה סלאם) ומרדכי אלבז × לבנה פרטוש",
+    "summary": "אומתו ב־INSEE (SyElXwurODlz לרזאלה גזאלה סלאם 20.01.1916–18.09.2014 בישראל; xRSWa4wA8J7c לדאוד סלאם 1905–1992 בשטרסבורג) וב־balouka.net (n526.htm, evp3.htm, asc1311.htm) נשותיו של הרב אברהם אלבז (1905–1991): דדה פרטוש (1907–1935, אם כוכבה נ׳ 17.12.1924) ורזאלה גזאלה סלאם (אם ז׳קלין 07.02.1937 ושארל שלום 19.08.1945), תוך פסילת הזיהוי עם אחותה עזיזה (1908). במקביל שוחזרו מ־balouka.net (IND=5881, asc1437.htm) שנות החיים של מרדכי אלבז (25.02.1896–1971) ורעייתו לבנה גמורה פרטוש (1900–1972) ושבעת ילדיהם, והוגשו 19 בקשות ChangeRequests.",
+    "personIds": [
+      "abraham-elbaz-rabbi",
+      "dada-wife1-avraham-elbaz",
+      "kochava-bat-avraham-elbaz",
+      "aziza-wife2-avraham-elbaz",
+      "jacqueline-bat-avraham-elbaz",
+      "shalom-ben-avraham-elbaz",
+      "5f2fbe9d-b876-419a-b0f3-2ae43feee45e",
+      "6c12f382-0eb8-4ae9-99e7-95f30f3c4a3e",
+      "1783974161539"
+    ],
+    "storySlugs": [
+      "yosef-elbaz"
+    ],
+    "assumptionIds": [
+      "asm-elbaz-010",
+      "asm-elbaz-013"
+    ],
+    "sourceIds": [
+      "src-elbaz-insee-ghezala-sellam-2014",
+      "src-elbaz-insee-daoud-sellam-1992",
+      "src-elbaz-balouka-mordechai-dada-2026"
+    ],
+    "affectedFiles": [
+      "lib/elbaz-story-data.ts",
+      "lib/elbaz-story-data-en.ts",
+      "lib/person-stories/yosef-elbaz.ts",
+      "lib/person-stories/yosef-elbaz-en.ts",
+      "research/sources.json",
+      "research/assumptions.json",
+      "research/dossiers/elbaz-aflou-ghardaia.md",
+      "research/dossiers/elbaz-zenou-archival-audit-2026.md",
+      "research/dossiers/yosef-elbaz-deep-research.md",
+      "research/changelog.json"
+    ]
   }
 ]

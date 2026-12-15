@@ -1176,5 +1176,46 @@
     "storySlugs": ["yosef-elbaz", "avraham-nina-zenou"],
     "notes": "פורטונה מזל ליאני (רשומה לפי שם נעורים Fortunee LAYANI), ילידת 18.03.1923 באלג׳יריה, נפטרה ב־20.04.2012 ברובע ה־12 של פריז בגיל 89 (Acte 628); נישאה לאליהו סלאם בן־ריח (balouka.net IND=13424).",
     "tags": ["layani", "sellam", "insee", "paris", "primary-source"]
+  },
+  {
+    "id": "src-elbaz-insee-ghezala-sellam-2014",
+    "title": "מאגר הנפטרים הצרפתי (INSEE / MatchID) — SELLAM Ghezala (20.01.1916–18.09.2014, ישראל)",
+    "kind": "archive_record",
+    "archive": "INSEE / MatchID (SyElXwurODlz)",
+    "date": "2014-09-18",
+    "url": "https://deces.matchid.io/id/SyElXwurODlz",
+    "personIds": ["aziza-wife2-avraham-elbaz", "abraham-elbaz-rabbi"],
+    "storySlugs": ["yosef-elbaz"],
+    "notes": "רשומת פטירה אזרחית צרפתית של רזאלה/גזאלה סלאם: SELLAM Ghezala, נולדה ב־20.01.1916 באפלו, נפטרה ב־18.09.2014 (כ״ג באלול תשע״ד) בישראל. אשתו השנייה של הרב אברהם אלבז (1905–1991).",
+    "tags": ["elbaz", "sellam", "insee", "aflou", "israel", "primary-source"]
+  },
+  {
+    "id": "src-elbaz-insee-daoud-sellam-1992",
+    "title": "מאגר הנפטרים הצרפתי (INSEE / MatchID) — SELLAM Daoud (08.02.1905–03.08.1992, שטרסבורג)",
+    "kind": "archive_record",
+    "archive": "INSEE / MatchID (xRSWa4wA8J7c)",
+    "date": "1992-08-03",
+    "url": "https://deces.matchid.io/id/xRSWa4wA8J7c",
+    "personIds": ["abraham-elbaz-rabbi", "aziza-wife2-avraham-elbaz"],
+    "storySlugs": ["yosef-elbaz"],
+    "notes": "אחיה של רזאלה גזאלה סלאם ואביו של רישאר סלאם (מייסד קהילת שילטיגהיים, שכינה את הרב אברהם אלבז 'דודי').",
+    "tags": ["sellam", "insee", "strasbourg", "ghardaia", "primary-source"]
+  },
+  {
+    "id": "src-elbaz-balouka-mordechai-dada-2026",
+    "title": "balouka.net (IND=5881, asc1437.htm, n526.htm, asc1311.htm) — מרדכי אלבז × לבנה פרטוש, דדה פרטוש ועזיזה סלאם",
+    "kind": "web",
+    "archive": "FAMILLE BALOUKA (balouka.net)",
+    "date": "2014",
+    "url": "http://www.balouka.net/fiche.htm?IND=5881",
+    "personIds": [
+      "5f2fbe9d-b876-419a-b0f3-2ae43feee45e",
+      "6c12f382-0eb8-4ae9-99e7-95f30f3c4a3e",
+      "dada-wife1-avraham-elbaz",
+      "kochava-bat-avraham-elbaz"
+    ],
+    "storySlugs": ["yosef-elbaz"],
+    "notes": "מתעד את מרדכי אלבז (25.02.1896–1971) ורעייתו לבנה גמורה פרטוש (1900–1972) ושבעת ילדיהם (אסתר 1920, שרה 1926, מסעוד גסטון 1931, יוסף זוזו 1933, יעקב 1936–1985, אליהו 1939, דינה 1945); את דדה פרטוש (1907–1935, אם כוכבה 17.12.1924, n526.htm); ואת עזיזה סלאם (1908) כרעיית מרדכי סלאם בן־ריח (asc1311.htm).",
+    "tags": ["elbaz", "partouche", "sellam", "balouka", "kiryat-ata"]
   }
 ]
