@@ -49,6 +49,39 @@ export function MonographRail({
   const linksRef = useRef<HTMLDivElement | null>(null);
   const scrollLockUntilRef = useRef(0);
 
+  // Keep sticky rail positioned cleanly below .stories-shell > .topbar when it is sticky (desktop >960px)
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const railEl = railRef.current;
+    const hostEl = railEl?.parentElement;
+    if (!railEl || !hostEl) return;
+
+    const topbarEl = document.querySelector<HTMLElement>(".stories-shell > .topbar");
+
+    const syncStickyOffsets = () => {
+      const topbarSticky =
+        topbarEl && window.getComputedStyle(topbarEl).position === "sticky"
+          ? Math.ceil(topbarEl.getBoundingClientRect().height)
+          : 0;
+      const stickyTop = topbarSticky > 0 ? topbarSticky + 8 : 8;
+      const railHeight = Math.ceil(railEl.getBoundingClientRect().height) || 54;
+      hostEl.style.setProperty("--mono-sticky-top", `${stickyTop}px`);
+      hostEl.style.setProperty("--mono-rail-offset", `${stickyTop + railHeight + 16}px`);
+    };
+
+    syncStickyOffsets();
+    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(syncStickyOffsets) : null;
+    if (observer) {
+      if (topbarEl) observer.observe(topbarEl);
+      observer.observe(railEl);
+    }
+    window.addEventListener("resize", syncStickyOffsets, { passive: true });
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", syncStickyOffsets);
+    };
+  }, []);
+
   useEffect(() => {
     if (typeof window === "undefined") return;
     let rafId = 0;

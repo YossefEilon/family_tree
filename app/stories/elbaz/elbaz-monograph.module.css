@@ -30,6 +30,7 @@
   --mono-radius-md: 1rem;
   --mono-radius-lg: 1.4rem;
   --mono-serif: var(--font-display-serif), Georgia, "Times New Roman", serif;
+  --mono-sticky-top: 0.5rem;
   --mono-rail-offset: 5rem;
 
   color: var(--mono-ink);
@@ -68,6 +69,21 @@
   --mono-scale-factor: 1.14;
   --mono-prose-size: 1.22rem;
   --mono-prose-lead: 1.34rem;
+}
+
+/* On desktop (>960px) .stories-shell > .topbar is sticky at top: 0; offset the rail below it */
+@media (min-width: 961px) {
+  .monograph {
+    --mono-sticky-top: 4.5rem;
+    --mono-rail-offset: 8.75rem;
+  }
+}
+
+@media (min-width: 961px) and (max-width: 1520px) {
+  .monograph {
+    --mono-sticky-top: 7.5rem;
+    --mono-rail-offset: 11.75rem;
+  }
 }
 
 /* ==========================================================================
@@ -273,7 +289,7 @@
    ========================================================================== */
 .railWrap {
   position: sticky;
-  top: 0.5rem;
+  top: var(--mono-sticky-top);
   z-index: 25;
   background: rgba(255, 253, 249, 0.94);
   backdrop-filter: blur(12px);
