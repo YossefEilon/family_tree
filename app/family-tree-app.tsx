@@ -1857,10 +1857,23 @@ function AddRelationshipPanel({
   const [mode, setMode] = useState<"new" | "existing">("new");
   const [targetId, setTargetId] = useState("");
   const [existingFilter, setExistingFilter] = useState("");
+  const [existingListOpen, setExistingListOpen] = useState(false);
+  const existingPickerRef = useRef<HTMLDivElement>(null);
   const [draft, setDraft] = useState<NewPersonDetails>({ name: "", gender: "neutral", isAlive: true });
   const [hebrewMarriageDate, setHebrewMarriageDate] = useState("");
   const [coParentId, setCoParentId] = useState<string>(() => sourceSpouses[0]?.id ?? "");
   const update = <K extends keyof NewPersonDetails>(key: K, value: NewPersonDetails[K]) => setDraft(current => ({ ...current, [key]: value }));
+
+  useEffect(() => {
+    if (!existingListOpen) return;
+    const handleOutside = (event: PointerEvent) => {
+      if (existingPickerRef.current && !existingPickerRef.current.contains(event.target as Node)) {
+        setExistingListOpen(false);
+      }
+    };
+    document.addEventListener("pointerdown", handleOutside);
+    return () => document.removeEventListener("pointerdown", handleOutside);
+  }, [existingListOpen]);
 
   const sourceDisplayName = personName(source, locale);
 
@@ -1955,7 +1968,7 @@ function AddRelationshipPanel({
             <button
               type="button"
               className={`mode-tab ${mode === "existing" ? "active" : ""}`}
-              onClick={() => setMode("existing")}
+              onClick={() => { setMode("existing"); setExistingListOpen(false); }}
             >
               {t.addRelation.modeExisting}
             </button>
@@ -1972,13 +1985,23 @@ function AddRelationshipPanel({
               </div>
             </div>
 
-            <div className="existing-people-picker">
+            <div className="existing-people-picker" ref={existingPickerRef}>
               <div className="existing-people-search-bar">
                 <input
-                  autoFocus
                   placeholder={t.addRelation.existingPlaceholder}
                   value={existingFilter}
-                  onChange={e => setExistingFilter(e.target.value)}
+                  aria-expanded={existingListOpen}
+                  onFocus={() => setExistingListOpen(true)}
+                  onChange={e => {
+                    setExistingFilter(e.target.value);
+                    setExistingListOpen(true);
+                  }}
+                  onKeyDown={e => {
+                    if (e.key === "Escape") {
+                      e.stopPropagation();
+                      setExistingListOpen(false);
+                    }
+                  }}
                 />
                 {existingFilter && (
                   <button
@@ -1991,38 +2014,62 @@ function AddRelationshipPanel({
                 )}
               </div>
 
-              <div className="existing-people-list" role="listbox" aria-label={t.addRelation.existingListAria}>
-                {existingPeople.length === 0 ? (
-                  <p className="existing-people-empty">{t.addRelation.existingEmpty}</p>
-                ) : (
-                  existingPeople.map(person => {
-                    const isSelected = person.id === targetId;
-                    const isDeceased = !person.isAlive || person.deathYear !== undefined;
-                    const roleText = personRole(person, locale);
-                    return (
-                      <button
-                        key={person.id}
-                        type="button"
-                        role="option"
-                        aria-selected={isSelected}
-                        className={`existing-person-item ${isSelected ? "selected" : ""} ${person.gender}`}
-                        onClick={() => setTargetId(person.id)}
-                      >
-                        <PersonAvatar person={person} size="small" />
-                        <div className="existing-person-info">
-                          <strong className="existing-person-name">{personName(person, locale)}</strong>
-                          <span className="existing-person-meta">
-                            {isDeceased ? "🕯️ " : ""}
-                            {person.birthYear ? t.addRelation.bornIn(person.birthYear) : ""}
-                            {roleText ? ` · ${roleText}` : ""}
-                          </span>
-                        </div>
-                        {isSelected && <span className="existing-person-check">{t.addRelation.selected}</span>}
-                      </button>
-                    );
-                  })
-                )}
-              </div>
+              {selectedTargetPerson && !existingListOpen && (
+                <button
+                  type="button"
+                  className={`existing-person-item selected ${selectedTargetPerson.gender}`}
+                  onClick={() => setExistingListOpen(true)}
+                >
+                  <PersonAvatar person={selectedTargetPerson} size="small" />
+                  <div className="existing-person-info">
+                    <strong className="existing-person-name">{personName(selectedTargetPerson, locale)}</strong>
+                    <span className="existing-person-meta">
+                      {(!selectedTargetPerson.isAlive || selectedTargetPerson.deathYear !== undefined) ? "🕯️ " : ""}
+                      {selectedTargetPerson.birthYear ? t.addRelation.bornIn(selectedTargetPerson.birthYear) : ""}
+                      {personRole(selectedTargetPerson, locale) ? ` · ${personRole(selectedTargetPerson, locale)}` : ""}
+                    </span>
+                  </div>
+                  <span className="existing-person-check">{t.addRelation.selected}</span>
+                </button>
+              )}
+
+              {existingListOpen && (
+                <div className="existing-people-list" role="listbox" aria-label={t.addRelation.existingListAria}>
+                  {existingPeople.length === 0 ? (
+                    <p className="existing-people-empty">{t.addRelation.existingEmpty}</p>
+                  ) : (
+                    existingPeople.map(person => {
+                      const isSelected = person.id === targetId;
+                      const isDeceased = !person.isAlive || person.deathYear !== undefined;
+                      const roleText = personRole(person, locale);
+                      return (
+                        <button
+                          key={person.id}
+                          type="button"
+                          role="option"
+                          aria-selected={isSelected}
+                          className={`existing-person-item ${isSelected ? "selected" : ""} ${person.gender}`}
+                          onClick={() => {
+                            setTargetId(person.id);
+                            setExistingListOpen(false);
+                          }}
+                        >
+                          <PersonAvatar person={person} size="small" />
+                          <div className="existing-person-info">
+                            <strong className="existing-person-name">{personName(person, locale)}</strong>
+                            <span className="existing-person-meta">
+                              {isDeceased ? "🕯️ " : ""}
+                              {person.birthYear ? t.addRelation.bornIn(person.birthYear) : ""}
+                              {roleText ? ` · ${roleText}` : ""}
+                            </span>
+                          </div>
+                          {isSelected && <span className="existing-person-check">{t.addRelation.selected}</span>}
+                        </button>
+                      );
+                    })
+                  )}
+                </div>
+              )}
             </div>
 
             {type === "partner" && (

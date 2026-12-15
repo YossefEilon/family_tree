@@ -292,7 +292,6 @@ export default function RelationshipFinderModal({
             people={graph.people}
             selectedId={fromId}
             otherSelectedId={toId}
-            autoFocus={!fromId}
             onSelect={nextFromId => onChangePair({ fromId: nextFromId, toId })}
           />
 
@@ -313,7 +312,6 @@ export default function RelationshipFinderModal({
             people={graph.people}
             selectedId={toId}
             otherSelectedId={fromId}
-            autoFocus={Boolean(fromId) && !toId}
             onSelect={nextToId => onChangePair({ fromId, toId: nextToId })}
           />
         </div>
