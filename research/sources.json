@@ -1217,5 +1217,46 @@
     "storySlugs": ["yosef-elbaz"],
     "notes": "מתעד את מרדכי אלבז (25.02.1896–1971) ורעייתו לבנה גמורה פרטוש (1900–1972) ושבעת ילדיהם (אסתר 1920, שרה 1926, מסעוד גסטון 1931, יוסף זוזו 1933, יעקב 1936–1985, אליהו 1939, דינה 1945); את דדה פרטוש (1907–1935, אם כוכבה 17.12.1924, n526.htm); ואת עזיזה סלאם (1908) כרעיית מרדכי סלאם בן־ריח (asc1311.htm).",
     "tags": ["elbaz", "partouche", "sellam", "balouka", "kiryat-ata"]
+  },
+  {
+    "id": "src-elbaz-balouka-lahyani-partouche-kinship",
+    "title": "balouka.net (IND=7892, cgm260.htm, asc1457.htm, IND=5900, n1202.htm) — קרבת דם לחיאני, שלוש שושלות פרטוש ודור 4",
+    "kind": "web",
+    "archive": "FAMILLE BALOUKA (balouka.net)",
+    "date": "2014",
+    "url": "http://www.balouka.net/fiche.htm?IND=7892",
+    "personIds": [
+      "lahyani-mordechai-1813",
+      "lahyani-mahbouba-1820",
+      "lahyani-aicha-alice-1842",
+      "zano-husband-of-rachel-elbaz",
+      "esther-elbaz-bat-mordechai",
+      "masud-gaston-elbaz",
+      "dada-wife1-avraham-elbaz",
+      "shalom-ben-avraham-elbaz",
+      "yosef-ben-avraham-elbaz"
+    ],
+    "storySlugs": ["avraham-nina-zenou", "yosef-elbaz"],
+    "notes": "מוכיח קרבת דם ישירה בשושלת לחיאני: מרדכי (<1813–1886) ומחבובה (<1820) הם הורי עיישה לחיאני (אם נינה סבן־בבי) ודוד לחיאני (1842–1935) — אבי אברהם אובאי לחיאני (1888–1949) וסב סבו של ניסים לחיאני (1913–1990, בעל אסתר בת מרדכי אלבז). שלוש שושלות פרטוש (אהרון פרטוש, BEN-DJEDOU ו-COHANA PARTOUCHE) נפרדות ללא קשר מתועד.",
+    "tags": ["lahyani", "partouche", "sellam", "balouka", "ghardaia"]
+  },
+  {
+    "id": "src-elbaz-balouka-5718-demnate-audit",
+    "title": "balouka.net (IND=5718, IND=2470, IND=5702) וביקורת INSEE/Geneanet על רבי יוסף אלבאז, נישואין 1 ו־3 ודימנאת",
+    "kind": "web",
+    "archive": "FAMILLE BALOUKA (balouka.net) / INSEE / NLI",
+    "date": "2026-12-15",
+    "url": "http://www.balouka.net/fiche.htm?IND=5718",
+    "personIds": [
+      "60756090-6629-4f88-a2d9-5ef24f4c0953",
+      "c7e3984a-4082-4c2a-901f-f5f6b8b10c6c",
+      "abraham-elbaz-rabbi",
+      "yosef-elbaz-first-wife",
+      "yosef-elbaz-wife3-nejma",
+      "moshe-yeshan-elbaz-jr"
+    ],
+    "storySlugs": ["yosef-elbaz"],
+    "notes": "IND=5718 מתעד את רבי יוסף אלבאז (נפ׳ 1927 בהר הזיתים) × גמורה בלוקה (IND=2470) ושבעה ילדים כולל תאריכים מדויקים: רחל (15.09.1893), שמחה (01.04.1901, IND=6053), יצחק (10.05.1903, IND=6085) ואברהם (09.10.1905, IND=5717). מתקן בלבול מזהים (IND=5759 היא Anouk, IND=2488 היא Hannah). ב־balouka.net, INSEE ו־Geneanet אין תיעוד חיצוני לאישה הראשונה ממרוקו, למשה הבן או לאישה השלישית נג׳מה וילדיה (נשמרים לפי עדות התרשים המשפחתי ו'ויקח עמרם'). מפריד גם מרבי יוסף אלבאז בסנהדריה (דרשו תשפ״ז) ומתעד 'פריחה בת משה אלבאז' בדימנאת (1884–1885).",
+    "tags": ["elbaz", "balouka", "demnate", "insee", "disambiguation"]
   }
 ]

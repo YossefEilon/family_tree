@@ -1050,5 +1050,67 @@
       "research/dossiers/yosef-elbaz-deep-research.md",
       "research/changelog.json"
     ]
+  },
+  {
+    "id": "chg-2026-12-15-lahyani-kinship-partouche-gen4",
+    "date": "2026-12-15",
+    "type": "tree_update",
+    "title": "חשיפת קרבת הדם בשושלת לחיאני, הפרדת 3 שושלות פרטוש והשלמת דור 4",
+    "summary": "אומת מ־balouka.net כי עיישה (אליס) לחיאני (<1842–1945, אם נינה סבן־בבי), אברהם אובאי לחיאני (1888–1949, בעל רחל אלבז — בן דוד לחיאני 1842–1935) וניסים לחיאני (1913–1990, בעל אסתר בת מרדכי אלבז) שייכים לאותה שושלת ישירה מצאצאי מרדכי (<1813–1886) ומחבובה (<1820) לחיאני; הופרדו 3 שושלות פרטוש נפרדות; והושלמו פרטי נישואין וילדים בדור 4 (אסתר × ניסים לחיאני, מסעוד גסטון × אסתר סלאם, שלום × מסעודה דורית אודט סבן, ומועמד יוסף מצליח 09.01.1942). הוגשו 9 בקשות ChangeRequests.",
+    "personIds": [
+      "zano-husband-of-rachel-elbaz",
+      "lahyani-mordechai-1813",
+      "lahyani-aicha-alice-1842",
+      "dada-wife1-avraham-elbaz",
+      "shalom-ben-avraham-elbaz",
+      "yosef-ben-avraham-elbaz",
+      "esther-elbaz-bat-mordechai",
+      "masud-gaston-elbaz",
+      "simcha-elbaz-bat-mordechai"
+    ],
+    "storySlugs": [
+      "avraham-nina-zenou",
+      "yosef-elbaz"
+    ],
+    "assumptionIds": [
+      "asm-elbaz-013"
+    ],
+    "sourceIds": [
+      "src-elbaz-balouka-lahyani-partouche-kinship"
+    ],
+    "affectedFiles": [
+      "lib/person-stories/avraham-nina-zenou.ts",
+      "lib/person-stories/avraham-nina-zenou-en.ts",
+      "research/sources.json",
+      "research/changelog.json"
+    ]
+  },
+  {
+    "id": "chg-2026-12-15-yosef-5718-demnate-audit",
+    "date": "2026-12-15",
+    "type": "story_update",
+    "title": "אימות IND=5718 (תאריכי לידה מדויקים לרחל ולהרב אברהם), ביקורת נישואין 1 ו־3 והפרדת רבי יוסף מסנהדריה",
+    "summary": "נבדקו כרטיסיית balouka.net IND=5718 (רבי יוסף אלבאז) ו־IND=2470 (גמורה בלוקה), אומתו תאריכי הלידה המדויקים של רחל (15.09.1893) והרב אברהם (09.10.1905), תועדו שמחה (01.04.1901) ויצחק (10.05.1903), ותועד היעדר מקורות חיצוניים לנישואי רבי יוסף ה־1 (מרוקו/משה הבן) וה־3 (נג׳מה/יוסף/מסעודה/מרים) ב־balouka.net, INSEE ו־Geneanet. הופרדה דמות רבי יוסף אלבאז מסנהדריה (דרשו תשפ״ז), והוגשו 2 בקשות ChangeRequests לתאריכי הלידה.",
+    "personIds": [
+      "60756090-6629-4f88-a2d9-5ef24f4c0953",
+      "c7e3984a-4082-4c2a-901f-f5f6b8b10c6c",
+      "abraham-elbaz-rabbi"
+    ],
+    "storySlugs": [
+      "yosef-elbaz"
+    ],
+    "assumptionIds": [
+      "asm-elbaz-013"
+    ],
+    "sourceIds": [
+      "src-elbaz-balouka-5718-demnate-audit"
+    ],
+    "affectedFiles": [
+      "lib/person-stories/yosef-elbaz.ts",
+      "lib/person-stories/yosef-elbaz-en.ts",
+      "research/sources.json",
+      "research/dossiers/yosef-elbaz-deep-research.md",
+      "research/changelog.json"
+    ]
   }
 ]

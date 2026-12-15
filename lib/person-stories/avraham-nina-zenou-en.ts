@@ -419,7 +419,7 @@ export const avrahamNinaZenouStoryEn: PersonStoryData = personStoryDataSchema.pa
       bullets: [
         {
           bold: "Verified identification — Avraham Layani / Lahiani (1888–1949) & Saban–Layani union:",
-          text: "Shalom Layani's Agron record (b. Algeria 13.09.1930, immigrated May 1962) confirms he is the son of Avraham and Rachel; INSEE records Gamra LAYANI (24.03.1915–10.09.1996, died in Rehovot — married to her first cousin Aharon Sebban, 28.11.1913–25.03.1998, son of Aicha Elbaz and Rabbi Amram Saban) and Fortunée Mazal Layani (18.03.1923–20.04.2012 in Paris, Acte 628, wife of Eliaou Sellam Ben-Rih), alongside Esther Nedjma (1918–1936) and David (b. 1926) in balouka.net.",
+          text: "Shalom Layani's Agron record (b. Algeria 13.09.1930, immigrated May 1962) confirms he is the son of Avraham and Rachel; INSEE records Gamra LAYANI (24.03.1915–10.09.1996, died in Rehovot — married to her first cousin Aharon Sebban, 28.11.1913–25.03.1998, son of Aicha Elbaz and Rabbi Amram Saban) and Fortunée Mazal Layani (18.03.1923–20.04.2012 in Paris, Acte 628, wife of Eliaou Sellam Ben-Rih), alongside Esther Nedjma (1918–1936) and David (b. 1926) in balouka.net. Moreover, in balouka.net (cgm260.htm, IND=7892), Avraham Oubay Lahyani is the son of David Lahyani (1842–1935) and nephew of Aicha (Alice) Lahyani (<1842–1945), Nina Sebban-Babi's mother.",
         },
         {
           bold: 'Why "Zenou" and Ketubah KET 803 (1903) were ruled out:',

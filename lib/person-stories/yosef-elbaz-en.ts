@@ -418,6 +418,10 @@ export const yosefElbazStoryEn: PersonStoryData = personStoryDataSchema.parse({
           text: "The former appears among Fez/Meknes rabbinic documents with no proven link to Ghardaïa; the latter belongs to eastern Algeria and a later generation active in Israel after 1948.",
         },
         {
+          bold: "Rabbi Yosef Elbaz of Demnate (buried in Sanhedria):",
+          text: 'Dirshu\'s "Torat HaChachamim" calendar (5787) cites a Rabbi Yosef Elbaz, disciple of Rabbi Shlomo Laniado (Yeshivat Meir Eliyahu), buried in Sanhedria — a later namesake distinct from our Rabbi Yosef Elbaz (1844–1927) buried on the Mount of Olives.',
+        },
+        {
           bold: "Rabbi Shalom Elbaz of Hadera (1920–2001):",
           text: 'Son of Rabbi Chaim Elbaz of Marrakesh and author of "Shalom Rav" (scribe of the Marrakesh Beit Din, later Sephardic Rabbi of Hadera and resident of Har Nof, Jerusalem) — two generations younger than Rabbi Yosef\'s brother and cannot be Rabbanit Saada Chelouche\'s father.',
         },
@@ -434,8 +438,8 @@ export const yosefElbazStoryEn: PersonStoryData = personStoryDataSchema.parse({
           text: 'It may be an internal generational distinction ("the Elder" / "the Old" vs. a younger Moshe), a phonetic/transliteration shift of a Maghrebi surname/laqab (such as Ouchen/Ashan/Ben-Yishai — noting the venerated shrine of Rabbi Musa ben Yishai near Demnate), or an echo of lineage memory linking to the famed 16th-century Moroccan Kabbalist Rabbi Moshe ben Maimon Elbaz (author of "Heikhal HaKodesh").',
         },
         {
-          bold: "Resolving the Tie to the Sellam Family of Aflou:",
-          text: 'In his Alsace-Lorraine archive testimony, Richard Sellam (son of Daoud Sellam, an Aflou communal leader and founder of the Schiltigheim community) refers to Rabbi Avraham Elbaz as "my uncle" (oncle). Cross-referencing balouka.net (IND=19973, IND=13240) strongly indicates Rabbi Avraham (1905–1991) married Razala (Ghezala) Sellam (1916–2014), sister of David Daoud Sellam (1905–1992, died in Strasbourg) — making him Richard\'s uncle by marriage, pending verification against his second wife "Aziza" in the live tree and Strasbourg death certificates.',
+          bold: "Verified Tie to the Sellam Family of Aflou (INSEE Confirmed):",
+          text: 'In his Alsace-Lorraine archive testimony, Richard Sellam (son of Daoud Sellam, 1905–1992, INSEE xRSWa4wA8J7c) refers to Rabbi Avraham Elbaz as "my uncle." INSEE confirmation (SyElXwurODlz: SELLAM Ghezala, Jan 20, 1916 Aflou – Sep 18, 2014 Israel) and balouka.net (evp3.htm, asc1311.htm) established that Rabbi Avraham (Oct 9, 1905 – 1991) married Razala Ghezala Sellam (distinct from her sister Aziza b. 1908, who married Mordekhai Sellam Ben-Rih).',
         },
       ],
     },
