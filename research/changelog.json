@@ -1112,5 +1112,48 @@
       "research/dossiers/yosef-elbaz-deep-research.md",
       "research/changelog.json"
     ]
+  },
+  {
+    "id": "chg-2026-12-15-emet-ledavid-integration",
+    "date": "2026-12-15",
+    "type": "tree_update",
+    "title": "שילוב ממצאי הספר 'אמת לדוד' (עמ׳ 53–68 באוצר החכמה): משפחות אלבז, שלוש, עזראן ואביכזיר",
+    "summary": "שולבו ממצאי הספר 'אמת לדוד' (תשע״ז, עמ׳ 53–68 באוצר החכמה b/641438): עדות הרב אלעזר אלבז (ו׳ אייר תשע״ה) המאשרת את 8 ילדי רבי משה ישן, תיעוד עישה אחות סעדה שלוש (תצלום עמ׳ 63), מכתב רבני המערבים מי״ב שבט תרס״ד (29.1.1904) לכבוד רבי שלום אלבאז, פרטי נישואי אסתר אלבאז–אביכזיר (השתדלות רבי שמואל עזראן ורבי שלום אזולאי ומכתב התנחומים של הרב מאיר ועקנין כ״ה שבט תשכ״ה), תוספות ביוגרפיות לרבי יוסף אלבאז (סגולת שם בן־ציון וקריאת הזוהר עם רבי דוד חיים שלוש), תאריכי רבי מרדכי ורבי שמואל עזראן, ונפתחה השערה asm-elbaz-016 לבירור ייחוס הרב שלום אלבז מחדרה. הוגשו 6 בקשות ChangeRequests ממתינות לגיליון.",
+    "personIds": [
+      "36107051-6bd9-4023-8519-476a39bce9e2",
+      "60756090-6629-4f88-a2d9-5ef24f4c0953",
+      "shalom-elbaz-sr",
+      "esther-elbaz-avichzer",
+      "saada-chelouche-elbaz",
+      "aisha-elbaz-bat-shalom",
+      "rabbi-yosef-chelouche",
+      "rabbi-mordechai-azran",
+      "rabbi-shmuel-azran",
+      "elazar-elbaz-1936",
+      "masud-elbaz-morocco"
+    ],
+    "storySlugs": [
+      "moshe-yashan-elbaz",
+      "yosef-elbaz"
+    ],
+    "assumptionIds": [
+      "asm-elbaz-015",
+      "asm-elbaz-016"
+    ],
+    "sourceIds": [
+      "src-elbaz-emet-ledavid-2017"
+    ],
+    "affectedFiles": [
+      "research/sources.json",
+      "research/assumptions.json",
+      "research/changelog.json",
+      "research/dossiers/moshe-yashan-elbaz-deep-research.md",
+      "research/dossiers/yosef-elbaz-deep-research.md",
+      "research/dossiers/elbaz-aflou-ghardaia.md",
+      "lib/person-stories/moshe-yashan-elbaz.ts",
+      "lib/person-stories/moshe-yashan-elbaz-en.ts",
+      "lib/person-stories/yosef-elbaz.ts",
+      "lib/person-stories/yosef-elbaz-en.ts"
+    ]
   }
 ]

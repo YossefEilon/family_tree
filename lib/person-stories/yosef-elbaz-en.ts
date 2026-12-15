@@ -423,7 +423,7 @@ export const yosefElbazStoryEn: PersonStoryData = personStoryDataSchema.parse({
         },
         {
           bold: "Rabbi Shalom Elbaz of Hadera (1920–2001):",
-          text: 'Son of Rabbi Chaim Elbaz of Marrakesh and author of "Shalom Rav" (scribe of the Marrakesh Beit Din, later Sephardic Rabbi of Hadera and resident of Har Nof, Jerusalem) — two generations younger than Rabbi Yosef\'s brother and cannot be Rabbanit Saada Chelouche\'s father.',
+          text: 'Son of Rabbi Chaim Elbaz of Marrakesh and author of "Shalom Rav" (scribe of the Marrakesh Beit Din, later Sephardic Rabbi of Hadera and resident of Har Nof, Jerusalem) — two generations younger than Rabbi Yosef\'s brother and cannot be Rabbanit Saada Chelouche\'s father (note: "Emet LeDavid" p. 65 cites Rabbi Elazar Elbaz listing him as a son of Rabbi Mas\'oud, Rabbi Yosef\'s brother — under review).',
         },
       ],
     },
@@ -455,7 +455,7 @@ export const yosefElbazStoryEn: PersonStoryData = personStoryDataSchema.parse({
       {
         title: "Complementary Chelouche Works & Esther Avichzer's Maiden Name",
         detail:
-          'Inspect printed family works ("Emet LeDavid" 2017 p. 57, "Zachor LeAvraham" 2021 p. 11, Yalouz 1934 p. 21, Ovadia 2010 p. 178) to locate Esther\'s father\'s name and maiden surname.',
+          'Reviewing "Emet LeDavid" (2017, Otzar HaChochma b/641438 pp. 53–68) confirmed Rabbi Yosef\'s Aliyah, naming Ben-Zion as a segulah, young Rabbi David Haim Chelouche reading Zohar to him in his blindness, and Saada\'s sister Aisha — yet Esther appears without a maiden surname; "Zachor LeAvraham" (2021 p. 11), Yalouz (1934), and Ovadia (2010) remain to be checked.',
       },
       {
         title: 'Physical Inspection of "Seder Pesach u-Milah" (1932) & Ketubah KET 800',
@@ -476,7 +476,7 @@ export const yosefElbazStoryEn: PersonStoryData = personStoryDataSchema.parse({
     nextStepsHeading: "Suggested Next Steps",
     nextSteps: [
       "Contact the Maghrebi Community Chevra Kadisha archive in Jerusalem (and Jerusalem Municipal Archive) to inspect the Tishrei 5688 (October 1927) burial ledger.",
-      'Locate a photograph of Rabbanit Saada Chelouche\'s gravestone at Har HaMenuchot and review the biographical introductions in "Divrei Yosef" (2010) and "Emet LeDavid" (2017).',
+      'Locate a photograph of Rabbanit Saada Chelouche\'s gravestone at Har HaMenuchot and review the biographical introductions in "Divrei Yosef" (2010) and "Zachor LeAvraham" (2021).',
       'Inspect the scan of Ketubah KET 800 (1910–1911), the "Seder Pesach u-Milah" booklet (1931–1932), and the introductions to "Vayikach Amram" (1998) and "Minhagei Ghardaïa" at NLI / Ben-Zvi Institute.',
       "Search Mandate-era immigration files at the Israel State Archives (1924–1927) for Yosef Elbaz, Avraham Elbaz, and Shalom Elbaz.",
       "Request ANOM civil records (Aix-en-Provence) for Ghardaïa and Aflou (1885–1962) to complete records for Gamora, Mordechai, and the Sellam family connection.",
@@ -576,6 +576,11 @@ export const yosefElbazStoryEn: PersonStoryData = personStoryDataSchema.parse({
         title: "Full Biographical, Genealogical & Archival Research Report (Google Docs)",
         url: "https://docs.google.com/document/d/1UhXjfJTIWt1crAGI1l0wKLyr36Gavg9O5Tcu9KM8GNc/edit",
         note: "The full source report underlying this biography, the Research Vault dossier (yosef-elbaz-deep-research), and the family tree updates.",
+      },
+      {
+        title: '"Emet LeDavid" (2017, Otzar HaChochma b/641438 pp. 53–68)',
+        url: "https://tablet.otzar.org/#/b/641438/p/69",
+        note: "Rabbi Elazar Elbaz's 6 Iyar 5775 testimony on Rabbi Yosef's Aliyah, naming Ben-Zion as a segulah, young Rabbi David Haim Chelouche reading Zohar and Psalms to him during his blindness, the 1904 letter for Rabbi Shalom Elbaz, and Saada's sister Aisha.",
       },
     ],
   },

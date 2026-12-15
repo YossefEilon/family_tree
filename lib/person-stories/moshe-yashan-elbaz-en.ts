@@ -357,13 +357,13 @@ export const mosheYashanElbazStoryEn: PersonStoryData = personStoryDataSchema.pa
       {
         title: "Esther Avichzer's Maiden Name, Bashan's Demnate Clue & balouka.net (IND=5759)",
         detail:
-          'Printed Chelouche family works ("Emet LeDavid" 2017 p. 57; "Zachor LeAvraham" 2021 p. 11; Yalouz 1934 p. 21; Ovadia 2010 p. 178) may preserve Esther\'s father\'s name. Prof. Bashan (Brit 30) cites a Demnate riot testimony (~1884–1885) naming "Freiha bat Moshe Elbaz" — a primary clue requiring AIU verification before any identification; the six siblings in balouka.net are independently verified via "Vayikach Amram" p. 148 (excluding Saada ELBAZ and 1834).',
+          'Reviewing "Emet LeDavid" (2017, Otzar HaChochma b/641438 pp. 53–68) confirmed Rabbi Moshe Yashan\'s 8 children (via Rabbi Elazar Elbaz\'s 6 Iyar 5775 testimony), revealed Saada\'s sister Aisha, and surfaced a 1904 (12 Shevat 5664) letter praising Rabbi Shalom Elbaz — yet Esther is named only as "Marat Esther a\\"h" without a maiden surname, leaving "Zachor LeAvraham" (2021 p. 11), Yalouz (1934), and Ovadia (2010) to be checked. Prof. Bashan (Brit 30) cites a Demnate riot testimony (~1884–1885) naming "Freiha bat Moshe Elbaz" — a primary clue requiring AIU verification.',
       },
     ],
     nextStepsHeading: "Targeted Next Steps",
     nextSteps: [
       'Consult Rabbi Ben-Zion Elbaz, the sons of Rabbi Avraham Elbaz, and Eliyahu & Shimon Sebban (meaning of "Yashan", photographing Rabbi Yosef\'s marginalia and Rabbi Avraham\'s "Likutim", and checking Ben-Zvi Institute materials found by editor "Eli / Rabbi Eliyahu").',
-      'Check library copies of "Emet LeDavid" (2017 p. 57), "Zachor LeAvraham" (2021 p. 11), "Mar Deror" (2018 ch. 2), Prof. Eliezer Bashan\'s articles (Brit 30, 36), and "Malkei Yeshurun".',
+      'Check library copies of "Zachor LeAvraham" (2021 p. 11), Yalouz (1934), Ovadia (2010), "Mar Deror" (2018 ch. 2), Prof. Eliezer Bashan\'s articles (Brit 30, 36), "Malkei Yeshurun", and "Shalom Rav" (to clarify Rabbi Shalom Elbaz of Hadera).',
       "Visually browse Haaretz, Davar, and Kol Yisrael in JPress (Oct 1927 & May–Jun 1931), order KET 800 ketubah photos, and review AIU Bulletins (1884–1886).",
     ],
   },
@@ -399,6 +399,11 @@ export const mosheYashanElbazStoryEn: PersonStoryData = personStoryDataSchema.pa
       {
         title: "JPress Newspaper Checks (Doar HaYom 1927/1931) & balouka.net Audit (IND=5759/5703)",
         note: "Visual browsing of Doar HaYom and critical review of balouka.net entry ELBAZ Moshe (<1814) awaiting primary verification.",
+      },
+      {
+        title: '"Emet LeDavid" (2017, Otzar HaChochma b/641438 pp. 53–68)',
+        url: "https://tablet.otzar.org/#/b/641438/p/69",
+        note: "Includes Rabbi Elazar Elbaz's 6 Iyar 5775 testimony on Rabbi Moshe Yashan's 8 children, photo of Saada Chelouche's sister Aisha, 1904 letter praising Rabbi Shalom Elbaz, and Esther's marriage to Rabbi Avraham Abikhzir.",
       },
     ],
   },
