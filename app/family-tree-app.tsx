@@ -1383,7 +1383,6 @@ function PersonFormFields<T extends NewPersonDetails>({
               <label className="field full">
                 <span className="field-label-required">{t.editor.fullNameHe}</span>
                 <input
-                  autoFocus
                   dir="rtl"
                   placeholder={t.editor.fullNameHePlaceholder}
                   value={draft.name}
