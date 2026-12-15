@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { loadMyPersonName, MY_PERSON_CHANGED_EVENT } from "@/lib/perspective";
 import { isTrackableAppPath, normalizeUsagePath, type UsageDevice, type UsageVisitInput } from "@/lib/usage";
 import { useLanguage } from "./language-provider";
 
@@ -94,11 +95,23 @@ export function UsageTracker() {
     const onPageHide = () => {
       flush();
     };
+    const onMyPersonChanged = () => {
+      const currentName = loadMyPersonName();
+      for (const item of queueRef.current) {
+        if (currentName) {
+          item.visitorName = currentName;
+        } else {
+          delete item.visitorName;
+        }
+      }
+    };
     document.addEventListener("visibilitychange", onVisibilityChange);
     window.addEventListener("pagehide", onPageHide);
+    window.addEventListener(MY_PERSON_CHANGED_EVENT, onMyPersonChanged);
     return () => {
       document.removeEventListener("visibilitychange", onVisibilityChange);
       window.removeEventListener("pagehide", onPageHide);
+      window.removeEventListener(MY_PERSON_CHANGED_EVENT, onMyPersonChanged);
       flush();
     };
   }, []);
@@ -114,12 +127,14 @@ export function UsageTracker() {
 
     const referrerHost = sentReferrerRef.current ? undefined : getExternalReferrerHost();
     sentReferrerRef.current = true;
+    const visitorName = loadMyPersonName();
 
     queueRef.current.push({
       path: normalizedPath,
       locale,
       device: detectDevice(),
       ...(referrerHost ? { referrerHost } : {}),
+      ...(visitorName ? { visitorName } : {}),
       sessionHash: getOrCreateSessionHash(),
       timestamp: new Date().toISOString(),
     });

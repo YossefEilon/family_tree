@@ -23,6 +23,7 @@ describe("usage tracking schema and helpers", () => {
           locale: "en",
           device: "mobile",
           referrerHost: "Google.com",
+          visitorName: "  דוד\tאלבז\n",
           sessionHash: "abc123_xyz",
           timestamp: "2026-12-14T10:00:00.000Z",
         },
@@ -32,6 +33,7 @@ describe("usage tracking schema and helpers", () => {
     if (valid.success) {
       expect(valid.data.visits[0].path).toBe("/stories");
       expect(valid.data.visits[0].referrerHost).toBe("google.com");
+      expect(valid.data.visits[0].visitorName).toBe("דוד אלבז");
     }
 
     const invalid = usageBatchInputSchema.safeParse({
@@ -100,6 +102,7 @@ describe("usage tracking schema and helpers", () => {
         country: "IL",
         city: "Haifa",
         referrerHost: "whatsapp.com",
+        visitorName: "דוד אלבז",
         sessionHash: "s-1",
       },
       {
@@ -109,6 +112,7 @@ describe("usage tracking schema and helpers", () => {
         path: "/stories",
         locale: "en",
         device: "mobile",
+        visitorName: "דוד אלבז",
         sessionHash: "s-1",
       },
       {
@@ -140,6 +144,7 @@ describe("usage tracking schema and helpers", () => {
     ]);
     expect(last7.topReferrers).toEqual([{ host: "whatsapp.com", views: 1 }]);
     expect(last7.topLocations).toEqual([{ label: "Haifa, IL", country: "IL", city: "Haifa", views: 1 }]);
+    expect(last7.topVisitors).toEqual([{ name: "דוד אלבז", views: 2, uniqueSessions: 1 }]);
   });
 
   it("detects common crawler user agents", () => {

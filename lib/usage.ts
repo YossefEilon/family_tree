@@ -26,6 +26,12 @@ export function sanitizeReferrerHost(rawHost: string | null | undefined): string
   return trimmed;
 }
 
+export function sanitizeVisitorName(value: unknown): string | undefined {
+  if (typeof value !== "string") return undefined;
+  const cleaned = value.replace(/[\r\n\t]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 120).trim();
+  return cleaned || undefined;
+}
+
 export const usageVisitInputSchema = z.object({
   path: z
     .string()
@@ -42,6 +48,12 @@ export const usageVisitInputSchema = z.object({
     .max(200)
     .optional()
     .transform((value) => sanitizeReferrerHost(value)),
+  visitorName: z
+    .string()
+    .trim()
+    .max(200)
+    .optional()
+    .transform((value) => sanitizeVisitorName(value)),
   sessionHash: z
     .string()
     .trim()
@@ -68,6 +80,7 @@ export interface UsageVisit {
   country?: string;
   city?: string;
   referrerHost?: string;
+  visitorName?: string;
   sessionHash: string;
 }
 
@@ -101,6 +114,12 @@ export interface UsageReferrerStat {
   views: number;
 }
 
+export interface UsageVisitorStat {
+  name: string;
+  views: number;
+  uniqueSessions: number;
+}
+
 export interface UsageSummary {
   totalViews: number;
   uniqueSessions: number;
@@ -111,6 +130,7 @@ export interface UsageSummary {
   byDevice: Record<UsageDevice, number>;
   topReferrers: UsageReferrerStat[];
   topLocations: UsageLocationStat[];
+  topVisitors: UsageVisitorStat[];
 }
 
 export function sanitizeGeoField(value: unknown, maxLen = 80): string | undefined {
@@ -160,6 +180,7 @@ export function buildUsageVisitRecords(
     .map((item) => {
       const timestamp = item.timestamp ?? fallbackIso;
       const referrerHost = sanitizeReferrerHost(item.referrerHost);
+      const visitorName = sanitizeVisitorName(item.visitorName);
       return {
         id: createId(),
         timestamp,
@@ -170,6 +191,7 @@ export function buildUsageVisitRecords(
         ...(country ? { country } : {}),
         ...(city ? { city } : {}),
         ...(referrerHost ? { referrerHost } : {}),
+        ...(visitorName ? { visitorName } : {}),
         sessionHash: item.sessionHash,
       };
     });
@@ -216,6 +238,7 @@ export function parseUsageVisits(raw: unknown): UsageVisit[] {
       : toIsoDate(timestamp);
     const referrerHost =
       typeof record.referrerHost === "string" ? sanitizeReferrerHost(record.referrerHost) : undefined;
+    const visitorName = sanitizeVisitorName(record.visitorName);
     const country = sanitizeGeoField(record.country, 40);
     const city = sanitizeGeoField(record.city, 80);
 
@@ -229,6 +252,7 @@ export function parseUsageVisits(raw: unknown): UsageVisit[] {
       ...(country ? { country } : {}),
       ...(city ? { city } : {}),
       ...(referrerHost ? { referrerHost } : {}),
+      ...(visitorName ? { visitorName } : {}),
       sessionHash,
     });
   }
@@ -264,6 +288,7 @@ export function summarizeUsageVisits(
   const dailyMap = new Map<string, { views: number; sessions: Set<string> }>();
   const referrerMap = new Map<string, number>();
   const locationMap = new Map<string, UsageLocationStat>();
+  const visitorMap = new Map<string, { views: number; sessions: Set<string> }>();
 
   for (const visit of filtered) {
     sessionSet.add(visit.sessionHash);
@@ -288,6 +313,16 @@ export function summarizeUsageVisits(
 
     if (visit.referrerHost) {
       referrerMap.set(visit.referrerHost, (referrerMap.get(visit.referrerHost) ?? 0) + 1);
+    }
+
+    if (visit.visitorName) {
+      let visitorEntry = visitorMap.get(visit.visitorName);
+      if (!visitorEntry) {
+        visitorEntry = { views: 0, sessions: new Set() };
+        visitorMap.set(visit.visitorName, visitorEntry);
+      }
+      visitorEntry.views += 1;
+      visitorEntry.sessions.add(visit.sessionHash);
     }
 
     if (visit.country || visit.city) {
@@ -337,6 +372,15 @@ export function summarizeUsageVisits(
     .sort((a, b) => b.views - a.views || a.label.localeCompare(b.label))
     .slice(0, 10);
 
+  const topVisitors: UsageVisitorStat[] = Array.from(visitorMap.entries())
+    .map(([name, entry]) => ({
+      name,
+      views: entry.views,
+      uniqueSessions: entry.sessions.size,
+    }))
+    .sort((a, b) => b.views - a.views || a.name.localeCompare(b.name))
+    .slice(0, 10);
+
   return {
     totalViews,
     uniqueSessions: sessionSet.size,
@@ -347,5 +391,6 @@ export function summarizeUsageVisits(
     byDevice,
     topReferrers,
     topLocations,
+    topVisitors,
   };
 }

@@ -44,6 +44,7 @@ const USAGE_HEADERS = [
   "city",
   "referrerHost",
   "sessionHash",
+  "visitorName",
 ];
 
 function jsonOut(obj) {

@@ -249,6 +249,20 @@ export function UsagePanel({ canEdit }: UsagePanelProps) {
                 </>
               )}
 
+              {summary.topVisitors.length > 0 && (
+                <>
+                  <h3>{u.visitorsTitle}</h3>
+                  <div className="research-usage-kv-list">
+                    {summary.topVisitors.map((visitor) => (
+                      <div key={visitor.name} className="research-usage-kv">
+                        <span>{visitor.name}</span>
+                        <strong>{visitor.views}</strong>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
+
               {summary.topReferrers.length > 0 && (
                 <>
                   <h3>{u.referrersTitle}</h3>
@@ -275,6 +289,7 @@ export function UsagePanel({ canEdit }: UsagePanelProps) {
                   <thead>
                     <tr>
                       <th>{u.colPath}</th>
+                      <th>{u.colVisitor}</th>
                       <th>{u.colLocation}</th>
                       <th>{u.localeTitle}</th>
                       <th>{u.deviceTitle}</th>
@@ -293,6 +308,7 @@ export function UsagePanel({ canEdit }: UsagePanelProps) {
                           <td dir="ltr" className="research-usage-mono">
                             {visit.path}
                           </td>
+                          <td>{visit.visitorName ?? "—"}</td>
                           <td dir="ltr" className="research-usage-mono">
                             {locationLabel}
                           </td>

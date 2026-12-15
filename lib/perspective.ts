@@ -15,6 +15,8 @@ function parentsOf(graph: FamilyGraph, id: string): Set<string> {
 }
 
 export const MY_PERSON_STORAGE_KEY = "family_tree_my_person_id";
+export const MY_PERSON_NAME_STORAGE_KEY = "family_tree_my_person_name";
+export const MY_PERSON_CHANGED_EVENT = "family-tree:my-person-changed";
 export const SUBMITTER_STORAGE_KEY = "family_tree_submitter_name";
 
 export function loadSavedSubmitter(): string {
@@ -63,6 +65,39 @@ export function saveMyPersonId(personId: string | null): void {
     } else {
       window.localStorage.removeItem(MY_PERSON_STORAGE_KEY);
     }
+  } catch {
+    // Ignore storage errors (private mode / quota)
+  }
+}
+
+/**
+ * Safely reads the user's selected "Who am I?" display name from localStorage.
+ */
+export function loadMyPersonName(): string | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem(MY_PERSON_NAME_STORAGE_KEY);
+    const trimmed = raw?.trim();
+    return trimmed ? trimmed : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Persists or clears the user's selected "Who am I?" display name in localStorage,
+ * and notifies active listeners (such as UsageTracker) in the current tab.
+ */
+export function saveMyPersonName(name: string | null): void {
+  if (typeof window === "undefined") return;
+  try {
+    const trimmed = name?.trim();
+    if (trimmed) {
+      window.localStorage.setItem(MY_PERSON_NAME_STORAGE_KEY, trimmed);
+    } else {
+      window.localStorage.removeItem(MY_PERSON_NAME_STORAGE_KEY);
+    }
+    window.dispatchEvent(new CustomEvent(MY_PERSON_CHANGED_EVENT));
   } catch {
     // Ignore storage errors (private mode / quota)
   }

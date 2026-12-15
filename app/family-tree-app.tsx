@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { BRAND } from "@/lib/brand";
 import { discoverMajorBranches } from "@/lib/branches";
-import { loadMyPersonId, resolveInitialFocusPerson, saveMyPersonId, saveSubmitter } from "@/lib/perspective";
+import { loadMyPersonId, loadMyPersonName, resolveInitialFocusPerson, saveMyPersonId, saveMyPersonName, saveSubmitter } from "@/lib/perspective";
 import { ageLabel, currentHebrewMonth, findPersonInGraph, formatBirthDate, isBirthdayInCurrentHebrewMonth, isEffectivelyDeceased, monthlyEvents, spouses, type FamilyGraph, type Person } from "@/lib/domain";
 import { parseLegacyViewParam, pathForTab, pathForView, viewModeFromPathname, type NavTab, type ViewMode } from "@/lib/routes";
 import { buildEffectiveGraph, computePersonPatch, type ChangeRequest } from "@/lib/changes";
@@ -2638,6 +2638,12 @@ export default function HomePage() {
 
     const urlPerson = urlPersonParam ? findPersonInGraph(graph, urlPersonParam) : null;
     const storedMe = myPersonId ?? loadMyPersonId();
+    if (storedMe && !loadMyPersonName()) {
+      const mePerson = graph.people.find(p => p.id === storedMe);
+      if (mePerson) {
+        saveMyPersonName(personName(mePerson, locale));
+      }
+    }
     const person = resolveInitialFocusPerson(graph, { urlPerson, myPersonId: storedMe });
     if (!person) return;
 
@@ -2950,12 +2956,14 @@ export default function HomePage() {
       const found = graph.people.find(p => p.id === nextId);
       if (found) {
         const display = personName(found, locale);
+        saveMyPersonName(display);
         saveSubmitter(display);
         setToastMessage(t.perspective.toastSetMe(display));
         setExplorerPersonId(found.id);
         if (viewMode === "canvas") requestMapFocus({ personId: found.id });
       }
     } else {
+      saveMyPersonName(null);
       setToastMessage(t.perspective.toastClearedMe);
     }
   };
