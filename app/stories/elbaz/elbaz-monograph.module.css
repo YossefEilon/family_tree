@@ -166,6 +166,9 @@
   padding: 0;
   box-shadow: var(--mono-shadow-sm);
   min-width: 0;
+  width: 100%;
+  max-width: 680px;
+  margin-inline: auto;
 }
 
 .heroMediaCol :global(.podlowski-figure) {
