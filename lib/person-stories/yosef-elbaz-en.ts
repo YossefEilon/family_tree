@@ -318,9 +318,9 @@ export const yosefElbazStoryEn: PersonStoryData = personStoryDataSchema.parse({
         source: '"Vayikach Amram" p. 148; family tree; Balouka/Geneanet databases',
       },
       {
-        topic: "1910–1911 (5671) Ghardaïa Ketubah — Witness Signature",
+        topic: "1911 (10 Elul 5671 / Sep 3, 1911) Ghardaïa Ketubah — Witness Signature",
         detail:
-          'Original Ghardaïa Ketubah (Ben-Zvi Institute KET 800) signed "Witness: Yosef Elbaz". Strong match of name, place, and era makes identification very probable; paleographic check of the scan is recommended due to multiple Elbaz branches in Ghardaïa',
+          'Original Ghardaïa Ketubah (Ben-Zvi Institute KET 800; groom Nissim ben Yitzhak Azoulay, bride Miriam bat Eliyahu ben Israel Partouche) signed "Witness: Yosef Elbaz" and "Yosef ben Yitach Chekroun". Strong match makes identification very probable; paleographic check is recommended due to multiple Elbaz branches in Ghardaïa',
         grade: "prob",
         gradeLabel: "Probable",
         source: "Ben-Zvi Institute / National Library of Israel (KET 800, NNL_YBZ990003021620205171)",
@@ -334,12 +334,12 @@ export const yosefElbazStoryEn: PersonStoryData = personStoryDataSchema.parse({
         source: '"Vayikach Amram" p. 148; bibliographic survey',
       },
       {
-        topic: "New Genealogical Lead: Link to the Sellam Family of Aflou",
+        topic: "Resolving the Rabbi Avraham Elbaz ↔ Sellam Family Link in Aflou",
         detail:
-          'In his Alsace-Lorraine archive testimony, Richard Sellam (son of Daoud Sellam of Aflou) calls Rabbi Avraham Elbaz "my uncle" (oncle) — pointing to a possible additional daughter of Rabbi Yosef who married into the Sellam family, or Rabbi Avraham marrying Daoud Sellam\'s sister',
-        grade: "lead",
-        gradeLabel: "Lead",
-        source: "Judaïsme d'Alsace et de Lorraine archive (Richard Sellam testimony)",
+          'Cross-referencing Richard Sellam\'s testimony (calling Rabbi Avraham "my uncle") with balouka.net (IND=19973, IND=13240) indicates Rabbi Avraham married Razala (Ghezala) Sellam (1916–2014), sister of David Daoud Sellam (1905–1992, d. Strasbourg); however, the live family tree records his second wife as Aziza — awaiting Strasbourg death certificates and confirmation from Rabbi Avraham\'s sons',
+        grade: "prob",
+        gradeLabel: "Probable",
+        source: "Judaïsme d'Alsace et de Lorraine archive; balouka.net (IND=19973, IND=13240); manual family chart",
       },
       {
         topic: "Exact Mount of Olives Plot & Row Number",
@@ -434,8 +434,8 @@ export const yosefElbazStoryEn: PersonStoryData = personStoryDataSchema.parse({
           text: 'It may be an internal generational distinction ("the Elder" / "the Old" vs. a younger Moshe), a phonetic/transliteration shift of a Maghrebi surname/laqab (such as Ouchen/Ashan/Ben-Yishai — noting the venerated shrine of Rabbi Musa ben Yishai near Demnate), or an echo of lineage memory linking to the famed 16th-century Moroccan Kabbalist Rabbi Moshe ben Maimon Elbaz (author of "Heikhal HaKodesh").',
         },
         {
-          bold: "Possible Family Tie to the Sellam Family of Aflou:",
-          text: 'In his Alsace-Lorraine archive testimony, Richard Sellam (son of Daoud Sellam, an Aflou communal leader and founder of the Schiltigheim community) refers to Rabbi Avraham Elbaz as "my uncle" (oncle). This points either to an additional daughter of Rabbi Yosef who married into the Sellam family or to Rabbi Avraham marrying Daoud Sellam\'s sister.',
+          bold: "Resolving the Tie to the Sellam Family of Aflou:",
+          text: 'In his Alsace-Lorraine archive testimony, Richard Sellam (son of Daoud Sellam, an Aflou communal leader and founder of the Schiltigheim community) refers to Rabbi Avraham Elbaz as "my uncle" (oncle). Cross-referencing balouka.net (IND=19973, IND=13240) strongly indicates Rabbi Avraham (1905–1991) married Razala (Ghezala) Sellam (1916–2014), sister of David Daoud Sellam (1905–1992, died in Strasbourg) — making him Richard\'s uncle by marriage, pending verification against his second wife "Aziza" in the live tree and Strasbourg death certificates.',
         },
       ],
     },

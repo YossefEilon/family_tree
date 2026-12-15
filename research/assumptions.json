@@ -11,7 +11,11 @@
       "elazar-elbaz-1936",
       "481d8d88-0209-49ad-8d06-6601689f7b34"
     ],
-    "storySlugs": ["najma-elbaz", "bentzion-elbaz", "avraham-nina-zenou"],
+    "storySlugs": [
+      "najma-elbaz",
+      "bentzion-elbaz",
+      "avraham-nina-zenou"
+    ],
     "evidenceFor": [
       "תעתיק מלא של תצלום מצבת נג׳מה בחלקת פוניבז׳ בבני ברק מאמת ישירות: 'מרת נג׳מה אלבז ע\"ה בת ה\"ה אברהם זנו ז\"ל ... נפ׳ כ\"א מנ׳ אב תשמ\"ב' (10.8.1982) כולל אקרוסטיכון נ־ג־מ־ה.",
       "מסורת המשפחה תואמת במלואה (שקולה למקור רשמי).",
@@ -43,7 +47,11 @@
       "481d8d88-0209-49ad-8d06-6601689f7b34",
       "nina-zenou-sebban"
     ],
-    "storySlugs": ["najma-elbaz", "bentzion-elbaz", "avraham-nina-zenou"],
+    "storySlugs": [
+      "najma-elbaz",
+      "bentzion-elbaz",
+      "avraham-nina-zenou"
+    ],
     "evidenceFor": [
       "תצלום מצבת נג׳מה מאמת בתיעוד ראשוני ישיר: 'בת ה\"ה אברהם זנו ז\"ל'.",
       "הצלבת 4 מקורות עצמאיים דרך הבן המשותף אליהו אלבז (–1956): dgordon מתעד Bentzion Elbaz 1892 × Zarika Zouka Zenou-Bihi 1899 → Eliaou (1913/–1956), הביטוח הלאומי מתעד את אליהו (26.2.1923–25.11.1956) כבן בן־ציון ונג׳מה, ו־balouka.net מתעד את זריקה זוקה (1899) כבת אברהם זנו־ביהי ונינה סבן־בבי.",
@@ -77,26 +85,31 @@
       "60c70add-70a8-4f2f-a193-b255a0a042d4",
       "caecd87a-f36b-4061-ba73-2cdd1b0683b4"
     ],
-    "storySlugs": ["bentzion-elbaz", "najma-elbaz", "avraham-nina-zenou"],
+    "storySlugs": [
+      "bentzion-elbaz",
+      "najma-elbaz",
+      "avraham-nina-zenou"
+    ],
     "evidenceFor": [
       "תעתיק מצבת נג׳מה (דוח 12.12.2026) קורא בבירור: 'בתה סעדה שנפטרה בה׳ אדר תשי\"ד בגיל כ\"ז שניהם קבורים באלג׳יריה', ומספק לראשונה את גילה (27, לידה ~1926–1927).",
       "מסורת המשפחה מציינת ה׳ באדר א׳ תשי\"ז (6.2.1957); גם תשי\"ד וגם תשי\"ז היו שנים מעוברות."
     ],
     "evidenceAgainst": [
-      "קיים פער של 3 שנים בין האות ד׳ (תשי\"ד 1954) לאות ז׳ (תשי\"ז 1957) הדורש בדיקה חזותית ישירה או תעודת פטירה מ־ANOM/נאנט."
+      "קיים פער של 3 שנים בין האות ד׳ (תשי\"ד 1954) לאות ז׳ (תשי\"ז 1957); שתי השנים היו מעוברות, ומצבת נג׳מה (1982) כבר מכילה טעות שנה עברית בהנצחת אליהו (תשט\"ז במקום תשי\"ז), ולכן דרושה תעודת פטירה מ־SCEC Nantes."
     ],
     "sourceIds": [
       "src-elbaz-bnei-brak-cemetery",
       "src-elbaz-anom-algeria",
       "src-elbaz-gdocs-deep-report-2026",
-      "src-zenou-gdocs-report-2026"
+      "src-zenou-gdocs-report-2026",
+      "src-elbaz-gdocs-archival-audit-2026"
     ],
     "nextSteps": [
-      "בדיקה חזותית חדה של האות ד׳/ז׳ על מצבת נג׳מה בחלקת פוניבז׳.",
-      "הזמנת רישום פטירה מאפלו (1954–1957) מנאנט / ANOM."
+      "בדיקה חזותית חדה של האות ד׳/ז׳ על מצבת נג׳מה בחלקת פוניבז׳ (BillionGraves 21058600).",
+      "הגשת שתי בקשות copie intégrale d'acte de décès ל־SCEC Nantes עבור Saada ELBAZ ו־Louise ELBAZ (הורים: Bension ELBAZ ו־Nedjma ZENOU; מקום: Aflou) לטווחים février–mars 1954 ו־février–mars 1957."
     ],
     "createdAt": "2026-12-11",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-15"
   },
   {
     "id": "asm-elbaz-004",
@@ -109,7 +122,10 @@
       "abraham-elbaz-rabbi",
       "elazar-elbaz-1936"
     ],
-    "storySlugs": ["bentzion-elbaz", "eliyahu-elbaz"],
+    "storySlugs": [
+      "bentzion-elbaz",
+      "eliyahu-elbaz"
+    ],
     "evidenceFor": [
       "עיתון Information Juive (15.12.1952, עמ׳ 6) מציין אותו כ־M. Bension ELBAZ (נשיא ה־Cultuelle באפלו, תואר אזרחי M. ולא Rabbin).",
       "תמלול מלא של ראיון בנו הרב אלעזר אלבז: 'לא היה רב. הוא היה ראש קהילה. כן. באפלו.' ומבחין בינו לבין אחיו רבי אברהם 'רב הקהילה'.",
@@ -141,7 +157,10 @@
       "saada-chelouche-elbaz",
       "rabbi-yosef-chelouche"
     ],
-    "storySlugs": ["yosef-elbaz", "bentzion-elbaz"],
+    "storySlugs": [
+      "yosef-elbaz",
+      "bentzion-elbaz"
+    ],
     "evidenceFor": [
       "עדות ישירה מדרגה ראשונה של הרב אלעזר אלבז בראיון המצולם (שקולה למקור רשמי), כולל היכרות אישית עם בית הרב יוסף וסעדה שלוש בירושלים בתקופת לימודיו במרכז הרב.",
       "תרשים המשפחה בספר 'ויקח עמרם' עמ׳ 148 מתעד את רבי משה־ישן, רבי יוסף, שלום אלבאז וסעדה שלוש.",
@@ -164,11 +183,15 @@
   {
     "id": "asm-elbaz-008",
     "title": "השוואה פלאוגרפית לכתובת גרדאיה תרע\"א (KET 800) ואיתור המהדורה הראשונה של 'סדר פסח ומילה'",
-    "statement": "חתימת העד 'יוסף אלבאז' בכתובת גרדאיה תרע״א (מכון בן־צבי KET 800) שייכת למקובל רבי יוסף אלבאז מדימנאת, ולמהדורת תוניס תרצ״ב ('שנית ע״י בני יוסף אלבאז') קדמה מהדורה ראשונה שטרם אותרה אונליין.",
+    "statement": "חתימת העד 'יוסף אלבאז' בכתובת גרדאיה מי׳ באלול תרע״א (3.9.1911, מכון בן־צבי KET 800, החתן נסים בן יצחק אזולאי והכלה מרים בת אליהו בן ישראל פרטוש) שייכת למקובל רבי יוסף אלבאז מדימנאת, ולמהדורת תוניס תרצ״ב של 'סדר פסח ומילה' (מערכת NLI 990013724000205171, מיקרופילם 131 F 2000, 'שנית ע״י בני יוסף אלבאז') קדמה מהדורה ראשונה שטרם אותרה אונליין.",
     "status": "open",
     "confidence": "prob",
-    "personIds": ["60756090-6629-4f88-a2d9-5ef24f4c0953"],
-    "storySlugs": ["yosef-elbaz"],
+    "personIds": [
+      "60756090-6629-4f88-a2d9-5ef24f4c0953"
+    ],
+    "storySlugs": [
+      "yosef-elbaz"
+    ],
     "evidenceFor": [
       "חפיפה מלאה של שם, מקום (גרדאיה) ותקופה (1910–1911) ומעמדו ההלכתי של רבי יוסף בקהילה.",
       "המילה 'שנית' בשער מהדורת תרצ״ב (אוצר ההגדות 3435) מוכיחה קיומה של מהדורה ראשונה."
@@ -180,14 +203,15 @@
       "src-elbaz-ketubah-ghardaia-1911",
       "src-elbaz-nli-ghardaia-piyyutim",
       "src-elbaz-otzar-hatorah-pesach-piyyut",
-      "src-elbaz-gdocs-yosef-report-2026"
+      "src-elbaz-gdocs-yosef-report-2026",
+      "src-elbaz-gdocs-archival-audit-2026"
     ],
     "nextSteps": [
-      "בדיקה פלאוגרפית של סריקת KET 800 במיזם 'כתיב' והשוואה להערות כתב ידו של רבי יוסף השמורות במשפחה.",
-      "עיון פיזי בחוברת 'סדר פסח ומילה' (תרצ״ב) בספרייה הלאומית לאיתור שמות בניו ורמזים למהדורה הראשונה."
+      "הורדת סריקת KET 800 (NNL_YBZ990003021620205171) במיזם 'כתיב' להשוואה פלאוגרפית מול הערות כתב ידו של רבי יוסף השמורות במשפחה.",
+      "עיון ישיר בסריקת שער מהדורת תרצ״ב של 'סדר פסח ומילה' (מערכת 990013724000205171, מיקרופילם 131 F 2000) לאיתור שמות הבנים ורמז לשנת המהדורה הראשונה."
     ],
     "createdAt": "2026-12-11",
-    "updatedAt": "2026-12-11"
+    "updatedAt": "2026-12-15"
   },
   {
     "id": "asm-elbaz-009",
@@ -203,7 +227,10 @@
       "esther-elbaz-avichzer",
       "saada-chelouche-elbaz"
     ],
-    "storySlugs": ["moshe-yashan-elbaz", "yosef-elbaz"],
+    "storySlugs": [
+      "moshe-yashan-elbaz",
+      "yosef-elbaz"
+    ],
     "evidenceFor": [
       "אותרה מצבת רבי יוסף אלבאז בהר הזיתים (כרטיס 67054, תצלום 67054.jpg, גוש חסידים חלקה אמצעית עליונה 7 שורה ז׳ קבר 8): 'בן משה ישן ועישה ז\"ל ... נלב\"ע ערב יום הכיפורים תרפ\"ח'.",
       "אותרה מצבת החכם שלום אלבאז בהר הזיתים (כרטיס 67730, גוש חסידים חלקת הרב פרדס שורה ה׳ קבר 10): 'כמה'ר שלום אלבאז ן' עישה נלב\"ע יד' סיון תרצא'.",
@@ -227,28 +254,38 @@
   },
   {
     "id": "asm-elbaz-010",
-    "title": "רמז גנאלוגי חדש: קשר משפחתי בין ענף רבי יוסף אלבאז לבית סלאם (Sellam) באפלו",
-    "statement": "בעדותו בארכיון יהדות אלזס־לורן מכנה רישאר סלאם (בן דאוד סלאם מאפלו) את הרב אברהם אלבז 'דודי' (oncle), מה שמצביע על בת נוספת של רבי יוסף שנישאה לבית סלאם או על נישואי הרב אברהם לאחות דאוד סלאם.",
-    "status": "open",
-    "confidence": "lead",
+    "title": "פענוח קשר הרב אברהם אלבז ↔ משפחת סלאם (רזאלה גזאלה סלאם מול עזיזה בעץ החי)",
+    "statement": "הצלבת עדות רישאר סלאם (בן דאוד סלאם מאפלו המכנה את הרב אברהם אלבז 'דודי') עם balouka.net (IND=19973, IND=13240) מזהה את רעיית הרב אברהם כ־Razala Ghezala SELLAM (BEN-LEFRATAS, 15.2.1916–2014), אחות David Daoud SELLAM (1905–1992, נפטר בשטרסבורג); ואולם בעץ החי (ע״פ התרשים הידני) רשומה אשתו השנייה ואם שלום כ'עזיזה' — נדרש אימות משטרסבורג ומבני הרב אברהם לפני כל מיזוג.",
+    "status": "investigating",
+    "confidence": "prob",
     "personIds": [
       "60756090-6629-4f88-a2d9-5ef24f4c0953",
-      "abraham-elbaz-rabbi"
+      "abraham-elbaz-rabbi",
+      "aziza-wife2-avraham-elbaz"
     ],
-    "storySlugs": ["yosef-elbaz"],
+    "storySlugs": [
+      "yosef-elbaz"
+    ],
     "evidenceFor": [
-      "עדות מפורשת של רישאר סלאם (3actes.htm, ארכיון אלזס־לורן)."
+      "עדות מפורשת של רישאר סלאם (3actes.htm, rb11-22.pdf, ארכיון אלזס־לורן) כי הרב אברהם אלבז הוא 'דודי' (oncle), משפחת סלאם גרה בביתו בשטרסבורג ב־1962, ואליהו אלבז הוא 'אחיינו של הרב אלבז'.",
+      "balouka.net (IND=19973, IND=13240, n1142.htm, evp3.htm) מתעד את הרב אברהם אלבז (1905–1991) כנשוי ל־Razala Ghezala SELLAM (1916–2014), אחות David Daoud SELLAM (1905–1992, נפטר בשטרסבורג), והורי Charles Shalom (1945).",
+      "נשללו בוודאות שני בני־השם David Daoud SELLAM שנפטרו ב־1948 (asc554.htm) וב־1949 (IND=12489)."
     ],
-    "evidenceAgainst": [],
+    "evidenceAgainst": [
+      "בעץ החי (ע״פ התרשים הידני src-elbaz-manual-chart-2026) אשתו השנייה של הרב אברהם ואם שלום רשומה כ'עזיזה' (aziza-wife2-avraham-elbaz), וטרם הוזמנו תעודות הפטירה הצרפתיות משטרסבורג."
+    ],
     "sourceIds": [
       "src-elbaz-alsace-zenou-sellam",
-      "src-elbaz-gdocs-yosef-report-2026"
+      "src-elbaz-gdocs-yosef-report-2026",
+      "src-elbaz-balouka-sellam-19973",
+      "src-elbaz-gdocs-archival-audit-2026"
     ],
     "nextSteps": [
-      "בדיקת רישומי משפחת הרב אברהם אלבז ודאוד סלאם ב־ANOM (אפלו/גרדאיה) ופנייה למשפחות."
+      "הזמנת copie intégrale d'acte de décès מעיריית שטרסבורג (Mairie de Strasbourg) עבור David (Daoud) SELLAM (1905–1992) ועבור Razala (Ghezala) ELBAZ née SELLAM (15.2.1916–2014).",
+      "בירור ישיר מול בני הרב אברהם אלבז בישראל לגבי הזיקה בין עזיזה לרזאלה (גזאלה) סלאם."
     ],
     "createdAt": "2026-12-11",
-    "updatedAt": "2026-12-11"
+    "updatedAt": "2026-12-15"
   },
   {
     "id": "asm-elbaz-011",
@@ -260,7 +297,10 @@
       "c7e3984a-4082-4c2a-901f-f5f6b8b10c6c",
       "60756090-6629-4f88-a2d9-5ef24f4c0953"
     ],
-    "storySlugs": ["avraham-nina-zenou", "yosef-elbaz"],
+    "storySlugs": [
+      "avraham-nina-zenou",
+      "yosef-elbaz"
+    ],
     "evidenceFor": [
       "עץ המשפחה המקורי ותרשים 'ויקח עמרם' עמ׳ 148 רושמים רחל זנו.",
       "תרשים משפחתי ידני (src-elbaz-manual-chart-2026) מאשר נישואי רחל אלבז ל'זנו' ואת שלושת ילדיהם: שלום זנו, גמרה זנו, וזלו/עלי זנו."
@@ -291,12 +331,15 @@
       "nina-zenou-sebban",
       "zenou-bihi-1820"
     ],
-    "storySlugs": ["avraham-nina-zenou"],
+    "storySlugs": [
+      "avraham-nina-zenou"
+    ],
     "evidenceFor": [
-      "התאמה מלאה בין balouka.net ל־estellechekroun ו־idelaporte; תאריך הלידה המדויק 1.12.1901 של בתם מזוזה (IND=14795) מעיד שמאגר balouka.net נשען על פנקסי הרבנות בגרדאיה מ־1898."
+      "התאמה מלאה בין balouka.net ל־estellechekroun ו־idelaporte; תאריך הלידה המדויק 1.12.1901 של בתם מזוזה (IND=14795) מעיד שמאגר balouka.net נשען על פנקסי הרבנות בגרדאיה מ־1898.",
+      "ביקורת 15.12.2026 אימתה שלושה סימולי ארכיון: ANA-Ghardaïa 343 (לצד תיקים 80, 337, 361), ANOM Oasis 87 ו־ANOM GGA 1H 85, והבהירה כי בגרדאיה לא היה מרשם אזרחי צרפתי סדיר לפני חוק 61-805 (28.7.1961)."
     ],
     "evidenceAgainst": [
-      "לא אותרו צילומי תעודות מקוריות אונליין; הכרטיס המלא של ביהי זנו (~1820) לא היה נגיש לסריקה ישירה."
+      "לא אותרו צילומי תעודות מקוריות אונליין; ב־IND=14763 נמצאה טעות הקלדה (1997 במקום 1897), התאריך 19.1.1930 לאברהם לא אותר במקורות, והסימול registre 11984 אינו קיים בקטלוגי ANOM/FranceArchives והוסר."
     ],
     "sourceIds": [
       "src-zenou-balouka-mzab",
@@ -304,15 +347,16 @@
       "src-zenou-stein-ana-ghardaia-343",
       "src-zenou-gdocs-report-2026",
       "src-zenou-ghardaia-onomastics-pdf-1895",
-      "src-brickwalls-gdocs-report-2026"
+      "src-brickwalls-gdocs-report-2026",
+      "src-elbaz-anom-franom-01531-shd-1h",
+      "src-elbaz-gdocs-archival-audit-2026"
     ],
     "nextSteps": [
-      "חיפוש ב־ANOM (Ghardaïa 1882–1905, כולל registre 11984 ל־1887 ו־Laghouat) אחר פטירת מרדכי לחיאני (1886), ביהי זנו (~1897) ומסעודה בת־עמר (1907).",
-      "הגשת בקשת עותק פטירה ל־SCEC בנאנט (מתחת לסף 100 שנה) עבור Abraham ZENOU (19.1.1930) ו־Nina SEBBAN (1935).",
-      "פנייה לחוקרי Geneanet ומנהלי balouka.net לבירור מקור הנתונים (פנקסי רבנות / מרשם 1962) ובדיקת תיקי ANOM Oasis 87, GGA 1H 85 ו־ANA-Ghardaïa 343."
+      "הגשת בקשת עותק פטירה ל־SCEC בנאנט עבור Abraham ZENOU (1930) ו־Nina SEBBAN (1935), ואימות מרשמי ANOM Ghardaïa המקוונים המוקדמים.",
+      "בדיקת תיקי ANA-Ghardaïa 343 ו־361 באלג׳יריה (באמצעות חוקר מקומי), לצד התיקים העקיפים ANOM Oasis 87 ו־GGA 1H 85."
     ],
     "createdAt": "2026-12-12",
-    "updatedAt": "2026-12-13"
+    "updatedAt": "2026-12-15"
   },
   {
     "id": "asm-elbaz-006",
@@ -320,8 +364,12 @@
     "statement": "בן־ציון אלבז עמד בקשר ישיר עם שליחי מחלקת העלייה בסוכנות היהודית יעקב חסן ורפאל בן גרא, שהעלו כ־40 משפחות מאפלו ב־1956–1958, ומשפחתו עלתה באמצע 1957 במסלול האופייני דרך מחנה Grand Arénas במרסיי.",
     "status": "open",
     "confidence": "prob",
-    "personIds": ["1a6bd34c-547f-468f-9562-79ebaf8f6a5c"],
-    "storySlugs": ["bentzion-elbaz"],
+    "personIds": [
+      "1a6bd34c-547f-468f-9562-79ebaf8f6a5c"
+    ],
+    "storySlugs": [
+      "bentzion-elbaz"
+    ],
     "evidenceFor": [
       "חפיפה גאוגרפית וכרונולוגית מלאה: חסן ובן גרא עברו לאלג׳יריה בסוף 1956 והעלו כ־40 משפחות דווקא מאפלו ב־1957–1958, בזמן שבן־ציון שימש נשיא הקהילה הרשמי ואירח שליחי עלייה."
     ],
@@ -330,14 +378,15 @@
     ],
     "sourceIds": [
       "src-elbaz-hassan-bengera-1958",
-      "src-elbaz-gdocs-deep-report-2026"
+      "src-elbaz-gdocs-deep-report-2026",
+      "src-elbaz-gdocs-archival-audit-2026"
     ],
     "nextSteps": [
-      "בדיקת הספר 'השניים שלא חזרו: יעקב חסן, רפאל בן־גרא' (הסוכנות היהודית, 1986).",
-      "הזמנת שאילתת רשימות עולים מ־1957 ותיקי מחלקת העלייה באלג׳יריה (1956–1958) מהארכיון הציוני המרכזי (CZA) תחת הכתיב Bension Elbaz."
+      "עיון בספר 'השניים שלא חזרו: יעקב חסן, רפאל בן־גרא' (הסוכנות היהודית, 1986) וב'מנהגי גרדאיה' (2022, עמ׳ 430–435).",
+      "הזמנת שאילתת רשימות עולים (מאי–אוגוסט 1957, דרך Grand Arénas מרסיי לנמל חיפה) ותיקי מחלקת העלייה באלג׳יריה (1956–1958) מהארכיון הציוני המרכזי (CZA) תחת הכתיבים Bension / Benzion / Ben Zion ELBAZ, Nedjma / Zarika ELBAZ, Anna (Partouche) ו־Elazar ELBAZ."
     ],
     "createdAt": "2026-12-11",
-    "updatedAt": "2026-12-11"
+    "updatedAt": "2026-12-15"
   },
   {
     "id": "asm-elbaz-007",
@@ -349,10 +398,13 @@
       "a7b8534c-3aa2-46ff-871e-c23188b33393",
       "1a6bd34c-547f-468f-9562-79ebaf8f6a5c"
     ],
-    "storySlugs": ["eliyahu-elbaz", "bentzion-elbaz"],
+    "storySlugs": [
+      "eliyahu-elbaz",
+      "bentzion-elbaz"
+    ],
     "evidenceFor": [
-      "שתי עדויות יוצאי אפלו באלזס (אמיל זנו ורישאר סלם) מאשרות את הרצח בחנות ואת ההקשר המקומי של מלחמת סיני.",
-      "מתועדת פעילות FLN חריפה בגזרה (מארב גדוד מוראד 2–3.10.1956, מחנה עצירים באפלו ומבצע צרפתי בדצמבר 1956)."
+      "שתי עדויות יוצאי אפלו באלזס (אמיל זנו ורישאר סלם) מאשרות את הרצח בחנות ואת ההקשר המקומי של מלחמת סיני, ודיווח בזמן אמת הופיע ב'מעריב' (4.12.1956: 'נרצח יהודי בהרי האטלס').",
+      "מתועדת פעילות FLN חריפה בגזרה (מארב גדוד מוראד 2–3.10.1956, Centre d'hébergement d'Aflou ב־FRANOM_01402, והפיכת אפלו לקומונה עצמאית ב־4.12.1956)."
     ],
     "evidenceAgainst": [
       "עיתוני אוראן מנובמבר–דצמבר 1956 (L'Écho d'Oran, Oran Républicain) ומברקי הנציבות ב־ANOM אינם סרוקים בטקסט מלא אונליין."
@@ -360,14 +412,17 @@
     "sourceIds": [
       "src-elbaz-alsace-zenou-sellam",
       "src-elbaz-anom-franom-01402",
-      "src-elbaz-harug-malchut-2020"
+      "src-elbaz-harug-malchut-2020",
+      "src-elbaz-anom-franom-01531-shd-1h",
+      "src-elbaz-bnf-echo-oran-1956",
+      "src-elbaz-gdocs-archival-audit-2026"
     ],
     "nextSteps": [
-      "הזמנת בדיקה בארכיון ANOM בתיק FRANOM_01402 (Télégrammes à l'arrivée, נובמבר–דצמבר 1956) ובתיקי Culte israélite.",
-      "בדיקת מיקרופילם של L'Écho d'Oran ו־Oran Républicain (26.11–10.12.1956) בספרייה הלאומית של צרפת (BnF)."
+      "הזמנת בדיקה בארכיון ANOM בחטיבת FRANOM_01402 (Télégrammes à l'arrivée nov/déc 1956, Relations sous-préfet d'Aflou / commandant de secteur, Culte israélite) ובסדרה 1H של SHD ונסן (סעיף 107 Secteurs d'Aflou).",
+      "הזמנת שכפול מרחוק ב־BnF (Tolbiac) ממיקרופילם MFILM JO-13582 של L'Écho d'Oran וממיקרופילם Oran Républicain לתאריכים 26.11–10.12.1956."
     ],
     "createdAt": "2026-12-11",
-    "updatedAt": "2026-12-11"
+    "updatedAt": "2026-12-15"
   },
   {
     "id": "asm-eissenstat-001",
@@ -375,13 +430,19 @@
     "statement": "ברנרד אייזנשטט הגיש עבודת דוקטורט בהיסטוריה באוניברסיטת קנזס בשנת 1967, וייתכן ששמו העברי היה ברוך/בערל (בדומה לאחיו פול — פנחס).",
     "status": "open",
     "confidence": "lead",
-    "personIds": ["eissenstat-bernard-1927"],
-    "storySlugs": ["bernard-eissenstat"],
+    "personIds": [
+      "eissenstat-bernard-1927"
+    ],
+    "storySlugs": [
+      "bernard-eissenstat"
+    ],
     "evidenceFor": [
       "שנת קבלת הדוקטורט (1967) ופרסומיו האקדמיים ב־OSU מאומתים."
     ],
     "evidenceAgainst": [],
-    "sourceIds": ["src-eissenstat-ku-1967"],
+    "sourceIds": [
+      "src-eissenstat-ku-1967"
+    ],
     "nextSteps": [
       "חיפוש בקטלוג ProQuest Dissertations ובספריית אוניברסיטת קנזס.",
       "בירור עם בניו (אריק, אדמונד ואוורט) לגבי שמו העברי ומקום שירותו בצבא (1946–1948)."
@@ -395,8 +456,12 @@
     "statement": "זלמן דוד פודלובסקי נולד ב־13.09.1893 בטומשוב מזובייצקי ונפטר ב־10.06.1970 בניו יורק (הספד ב\"פארווערטס\" ב־13.06.1970); נותר לאתר את סריקת ההספד, את חלקת הארבעטער רינג שבה נטמן ואת זהות בן־הדוד בברוקלין וה\"אח\" Reiter מסנט לואיס.",
     "status": "investigating",
     "confidence": "ok",
-    "personIds": ["pudlowski-zalman"],
-    "storySlugs": ["zalman-pudlowski"],
+    "personIds": [
+      "pudlowski-zalman"
+    ],
+    "storySlugs": [
+      "zalman-pudlowski"
+    ],
     "evidenceFor": [
       "תאריך הלידה 13.09.1893 אומת ב־SSDI (AncientFaces, ברונקס, NY), והלידה בטומשוב מזובייצקי אומתה ברשימת קובה #262 ובמניפסט סן פרנסיסקו (SS President Pierce, 29.03.1941, NARA M1410 roll 368).",
       "הספד ב\"פארווערטס\" מ־13.06.1970 קבע את תאריך הפטירה 10.06.1970 ואת פעילותו בארבעטער רינג ובבונד."
@@ -424,8 +489,13 @@
     "statement": "תאריך הלידה של הרש מנדל אומת כ־15.05.1920 (SSDI), ומכתבו ל\"פארווערטס\" (O.22/5595116) מופיע ב־EHRI תחת Stutthof camp; נותר להשלים את סריקת המכתב, תחנות הגלות בסיביר ומקום קבורתו המדויק בישראל.",
     "status": "investigating",
     "confidence": "ok",
-    "personIds": ["pudlowski-hersh-mendel-1920", "pudlowski-rivka"],
-    "storySlugs": ["hersh-mendel-pudlowski"],
+    "personIds": [
+      "pudlowski-hersh-mendel-1920",
+      "pudlowski-rivka"
+    ],
+    "storySlugs": [
+      "hersh-mendel-pudlowski"
+    ],
     "evidenceFor": [
       "תמלול SSDI (AncientFaces) אימת את תאריך הלידה 15.05.1920; פער היום בפטירה (13 מול 14.07.2008) מוסבר בפטירה לאחר שקיעה.",
       "תיק O.22/5595116 ביד ושם מקוטלג ב־EHRI תחת מילת המפתח Stutthof camp (ehri_terms-843)."
@@ -451,8 +521,16 @@
     "statement": "הקרוב 'אח, Reiter' (6409 Enright Ave, St. Louis, MO) ברשימת קובה של זלמן הוא מועמד מרכזי לשם נעוריה של רחל מפיוטרקוב, ותצלום AJA (MS-361, Box J1, item 87), תצלום יד ושם ואוטוביוגרפיית YIVO #532 (1939) עשויים להשלים את הפרטים על רחל ורבקה.",
     "status": "open",
     "confidence": "lead",
-    "personIds": ["pudlowski-rachel", "pudlowski-rivka", "pudlowski-zalman", "pudlowski-hersh-mendel-1920"],
-    "storySlugs": ["zalman-pudlowski", "hersh-mendel-pudlowski"],
+    "personIds": [
+      "pudlowski-rachel",
+      "pudlowski-rivka",
+      "pudlowski-zalman",
+      "pudlowski-hersh-mendel-1920"
+    ],
+    "storySlugs": [
+      "zalman-pudlowski",
+      "hersh-mendel-pudlowski"
+    ],
     "evidenceFor": [
       "במשפחת משה אליעזר לא היה אח בשם Reiter, ולכן 'brother' ברשימת קובה #262 מצביע ככל הנראה על גיס (אחי רחל או בעל אחות).",
       "אוטוביוגרפיית Yugfor #532 (1939, פיוטרקוב) נכתבה בשנה שבה הרש מנדל למד בגימנסיה בפיוטרקוב ורבקה הייתה פעילה צעירה."
@@ -480,8 +558,14 @@
     "statement": "לאחר שאינדקס המוזיאון היהודי במילווקי אימת באופן בלתי־תלוי את לידת חנה פערל בלודז׳ (20.11.1923), הפער של 23 חודשים מול Chana Perla באקטה 3300 (17.12.1921 — אף הוא באמצע כסלו) מוסבר כנראה כ'הצערה' בשנתיים או כמשפחה מקבילה בלודז׳.",
     "status": "investigating",
     "confidence": "prob",
-    "personIds": ["pudlowski-chana-perl-1923", "friedman-david-lodz", "friedman-mariem-braun"],
-    "storySlugs": ["hersh-mendel-pudlowski"],
+    "personIds": [
+      "pudlowski-chana-perl-1923",
+      "friedman-david-lodz",
+      "friedman-mariem-braun"
+    ],
+    "storySlugs": [
+      "hersh-mendel-pudlowski"
+    ],
     "evidenceFor": [
       "התאמה מלאה בין SS-5 (1952) למאגר מילווקי (1998) לגבי לודז׳ ו־20.11.1923.",
       "שלילת Dawid Frydman מסטאשוב (חתן וולוול פרידמן) ושלילת Marjem Brawin (אשת Józef מראדום)."
@@ -506,8 +590,15 @@
     "statement": "פרידה פודלובסקי (נפ׳ 15.03.1998, הדרום) וברוניסלבה פודלובסקי (נפ׳ 27.10.1994) מועמדות לבדיקה כנשותיהם השניות של לייב (נפ׳ 02.08.1972) ואלימלך (נפ׳ 08.05.1972); במקביל זוהו עוגני בלחטוב: Ajzen Abram (בית 236), Pudłowska Chana (בית 155) ו־Mojsze Symcha Pudłowski (1936).",
     "status": "open",
     "confidence": "lead",
-    "personIds": ["pudlowski-melech", "pudlowski-leibl-1899", "ajzen-avraham", "ajzen-fajga-1900"],
-    "storySlugs": ["zalman-pudlowski"],
+    "personIds": [
+      "pudlowski-melech",
+      "pudlowski-leibl-1899",
+      "ajzen-avraham",
+      "ajzen-fajga-1900"
+    ],
+    "storySlugs": [
+      "zalman-pudlowski"
+    ],
     "evidenceFor": [
       "אלימלך, לייב ופרידה קבורים כולם בבית העלמין הדרום (חולון–בת ים), וברוניסלבה רשומה באינדקס Evel צמוד לאלימלך.",
       "השם שמחה ב־Mojsze Symcha Pudłowski (1936, USHMM 36222) עשוי להיקרא על שם הסב שמחה גלזר."
@@ -541,7 +632,9 @@
       "glaezer-rivka",
       "tomaszower-rochel-glaezer"
     ],
-    "storySlugs": ["zalman-pudlowski"],
+    "storySlugs": [
+      "zalman-pudlowski"
+    ],
     "evidenceFor": [
       "לישקוביץ שבמחוז לוביץ׳ הייתה קהילה יהודית בת 500–600 נפש עם ריכוז מתמשך של השם Pudłowski, בין ורשה/גור ללודז׳ וטומשוב.",
       "וולבוז׳ שוכנת בין טומשוב לפיוטרקוב ובה רשומים Pudłowski בני דורו המדויק של שלמה זלמן."
@@ -664,7 +757,10 @@
       "eissenstat-lena",
       "rogachefsky-nathan-1890"
     ],
-    "storySlugs": ["paul-eissenstat", "bernard-eissenstat"],
+    "storySlugs": [
+      "paul-eissenstat",
+      "bernard-eissenstat"
+    ],
     "evidenceFor": [
       "תעתיקי Mount Hope Range 9a/9c ולוחות Beth Sholom מאמתים שנות חיים (אנה 1867–1951, הארי 1895–1962, ג׳ייקוב 1892–7.4.1955) ואת סמן [Hebrew] אצל הארי, ויליאם, מרסיה, לינה ונתן.",
       "פאריצ׳י סמוכה למחוז רוגצ׳וב ומהווה מרכז חב״ד התואם ל־Nusach Ari."
@@ -698,7 +794,10 @@
       "rubin-isadore",
       "eissenstat-nellie-1900"
     ],
-    "storySlugs": ["paul-eissenstat", "bernard-eissenstat"],
+    "storySlugs": [
+      "paul-eissenstat",
+      "bernard-eissenstat"
+    ],
     "evidenceFor": [
       "טבלת ראדושקוביץ׳ מאמתת את אשכול השמות והגילאים (Peretz 1905, Abram 1907, Neche/Berl/Jankel 1910).",
       "מדריכי רוצ׳סטר 1931–1943 מאמתים את Abram & Annie Rubin עם Isadore ו־Jacob ב־33/18/31 Thomas St. (סמוך ל־50 Pryor St., תיקון ל־50 Hyer St.)."
@@ -731,7 +830,9 @@
       "kader-leib",
       "kader-beylya-chasya-1844"
     ],
-    "storySlugs": ["paul-eissenstat"],
+    "storySlugs": [
+      "paul-eissenstat"
+    ],
     "evidenceFor": [
       "תעתיק מצבות Stone Road מאמת ממקור ראשוני את שלושת התאריכים (1851–1916, 1856–1940, 1890–1928) ומוכיח שזאב נפטר במדינת ניו יורק.",
       "קיום פרופיל Geni 6000000005953491022 וציטוט פומפיאן 1887 אומת ישירות."
@@ -762,24 +863,30 @@
       "60756090-6629-4f88-a2d9-5ef24f4c0953",
       "moshe-yeshan-elbaz-jr"
     ],
-    "storySlugs": ["moshe-yashan-elbaz", "yosef-elbaz"],
+    "storySlugs": [
+      "moshe-yashan-elbaz",
+      "yosef-elbaz"
+    ],
     "evidenceFor": [
-      "מצבת רבי יוסף בהר הזיתים (67054) חקוקה 'בן משה ישן ועישה ז\"ל', ונינו הרב אלעזר אלבז מעיד 'רבי משה ישן'."
+      "מצבת רבי יוסף בהר הזיתים (67054) חקוקה 'בן משה ישן ועישה ז\"ל', ונינו הרב אלעזר אלבז מעיד 'רבי משה ישן'.",
+      "מאמר פרופ׳ אליעזר בשן ('יהודי דמנאת על פי תעודות חדשות', ברית 30) מצטט עדות ממהומות דימנאת (~1884–1885) בדבר 'פריחה בת משה אלבאז' — ראיה ראשונית לקיום אב בשם משה אלבאז בדימנאת (בכפוף לגדר אי־מיזוג)."
     ],
     "evidenceAgainst": [
       "טרם אותר אזכור מרוקאי עצמאי של 'רבי משה ישן' במאגרי NLI, כתיב, מלכי רבנן או ארזי הלבנון."
     ],
     "sourceIds": [
       "src-elbaz-gdocs-moshe-yashan-report-2026",
-      "src-elbaz-mount-olives-67054-67730"
+      "src-elbaz-mount-olives-67054-67730",
+      "src-elbaz-bashan-demnate-freiha",
+      "src-elbaz-gdocs-archival-audit-2026"
     ],
     "nextSteps": [
       "תשאול הרב בן־ציון (בן הרב אלעזר) אלבז ואליהו ושמעון בני רבי עמרם צבאן על פשר 'ישן' ואופן שחזור מצבת 67054.",
       "צילום הערות היד של רבי יוסף אלבאז ו'הליקוטים' של רבי אברהם בחיפוש אחר חתימת בעלות ('יוסף ב\"ר משה...').",
-      "עיון בספר 'מר דרור' (תשע״ח, מבוא פרק ב׳ על חכמי דימנאת ובית הקברות), במאמרי א. בשן (ברית 30, 36) וב'מלכי ישורון' (תש״ס)."
+      "עיון בספר 'מר דרור' (תשע״ח, מבוא פרק ב׳), 'מלכי ישורון' (תש״ס), וב־Bulletin de l'AIU (1884–1886) לבדיקת זיקה אפשרית ל'פריחה בת משה אלבאז'."
     ],
     "createdAt": "2026-12-13",
-    "updatedAt": "2026-12-13"
+    "updatedAt": "2026-12-15"
   },
   {
     "id": "asm-elbaz-015",
@@ -793,24 +900,29 @@
       "esther-elbaz-avichzer",
       "saada-chelouche-elbaz"
     ],
-    "storySlugs": ["moshe-yashan-elbaz", "yosef-elbaz"],
+    "storySlugs": [
+      "moshe-yashan-elbaz",
+      "yosef-elbaz"
+    ],
     "evidenceFor": [
-      "מאמר אשואל ועובדיה (תשפ״ה) וכרטיסי ח״ק המערבית בהר המנוחות מאמתים את אסתר אביכזיר ואת בתה סעדה שלוש."
+      "מאמר אשואל ועובדיה (תשפ״ה) וכרטיסי ח״ק המערבית בהר המנוחות מאמתים את אסתר אביכזיר ואת בתה סעדה שלוש.",
+      "ששת האחים הנוספים של רבי יוסף מתועדים ישירות בספר 'ויקח עמרם' עמ׳ 148 ונשמרים בעץ החי (ללא קבלת Saada ELBAZ או שנת 1834 מ־balouka.net)."
     ],
     "evidenceAgainst": [
-      "חיבורי משפחת שלוש (אמת לדוד תשע״ז עמ׳ 57; זכור לאברהם תשפ״א עמ׳ 11) אינם זמינים בטקסט מלא ברשת, ורשומת balouka.net אינה מציינת את עישה או דימנאת."
+      "חיבורי משפחת שלוש (אמת לדוד תשע״ז עמ׳ 57; זכור לאברהם תשפ״א עמ׳ 11) אינם זמינים ברשת; רשומת balouka.net IND=5703 סובלת משיבוש פנימי (רושמת את ELBAZ Abraham כאח של עצמו ואינה מכירה את עישה או דימנאת); ודפדוף ויזואלי מלא ב'דואר היום' (7–13.10.1927 ו־31.5–8.6.1931) וחיפושי JPress הניבו 0 תוצאות."
     ],
     "sourceIds": [
       "src-elbaz-har-hamenuchot-chelouche-avichzer",
       "src-elbaz-jpress-balouka-5759-check-2026",
-      "src-elbaz-gdocs-moshe-yashan-report-2026"
+      "src-elbaz-gdocs-moshe-yashan-report-2026",
+      "src-elbaz-gdocs-archival-audit-2026"
     ],
     "nextSteps": [
       "בדיקת ספרייה ב'אמת לדוד' (תשע״ז עמ׳ 57), 'זכור לאברהם' (תשפ״א עמ׳ 11), ילוז (תרצ״ד עמ׳ כא) ועובדיה (תש״ע עמ׳ 178).",
-      "השוואת רשומת balouka.net IND=5759/5703 מול רישומי Geneanet של גרדאיה ודפדוף ויזואלי ב־JPress (הארץ, דבר, קול ישראל 1927 ו־1931)."
+      "דפדוף ויזואלי עמוד־אחר־עמוד ב'הארץ', 'דבר' ו'קול ישראל' (7–16.10.1927 ו־31.5–8.6.1931) ב־JPress (עקב OCR לקוי), והזמנת תמצית רישום מורחבת לאסתר אביכזיר (נפ׳ 25.1.1965)."
     ],
     "createdAt": "2026-12-13",
-    "updatedAt": "2026-12-13"
+    "updatedAt": "2026-12-15"
   },
   {
     "id": "asm-burial-001",
@@ -818,7 +930,9 @@
     "statement": "רשומת בית העלמין הדרום (גוש 24, אזור 1, שורה 34, מקום 1א, תאריך קבורה רשום 01/01/2000) שייכת ליצחק רחימי (rahimi-yitzhak-1913) שנפטר בכ״ב בטבת תש״ס (31.12.1999).",
     "status": "open",
     "confidence": "prob",
-    "personIds": ["rahimi-yitzhak-1913"],
+    "personIds": [
+      "rahimi-yitzhak-1913"
+    ],
     "storySlugs": [],
     "evidenceFor": [
       "כ״ב בטבת תש״ס חל ב-31.12.1999 (ערב שבת), כך שקבורה ביום 01/01/2000 או רישום בתאריך זה תואמים כרונולוגית במדויק."
@@ -826,7 +940,9 @@
     "evidenceAgainst": [
       "נדרש אימות של שם האב / גיל על המצבה או ברשומת חברה קדישא לפני עדכון סופי בעץ."
     ],
-    "sourceIds": ["src-burial-evel-hadarom-2026"],
+    "sourceIds": [
+      "src-burial-evel-hadarom-2026"
+    ],
     "nextSteps": [
       "בדיקת שם האב ונוסח המצבה בכרטיס גוש 24, אזור 1, שורה 34, מקום 1א ושליחת ChangeRequest לאחר האימות."
     ],
@@ -839,7 +955,9 @@
     "statement": "בתעתיק המצבה ב-Stone Road Cemetery מופיעה שנת הפטירה 1916 עבור זאב גורדון (gordon-zeev), בעוד שבעץ המשפחה רשומה שנת 1918.",
     "status": "open",
     "confidence": "lead",
-    "personIds": ["gordon-zeev"],
+    "personIds": [
+      "gordon-zeev"
+    ],
     "storySlugs": [],
     "evidenceFor": [
       "תעתיק Monroe County GenWeb ל-Stone Road Cemetery מציין 1916."
@@ -847,7 +965,9 @@
     "evidenceAgainst": [
       "נתון העץ הקיים מציין 1918; טרם נבדק צילום המצבה או תעודת פטירה של מדינת ניו יורק."
     ],
-    "sourceIds": ["src-burial-monroe-genweb-2026"],
+    "sourceIds": [
+      "src-burial-monroe-genweb-2026"
+    ],
     "nextSteps": [
       "בדיקת תעודת פטירה בניו יורק (1916–1918) או צילום מצבה ב-Find a Grave ל-Stone Road Cemetery."
     ],
@@ -860,15 +980,21 @@
     "statement": "בתמונת המצבה של המשפחה בבית העלמין בבני ברק נראית מצבה סמוכה שעשויה להיות מצבתו של בן־ציון אלבז (1892–1974), ודרושה בדיקת צילום ברור או כרטיס חלקה ממוקד.",
     "status": "open",
     "confidence": "lead",
-    "personIds": ["1a6bd34c-547f-468f-9562-79ebaf8f6a5c"],
-    "storySlugs": ["bentzion-elbaz"],
+    "personIds": [
+      "1a6bd34c-547f-468f-9562-79ebaf8f6a5c"
+    ],
+    "storySlugs": [
+      "bentzion-elbaz"
+    ],
     "evidenceFor": [
       "בן־ציון אלבז קבור באותו מתחם משפחתי בבני ברק שבו נקברו בני המשפחה."
     ],
     "evidenceAgainst": [
       "טרם אומת הכיתוב המלא על המצבה הסמוכה."
     ],
-    "sourceIds": ["src-elbaz-bnei-brak-cemetery"],
+    "sourceIds": [
+      "src-elbaz-bnei-brak-cemetery"
+    ],
     "nextSteps": [
       "בדיקת כיתוב המצבה הסמוכה בתמונות בני ברק או איתור כרטיס הקבר המדויק ב-GraveZ / ח״ק תל אביב."
     ],

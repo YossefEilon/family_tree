@@ -927,5 +927,91 @@
     "storySlugs": [],
     "notes": "מאמת את מיקום הציון באוהל החיד״א והרב מרדכי אליהו בהר המנוחות, ירושלים.",
     "tags": ["burials", "har-hamenuchot", "eliyahu"]
+  },
+  {
+    "id": "src-elbaz-gdocs-archival-audit-2026",
+    "title": "דוח מחקר גנאלוגי וארכיוני מעמיק: ענף אלבז–זנו (דימנאת, גרדאיה, אפלו, ירושלים וצרפת)",
+    "kind": "other",
+    "archive": "Google Docs (מחקר עומק 15.12.2026)",
+    "date": "2026-12-15",
+    "url": "https://docs.google.com/document/d/1-kKJE_AF8ryPTU2vI78WYHnd9U_e_1hQtQvZfQam9Ho/edit",
+    "personIds": [
+      "36107051-6bd9-4023-8519-476a39bce9e2",
+      "60756090-6629-4f88-a2d9-5ef24f4c0953",
+      "shalom-elbaz-sr",
+      "esther-elbaz-avichzer",
+      "1a6bd34c-547f-468f-9562-79ebaf8f6a5c",
+      "60c70add-70a8-4f2f-a193-b255a0a042d4",
+      "481d8d88-0209-49ad-8d06-6601689f7b34",
+      "nina-zenou-sebban",
+      "a7b8534c-3aa2-46ff-871e-c23188b33393",
+      "caecd87a-f36b-4061-ba73-2cdd1b0683b4",
+      "abraham-elbaz-rabbi"
+    ],
+    "storySlugs": [
+      "moshe-yashan-elbaz",
+      "yosef-elbaz",
+      "avraham-nina-zenou",
+      "bentzion-elbaz",
+      "eliyahu-elbaz",
+      "najma-elbaz"
+    ],
+    "notes": "דוח ביקורת ארכיונית בשלושת צירי אלבז–זנו: אימות 3 מ־4 סימולי גרדאיה ופסילת registre 11984, פענוח קשר הרב אברהם אלבז ↔ סלאם, עדות 'פריחה בת משה אלבאז' אצל פרופ׳ בשן, ביקורת balouka.net IND=5703/5759, פירוט KET 800, דפדוף דואר היום ב־JPress ומדריך הזמנות לא־מקוונות.",
+    "tags": ["elbaz", "zenou", "sellam", "demnate", "ghardaia", "aflou", "deep-research"]
+  },
+  {
+    "id": "src-elbaz-bashan-demnate-freiha",
+    "title": "פרופ׳ אליעזר בשן — 'יהודי דמנאת על פי תעודות חדשות' (ברית 30, מורשת יהדות מרוקו): עדות 'פריחה בת משה אלבאז'",
+    "kind": "book",
+    "archive": "כתב העת 'ברית' 30 / פורטל מורשת יהדות מרוקו",
+    "date": "2019",
+    "url": "https://moreshet-morocco.com/2019/03/11/%D7%90%D7%9C%D7%99%D7%A2%D7%96%D7%A8-%D7%91%D7%A9%D7%9F-%D7%99%D7%94%D7%95%D7%93%D7%99-%D7%93%D7%9E%D7%A0%D7%90%D7%AA-%D7%A2%D7%9C-%D7%A4%D7%99-%D7%AA%D7%A2%D7%95%D7%93%D7%95%D7%AA-%D7%97%D7%93%D7%A9/",
+    "personIds": ["36107051-6bd9-4023-8519-476a39bce9e2"],
+    "storySlugs": ["moshe-yashan-elbaz"],
+    "notes": "מצטט עדות ממהומות דימנאת (~1884–1885) בדבר 'פריחה בת משה אלבאז' שנמלטה למקום קדוש — קצה חוט ראשוני לקיום אב בשם משה אלבאז בדימנאת, טעון בדיקה מול Bulletin de l'AIU (1884–1886) לפני כל זיהוי עם רבי משה 'ישן'.",
+    "tags": ["elbaz", "demnate", "bashan", "aiu", "primary-source"]
+  },
+  {
+    "id": "src-elbaz-balouka-sellam-19973",
+    "title": "balouka.net (IND=19973, IND=13240, n1142.htm, evp3.htm) — קשר הרב אברהם אלבז ↔ רזאלה (גזאלה) ודאוד סלאם",
+    "kind": "web",
+    "archive": "FAMILLE BALOUKA (balouka.net)",
+    "date": "2014",
+    "url": "http://www.balouka.net/fiche.htm?IND=19973",
+    "personIds": ["abraham-elbaz-rabbi"],
+    "storySlugs": ["yosef-elbaz"],
+    "notes": "מתעד את נישואי הרב אברהם אלבז (1905–1991) ל־Razala Ghezala SELLAM (BEN-LEFRATAS) (15.2.1916–2014), אחות David Daoud SELLAM (1905–1992, נפטר בשטרסבורג, אבי רישאר סלאם). מקור משני המסביר את עדות רישאר סלאם, אך טעון אימות מול עזיזה בעץ החי ותעודות פטירה בשטרסבורג.",
+    "tags": ["elbaz", "sellam", "strasbourg", "aflou", "balouka"]
+  },
+  {
+    "id": "src-elbaz-anom-franom-01531-shd-1h",
+    "title": "ANOM FRANOM_01531 (אפלו 1922–1960), SHD סדרה 1H (Secteurs d'Aflou) ו־ANOM Oasis 87 / GGA 1H 85",
+    "kind": "archive_record",
+    "archive": "ANOM (Aix-en-Provence) / SHD (Vincennes)",
+    "date": "1882–1960",
+    "url": "https://recherche-anom.culture.gouv.fr/archive/fonds/FRANOM_01531/n:100",
+    "personIds": [
+      "1a6bd34c-547f-468f-9562-79ebaf8f6a5c",
+      "a7b8534c-3aa2-46ff-871e-c23188b33393",
+      "481d8d88-0209-49ad-8d06-6601689f7b34"
+    ],
+    "storySlugs": ["bentzion-elbaz", "eliyahu-elbaz", "avraham-nina-zenou"],
+    "notes": "סימולי ארכיון צרפתיים מאומתים: FRANOM_01531 (פיצול Annexe d'Aflou טרום־1923 ו־Commune mixte מ־1.1.1923), SHD 1H (סעיף 107 Secteurs d'Aflou, אינוונטר SHDGR_REP_1H_1091_A_4881_T2_1.pdf), ANOM Oasis 87 (ark:/61561/226564.3766784) ו־ANOM GGA 1H 85.",
+    "tags": ["elbaz", "zenou", "anom", "shd", "aflou", "ghardaia"]
+  },
+  {
+    "id": "src-elbaz-bnf-echo-oran-1956",
+    "title": "BnF MFILM JO-13582 — עיתון L'Écho d'Oran (נובמבר–דצמבר 1956, מיקרופילם)",
+    "kind": "archive_record",
+    "archive": "Bibliothèque nationale de France (BnF, Tolbiac)",
+    "date": "1956-11 / 1956-12",
+    "url": "https://catalogue.bnf.fr/ark:/12148/cb32759772v",
+    "personIds": [
+      "a7b8534c-3aa2-46ff-871e-c23188b33393",
+      "1a6bd34c-547f-468f-9562-79ebaf8f6a5c"
+    ],
+    "storySlugs": ["eliyahu-elbaz", "bentzion-elbaz"],
+    "notes": "סימול המיקרופילם המדויק ב־BnF (Tolbiac) של L'Écho d'Oran להזמנת שכפול מרחוק לתאריכים 26.11–10.12.1956 בפרשת רצח אליהו אלבז באפלו.",
+    "tags": ["elbaz", "aflou", "bnf", "echo-doran", "1956"]
   }
 ]

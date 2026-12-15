@@ -534,7 +534,7 @@ export const bentzionElbazStoryEn: PersonStoryData = personStoryDataSchema.parse
       "Contact Bnei Brak Chevra Kadisha (Ponevezh section) and Jerusalem Chevra Kadisha (Mount of Olives & Har HaMenuchot), and take a sharp front-on photo of Najma's headstone to settle Saada's year.",
       'Consult "Minhagei Ghardaïa" (2022, pp. 430–435), the Tunis piyyutim volume ("sons of Yosef Elbaz"), and "HaShnayim SheLo Chazru" (1986) at the National Library of Israel and Ben-Zvi Institute.',
       "Request 1957 immigrant lists and Algeria Aliyah Dept. files (1956–1958) from the Central Zionist Archives (CZA) under Bension Elbaz, plus Eliyahu's 2020 Harug Malchut recognition file.",
-      "Search ANOM under Bension ELBAZ and dossier FRANOM_01402 (Nov–Dec 1956), as well as BnF microfilms of L'Écho d'Oran and Oran Républicain.",
+      "Search ANOM under Bension ELBAZ, fonds FRANOM_01402 (Télégrammes à l'arrivée Nov–Dec 1956, Relations sous-préfet d'Aflou, Culte israélite) and FRANOM_01531 (Aflou 1922–1960), SHD Vincennes Series 1H (section 107 Secteurs d'Aflou), and order remote BnF reproduction from MFILM JO-13582 (L'Écho d'Oran) and Oran Républicain.",
       "Contact the Strasbourg-Meinau community and the Sellam family in France for additional photographs and memories of the two brothers who led Aflou.",
     ],
   },

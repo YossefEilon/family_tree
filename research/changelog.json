@@ -819,5 +819,67 @@
       "research/assumptions.json",
       "research/changelog.json"
     ]
+  },
+  {
+    "id": "chg-2026-12-15-elbaz-zenou-archival-audit",
+    "date": "2026-12-15",
+    "type": "story_update",
+    "title": "הטמעת דוח הביקורת הארכיונית על ענף אלבז–זנו (פענוח קשר סלאם, עדות דימנאת וניקוי סימולי גרדאיה)",
+    "summary": "שולב דוח המחקר הארכיוני־גנאלוגי מיום 15.12.2026: (1) אומתו 3 סימולי גרדאיה (ANA-Ghardaïa 343, ANOM Oasis 87, ANOM GGA 1H 85) והוסר הסימול השגוי registre 11984 והתאריך הבלתי־מאומת 19.1.1930; (2) פוענח קשר הרב אברהם אלבז ↔ משפחת סלאם (Razala Ghezala SELLAM אחות David Daoud SELLAM שנפטר בשטרסבורג 1992) ושודרגה asm-elbaz-010 ל-investigating/prob תוך שמירת הפרדה מול עזיזה בעץ החי; (3) תועדה עדות ראשונית ממאמר פרופ׳ אליעזר בשן ('פריחה בת משה אלבאז' בדימנאת) תחת גדר אי-מיזוג; (4) תועדה ביקורת balouka.net IND=5703/5759 תוך שימור ששת אחי רבי יוסף מספר 'ויקח עמרם' עמ׳ 148; (5) עודכנו פרטי KET 800 (י׳ באלול תרע״א / 3.9.1911), תוצאות דפדוף דואר היום ב-JPress וסימולי ההזמנה ב-BnF/SHD/ANOM ב-4 סיפורי חיים דו-לשוניים.",
+    "personIds": [
+      "36107051-6bd9-4023-8519-476a39bce9e2",
+      "60756090-6629-4f88-a2d9-5ef24f4c0953",
+      "shalom-elbaz-sr",
+      "esther-elbaz-avichzer",
+      "1a6bd34c-547f-468f-9562-79ebaf8f6a5c",
+      "60c70add-70a8-4f2f-a193-b255a0a042d4",
+      "481d8d88-0209-49ad-8d06-6601689f7b34",
+      "nina-zenou-sebban",
+      "a7b8534c-3aa2-46ff-871e-c23188b33393",
+      "caecd87a-f36b-4061-ba73-2cdd1b0683b4",
+      "abraham-elbaz-rabbi",
+      "aziza-wife2-avraham-elbaz"
+    ],
+    "storySlugs": [
+      "moshe-yashan-elbaz",
+      "yosef-elbaz",
+      "avraham-nina-zenou",
+      "bentzion-elbaz"
+    ],
+    "assumptionIds": [
+      "asm-elbaz-003",
+      "asm-elbaz-006",
+      "asm-elbaz-007",
+      "asm-elbaz-008",
+      "asm-elbaz-010",
+      "asm-elbaz-012",
+      "asm-elbaz-014",
+      "asm-elbaz-015"
+    ],
+    "sourceIds": [
+      "src-elbaz-gdocs-archival-audit-2026",
+      "src-elbaz-bashan-demnate-freiha",
+      "src-elbaz-balouka-sellam-19973",
+      "src-elbaz-anom-franom-01531-shd-1h",
+      "src-elbaz-bnf-echo-oran-1956"
+    ],
+    "affectedFiles": [
+      "research/dossiers/elbaz-zenou-archival-audit-2026.md",
+      "research/dossiers/elbaz-aflou-ghardaia.md",
+      "research/dossiers/avraham-nina-zenou-deep-research.md",
+      "research/dossiers/moshe-yashan-elbaz-deep-research.md",
+      "research/dossiers/yosef-elbaz-deep-research.md",
+      "research/sources.json",
+      "research/assumptions.json",
+      "research/changelog.json",
+      "lib/person-stories/avraham-nina-zenou.ts",
+      "lib/person-stories/avraham-nina-zenou-en.ts",
+      "lib/person-stories/yosef-elbaz.ts",
+      "lib/person-stories/yosef-elbaz-en.ts",
+      "lib/person-stories/moshe-yashan-elbaz.ts",
+      "lib/person-stories/moshe-yashan-elbaz-en.ts",
+      "lib/person-stories/bentzion-elbaz.ts",
+      "lib/person-stories/bentzion-elbaz-en.ts"
+    ]
   }
 ]

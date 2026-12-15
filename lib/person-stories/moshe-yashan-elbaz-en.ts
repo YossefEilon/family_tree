@@ -355,9 +355,9 @@ export const mosheYashanElbazStoryEn: PersonStoryData = personStoryDataSchema.pa
           'Interviews with Rabbi Ben-Zion Elbaz (son of Rabbi Elazar) and Eliyahu and Shimon Sebban are needed to verify whether "ben Moshe Yashan" on grave 67054 came from 1927 stone fragments or family memory, and to photograph Rabbi Yosef\'s handwritten marginalia.',
       },
       {
-        title: "Esther Avichzer's Maiden Name & balouka.net Lead (IND=5759)",
+        title: "Esther Avichzer's Maiden Name, Bashan's Demnate Clue & balouka.net (IND=5759)",
         detail:
-          'Printed Chelouche family works ("Emet LeDavid" 2017 p. 57; "Zachor LeAvraham" 2021 p. 11; Yalouz 1934 p. 21; Ovadia 2010 p. 178) may preserve Esther\'s father\'s name; balouka.net IND=5759/5703 (mother Saada and 6 additional siblings) awaits primary verification.',
+          'Printed Chelouche family works ("Emet LeDavid" 2017 p. 57; "Zachor LeAvraham" 2021 p. 11; Yalouz 1934 p. 21; Ovadia 2010 p. 178) may preserve Esther\'s father\'s name. Prof. Bashan (Brit 30) cites a Demnate riot testimony (~1884–1885) naming "Freiha bat Moshe Elbaz" — a primary clue requiring AIU verification before any identification; the six siblings in balouka.net are independently verified via "Vayikach Amram" p. 148 (excluding Saada ELBAZ and 1834).',
       },
     ],
     nextStepsHeading: "Targeted Next Steps",
