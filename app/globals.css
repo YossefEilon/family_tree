@@ -4842,7 +4842,7 @@ bdi[dir="ltr"] {
 }
 
 .geo-btn strong { display: block; font-size: 1.05rem; }
-.geo-btn span { font-size: 0.82rem; opacity: 0.85; }
+.geo-btn-copy > span { font-size: 0.82rem; opacity: 0.85; }
 
 .geo-detail {
   background: #ffffff;
@@ -5343,7 +5343,7 @@ bdi[dir="ltr"] {
     border-radius: 14px;
   }
 
-  .geo-btn span:last-child {
+  .geo-btn > span:last-child {
     display: none;
   }
 }

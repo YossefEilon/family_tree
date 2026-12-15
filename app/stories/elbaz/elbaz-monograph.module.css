@@ -102,10 +102,10 @@
 
 .heroMainGrid {
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(420px, 1.45fr);
-  gap: clamp(1.25rem, 2.8vw, 2.25rem);
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.15rem, 2.4vw, 1.85rem);
   padding: clamp(1.35rem, 3vw, 2.15rem);
-  align-items: center;
+  align-items: start;
 }
 
 .heroCopyCol {
