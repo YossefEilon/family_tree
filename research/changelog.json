@@ -1155,5 +1155,60 @@
       "lib/person-stories/yosef-elbaz.ts",
       "lib/person-stories/yosef-elbaz-en.ts"
     ]
+  },
+  {
+    "id": "chg-2026-12-16-zechor-leavraham-avichzer",
+    "date": "2026-12-16",
+    "type": "tree_update",
+    "title": "שילוב ממצאי 'זכור לאברהם' (עמ׳ 26–35) על הרב אברהם אביכזיר ושלוש נשותיו",
+    "summary": "הוטמעו תולדות הרב אברהם אביכזיר (1866 באוראן – כ״ח בתשרי תש״ה / 14.10.1944 בירושלים) מתוך פרק התולדות שכתב הרב יוסף שלוש ב'זכור לאברהם' (עמ׳ 26–35): עלייה בתרל״ב (1871), רבנות וראב״ד אלכסנדריה (1892–1928), ראב״ד הספרדים בירושלים (תרצ״ז), ומניין שלוש נשותיו (רחל, צופי שנפ׳ א׳ באדר תש״א / 1941 בטבריה, ואסתר אלבאז 1941–1944). הוגשו 2 בקשות ChangeRequests לעץ החי ועדכון לסיפור רבי משה ישן ולכספת המחקר.",
+    "personIds": [
+      "rabbi-avraham-abikhzir",
+      "esther-elbaz-avichzer"
+    ],
+    "storySlugs": [
+      "moshe-yashan-elbaz"
+    ],
+    "assumptionIds": [
+      "asm-elbaz-015"
+    ],
+    "sourceIds": [
+      "src-elbaz-zechor-leavraham-2021"
+    ],
+    "affectedFiles": [
+      "lib/person-stories/moshe-yashan-elbaz.ts",
+      "lib/person-stories/moshe-yashan-elbaz-en.ts",
+      "research/sources.json",
+      "research/assumptions.json",
+      "research/dossiers/moshe-yashan-elbaz-deep-research.md",
+      "research/changelog.json"
+    ]
+  },
+  {
+    "id": "chg-2026-12-16-malkei-yeshurun-p36",
+    "date": "2026-12-16",
+    "type": "source_added",
+    "title": "שמירת סריקת 'מלכי ישורון' (עמ׳ 36) בכספת — אימות דמנאת ודפוס ליוורנו תרס״ב לרבי יוסף אלבאז",
+    "summary": "נשמר בכספת המחקר (research/files/elbaz/malkei-yeshurun-p36.jpg) צילום עמ׳ 36 מספר 'מלכי ישורון' (אליהו רפאל מרציאנו, תש״ס) עם הערך 'אלבאז ר׳ יוסף ז״ל': מאמת את לידתו בדמנאת (מרוקו), כהונתו בגרדאיה, בקיאותו בתורת הנסתר, עלייתו לירושלים ודפוס 'ליוורנו תרס״ב' (1901/02) של 'סדר פסח ומילה' לצד תוניס תרצ״ב (תוך תיקון שנת הפטירה המשוערת תר״צ ל־ט׳ בתשרי תרפ״ח).",
+    "personIds": [
+      "60756090-6629-4f88-a2d9-5ef24f4c0953"
+    ],
+    "storySlugs": [
+      "yosef-elbaz",
+      "moshe-yashan-elbaz"
+    ],
+    "assumptionIds": [
+      "asm-elbaz-008",
+      "asm-elbaz-014"
+    ],
+    "sourceIds": [
+      "src-elbaz-malkei-yeshurun-p36"
+    ],
+    "affectedFiles": [
+      "research/files/elbaz/malkei-yeshurun-p36.jpg",
+      "research/sources.json",
+      "research/dossiers/yosef-elbaz-deep-research.md",
+      "research/changelog.json"
+    ]
   }
 ]

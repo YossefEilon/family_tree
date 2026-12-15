@@ -308,11 +308,11 @@ export const mosheYashanElbazStoryEn: PersonStoryData = personStoryDataSchema.pa
         },
         {
           bold: "His wife Esther (Elbaz–Avichzer):",
-          text: "Mother of Rebbetzin Saada Chelouche, a folk eye healer who remarried after widowhood (post-Adar 5701 / 1941) as the third wife of Jerusalem Chief Rabbinate head Rabbi Avraham Avichzer. She died on 23 Shevat 5725 (1965) and is buried at Har HaMenuchot (Rabbanim A, Row 7, Grave 18).",
+          text: "Mother of Rebbetzin Saada Chelouche, a folk eye healer who remarried after widowhood (after the passing of his second wife Rebbetzin Tzofi on 1 Adar 5701 / 1941 in Tiberias, and after his first wife Rachel) as the third wife of Jerusalem Chief Rabbinate head Rabbi Avraham Avichzer (1866–1944). She died on 23 Shevat 5725 (1965) and is buried at Har HaMenuchot (Rabbanim A, Row 7, Grave 18).",
         },
         {
           bold: "Rebbetzin Saada Mazal Chelouche:",
-          text: "Buried at Har HaMenuchot two rows away (Row 5, Grave 23, d. 12 Tevet 5747 / 1987) next to her husband Rabbi Yosef Chelouche (Row 5, Grave 22). This explains why Saada gave personal testimony on Rabbi Avichzer and why her grandson Rabbi Yitzhak Yosef Chelouche authored his biography.",
+          text: 'Buried at Har HaMenuchot two rows away (Row 5, Grave 23, d. 12 Tevet 5747 / 1987) next to her husband Rabbi Yosef Chelouche (Row 5, Grave 22). This family bond explains why Saada gave personal testimony on Rabbi Avichzer and why Esther\'s great-grandson Rabbi Yosef Chelouche (son of Rabbi David Haim and Dina) authored his biography in "Zechor LeAvraham" (pp. 26–35).',
         },
       ],
     },
