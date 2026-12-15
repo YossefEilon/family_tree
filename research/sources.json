@@ -1073,5 +1073,64 @@
     "storySlugs": ["yosef-elbaz"],
     "notes": "תקריב של תנאי המונוגמיה, 'תלוי׳ אליהו בן ישראל' בשולי ימין ובלוק החתימות הראשון.",
     "tags": ["elbaz", "ketubah", "scan"]
+  },
+  {
+    "id": "src-elbaz-agron-shalom-layani",
+    "title": "רשומת אגרון — שלום ליאני (נ׳ 13.09.1930 באלג׳יריה, עלייה 05/1962)",
+    "kind": "archive_record",
+    "archive": "מרשם אוכלוסין (אגרון)",
+    "date": "1962",
+    "personIds": [
+      "shalom-ben-rachel-zano",
+      "c7e3984a-4082-4c2a-901f-f5f6b8b10c6c",
+      "zano-husband-of-rachel-elbaz",
+      "zalo-ali-ben-rachel-zano"
+    ],
+    "storySlugs": ["yosef-elbaz", "avraham-nina-zenou"],
+    "notes": "שלום ליאני, יליד אלג׳יריה (13.09.1930), עלה לישראל במאי 1962, רשום כבן אברהם ורחל. הגיל מתאים בדיוק להורים ילידי 1888 ו־1893 (בני 42 ו־37 בלידתו), ומאשר ששם המשפחה הוא ליאני/לחיאני וששם האב אברהם. ברשימת הקשרים מופיעה גם 'רחל זולי ליאני' (ללא רשומה עצמאית).",
+    "tags": ["elbaz", "layani", "agron", "algeria", "aliyah", "primary-source"]
+  },
+  {
+    "id": "src-elbaz-insee-gamra-layani",
+    "title": "מאגר הנפטרים הצרפתי (INSEE) — Gamra LAYANI (1915–1996)",
+    "kind": "archive_record",
+    "archive": "INSEE Fichier des personnes décédées",
+    "date": "1996-09-10",
+    "personIds": [
+      "gamra-bat-rachel-zano",
+      "c7e3984a-4082-4c2a-901f-f5f6b8b10c6c",
+      "zano-husband-of-rachel-elbaz"
+    ],
+    "storySlugs": ["yosef-elbaz", "avraham-nina-zenou"],
+    "notes": "רשומת Gamra LAYANI, ילידת גרדאיה ב־24.03.1915 שנפטרה בישראל ב־10.09.1996 — התאמה חזקה לבתם הבכורה של אברהם ליאני (27) ורחל אלבז (22), ולגמורה ב־balouka.net.",
+    "tags": ["elbaz", "layani", "insee", "ghardaia", "primary-source"]
+  },
+  {
+    "id": "src-elbaz-ket803-ruled-out",
+    "title": "כתובה KET 803 (גרדאיה, 16.03.1903) — אברהם בן דוד אלסייאני × רחל בת כה״ר יוסף אלבאז [נפסלה]",
+    "kind": "archive_record",
+    "archive": "מכון בן־צבי / אוסף כתובות",
+    "date": "1903-03-16",
+    "personIds": [
+      "c7e3984a-4082-4c2a-901f-f5f6b8b10c6c",
+      "zano-husband-of-rachel-elbaz"
+    ],
+    "storySlugs": ["yosef-elbaz", "avraham-nina-zenou"],
+    "notes": "כתובה מגרדאיה (16.03.1903) המתעדת נישואי אברהם בן דוד אלסייאני ורחל בת כה״ר יוסף אלבאז. נפסלה מזיהוי עם רחל זו בשל הפער הכרונולוגי (ילידת ~1893 הייתה בת כ־10 ב־1903) ובשל היעדר קשר מתועד בין אלסייאני (Siani) לליאני/לחיאני (Layani).",
+    "tags": ["elbaz", "ketubah", "ghardaia", "disambiguation", "ruled-out"]
+  },
+  {
+    "id": "src-elbaz-anom-ghardaia-202-audit",
+    "title": "ביקורת ארכיון ANOM (אלג׳יריה) — גרדאיה (202 אקטים מאונדקסים)",
+    "kind": "archive_record",
+    "archive": "Archives nationales d'outre-mer (ANOM)",
+    "date": "2026-12-15",
+    "personIds": [
+      "c7e3984a-4082-4c2a-901f-f5f6b8b10c6c",
+      "zano-husband-of-rachel-elbaz"
+    ],
+    "storySlugs": ["avraham-nina-zenou"],
+    "notes": "בדיקה מלאה של מאגר ANOM העלתה שלגרדאיה יש רק 202 אקטים מאונדקסים (בעיקר עד 1904) ואין בו רישומי Elbaz, Layani או Siani; היעדר הממצאים צפוי ואינו סותר את זיהוי אברהם ליאני ורחל אלבז.",
+    "tags": ["elbaz", "layani", "anom", "ghardaia", "archival-audit"]
   }
 ]

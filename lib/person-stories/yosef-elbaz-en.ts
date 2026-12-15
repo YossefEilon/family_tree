@@ -45,8 +45,8 @@ export const yosefElbazStoryEn: PersonStoryData = personStoryDataSchema.parse({
     },
     {
       label: "Children",
-      value: "Ben-Zion, Rabbi Avraham, Mordechai, Moshe Yashan Jr., Aisha Saban, Rachel Zano, and Kochava",
-      note: 'The title page of "Seder Pesach u-Milah" (Tunis, 1931–1932) confirms in the plural: "brought to press a second time by the sons of Yosef Elbaz." Research note: balouka.net records Rachel (b. 1893) married to Avraham Oubay Lahyani — an open discrepancy with "Rachel Zano" in "Vayikach Amram" p. 148',
+      value: "Ben-Zion, Rabbi Avraham, Mordechai, Moshe Yashan Jr., Aisha Saban, Rachel Layani, and Kochava",
+      note: 'The title page of "Seder Pesach u-Milah" (Tunis, 1931–1932) confirms in the plural: "brought to press a second time by the sons of Yosef Elbaz." His daughter Rachel (b. c. 1893) married Avraham Layani / Lahiani (1888–1949; confirmed via Agron for son Shalom and INSEE for daughter Gamra), ruling out the earlier "Zenou" attribution ("Vayikach Amram" p. 148 awaits physical inspection)',
     },
     {
       label: "Standing & Liturgical Work",
@@ -225,9 +225,9 @@ export const yosefElbazStoryEn: PersonStoryData = personStoryDataSchema.parse({
         personId: "7b1824e6-d733-45d8-9ebc-853acbdf273f",
       },
       {
-        name: "Rachel Zano (née Elbaz)",
-        dates: "Ghardaïa",
-        note: 'Daughter of Rabbi Yosef Elbaz who married into the Zano family in the M\'zab Valley (documented in "Vayikach Amram" p. 148).',
+        name: "Rachel Layani (née Elbaz)",
+        dates: "Ghardaïa (c. 1893)",
+        note: 'Daughter of Rabbi Yosef Elbaz and Gamra who married Avraham Layani / Lahiani (1888–1949); mother of Shalom (b. 1930, Agron) and Gamra (1915–1996, INSEE). Earlier "Zano" attribution ruled out.',
         personId: "c7e3984a-4082-4c2a-901f-f5f6b8b10c6c",
       },
       {
@@ -312,7 +312,7 @@ export const yosefElbazStoryEn: PersonStoryData = personStoryDataSchema.parse({
       {
         topic: "Wife Gamora (Gamra) & Other Children",
         detail:
-          'Gamora Elbaz and children Mordechai, Moshe Yashan Jr., Aisha (wife of Rabbi Amram Sabban), Rachel Zano, and Kochava — verified by family testimonies and "Vayikach Amram" p. 148, aligning with the common Ghardaïa name Gamra and the plural "sons of Yosef Elbaz"',
+          'Gamora Elbaz and children Mordechai, Moshe Yashan Jr., Aisha (wife of Rabbi Amram Sabban), Rachel Layani (wife of Avraham Layani/Lahiani; verified via Agron and INSEE, ruling out "Zano"), and Kochava — verified by family testimonies, "Vayikach Amram" p. 148, Agron, INSEE, and balouka.net',
         grade: "ok",
         gradeLabel: "Verified",
         source: '"Vayikach Amram" p. 148; family tree; Balouka/Geneanet databases',

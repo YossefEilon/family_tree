@@ -921,5 +921,49 @@
       "lib/person-stories/yosef-elbaz.ts",
       "lib/person-stories/yosef-elbaz-en.ts"
     ]
+  },
+  {
+    "id": "chg-2026-12-15-rachel-elbaz-layani",
+    "date": "2026-12-15",
+    "type": "story_update",
+    "title": "אימות ענף רחל אלבז ואברהם ליאני/לחיאני, פסילת 'זנו' ו־KET 803 וסנכרון סיפורי השושלת",
+    "summary": "אומת בהצלבת אגרון (שלום ליאני, נ׳ 13.09.1930 באלג׳יריה, עלייה 05/1962, בן אברהם ורחל), מאגר INSEE (Gamra LAYANI, 24.03.1915–10.09.1996) ו־balouka.net כי רחל אלבז (~1893) נישאה לאברהם ליאני/לחיאני (1888–1949) ולא ל'זנו'. נפסלו הייחוס 'זנו', כתובת KET 803 (1903, אלסייאני) ונבדק ANOM גרדאיה (202 אקטים). נותר פתוח זיהוי הילד השלישי (זלו / רחל זולי מול אסתר נג׳מה ומזל) ובדיקה פיזית של 'ויקח עמרם' עמ׳ 148. הוכנו 7 בקשות שינוי (ChangeRequests) לעץ החי.",
+    "personIds": [
+      "c7e3984a-4082-4c2a-901f-f5f6b8b10c6c",
+      "zano-husband-of-rachel-elbaz",
+      "shalom-ben-rachel-zano",
+      "gamra-bat-rachel-zano",
+      "zalo-ali-ben-rachel-zano",
+      "60756090-6629-4f88-a2d9-5ef24f4c0953",
+      "60c70add-70a8-4f2f-a193-b255a0a042d4"
+    ],
+    "storySlugs": [
+      "yosef-elbaz",
+      "avraham-nina-zenou"
+    ],
+    "assumptionIds": [
+      "asm-elbaz-011",
+      "asm-elbaz-013"
+    ],
+    "sourceIds": [
+      "src-elbaz-agron-shalom-layani",
+      "src-elbaz-insee-gamra-layani",
+      "src-elbaz-ket803-ruled-out",
+      "src-elbaz-anom-ghardaia-202-audit"
+    ],
+    "affectedFiles": [
+      "lib/elbaz-story-data.ts",
+      "lib/elbaz-story-data-en.ts",
+      "lib/person-stories/yosef-elbaz.ts",
+      "lib/person-stories/yosef-elbaz-en.ts",
+      "lib/person-stories/avraham-nina-zenou.ts",
+      "lib/person-stories/avraham-nina-zenou-en.ts",
+      "research/sources.json",
+      "research/assumptions.json",
+      "research/dossiers/elbaz-aflou-ghardaia.md",
+      "research/dossiers/avraham-nina-zenou-deep-research.md",
+      "research/dossiers/yosef-elbaz-deep-research.md",
+      "research/changelog.json"
+    ]
   }
 ]

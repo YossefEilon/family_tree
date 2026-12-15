@@ -103,7 +103,7 @@ export const elbazStoryEn: ElbazStoryData = {
       body: [
         "Along the caravan routes connecting southern Morocco (Demnate and Tafilalt) with the oases of the northern Sahara, the Kabbalist Rabbi Yosef Elbaz migrated to Ghardaïa — capital of the M'zab Valley in southern Algeria.",
         "While still in Morocco (prior to moving to Ghardaïa), Rabbi Yosef married his first wife, who bore his eldest son Moshe Elbaz (named after his father, Rabbi Moshe of Demnate).",
-        "In Ghardaïa he married Gamra, and together they had five children: sons Rabbi Ben-Zion (25 Tevet 5652 / Jan 25, 1892), Mordechai, and Rabbi Avraham; and daughters Rachel Zenou (mother of Shalom, Gamra, and Lellou) and Aicha Saban (wife of Amram Saban and mother of Aharon, Eliyahu, Peretz, and Rafael). From his additional marriage to Nedjma, three more children were born: Yosef, Mas'ouda, and Miriam.",
+        "In Ghardaïa he married Gamra, and together they had five children: sons Rabbi Ben-Zion (25 Tevet 5652 / Jan 25, 1892), Mordechai, and Rabbi Avraham; and daughters Rachel Layani (wife of Avraham Layani and mother of Shalom, Gamra, and Zlou/Rachel Zuli) and Aicha Saban (wife of Amram Saban and mother of Aharon, Eliyahu, Peretz, and Rafael). From his additional marriage to Nedjma, three more children were born: Yosef, Mas'ouda, and Miriam.",
       ],
       quote: "The community of Ghardaïa in the M'zab Valley served as a spiritual and commercial bridge between the sages of Morocco and the communities of the Algerian Sahara and Atlas.",
       cite: "From the M'zab community ledgers and the book 'Minhagei Ghardaïa'",
@@ -289,7 +289,7 @@ export const elbazStoryEn: ElbazStoryData = {
       desc: "Capital of the M'zab Valley in southern Algeria — a fortified oasis designated a UNESCO World Heritage Site. In Ghardaïa, Rabbi Yosef Elbaz built his home with Gamra, where their five children were born, and the family of Avraham Zenou-Bihi and Nina Saban-Babi flourished.",
       figures: [
         "Kabbalist Rabbi Yosef & Gamra Elbaz",
-        "Their 5 children: Ben-Zion, Mordechai, Avraham, Rachel (Zenou) & Aicha (Saban)",
+        "Their 5 children: Ben-Zion, Mordechai, Avraham, Rachel (Layani) & Aicha (Saban)",
         "Avraham Zenou-Bihi (1848–1930) & Nina Saban-Babi (1855–1935)",
       ],
       memorial: "The community's liturgical and piyyut customs are documented in 'Minhagei Ghardaïa' (Eli Sellam, 2022).",
@@ -415,7 +415,7 @@ export const elbazStoryEn: ElbazStoryData = {
       dates: "5604 (~1844) – Yom Kippur Eve, 9 Tishrei 5688 (Oct 5, 1927)",
       burial: "Mount of Olives, Jerusalem (Chasidim section, Plot 7, Row 7, Grave 8)",
       bio: "Born in Demnate, Morocco, and settled in the Ghardaïa oasis (signed the 1911 Ghardaïa Ketubah, Ben-Zvi KET 800; authored 'Seder Pesach u-Milah'). At age 80 (1924) he made Aliyah to join his brother Rabbi Shalom in Jerusalem's Old City and was buried on the Mount of Olives.",
-      rel: "3 wives & 9 children: Moshe (Morocco); R. Ben-Zion, Mordechai, R. Avraham, Rachel Zenou & Aicha Saban (Gamra); Yosef, Mas'ouda & Miriam (Nedjma)",
+      rel: "3 wives & 9 children: Moshe (Morocco); R. Ben-Zion, Mordechai, R. Avraham, Rachel Layani & Aicha Saban (Gamra); Yosef, Mas'ouda & Miriam (Nedjma)",
       storySlug: "yosef-elbaz",
     },
     {
@@ -426,7 +426,7 @@ export const elbazStoryEn: ElbazStoryData = {
       dates: "19th Century – Early 20th Century · Ghardaïa, Algeria",
       burial: "Algeria",
       bio: "Wife of Kabbalist Rabbi Yosef Elbaz and mother of the five Elbaz children in Ghardaïa. Shared great-grandmother of cousins Yaakov Elbaz and Miriam Elbaz.",
-      rel: "Husband: Rabbi Yosef Elbaz · Children: R. Ben-Zion, Mordechai, R. Avraham, Rachel Zenou & Aicha Saban",
+      rel: "Husband: Rabbi Yosef Elbaz · Children: R. Ben-Zion, Mordechai, R. Avraham, Rachel Layani & Aicha Saban",
     },
     {
       key: "abraham_z",

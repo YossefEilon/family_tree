@@ -331,11 +331,11 @@ export const avrahamNinaZenouStoryEn: PersonStoryData = personStoryDataSchema.pa
         source: "balouka.net (n1355.htm); Alsace-Lorraine Archives (Émile Zenou interview, 2002)",
       },
       {
-        topic: 'Rachel Elbaz Contradiction: "Rachel Zano" vs. Avraham Oubay Lahyani',
-        detail: 'Family tree ("Vayikach Amram" p. 148) lists Rachel Zano; balouka.net records Rachel Elbaz (1893) married to Avraham Oubay Lahyani (1888–1949) — awaits physical book check',
-        grade: "lead",
-        gradeLabel: "Open Contradiction",
-        source: "Sefer Vayikach Amram p. 148 vs. balouka.net (IND=8074, IND=13535)",
+        topic: 'Rachel Elbaz Attribution: Avraham Layani / Lahiani ("Rachel Zano" ruled out)',
+        detail: 'Confirmed via Agron (Shalom Layani, b. 13.09.1930, son of Avraham & Rachel) and INSEE (Gamra LAYANI, 1915–1996), matching balouka.net (Avraham Oubay Lahyani 1888–1949); "Zano" and KET 803 (1903, El-Siani) ruled out. "Vayikach Amram" p. 148 awaits physical check',
+        grade: "ok",
+        gradeLabel: "Verified · Zano Ruled Out",
+        source: "Agron (Shalom Layani); INSEE (Gamra LAYANI); balouka.net (IND=8074, 13535)",
       },
       {
         topic: "Ketubah, Occupation & Burial Place of Avraham & Nina",
@@ -413,21 +413,21 @@ export const avrahamNinaZenouStoryEn: PersonStoryData = personStoryDataSchema.pa
     },
     {
       id: "rachel-elbaz-contradiction",
-      heading: 'New Contradiction Uncovered: Ben-Zion\'s Sister — "Rachel Zano" vs. Avraham Oubay Lahyani',
+      heading: "Resolved Attribution for Ben-Zion's Sister: Rachel Elbaz Married Avraham Layani / Lahiani (Not Zenou)",
       intro:
-        "Reviewing Ben-Zion Elbaz's family of origin in balouka.net (son of Yosef Elbaz and Guemora Balouka) revealed a real discrepancy regarding a parallel Zenou marriage:",
+        "Follow-up verification (Dec 15, 2026) resolved the husband's surname for Rachel Elbaz (b. c. 1893, Ben-Zion's sister):",
       bullets: [
         {
-          bold: 'In the family tree ("Vayikach Amram", p. 148):',
-          text: 'Ben-Zion\'s sister Rachel Elbaz is recorded as "Rachel Zano" — married into the Zenou family.',
+          bold: "Verified identification — Avraham Layani / Lahiani (1888–1949):",
+          text: "Shalom Layani's Agron record (b. Algeria 13.09.1930, immigrated May 1962) confirms he is the son of Avraham and Rachel; simultaneously, the French INSEE death registry records Gamra LAYANI (b. Ghardaïa 24.03.1915, d. Israel 10.09.1996) — matching balouka.net (IND=8074, 13535: Rachel Elbaz × Avraham Oubay Lahyani 1888–1949).",
         },
         {
-          bold: "In balouka.net (IND=8074, IND=13535):",
-          text: "Rachel Elbaz (b. 1893, sister of Ben-Zion) is documented as married to Avraham Oubay Lahyani (1888–1949), with three daughters: Guemora/Gamra (1915–1996), Esther Nedjma (1918–1936), and Mazal (1923). Notably, Lahyani is Nina Sebban-Babi's maternal family.",
+          bold: 'Why "Zenou" and Ketubah KET 803 (1903) were ruled out:',
+          text: 'Zenou is not the surname of Rachel\'s husband — the confusion arose from an initial reading of the chart and parallel intermarriages in the same circle (Ben-Zion × Nedjma Zenou, whose maternal grandmother was Aicha Lahiani, and Gamra Layani × Yehouda Zenou-Leghouati on Geneanet). Ketubah KET 803 (Ghardaïa, 16.3.1903, Avraham ben David El-Siani × Rachel bat Yosef Elbaz) was also ruled out due to the age gap (Rachel was ~10 in 1903) and no documented link between El-Siani and Layani.',
         },
         {
-          bold: "Interim conclusion:",
-          text: 'Because "Vayikach Amram" is not digitized online, one cannot rule out a second marriage, another sister/namesake Rachel, or a different Elbaz–Zenou marriage (such as Rivka Zenou-Bihi 1914–2000 × Meir Elbaz). The tree retains "Rachel Zano" with a contradiction note pending physical inspection of p. 148 at the National Library.',
+          bold: "What remains open:",
+          text: 'Reconciling the third child ("Zlou/Ali" on the chart and "Rachel Zuli Layani" in Shalom\'s Agron contacts vs. the three daughters Guemora, Esther Nedjma, and Mazal on balouka.net), plus physical inspection of "Vayikach Amram" p. 148.',
         },
       ],
     },
@@ -448,8 +448,8 @@ export const avrahamNinaZenouStoryEn: PersonStoryData = personStoryDataSchema.pa
         detail: "Appears in asc3691.htm but awaits direct verification of Bihi Zenou's (~1820) full card on balouka.net.",
       },
       {
-        title: 'Resolving the Rachel Elbaz contradiction ("Rachel Zano" vs. Avraham Oubay Lahyani)',
-        detail: 'Requires physical inspection of p. 148 of "Vayikach Amram" (Rabbi Amran ben Peretz Saban, 1998) at the National Library of Israel.',
+        title: 'Physical check of "Vayikach Amram" p. 148 & reconciling the 3rd child of Rachel & Avraham Layani',
+        detail: 'Rachel\'s marriage to Avraham Layani/Lahiani is confirmed via Agron (Shalom) and INSEE (Gamra), ruling out "Zano"; physical check of p. 148 at the National Library and reconciling Zlou/Rachel Zuli vs. Esther Nedjma & Mazal remain open.',
       },
       {
         title: 'Linguistic etymology of "Babi" & Aicha Lahyani\'s reported 1945 death',
