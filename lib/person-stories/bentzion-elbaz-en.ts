@@ -505,7 +505,7 @@ export const bentzionElbazStoryEn: PersonStoryData = personStoryDataSchema.parse
       {
         title: "Direct record of contact with Hassan & Ben Gera and 1957 ship manifest",
         detail:
-          'Exact ship name, arrival date, and checking whether Ben-Zion is named in "HaShnayim SheLo Chazru" (1986) and Central Zionist Archives (CZA) Aliyah Dept. files under Bension Elbaz.',
+          'Exact ship name, arrival date, and checking Central Zionist Archives (CZA) Aliyah Dept. files under Bension Elbaz ("HaShnayim SheLo Chazru" [1986, Massuah Archive 120735] was checked in full — negative for local Aflou names and 1957 convoys).',
       },
       {
         title: "ANOM civil records & Najma/Zarika verification",
@@ -532,7 +532,7 @@ export const bentzionElbazStoryEn: PersonStoryData = personStoryDataSchema.parse
     nextSteps: [
       'Contact living family sources: grandson Rabbi Ben-Zion (son of Rabbi Elazar) Elbaz in Giv\'at Shmuel/Bnei Brak, the sons of Rabbi Avraham Elbaz, and Eliyahu ben Rabbi Amran Saban — to document Rabbi Yosef\'s annotated books, Rabbi Avraham\'s "Likutim," and Jerusalem grave plots.',
       "Contact Bnei Brak Chevra Kadisha (Ponevezh section) and Jerusalem Chevra Kadisha (Mount of Olives & Har HaMenuchot), and take a sharp front-on photo of Najma's headstone to settle Saada's year.",
-      'Consult "Minhagei Ghardaïa" (2022, pp. 430–435), the Tunis piyyutim volume ("sons of Yosef Elbaz"), and "HaShnayim SheLo Chazru" (1986) at the National Library of Israel and Ben-Zvi Institute.',
+      'Consult "Minhagei Ghardaïa" (2022, pp. 430–435) and the Tunis piyyutim volume ("sons of Yosef Elbaz") at the National Library of Israel and Ben-Zvi Institute ("HaShnayim SheLo Chazru" [1986] was checked in full — negative for local names).',
       "Request 1957 immigrant lists and Algeria Aliyah Dept. files (1956–1958) from the Central Zionist Archives (CZA) under Bension Elbaz, plus Eliyahu's 2020 Harug Malchut recognition file.",
       "Search ANOM under Bension ELBAZ, fonds FRANOM_01402 (Télégrammes à l'arrivée Nov–Dec 1956, Relations sous-préfet d'Aflou, Culte israélite) and FRANOM_01531 (Aflou 1922–1960), SHD Vincennes Series 1H (section 107 Secteurs d'Aflou), and order remote BnF reproduction from MFILM JO-13582 (L'Écho d'Oran) and Oran Républicain.",
       "Contact the Strasbourg-Meinau community and the Sellam family in France for additional photographs and memories of the two brothers who led Aflou.",

@@ -1210,5 +1210,37 @@
       "research/dossiers/yosef-elbaz-deep-research.md",
       "research/changelog.json"
     ]
+  },
+  {
+    "id": "chg-2026-12-16-hashnayim-shelo-chazru-checked",
+    "date": "2026-12-16",
+    "type": "source_added",
+    "title": "בדיקה מלאה של החוברת 'השניים שלא חזרו' (1986) — ממצא שלילי לאלבז ונתוני גזרה (1958)",
+    "summary": "נסרקו כל 49 עמודי החוברת 'השניים שלא חזרו: יעקב חסן, רפאל בן־גרא' (הסוכנות היהודית, 1986; ארכיון משואה תיק 120735). ממצא שלילי לשאלות המחקר הישירות: אין בחוברת אזכור לבן־ציון, אליהו או משפחת אלבז, למשפחות קשורות באפלו או לפיגוע מנובמבר 1956, ואין פירוט מספרי על עולי אפלו ב־1957. תועדו ממצאי הקשר וציר הזמן: דו\"ח בן־גרא (23.12.1957) על קשרי 'מכובדים' בערי השדה, תוכנית הנסיעה לאפלו מ־14.2.1958, החטיפה בדרך טיארט–אפלו ב־17.2.1958 ושיוך הגזרה לוויליאה 5 (אוראן) של ה־FLN.",
+    "personIds": [
+      "1a6bd34c-547f-468f-9562-79ebaf8f6a5c",
+      "a7b8534c-3aa2-46ff-871e-c23188b33393"
+    ],
+    "storySlugs": [
+      "bentzion-elbaz",
+      "eliyahu-elbaz"
+    ],
+    "assumptionIds": [
+      "asm-elbaz-006",
+      "asm-elbaz-007"
+    ],
+    "sourceIds": [
+      "src-elbaz-hashnayim-shelo-chazru-1986",
+      "src-elbaz-hassan-bengera-1958"
+    ],
+    "affectedFiles": [
+      "research/sources.json",
+      "research/assumptions.json",
+      "research/dossiers/bentzion-elbaz-deep-research.md",
+      "research/dossiers/elbaz-aflou-ghardaia.md",
+      "lib/person-stories/bentzion-elbaz.ts",
+      "lib/person-stories/bentzion-elbaz-en.ts",
+      "research/changelog.json"
+    ]
   }
 ]
