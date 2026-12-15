@@ -318,12 +318,12 @@ export const yosefElbazStoryEn: PersonStoryData = personStoryDataSchema.parse({
         source: '"Vayikach Amram" p. 148; family tree; Balouka/Geneanet databases',
       },
       {
-        topic: "1911 (10 Elul 5671 / Sep 3, 1911) Ghardaïa Ketubah — Witness Signature",
+        topic: "1911 (10 Elul 5671 / Sep 3, 1911) Ghardaïa Ketubah — Scribe & Witness",
         detail:
-          'Original Ghardaïa Ketubah (Ben-Zvi Institute KET 800; groom Nissim ben Yitzhak Azoulay, bride Miriam bat Eliyahu ben Israel Partouche) signed "Witness: Yosef Elbaz" and "Yosef ben Yitach Chekroun". Strong match makes identification very probable; paleographic check is recommended due to multiple Elbaz branches in Ghardaïa',
+          'Original Ghardaïa Ketubah (research vault: ket-800-full-scan.jpg; groom Nissim ben Yitzhak Azoulay, bride Miriam bat [Eliyahu ben] Israel Partouche) signed twice "HaTza\'ir Yosef / Elbaz" in the exact same reed pen and ink as the main text — proving he is also the scribe (providing a full-page handwriting sample for paleographic comparison)',
         grade: "prob",
         gradeLabel: "Probable",
-        source: "Ben-Zvi Institute / National Library of Israel (KET 800, NNL_YBZ990003021620205171)",
+        source: "Local research vault (research/files/elbaz/ket-800-full-scan.jpg, Ben-Zvi KET 800)",
       },
       {
         topic: 'Meaning of Father\'s Epithet "Yashan"',
@@ -350,33 +350,33 @@ export const yosefElbazStoryEn: PersonStoryData = personStoryDataSchema.parse({
         source: "Online Mount of Olives & Historical Jewish Press searches",
       },
       {
-        topic: 'First Edition Copy of "Seder Pesach u-Milah"',
+        topic: 'First Edition of "Seder Pesach u-Milah" — 5682 (1921/22)',
         detail:
-          'The word "second [time]" on the 1931–1932 Tunis title page proves an earlier first edition existed, not yet located as a separate catalog entry online',
-        grade: "nf",
-        gradeLabel: "Not Found Online",
-        source: "National Library of Israel catalog (NNL_ALEPH990013724000205171)",
+          'Direct transcription of the 5692 title page (seder-pesach-u-milah-1932-title.jpg) verifies the first edition was printed during Rabbi Yosef\'s lifetime in 5682 ("brought to press earlier in 5682 by Rabbi Yosef Elbaz"). A surviving 5682 physical copy awaits location',
+        grade: "ok",
+        gradeLabel: "Verified",
+        source: "Local research vault (research/files/elbaz/seder-pesach-u-milah-1932-title.jpg, NLI 990013724000205171)",
       },
     ],
   },
   deepDives: [
     {
       id: "seder-pesach-milah",
-      heading: '"Seder Pesach u-Milah" (Tunis 1931–1932) & the Piyyut "Zameru Shem Yotzer Harim"',
+      heading: '"Seder Pesach u-Milah" (5682 / 5692) & the Piyyut "Zameru Shem Yotzer Harim"',
       intro:
-        'The National Library of Israel record (NNL_ALEPH990013724000205171, Otzar HaHaggadot #3435) describes a 31-page booklet (14 cm) printed in Tunis by Zion Uzan & Sons in 5692 (1931–1932) and digitized under the "450 Years of the Hebrew Book" project:',
+        'Direct visual inspection of the full scan (local research vault, source NLI 990013724000205171, Otzar HaHaggadot #3435, microfilm 131 F 2000) verifies a 31-page booklet reprinted in Tunis by Zion Uzan & Sons in 5692 (1931–1932):',
       bullets: [
         {
-          bold: "A Memorial Project by His Sons:",
-          text: 'The title page states it was "brought to press a second time by the sons of Yosef Elbaz" — four to five years after his passing in Tishrei 5688 (1927), in the plural, reflecting joint publication by his sons.',
+          bold: "First Edition Printed in 5682 (1921–1922) During His Lifetime:",
+          text: 'Direct transcription of the title page (research/files/elbaz/seder-pesach-u-milah-1932-title.jpg) explicitly states: "brought to press earlier in the year 5682 by Rabbi Yosef Elbaz, and this second time by his sons in 5692" — proving the first edition was printed 5–6 years before his passing. His sons\' personal names do not appear.',
         },
         {
-          bold: "Proof of an Earlier First Edition:",
-          text: 'The word "second" (שנית) proves an earlier first edition was printed likely during Rabbi Yosef\'s lifetime or shortly after his passing, meriting a targeted search in Tunis, Djerba, and Algiers press catalogs.',
+          bold: 'Location of "Zameru Shem Yotzer Harim" (pp. 3–5):',
+          text: 'Direct inspection (seder-pesach-u-milah-1932-p3-p29.jpg) shows that the 11-stanza piyyut "Zameru Shem Yotzer Harim HaElohim Adir Adirim" opens the Passover Haggadah on pp. 3–5 (not the circumcision section), ending on p. 5 with a Judeo-Arabic Rashi-script custom note on the fifth cup and Song of Songs.',
         },
         {
-          bold: "Liturgical Content & the Fifth Cup Custom:",
-          text: 'The booklet contains the expanded Kiddush, Ghardaïa\'s Seder plate order, and Brit Milah piyyutim (pp. 19–31). An Otzar HaTorah article quotes its 11-stanza piyyut opening "Zameru Shem Yotzer Harim," describing lifting the Seder basket over the children\'s heads and Ghardaïa\'s custom of a fifth cup over the Great Hallel and Song of Songs.',
+          bold: "Circumcision Piyyutim (pp. 19–31) & 'Siman Yosef':",
+          text: 'Pages 19–31 contain Brit Milah piyyutim (without prose custom notes), and pp. 29–30 feature "Yechonen Tzur BeChemlato" headed "S. Yosef" (acrostic Y-O-S-E-F-V without Elbaz) — a known Maghrebi piyyut that does not alone prove personal authorship.',
         },
       ],
     },

@@ -881,5 +881,45 @@
       "lib/person-stories/bentzion-elbaz.ts",
       "lib/person-stories/bentzion-elbaz-en.ts"
     ]
+  },
+  {
+    "id": "chg-2026-12-15-seder-pesach-ket800-scans",
+    "date": "2026-12-15",
+    "type": "story_update",
+    "title": "שמירת סריקות 'סדר פסח ומילה' וכתובה KET 800 בכספת, אימות מהדורת תרפ״ב וזהות סופר הכתובה",
+    "summary": "נשמרו בכספת המחקר (research/files/elbaz/) 7 תצלומי סריקה ותקריבים של 'סדר פסח ומילה' (NLI FL161768788) וכתובת גרדאיה KET 800 (FL58165263), וחוברו ל-sources.json באמצעות filePath מקומי. בבדיקה החזותית אומת כי המהדורה הראשונה של 'סדר פסח ומילה' נדפסה עוד בחיי רבי יוסף בשנת התרפ״ב (1921/22), תוקן מיקום הפיוט 'זמרו שם יוצר הרים' לפתיחת הגדת הפסח (עמ׳ 3–5), והתגלה כי 'הצעיר יוסף אלבאז' הוא גם סופר כתובה KET 800 ולא רק עד ראשון.",
+    "personIds": [
+      "60756090-6629-4f88-a2d9-5ef24f4c0953"
+    ],
+    "storySlugs": [
+      "yosef-elbaz"
+    ],
+    "assumptionIds": [
+      "asm-elbaz-008"
+    ],
+    "sourceIds": [
+      "src-elbaz-nli-ghardaia-piyyutim",
+      "src-elbaz-ketubah-ghardaia-1911",
+      "src-elbaz-seder-pesach-p3-p29",
+      "src-elbaz-ket800-signatures-crop",
+      "src-elbaz-ket800-lower-4hands",
+      "src-elbaz-ket800-lines-5-8",
+      "src-elbaz-ket800-lines-17-20"
+    ],
+    "affectedFiles": [
+      "research/files/elbaz/seder-pesach-u-milah-1932-title.jpg",
+      "research/files/elbaz/seder-pesach-u-milah-1932-p3-p29.jpg",
+      "research/files/elbaz/ket-800-full-scan.jpg",
+      "research/files/elbaz/ket-800-yosef-elbaz-signatures.jpg",
+      "research/files/elbaz/ket-800-lower-signatures-4-hands.jpg",
+      "research/files/elbaz/ket-800-lines-5-8-names-talui.jpg",
+      "research/files/elbaz/ket-800-lines-17-20-monogamy.jpg",
+      "research/sources.json",
+      "research/assumptions.json",
+      "research/dossiers/yosef-elbaz-deep-research.md",
+      "research/changelog.json",
+      "lib/person-stories/yosef-elbaz.ts",
+      "lib/person-stories/yosef-elbaz-en.ts"
+    ]
   }
 ]
