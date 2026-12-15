@@ -103,7 +103,7 @@ export const elbazStoryEn: ElbazStoryData = {
       body: [
         "Along the caravan routes connecting southern Morocco (Demnate and Tafilalt) with the oases of the northern Sahara, the Kabbalist Rabbi Yosef Elbaz migrated to Ghardaïa — capital of the M'zab Valley in southern Algeria.",
         "While still in Morocco (prior to moving to Ghardaïa), Rabbi Yosef married his first wife, who bore his eldest son Moshe Elbaz (named after his father, Rabbi Moshe of Demnate).",
-        "In Ghardaïa he married Gamra, and together they had five children: sons Rabbi Ben-Zion (25 Tevet 5652 / Jan 25, 1892), Mordechai, and Rabbi Avraham; and daughters Rachel Layani (wife of Avraham Layani and mother of Shalom, Gamra, and Zlou/Rachel Zuli) and Aicha Saban (wife of Amram Saban and mother of Aharon, Eliyahu, Peretz, and Rafael). From his additional marriage to Nedjma, three more children were born: Yosef, Mas'ouda, and Miriam.",
+        "In Ghardaïa he married Gamra, and together they had five children: sons Rabbi Ben-Zion (25 Tevet 5652 / Jan 25, 1892), Mordechai, and Rabbi Avraham; and daughters Rachel Layani (wife of Avraham Layani and mother of Gamra Sebban, Esther Nedjma, Fortunée Mazal, David, and Shalom) and Aicha Saban (1887–1969, wife of Rabbi Amram Saban and mother of Aharon — who married his first cousin Gamra — Eliyahu, Peretz, Rafael, and siblings). From his additional marriage to Nedjma, three more children were born: Yosef, Mas'ouda, and Miriam.",
       ],
       quote: "The community of Ghardaïa in the M'zab Valley served as a spiritual and commercial bridge between the sages of Morocco and the communities of the Algerian Sahara and Atlas.",
       cite: "From the M'zab community ledgers and the book 'Minhagei Ghardaïa'",

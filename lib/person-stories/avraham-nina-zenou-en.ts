@@ -418,8 +418,8 @@ export const avrahamNinaZenouStoryEn: PersonStoryData = personStoryDataSchema.pa
         "Follow-up verification (Dec 15, 2026) resolved the husband's surname for Rachel Elbaz (b. c. 1893, Ben-Zion's sister):",
       bullets: [
         {
-          bold: "Verified identification — Avraham Layani / Lahiani (1888–1949):",
-          text: "Shalom Layani's Agron record (b. Algeria 13.09.1930, immigrated May 1962) confirms he is the son of Avraham and Rachel; simultaneously, the French INSEE death registry records Gamra LAYANI (b. Ghardaïa 24.03.1915, d. Israel 10.09.1996) — matching balouka.net (IND=8074, 13535: Rachel Elbaz × Avraham Oubay Lahyani 1888–1949).",
+          bold: "Verified identification — Avraham Layani / Lahiani (1888–1949) & Saban–Layani union:",
+          text: "Shalom Layani's Agron record (b. Algeria 13.09.1930, immigrated May 1962) confirms he is the son of Avraham and Rachel; INSEE records Gamra LAYANI (24.03.1915–10.09.1996, died in Rehovot — married to her first cousin Aharon Sebban, 28.11.1913–25.03.1998, son of Aicha Elbaz and Rabbi Amram Saban) and Fortunée Mazal Layani (18.03.1923–20.04.2012 in Paris, Acte 628, wife of Eliaou Sellam Ben-Rih), alongside Esther Nedjma (1918–1936) and David (b. 1926) in balouka.net.",
         },
         {
           bold: 'Why "Zenou" and Ketubah KET 803 (1903) were ruled out:',

@@ -227,7 +227,7 @@ export const yosefElbazStoryEn: PersonStoryData = personStoryDataSchema.parse({
       {
         name: "Rachel Layani (née Elbaz)",
         dates: "Ghardaïa (c. 1893)",
-        note: 'Daughter of Rabbi Yosef Elbaz and Gamra who married Avraham Layani / Lahiani (1888–1949); mother of Shalom (b. 1930, Agron) and Gamra (1915–1996, INSEE). Earlier "Zano" attribution ruled out.',
+        note: "Daughter of Rabbi Yosef Elbaz and Gamra who married Avraham Layani / Lahiani (1888–1949); mother of Gamra (1915–1996, married her first cousin Aharon Sebban and died in Rehovot), Esther Nedjma (1918–1936), Fortunée Mazal (1923–2012, died in Paris), David (b. 1926), and Shalom (b. 1930, Agron).",
         personId: "c7e3984a-4082-4c2a-901f-f5f6b8b10c6c",
       },
       {

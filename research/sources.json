@@ -1132,5 +1132,49 @@
     "storySlugs": ["avraham-nina-zenou"],
     "notes": "בדיקה מלאה של מאגר ANOM העלתה שלגרדאיה יש רק 202 אקטים מאונדקסים (בעיקר עד 1904) ואין בו רישומי Elbaz, Layani או Siani; היעדר הממצאים צפוי ואינו סותר את זיהוי אברהם ליאני ורחל אלבז.",
     "tags": ["elbaz", "layani", "anom", "ghardaia", "archival-audit"]
+  },
+  {
+    "id": "src-elbaz-gdocs-layani-followup-2026",
+    "title": "דוח מחקר המשך גנאלוגי וארכיוני: ענף רחל אלבז ואברהם אובאי לחיאני (Google Docs)",
+    "kind": "other",
+    "archive": "Google Docs (15.12.2026)",
+    "date": "2026-12-15",
+    "url": "https://docs.google.com/document/d/1yfGGKTaQWO9CeVn_Xlh9vejezsXkef3-BlzGfAFec50/edit",
+    "personIds": [
+      "c7e3984a-4082-4c2a-901f-f5f6b8b10c6c",
+      "zano-husband-of-rachel-elbaz",
+      "gamra-bat-rachel-zano",
+      "aharon-ben-amran-saban",
+      "shalom-ben-rachel-zano",
+      "7b1824e6-d733-45d8-9ebc-853acbdf273f",
+      "16414753-7297-44c3-8e30-e7e0243033a5"
+    ],
+    "storySlugs": ["yosef-elbaz", "avraham-nina-zenou"],
+    "notes": "דוח מחקר המשך: אימות INSEE לאהרן סבן (28.11.1913–25.03.1998 בישראל) ולפורטונה מזל ליאני (18.03.1923–20.04.2012 בפריז, Acte 628), גילוי קרבת הדודנים של גמרה ליאני ואהרן סבן (בן עיישה אלבז ורבי עמראן צבאן) וילדיהם (אביגיל, מרים, זרובבל, אברהם), חמשת ילדי רחל ואברהם ליאני (כולל דוד 1926), ונישואיו הראשונים של שלום ליאני לזזה עליזה סלאם־בלוקה (1931–2015).",
+    "tags": ["elbaz", "layani", "saban", "insee", "balouka", "deep-research"]
+  },
+  {
+    "id": "src-elbaz-insee-aharon-sebban-1998",
+    "title": "מאגר הנפטרים הצרפתי (INSEE) — Aron SEBBAN (28.11.1913–25.03.1998, ישראל)",
+    "kind": "archive_record",
+    "archive": "INSEE / acte-deces.fr",
+    "date": "1998-03-25",
+    "url": "https://www.acte-deces.fr/acte-de-deces-etranger-1998",
+    "personIds": ["aharon-ben-amran-saban", "gamra-bat-rachel-zano"],
+    "storySlugs": ["yosef-elbaz", "avraham-nina-zenou"],
+    "notes": "אימות אזרחי ללידת Aron SEBBAN ב־28.11.1913 באלג׳יריה ופטירתו בישראל ב־25.03.1998 בגיל 84 (Acte 0), תואם במדויק לגיל 21 שנים ו־12 יום בלידת בתו אביגיל (10.12.1934) ב־balouka.net.",
+    "tags": ["saban", "insee", "primary-source", "israel"]
+  },
+  {
+    "id": "src-elbaz-insee-fortunee-layani-2012",
+    "title": "מאגר הנפטרים הצרפתי (INSEE) — Fortunee LAYANI (18.03.1923–20.04.2012, פריז 12)",
+    "kind": "archive_record",
+    "archive": "INSEE / acte-deces.fr (Paris 12e, Acte 628)",
+    "date": "2012-04-20",
+    "url": "https://www.acte-deces.fr/acte-de-deces-paris-12e-arrondissement-2012",
+    "personIds": ["c7e3984a-4082-4c2a-901f-f5f6b8b10c6c", "zano-husband-of-rachel-elbaz"],
+    "storySlugs": ["yosef-elbaz", "avraham-nina-zenou"],
+    "notes": "פורטונה מזל ליאני (רשומה לפי שם נעורים Fortunee LAYANI), ילידת 18.03.1923 באלג׳יריה, נפטרה ב־20.04.2012 ברובע ה־12 של פריז בגיל 89 (Acte 628); נישאה לאליהו סלאם בן־ריח (balouka.net IND=13424).",
+    "tags": ["layani", "sellam", "insee", "paris", "primary-source"]
   }
 ]

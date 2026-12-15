@@ -965,5 +965,48 @@
       "research/dossiers/yosef-elbaz-deep-research.md",
       "research/changelog.json"
     ]
+  },
+  {
+    "id": "chg-2026-12-15-layani-saban-followup",
+    "date": "2026-12-15",
+    "type": "tree_update",
+    "title": "אימות אהרון סבן × גמרה ליאני (INSEE), פורטונה מזל בפריז, והוספת שלושת אחי ליאני לעץ",
+    "summary": "שולב דוח ההמשך מ־Google Docs (1yfGGKTaQWO9CeVn_Xlh9vejezsXkef3-BlzGfAFec50): אומתו ב־INSEE אהרן סבן (28.11.1913–25.03.1998 בישראל) ופורטונה מזל ליאני (18.03.1923–20.04.2012 בפריז, Acte 628), נחשפה קרבת הדודנים הראשונים בין גמרה ליאני לאהרן סבן (בן עיישה אלבז ורבי עמראן צבאן), ותועדו נישואיו הקודמים של שלום ליאני לזזה עליזה סלאם־בלוקה (1931–2015). הוגשו 11 בקשות ChangeRequests (עדכון אהרון סבן, גמרה, שלום, עישה, רבי עמראן, פרץ ורפאל; קישור נישואין אהרון × גמרה; ויצירת אסתר נג׳מה, פורטונה מזל ודוד ליאני).",
+    "personIds": [
+      "aharon-ben-amran-saban",
+      "gamra-bat-rachel-zano",
+      "shalom-ben-rachel-zano",
+      "7b1824e6-d733-45d8-9ebc-853acbdf273f",
+      "16414753-7297-44c3-8e30-e7e0243033a5",
+      "peretz-ben-amran-saban",
+      "refael-ben-amran-saban",
+      "esther-nejma-layani-1918",
+      "fortunee-mazal-layani-1923",
+      "david-layani-1926"
+    ],
+    "storySlugs": [
+      "yosef-elbaz",
+      "avraham-nina-zenou"
+    ],
+    "assumptionIds": [
+      "asm-elbaz-013"
+    ],
+    "sourceIds": [
+      "src-elbaz-gdocs-layani-followup-2026",
+      "src-elbaz-insee-aharon-sebban-1998",
+      "src-elbaz-insee-fortunee-layani-2012"
+    ],
+    "affectedFiles": [
+      "lib/elbaz-story-data.ts",
+      "lib/elbaz-story-data-en.ts",
+      "lib/person-stories/yosef-elbaz.ts",
+      "lib/person-stories/yosef-elbaz-en.ts",
+      "lib/person-stories/avraham-nina-zenou.ts",
+      "lib/person-stories/avraham-nina-zenou-en.ts",
+      "research/sources.json",
+      "research/assumptions.json",
+      "research/dossiers/elbaz-aflou-ghardaia.md",
+      "research/changelog.json"
+    ]
   }
 ]
