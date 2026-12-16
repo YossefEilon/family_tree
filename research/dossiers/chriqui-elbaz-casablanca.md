@@ -190,3 +190,9 @@ summary: "שילוב המחקר הארכיוני, סבב ההמשך בדפדפן
 - **«סולטנה זה מלכה»** (משפחה, 17.12.2026): אין Malka/Malika/Malca Elbaz/Chriqui בקבורה (בן־מסיק/El Hank/Find a Grave/BillionGraves), בעיתונות (Gallica/NLI) או במאגרים. לא נתמך.
 - **Sultana née Abensour** (נפ׳ 05.08.1982 גיל 83, P-L13T16), «אשת המנוח שלום אלבאז» — מועמדת ל-Mme Chalom Elbaz; אם היא אשתו, האם אינה Alice.
 - אין קבר לסולטנה/Alice/Simon-1948 באינדקסים; JOWBR מאחורי כניסה; Simon נפטר בפריז — לבדוק קבורה/רישום פטירה צרפתי עם שמות הורים.
+
+## כתובות ועצים 17.12.2026
+
+- **Simy Tordjman זוהתה**: Simy Simha Tordjman née Elbaz (1916–1997, קבורה חולון), בת **Chalom Elbaz (נפ׳ 1953) ו-Solika Elbaz (נפ׳ 1974)**, בעלה Joseph Yossef Tordjman, בנם Isaac (MyHeritage/BillionGraves). Solika היא צורת הקטנה של Sultana — סותר Alice ו-Sultana Abensour (1982). Simon/Messod/David/Sultana אינם בעץ הציבורי.
+- **כתובות**: Chaloum Chriqui ב-127 rue du Commandant Provost (BO 312, 1918); Salomon ב-5 rue Reby-Eliaou (1921); Messod Chriqui Cycles ב-56 rue Franchet d'Espérey (1937). האופטיקאי והספר Chriqui הם **Mimoun Chriqui**, לא Chaloum. אין Bottin קזבלנקה דיגיטלי לשנות ה-40–50.
+- **קבורת סולטנה**: ELBAZ Sol נפסלה (~1980), El Hank נוצרי, Rue Krantz ללא מלאי מקוון (מלאי מתוכנן, פנקסי CCIM). פנייה לצוות בן־מסיק נשלחה 17.12.2026, אושרה, ממתינה לתשובה.
