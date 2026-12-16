@@ -259,10 +259,10 @@ export default function AmzalagStoryView({
                     {isEn ? "Yosef & Rachel Amzallag" : "יוסף ורחל אמזלג"}
                   </text>
                   <text x="688" y="101" textAnchor="end" fontSize="11" fill="#465D75">
-                    {isEn ? "Silversmith lineage · Morocco" : "צורפי מרוקו · קזבלנקה"}
+                    {isEn ? "b. ~1893 · Son of Moshe z\"l" : "יליד ~1893 · בן משה ז״ל"}
                   </text>
                   <text x="688" y="117" textAnchor="end" fontSize="10.5" fill="#1E4B7A">
-                    {isEn ? "Buried in Tirat Carmel" : "קבור בטירת הכרמל"}
+                    {isEn ? "d. 1982 (89) · Tirat Carmel" : "נפ׳ תשמ״ב (89) · טירת הכרמל"}
                   </text>
                 </g>
 
@@ -485,6 +485,27 @@ export default function AmzalagStoryView({
                   </div>
                   <strong>{renderBidiText(cem.name)}</strong>
                   <p>{renderBidiText(cem.summary)}</p>
+                  {cem.tombstoneSrc && (
+                    <a
+                      href={cem.tombstoneSrc}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ display: "block", marginTop: "0.75rem", marginBottom: "0.5rem" }}
+                    >
+                      <img
+                        src={cem.tombstoneSrc}
+                        alt={cem.tombstoneAlt ?? cem.name}
+                        loading="lazy"
+                        style={{
+                          width: "100%",
+                          maxHeight: "220px",
+                          objectFit: "cover",
+                          borderRadius: "8px",
+                          border: "1px solid #cbd8e4",
+                        }}
+                      />
+                    </a>
+                  )}
                   <ul className="podlowski-member-pills">
                     {cem.buriedNames.map((n, i) => (
                       <li key={i}>{renderBidiText(n)}</li>

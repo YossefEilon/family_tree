@@ -144,11 +144,11 @@ export const initialStoriesDataEn: StoriesData = {
       title: "The Founding Generation in Morocco: Yosef & Rachel Amzallag · Shalom & Sultana Chriqui",
       body: [
         "In the early 20th century Casablanca grew into Morocco's economic metropolis and largest Jewish community. Both families — the household of Yosef and Rachel Amzallag and the household of Shalom and Sultana Chriqui — made their home there.",
-        "According to Moroccan Jewish naming custom, Yosef and Rachel naming their son Moshe (Maurice) indicates that Yosef Amzallag's father was Moshe Amzallag the Elder (born ~1865 in Morocco). Later, Grandfather Yosef Amzallag made Aliyah to Israel and was laid to rest in the Tirat Carmel Cemetery.",
+        "According to Moroccan Jewish naming custom, Yosef and Rachel naming their son Moshe (Maurice) pointed to Yosef's father being Moshe Amzallag the Elder — a reconstruction now directly confirmed by Yosef's tombstone ('son of Moshe z\"l'). Yosef (~1893–1982) made Aliyah to Israel, passed away on 5 Shevat 5742 (January 29, 1982) at age 89, and was laid to rest in the Tirat Carmel Cemetery.",
         "Unlike the younger generation that made Aliyah in Operation Yachin (1964) and Grandfather Yosef Amzallag, Perla's parents — Shalom and Sultana Chriqui — remained in Casablanca and did not immigrate to Israel (namesakes buried in Ashdod are unrelated). In their Casablanca home grew up their five children: Perla, Denise, Rosette, Jojo (Yosef), and Clarisse.",
       ],
-      quote: "Grandfather Yosef Amzallag's grave is verified at Tirat Carmel Cemetery: Block Tamar B, Section 3, Row 17, Plot 10.",
-      cite: "Chevra Kadisha records and National Burial Registry",
+      quote: "Tombstone inscription at Tirat Carmel Cemetery (Block Tamar B, Plot 3, Row 17, Spot 10): \"Yosef Amzallag son of Moshe z\"l · Passed away 5 Shevat 5742 · Aged 89.\"",
+      cite: "Original tombstone photograph (Dec 16, 2026) and Chevra Kadisha records",
       highlights: [
         { label: "Paternal Grandparents", val: "Yosef Amzallag & Rachel Amzallag" },
         { label: "Maternal Grandparents", val: "Shalom Chriqui & Sultana Chriqui (Casablanca)" },
@@ -501,13 +501,13 @@ export const initialStoriesDataEn: StoriesData = {
     },
     {
       key: "yosef_am",
-      name: "Yosef Amzallag z\"l",
+      name: "Yosef Amzallag (אמזאלג) z\"l",
       branch: "amzalag",
       branchLabel: "Amzallag Dynasty · Gen 2",
-      dates: "Morocco – Israel",
-      burial: "Tirat Carmel Cemetery (Block Tamar B, Sec 3, Row 17, Plot 10)",
-      bio: "Patriarch of the Amzallag branch in Morocco, husband of Rachel Amzallag, and father of Moshe (Maurice) Amzallag. Made Aliyah to Israel and rests in Tirat Carmel Cemetery.",
-      rel: "Wife: Rachel Amzallag · Son: Moshe (Maurice) Amzallag",
+      dates: "~1893, Morocco – 5 Shevat 5742 (Jan 29, 1982), age 89",
+      burial: "Tirat Carmel Cemetery (Block Tamar B, Plot 3, Row 17, Spot 10)",
+      bio: "Son of Moshe z\"l, patriarch of the Amzallag branch in Morocco, husband of Rachel Amzallag, and father of Moshe (Maurice) Amzallag. Made Aliyah to Israel, passed away on 5 Shevat 5742 (Jan 29, 1982) at age 89, and rests in Tirat Carmel Cemetery (surname inscribed 'אמזאלג').",
+      rel: "Father: Moshe Amzallag the Elder · Wife: Rachel Amzallag · Son: Moshe (Maurice) Amzallag",
     },
     {
       key: "shalom_sh",

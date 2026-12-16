@@ -463,6 +463,17 @@ export const STANDALONE_TOMBSTONE_PHOTOS: Record<string, PersonTombstonePhoto> =
       en: "Mount of Olives, Jerusalem — Lower Block, Rashash Plot, Row 17, Grave 23 (Mount of Olives database, card 53836)",
     },
   },
+  "97432ff8-ebfc-4cf2-bdac-3cf81f9a6165": {
+    src: "/assets/tombstones/yosef-amzallag-tirat-carmel.jpg",
+    alt: {
+      he: "מצבת יוסף אמזאלג בן משה ז״ל בבית העלמין טירת הכרמל",
+      en: "Tombstone of Yosef Amzallag son of Moshe z\"l at Tirat Carmel Cemetery",
+    },
+    caption: {
+      he: "בית העלמין טירת הכרמל — גוש תמר ב׳, חלקה 3, שורה 17, מקום 10 · ״פ״נ אבינו וסבנו היקר יוסף אמזאלג בן משה ז״ל · נפ׳ ה׳ בשבט התשמ״ב · בגיל 89 לחייו״ (29.01.1982)",
+      en: "Tirat Carmel Cemetery — Block Tamar B, Plot 3, Row 17, Spot 10 · \"Yosef Amzallag son of Moshe z\"l · Passed away 5 Shevat 5742 · Aged 89\" (Jan 29, 1982)",
+    },
+  },
 };
 
 export function getPersonTombstonePhoto(personId: string): PersonTombstonePhoto | null {

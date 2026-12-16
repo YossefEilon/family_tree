@@ -1242,5 +1242,32 @@
       "lib/person-stories/bentzion-elbaz-en.ts",
       "research/changelog.json"
     ]
+  },
+  {
+    "id": "chg-2026-12-16-yosef-amzallag-tombstone",
+    "date": "2026-12-16",
+    "type": "source_added",
+    "title": "הוספת תמונת מצבת יוסף אמזלג (אמזאלג) בטירת הכרמל ואימות אביו משה ותאריך הפטירה (ה׳ בשבט תשמ״ב)",
+    "summary": "הוטמעה תמונת המצבה המקורית של יוסף אמזלג מבית העלמין טירת הכרמל (גוש תמר ב׳, חלקה 3, שורה 17, מקום 10). הנוסח שעל המצבה ('יוסף אמזאלג בן משה ז״ל · נפ׳ ה׳ בשבט התשמ״ב · בגיל 89 לחייו') מאמת ישירות את שם אביו משה ז״ל, את תאריך פטירתו (29.01.1982) ואת שנת לידתו המשוערת (~1893). התמונה חוברה לכרטיס האדם ב-STANDALONE_TOMBSTONE_PHOTOS ולכרוניקת אמזלג ושריקי, והוגשה בקשת update_person ללשונית ChangeRequests ב-Google Sheets.",
+    "personIds": [
+      "97432ff8-ebfc-4cf2-bdac-3cf81f9a6165"
+    ],
+    "storySlugs": [],
+    "assumptionIds": [],
+    "sourceIds": [
+      "src-tombstone-yosef-amzallag-tirat-carmel-2026"
+    ],
+    "affectedFiles": [
+      "public/assets/tombstones/yosef-amzallag-tirat-carmel.jpg",
+      "lib/person-stories/index.ts",
+      "lib/amzalag-story-data.ts",
+      "lib/amzalag-story-data-en.ts",
+      "app/stories/amzalag-story-view.tsx",
+      "lib/stories-data.ts",
+      "lib/stories-data-en.ts",
+      "research/sources.json",
+      "research/dossiers/burial-and-tombstones-audit-2026.md",
+      "research/changelog.json"
+    ]
   }
 ]

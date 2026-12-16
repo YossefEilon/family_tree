@@ -44,6 +44,7 @@ personIds:
   - "rahimi-yitzhak-1913"
   - "60756090-6629-4f88-a2d9-5ef24f4c0953"
   - "1a6bd34c-547f-468f-9562-79ebaf8f6a5c"
+  - "97432ff8-ebfc-4cf2-bdac-3cf81f9a6165"
 storySlugs:
   - "yosef-elbaz"
   - "bentzion-elbaz"
@@ -57,7 +58,7 @@ tags:
   - har-hamenuchot
   - rochester
   - holocaust
-updatedAt: 2026-12-14
+updatedAt: 2026-12-16
 summary: "סיכום סקר הקבורה והמצבות המלא (202 נפטרים בעץ, מעודכן 14.12.2026): 55 מיקומים מדויקים, 30 בתי עלמין בלבד, 5 עיר/מדינה, 8 נספי שואה, 9 תמונות מצבה, והגשת 39 בקשות שינוי ללשונית ChangeRequests."
 ---
 
@@ -107,6 +108,8 @@ summary: "סיכום סקר הקבורה והמצבות המלא (202 נפטרי
 - **2 תמונות מצבה חדשות מהר הזיתים** חולצו וחוברו ל-Lightbox בכרטיס האדם via `STANDALONE_TOMBSTONE_PHOTOS` ב־`lib/person-stories/index.ts`:
   - `/assets/tombstones/rabbi-mordechai-azran-har-hazeitim.jpg` (`rabbi-mordechai-azran`, כרטיס 93062)
   - `/assets/tombstones/rabbi-salman-eliyahu-har-hazeitim.jpg` (`rabbi-salman-eliyahu`, כרטיס 53836)
+- **תמונת מצבה חדשה מטירת הכרמל (16.12.2026)** חוברה ל-Lightbox בכרטיס האדם ולכרוניקת אמזלג:
+  - `/assets/tombstones/yosef-amzallag-tirat-carmel.jpg` (`97432ff8-ebfc-4cf2-bdac-3cf81f9a6165`, יוסף אמזלג): גוש תמר ב׳, חלקה 3, שורה 17, מקום 10. נוסח: `"פ״נ אבינו וסבנו היקר יוסף אמזאלג בן משה ז״ל · נפ׳ ה׳ בשבט התשמ״ב · בגיל 89 לחייו"` — מאמת את שם האב (משה ז״ל), את תאריך הפטירה (`29.01.1982`), ואת שנת הלידה המשוערת (`~1893`).
 - **שמירה על הפרדה קפדנית לכרטיס 67054 (יוסף אלבז, 1927)**:
   - תמונת כרטיס 67054 משויכת אך ורק ל־`60756090-6629-4f88-a2d9-5ef24f4c0953` ואינה מוחזרת עבור `yosef-ben-yosef-elbaz-wife3`, `yosef-ben-avraham-elbaz` או `yosef-elbaz-ben-mordechai`.
 

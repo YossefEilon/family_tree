@@ -67,10 +67,10 @@ describe("Amzallag & Chriqui Family Story Data", () => {
     expect(amzalagStorySchema.safeParse(amzalagStoryEn).success).toBe(true);
   });
 
-  it("contains all 5 chapters, 3 origins, 2 yahrzeits, 2 cemeteries, 4 stations, 5 figures, and 3 sources", () => {
+  it("contains all 5 chapters, 3 origins, 3 yahrzeits, 2 cemeteries, 4 stations, 5 figures, and 3 sources", () => {
     expect(amzalagStoryHe.chapters).toHaveLength(5);
     expect(amzalagStoryHe.origins).toHaveLength(3);
-    expect(amzalagStoryHe.yahrzeits).toHaveLength(2);
+    expect(amzalagStoryHe.yahrzeits).toHaveLength(3);
     expect(amzalagStoryHe.cemeteries).toHaveLength(2);
     expect(amzalagStoryHe.geoStations).toHaveLength(4);
     expect(amzalagStoryHe.figures).toHaveLength(5);
