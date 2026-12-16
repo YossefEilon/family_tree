@@ -1438,13 +1438,13 @@
     "title": "צילום מצבת שלום בן שלמה שריקי ז״ל — בית העלמין טירת הכרמל (גוש תמר א׳, חלקה 1, שורה 13, מקום 17)",
     "kind": "archive_record",
     "archive": "ארכיון משפחת אמזלג–אילון (צילום מצבה מקורי, 16.12.2026)",
-    "date": "1975-07-10",
+    "date": "1968-07-27",
     "personIds": [
       "cf6e826d-f0e7-4800-8323-ab91c8178881",
       "shlomo-salomon-chriqui"
     ],
     "storySlugs": [],
-    "notes": "נוסח מלא על המצבה: 'פ״נ אבינו וסבנו היקר הצדיק והחסיד שלום בן שלמה שריקי · נפ׳ ב׳ אב התשל״ה · בן 68 לחייו · ת נ צ ב ״ ה · CHRIQI CHALOM'. מאמת ישירות את שם האב (שלמה), את תאריך הפטירה המדויק (ב׳ באב ה׳תשל״ה = 10.07.1975), את הגיל בפטירה (68, ממנו נגזרת שנת לידה ~1907), ואת מיקום הקבורה המדויק בטירת הכרמל (גוש תמר א׳, חלקה 1, שורה 13, מקום 17). התמונה נשמרה ב-public/assets/tombstones/shalom-chriqui-tirat-carmel.jpg.",
+    "notes": "נוסח מלא על המצבה: 'פ״נ אבינו וסבנו היקר הצדיק והחסיד שלום בן שלמה שריקי · נפ׳ ב׳ אב התשכ״ח · בן 68 לחייו · ת נ צ ב ״ ה · CHRIQI CHALOM'. מאמת ישירות את שם האב (שלמה), את תאריך הפטירה המדויק (ב׳ באב ה׳תשכ״ח = 27.07.1968, אומת גם ב-BillionGraves 20192624), את הגיל בפטירה (68, ממנו נגזרת שנת לידה ~1900), ואת מיקום הקבורה המדויק בטירת הכרמל (גוש תמר א׳, חלקה 1, שורה 13, מקום 17). התמונה נשמרה ב-public/assets/tombstones/shalom-chriqui-tirat-carmel.jpg.",
     "tags": ["chriqui", "tirat-carmel", "tombstone", "primary-source"]
   },
   {
@@ -1468,41 +1468,60 @@
     "kind": "archive_record",
     "archive": "Boletín Oficial del Estado (ממשלת ספרד, מדור Consulado de España en Casablanca)",
     "date": "1950-07-23",
+    "url": "https://www.boe.es/datos/pdfs/BOE//1950/204/C01571-01577.pdf",
     "personIds": [
       "cf6e826d-f0e7-4800-8323-ab91c8178881",
       "c4eb6176-d436-4e32-8fc0-953ae63b0860",
       "irene-chriqui-elbaz-1948"
     ],
     "storySlugs": [],
-    "notes": "מתעד את פטירת התינוקת Irene Chriqui Elbaz ('hija de Chaloum y de Sultana'), נולדה בקזבלנקה ב-16.12.1948 ונפטרה ב-04.01.1949 בגיל 19 יום. מצמצם את חלון פטירת סולטנה ל-16.12.1948–1952 ומעיד על רישום אזרחי ספרדי של המשפחה. סעיף 30 לקודקס האזרחי הספרדי מסביר מדוע תאום שנפטר תוך 24 שעות לא נרשם ב-BOE.",
+    "notes": "עמ׳ 1572: מתעד את פטירת התינוקת Irene Chriqui Elbaz ('hija de Chaloum y de Sultana'), נולדה בקזבלנקה ב-16.12.1948 ונפטרה ב-04.01.1949 בגיל 19 יום. חיפוש טקסט מלא בכל ארכיון BOE ההיסטורי (Chriqui, Chaloum, Sultana Elbaz, Chrikui, Soltana) העלה שזו התוצאה הרלוונטית היחידה (אין הודעת פטירה שנייה לסולטנה).",
     "tags": ["chriqui", "elbaz", "casablanca", "boe", "spain", "primary-source"]
   },
   {
     "id": "src-bo-morocco-salomon-chriqui-1918-1928",
-    "title": "Bulletin Officiel du Protectorat de la République Française au Maroc (מס׳ 312, 775, 843) — סלומון שריקי ו־« Dar Salomon Chriqui »",
+    "title": "Bulletin Officiel du Protectorat de la République Française au Maroc (מס׳ 312, 775, 843) — סלומון שריקי, יאמנה בת דוד יוסף ו־« Baït Chriqui III / IV »",
     "kind": "archive_record",
     "archive": "Bulletin Officiel du Maroc (sgg.gov.ma)",
     "date": "1918-09-14 / 1928-12-18",
+    "url": "https://www.sgg.gov.ma/BO/bo_fr/1928/bo_843_fr.pdf#page=31",
     "personIds": [
       "shlomo-salomon-chriqui",
+      "yamna-bent-david-youssef",
       "cf6e826d-f0e7-4800-8323-ab91c8178881"
     ],
     "storySlugs": [],
-    "notes": "BO 312 (14.09.1918, עמ׳ 951) ו-BO 775 (1927): Salomon Chriqui מתועד כאחד מעשרת נכבדי ועד הקהילה היהודית בקזבלנקה (notables israélites). BO 843 (18.12.1928, סעיף 30): מאשר 'Chriqui Salomon décédé à Casablanca, le 22 février 1928' וחלוקת הנכס 'Dar Salomon Chriqui' (סמוך לסידי בו קנאדל) בין יורשיו, כולל 6° M. Chalom Chriqui (célibataire — רווק).",
+    "notes": "BO 843 (18.12.1928, עמ׳ 3230–3231, Réquisitions 309 D ו-310 D): מאשר 'Mme Yamna bent David Youssef, née le 26 mars 1867 [ב-310: 1869], veuve de Chriqui Salomon, décédé à Casablanca le 22 février 1928' (שטר ירושה של סופרי ביה״ד מ-05.03.1928). 11 היורשים לפי הסדר (כולם rue Reby-Eliaou n°5): 1° Yahya Chriqui (נ׳ 20.10.1890, נשוי ל-Messoda Cohen); 2° Yamna bent David Youssef; 3° Abraham (נשוי ל-Hana Zagury); 4° Josué (רווק); 5° Simon (רווק); 6° Chalom (רווק); 7° Esther; 8° Judah; 9° Eliezer; 10° Rebecca; 11° Rachel. הנכסים במלאח: Baït Chriqui III (rue Reby-Eliaou 1,3,5,7 & impasse du Consistoire 26, 26 bis, 350 מ״ר) ו-Dar ben Touila -> Baït Chriqui IV (120 מ״ר) — מתקן את השם השגוי 'Dar Salomon Chriqui' ואת ההתייחסות לסידי בו קנאדל.",
     "tags": ["chriqui", "casablanca", "bulletin-officiel", "primary-source"]
   },
   {
     "id": "src-ben-msik-elbaz-chriqui-2026",
-    "title": "בדיקת מאגר בתי העלמין בקזבלנקה (בן־מסיק ו־El Hank, cimetierejuifcasablanca.com)",
+    "title": "סריקה ידנית מלאה במאגר בית העלמין בן־מסיק בקזבלנקה (CHRIQUI 58/58, ELBAZ 120/120, SULTANA 52/52)",
     "kind": "web",
     "archive": "cimetierejuifcasablanca.com",
     "url": "https://www.cimetierejuifcasablanca.com/",
     "date": "2026-12-16",
     "personIds": [
-      "c4eb6176-d436-4e32-8fc0-953ae63b0860"
+      "c4eb6176-d436-4e32-8fc0-953ae63b0860",
+      "shlomo-salomon-chriqui"
     ],
     "storySlugs": [],
-    "notes": "במאגר קיימות 58 רשומות CHRIQUI (נקרא עמוד 1 בלבד, רשומות 1–20; עמודים 2–3 דורשים דפדוף ידני), וכן קברים בלתי קריאים שהועברו מ-El Hank (Carré 17 (C), כולל ELBAZ Sol). בענף אלבז אותרו 3 קברי Chalom ELBAZ בבן־מסיק התואמים לדור הורי סולטנה: 24.08.1950 (גיל 64), 05.04.1953 (גיל 72), 10.04.1956 (גיל 80).",
-    "tags": ["chriqui", "elbaz", "casablanca", "ben-msik", "cemetery"]
+    "notes": "סריקה מלאה של כל 58 רשומות CHRIQUI, כל 120 רשומות ELBAZ וכל 52 רשומות SULTANA + SOLTANA: לא נמצא קבר סולטנה שריקי/אלבז (1948–1952). מועמדת יחידה ללא תאריך: ELBAZ Sol (Carré 7Bis (P) P-V3T17) — מצבה שחוקה ובלתי קריאה. האתר מכסה את בן־מסיק בלבד (El Hank אינו מכוסה). אומתו בני משפחת סלומון שריקי: Yahia S. Chriqui (נפ׳ 26.05.1951, גיל 61) ו-Hanna Zagury Chriqui (נפ׳ 16.11.1952). ב-4 כרטיסי ותמונות Chalom ELBAZ (1950, 1953, 1956, Chalom Amram) לא נמצאו שמות הורים או תואר רבני/באבא.",
+    "tags": ["chriqui", "elbaz", "casablanca", "ben-msik", "cemetery", "negative-finding"]
+  },
+  {
+    "id": "src-billiongraves-tirat-carmel-2026",
+    "title": "BillionGraves — רשומות קבורה בטירת הכרמל: שלום שריקי (20192624) ומוריס משה אמזלג (20209709)",
+    "kind": "archive_record",
+    "archive": "BillionGraves",
+    "url": "https://billiongraves.com/grave/%D7%A9%D7%9C%D7%95%D7%9D-%D7%A9%D7%A8%D7%99%D7%A7%D7%99/20192624",
+    "date": "1968-07-27 / 2016-01-03",
+    "personIds": [
+      "cf6e826d-f0e7-4800-8323-ab91c8178881",
+      "1783966365046"
+    ],
+    "storySlugs": [],
+    "notes": "רשומה 20192624: שלום שריקי ('Chriqi Chalom'), אב: שלמה, נפטר 27.07.1968 (2 Av 5728), גיל 68, בית העלמין טירת הכרמל (מאשר את הקריאה המדויקת 'התשכ״ח' בצילום המצבה). רשומה 20209709: מוריס משה אמזלג, נולד 25.12.1925, נפטר 03.01.2016 (22 Tevet 5776), גיל 90, טירת הכרמל (ללא שדה חלקה). לרחל ולפרלה אמזלג לא נמצאו רשומות בטירת הכרמל; GraveZ חסום Cloudflare.",
+    "tags": ["chriqui", "amzallag", "tirat-carmel", "billiongraves", "primary-source"]
   }
 ]

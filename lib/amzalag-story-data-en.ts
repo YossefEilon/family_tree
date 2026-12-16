@@ -82,14 +82,14 @@ export const amzalagStoryEn: AmzalagStoryData = {
       body: [
         "In the early 20th century Casablanca grew into Morocco's economic metropolis and largest Jewish community. Both families — the household of Yosef and Rachel Amzallag and the household of Shalom and Sultana Chriqui — made their home there.",
         "According to Moroccan Jewish naming custom, Yosef and Rachel naming their son Moshe (Maurice) pointed to Yosef's father being Moshe Amzallag the Elder — a reconstruction now directly confirmed by Yosef's tombstone ('son of Moshe z\"l'). Yosef (~1893–1982) made Aliyah to Israel, passed away on 5 Shevat 5742 (January 29, 1982) at age 89, and was laid to rest in the Tirat Carmel Cemetery.",
-        "Sultana Chriqui (née Elbaz, daughter of 'Baba Shalom') passed away in Casablanca at age 37 (window Dec 16, 1948–1952) and is buried there. Shalom ben Shlomo Chriqui (~1907–1975, son of Salomon Chriqui, Casablanca Jewish community notable per BO 312/775/843) made Aliyah to Israel around the time of his daughter Perla's Aliyah (1964), passed away on 2 Av 5735 (July 10, 1975) at age 68, and rests in Tirat Carmel Cemetery (namesakes buried in Ashdod are unrelated).",
+        "Sultana Chriqui (née Elbaz, daughter of 'Baba Shalom') passed away in Casablanca at age 37 (window Dec 16, 1948–1952) and is buried there. Shalom ben Shlomo Chriqui (~1900–1968, son of Salomon Chriqui and Yamna bent David Youssef of Casablanca per BO 843) made Aliyah to Israel around the time of his daughter Perla's Aliyah (1964), passed away on 2 Av 5728 (July 27, 1968) at age 68, and rests in Tirat Carmel Cemetery (namesakes buried in Ashdod are unrelated).",
       ],
-      quote: "Shalom Chriqui tombstone inscription at Tirat Carmel Cemetery (Block Tamar A, Plot 1, Row 13, Spot 17): \"Here lies our dear father and grandfather, the righteous and pious Shalom son of Shlomo Chriqui · Passed away 2 Av 5735 · Aged 68.\"",
-      cite: "Original Tirat Carmel tombstone photographs (Dec 16, 2026) and Clarisse Chriqui testimony",
+      quote: "Shalom Chriqui tombstone inscription at Tirat Carmel Cemetery (Block Tamar A, Plot 1, Row 13, Spot 17): \"Here lies our dear father and grandfather, the righteous and pious Shalom son of Shlomo Chriqui · Passed away 2 Av 5728 · Aged 68.\"",
+      cite: "Original Tirat Carmel tombstone photographs (Dec 16, 2026), BillionGraves & Clarisse Chriqui testimony",
       highlights: [
         { label: "Paternal Grandparents", val: "Yosef & Rachel Amzallag (Yosef at Tirat Carmel)" },
         { label: "Maternal Grandparents", val: "Shalom ben Shlomo Chriqui (Tirat Carmel) & Sultana née Elbaz (Casablanca)" },
-        { label: "Resting Place in Tirat Carmel", val: "Yosef Amzallag (1982) & Shalom Chriqui (1975)" },
+        { label: "Resting Place in Tirat Carmel", val: "Shalom Chriqui (1968) & Yosef Amzallag (1982)" },
       ],
     },
     {
@@ -151,7 +151,7 @@ export const amzalagStoryEn: AmzalagStoryData = {
       title: 'Aliyah to Israel in "Operation Yachin" (December 1964) and the Uniting Generation',
       body: [
         "In December 1964 (Kislev–Tevet 5725, Agron 69366029/69366037), at the height of Operation Yachin bringing Moroccan Jewry home, Moshe (Maurice) and Perla Amzallag left Casablanca with their children, made Aliyah to Israel, and settled in Tirat Carmel (517 Sh. Shitrit St.). Around the same time, Perla's widowed father, Shalom ben Shlomo Chriqui, also made Aliyah from Casablanca.",
-        "The family put down deep roots in Israel. Shalom Chriqui passed away on 2 Av 5735 (July 10, 1975) at age 68 and rests in Tirat Carmel; Moshe (Maurice) passed away on 22 Tevet 5776 (January 3, 2016) at age 90, and Perla lived a long life, passing away on 26 Nisan 5786 (April 13, 2026) at age 95. Their son Yitzhak Hebraized his surname to Eilon and married Livnat Elbaz in 1981.",
+        "The family put down deep roots in Israel. Shalom Chriqui passed away on 2 Av 5728 (July 27, 1968) at age 68 and rests in Tirat Carmel; Moshe (Maurice) passed away on 22 Tevet 5776 (January 3, 2016) at age 90, and Perla lived a long life, passing away on 26 Nisan 5786 (April 13, 2026) at age 95. Their son Yitzhak Hebraized his surname to Eilon and married Livnat Elbaz in 1981.",
       ],
       quote: '"I had three children in Morocco and we left Casablanca (making Aliyah to Israel in 1964)."',
       cite: "From the life diary of Perla Amzallag & Population Registry (Dec 1964)",
@@ -171,7 +171,7 @@ export const amzalagStoryEn: AmzalagStoryData = {
       id: "yz-shalom-chriqui",
       hebrewDate: "2 Av",
       name: "Shalom ben Shlomo Chriqui z\"l",
-      gregorianDate: "Jul 10, 1975 (5735)",
+      gregorianDate: "Jul 27, 1968 (5728)",
       plot: "Tirat Carmel (age 68 · Block Tamar A, Plot 1, Row 13, Spot 17)",
     },
     {
@@ -212,7 +212,7 @@ export const amzalagStoryEn: AmzalagStoryData = {
       name: "Tirat Carmel Cemetery — Shalom Chriqui",
       location: "Tirat Carmel, Israel",
       summary:
-        "Resting place of Grandfather Shalom ben Shlomo Chriqui z\"l (b. ~1907, leading father candidate: Salomon Chriqui of Casablanca), who made Aliyah to Israel and passed away on 2 Av 5735 (Jul 10, 1975) at age 68. Verified plot: Block Tamar A, Plot 1, Row 13, Spot 17 (CHRIQI CHALOM).",
+        "Resting place of Grandfather Shalom ben Shlomo Chriqui z\"l (b. ~1900, son of Salomon Chriqui & Yamna bent David Youssef of Casablanca), who made Aliyah to Israel and passed away on 2 Av 5728 (Jul 27, 1968) at age 68. Verified plot: Block Tamar A, Plot 1, Row 13, Spot 17 (CHRIQI CHALOM).",
       buriedNames: ["Shalom ben Shlomo Chriqui z\"l"],
       tombstoneSrc: "/assets/tombstones/shalom-chriqui-tirat-carmel.jpg",
       tombstoneAlt: "Tombstone of Shalom ben Shlomo Chriqui z\"l at Tirat Carmel Cemetery",
@@ -263,7 +263,7 @@ export const amzalagStoryEn: AmzalagStoryData = {
       name: "Tirat Carmel & Haifa",
       region: "Israel (Dec 1964–Present)",
       branch: "Operation Yachin Settlement in Israel",
-      desc: "In December 1964 Moshe and Perla Amzallag settled at 517 Sh. Shitrit St. in Tirat Carmel. Both grandfathers rest in Tirat Carmel Cemetery: Shalom ben Shlomo Chriqui (1975, age 68) and Yosef Amzallag ben Moshe (1982, age 89).",
+      desc: "In December 1964 Moshe and Perla Amzallag settled at 517 Sh. Shitrit St. in Tirat Carmel. Both grandfathers rest in Tirat Carmel Cemetery: Shalom ben Shlomo Chriqui (1968, age 68) and Yosef Amzallag ben Moshe (1982, age 89).",
       figures: ["Shalom ben Shlomo Chriqui (Tirat Carmel)", "Yosef Amzallag (Tirat Carmel)", "Moshe & Perla Amzallag", "Yitzhak & Livnat Eilon"],
       memorial: "Tirat Carmel Cemetery: Shalom Chriqui (Tamar A, 1/13/17) & Yosef Amzallag (Tamar B, 3/17/10) · Residence: 517 Sh. Shitrit St.",
     },
@@ -323,10 +323,10 @@ export const amzalagStoryEn: AmzalagStoryData = {
       group: "roots",
       groupLabel: "Chriqui Dynasty · Gen 2",
       name: "Shalom & Sultana Chriqui (née Elbaz) z\"l",
-      dates: "Shalom: ~1907, Casablanca – 2 Av 5735 (Jul 10, 1975), age 68 · Sultana: ~1911–1915 – Dec 16, 1948–1952, age 37",
+      dates: "Shalom: ~1900, Casablanca – 2 Av 5728 (Jul 27, 1968), age 68 · Sultana: ~1911–1915 – Dec 16, 1948–1952, age 37",
       burial: "Shalom: Tirat Carmel (Block Tamar A, Plot 1, Row 13, Spot 17) · Sultana: Casablanca, Morocco",
-      bio: "Shalom ben Shlomo Chriqui (leading father candidate: Salomon Chriqui, Casablanca Jewish community notable, d. Feb 22, 1928) and Sultana née Elbaz (daughter of 'Baba Shalom' per Clarisse's testimony). Sultana passed away in Casablanca at age 37 (window Dec 16, 1948–1952, around the birth of Irene Chriqui Elbaz & twin); Shalom made Aliyah around 1964, passed away on 2 Av 5735, and rests in Tirat Carmel.",
-      rel: "Shalom's father: Shlomo (Salomon) Chriqui · Sultana's father: 'Baba Shalom' Elbaz · Children: Perla, Denise, Rosette, Jojo (Yosef), Clarisse & Irene (1948–1949)",
+      bio: "Shalom son of Salomon (Shlomo) Chriqui (d. Feb 22, 1928) and Yamna bent David Youssef (BO 843, Baït Chriqui III/IV properties in Casablanca Mellah), and Sultana née Elbaz (daughter of 'Baba Shalom' per Clarisse's testimony). Sultana passed away in Casablanca at age 37 (window Dec 16, 1948–1952, around the birth of Irene Chriqui Elbaz & twin); Shalom made Aliyah around 1964, passed away on 2 Av 5728 (Jul 27, 1968), and rests in Tirat Carmel.",
+      rel: "Shalom's parents: Salomon (Shlomo) Chriqui & Yamna bent David Youssef · Sultana's father: 'Baba Shalom' Elbaz · Children: Perla, Denise, Rosette, Jojo (Yosef), Clarisse & Irene (1948–1949)",
     },
     {
       key: "moshe_m",
@@ -374,14 +374,14 @@ export const amzalagStoryEn: AmzalagStoryData = {
     },
     {
       id: 3,
-      title: "Tirat Carmel Tombstone & Burial Record — Shalom ben Shlomo Chriqui z\"l (Block Tamar A, Plot 1, Row 13, Spot 17 · 2 Av 5735, age 68)",
+      title: "Tirat Carmel Tombstone & Burial Record — Shalom ben Shlomo Chriqui z\"l (Block Tamar A, Plot 1, Row 13, Spot 17 · 2 Av 5728 / Jul 27, 1968, age 68)",
       host: "Original Tombstone Photograph (Dec 16, 2026) · Tirat Carmel Chevra Kadisha",
       category: "archive",
     },
     {
       id: 4,
       title: "Boletín Oficial del Estado (BOE 204, Jul 23, 1950) & Bulletin Officiel du Maroc (312, 775, 843)",
-      host: "Spanish Consulate notice (Irene Chriqui Elbaz 1948–1949) & « Dar Salomon Chriqui » estate (1928)",
+      host: "Spanish Consulate notice (Irene Chriqui Elbaz 1948–1949) & estate of Salomon & Yamna Chriqui (« Baït Chriqui III/IV », 1928)",
       category: "archive",
     },
     {

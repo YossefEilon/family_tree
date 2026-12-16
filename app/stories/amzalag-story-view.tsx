@@ -272,7 +272,7 @@ export default function AmzalagStoryView({
                     {isEn ? "Shalom & Sultana Chriqui" : "שלום וסולטנה שריקי"}
                   </text>
                   <text x="688" y="211" textAnchor="end" fontSize="10.5" fill="#465D75">
-                    {isEn ? "Shalom (d. 1975) · Tirat Carmel" : "בן שלמה (נפ׳ 1975) · טירת הכרמל"}
+                    {isEn ? "Shalom (d. 1968) · Tirat Carmel" : "בן שלמה (נפ׳ 1968) · טירת הכרמל"}
                   </text>
                   <text x="688" y="227" textAnchor="end" fontSize="10.5" fill="#8A641E">
                     {isEn ? "Sultana (d. 1948–52) · Casablanca" : "סולטנה (1948–1952) · קזבלנקה"}
