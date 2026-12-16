@@ -155,3 +155,29 @@ summary: "שילוב המחקר הארכיוני, סבב ההמשך בדפדפן
 3. **מוצא משפחת אלבז לפני קזבלנקה**: מהיכן הגיעו הורי סולטנה ("באבא שלום"/אוגוסט ואליס) לפני השתקעותם בקזבלנקה (למשל פאס, מקנס, מרקש, טנג׳יר/תטואן או תאפילאלת)?
 4. **מקור הקשר הספרדי**: האם הזיקה לקונסוליה הספרדית בקזבלנקה (`BOE 204`) הגיעה מצד משפחת **שריקי**, מצד משפחת **אלבז** (אזרחות/חסות ספרדית או צו `1948`), או מרישום אישי ספציפי?
 5. **מועד ומקום פטירה וקבורה של "באבא שלום" ואליס**: האם אביה של סולטנה ("באבא שלום"/אוגוסט) ואמה (אליס) נפטרו ונקברו בקזבלנקה (בן־מסיק / `El Hank`), עלו לישראל, או היגרו לצרפת — ובאילו שנים?
+
+## סבב ערב 16.12.2026 — BOE / NLI / Gallica / Haqia–Geneanet–INSEE
+
+### ממצאים מאומתים מצילום עמוד
+
+- **פטירת יאמנה שריקי אומתה: 10.12.1945** (*Le Petit Marocain*, 10.12.1945, עמ׳ 2, Gallica `ark:/12148/bpt6k46916070`). מודעת אבל במסגרת שחורה: «Madame Veuve Salomon CHRIQUI née Ben David Yousset» נפטרה 10.12.1945 «dans sa 80e année»; הלוויה 11.12.1945 בשעה 15:00, בית האבל 14, rue du Commandant Cottenest, קזבלנקה. אבלים: Abraham, Yahia, Josué, **Chaloum**, Elie, Judah, Simon et A. Chriqui; J. Berdougou, D. Dahan, S. Harbonne; משפחות Zagury, Bénazéraf, **Elbaz**, Fhima ו-Chriqui מ־Rabat. השם הפרטי «יאמנה» אינו מודפס — הזיהוי נשען על «Veuve Salomon Chriqui née Ben David Yousset» ועל עץ ludobonnan; תאריך העץ (19.12.1945) מתוקן ל-10.12.1945. גיל 80 מרמז לידה ~1865, קרוב ל-1867/1869 ב-BO 843. אין כפילות ב-*La Vigie marocaine* ואין remerciements עד 02/1946. נוכחות משפחת **Elbaz** בין האבלות כבר ב-1945 תומכת בקשר החיתון שריקי–אלבז.
+- **Chalom Elbaz מקזבלנקה נפטר באפריל 1953** (*Le Petit Marocain*, 05.04.1953, עמ׳ 4, Gallica `ark:/12148/bd6t51407624`): «M. CHALOM ELBAZ» נפטר בקזבלנקה «dans sa 72e année» (נ׳ ~1881/82); הלוויה 05.04.1953 בשעה 14:00, בית האבל 111, avenue des Régiments Coloniaux, angle rue Worthington. האבלים: «Mme Vve Chalom Elbaz, ses enfants» — האלמנה ללא שם פרטי (Alice אינה נזכרת), הילדים ללא שמות. **מועמד חזק ל«באבא שלום»**: גיל מתאים לאב לסולטנה (~1911), קזבלנקה, נבדל מ-Chalom Elbaz הסופר ממרקש. טרם הוכח. חיזוקים: *Le Petit Marocain* 09.11.1948 (עמ׳ 3, `ark:/12148/bd6t51327345`) מודעת אבל Simon Elbaz ובין האבלים «Mme Chalom Elbaz»; «Chalom Elbaz» תורם בקזבלנקה ב-*L'Avenir Illustré* ב-30.06.1936, 31.05.1937 ו-31.05.1939 (OCR).
+- **סלומון שריקי היה גזבר הקהילה** (*L'Union Marocaine*, 31.03.1938, article/11, NLI, אומת מצילום): אירוסי Rachel Chriqui, «fille [de] Mme Veuve Salomon Chriqui, l'ancien trésorier de notre Communauté», עם Salomon Horbann.
+- *L'Avenir Illustré* נקרא חזותית: 20.05.1927 (article/20) תרומת Salomon Chriqui 500 frs ל-Keren Hayesod בקזבלנקה; 13.07.1928 (article/18) תודות Alliance, ברשימה גם «Mlle Chriqui» וגם «M. A. Elbaz»; 19.10.1928 (article/12) פרסים «par les fils de feu S. Chriqui» בחלוקת פרסים ב-Maghen David.
+
+### ממצאים שליליים מתועדים (למניעת כפילות)
+
+- **אין מודעת אבל לסולטנה או לאירן** ב-*Le Petit Marocain* או *La Vigie marocaine*, 12/1948–02/1949 (Gallica SRU, שאילתות adj: Sultana/Soltana/Irene Chriqui, Chriqui Elbaz, Chalom Chriqui = 0 בשני הכותרים; «Chriqui» רק ב-8+1 גיליונות, כולם סווגו; שום גיליון אינו מכיל גם Elbaz וגם Chriqui; עמודי avis של 17–18.12.1948 ו-05.01.1949 נבדקו חזותית). שלילי ממשי בגבולות OCR, לא חסימה.
+- **«Auguste Elbaz» = 0** בעיתונות מרוקו ב-Gallica 1934–1955 (שלושת הכותרים) וב-NLI 1926–1963 (ארבעה עיתונים). השם האזרחי של «באבא שלום» ככל הנראה **Chalom**, והתאום אוגוסט נקרא בשם צרפתי/אזרחי אחר או על שם אחר. «Alice Elbaz» היחידות צעירות מדי להיות אם סולטנה (בת 39 ב-1952; נישואי Mlle ב-1933; ילידות 1924/1927 ב-INSEE).
+- **אין הספד לסלומון שריקי** במדורי Chronique Locale/Nécrologie של *L'Avenir Illustré* בגיליונות 29.02, 23.03, 30.03, 20.04, 30.04.1928 (בדיקה חזותית), אף שהעיתון הספיד אחרים באותם שבועות.
+- **BOE 1920–1965 שלילי** מעבר ל-BOE 204: Chriqui = מסמך יחיד; Elbaz = 5 מסמכים (כולם אחרים, אחד לא מזוהה מ-1955 ללא קזבלנקה); כל הווריאציות (Soltana/Zoltana/Chriki/Cheriqui/Chrequi/Seriqui/Xriqui/Chalom/Yamna/Auguste/Agostinho/Alice/Alicia + Elbaz/Chriqui/Casablanca) = 0 או BOE 204 בלבד. פער כיסוי: מדור IV ב-1960–1965 אינו ניתן לחיפוש טקסט מלא ב-boe.es.
+- **תיקון**: Decreto-Ley de 29 de diciembre de 1948 (BOE 9, 09.01.1949, עמ׳ 118) מכיר באזרחות ספרדית ל«antiguos protegidos españoles en Egipto y Grecia» בלבד — **אינו חל על מרוקו/קזבלנקה**. אין לבנות עליו את רישום המשפחה בקונסוליה; הזיקה הספרדית ב-BOE 204 דורשת הסבר אחר (רישום אישי/חסות מקומית, תיקי AGA).
+- **Haqia = 0** לכל השאילתות, לרבות «Elbaz Casablanca» ו-«311 D» — נספחי BO אינם באינדקס. **SGG לא נגיש** (timeout) — 311 D והלאה ו-Baït Chriqui I/II טרם נקראו.
+- **Geneanet ludobonnan**: אין בו Elbaz כלל (0), סולטנה אינה בו, Shalom Charles ללא פרטים; מקור יחיד Geni, ללא מקור ראשוני; שנת פטירת סלומון בעץ (1927) סותרת את 22.02.1928, אביו רשום Abraham ללא אימות.
+- **INSEE/matchID** (פטירות בצרפת מ-1970, ללא הורים): 21 Elbaz ילידי קזבלנקה 1900–1925 שנפטרו בצרפת — מאגר מועמדים לדור האחים בלבד (רשימה מלאה ב-`src-haqia-geneanet-insee-scan-dec2026`). Alice Elbaz ילידת 1924 (נפ׳ Marseille 2012, act 359) צעירה מסולטנה. Dafina/Geni: אין ממצא חדש.
+
+### צעדים הבאים שנוספו
+
+1. אימות Chalom Elbaz (1953) כ«באבא שלום»: remerciements/אזכורים ב-Gallica 04–06/1953, זהות Simon Elbaz (נפ׳ 11/1948), קבורה בבן־מסיק/El Hank.
+2. תעודות מדריד ל-Irene (כבר נשלחה בקשה) — עדיין המפתח לשמות ארבעת הסבים.
+3. AGA: תיקי קונסוליית קזבלנקה בלי הנחת צו 1948.
