@@ -1616,5 +1616,30 @@
       "research/dossiers/chriqui-elbaz-casablanca.md",
       "research/changelog.json"
     ]
+  },
+  {
+    "id": "chg-2026-12-17-addresses-trees-simy",
+    "date": "2026-12-17",
+    "type": "source_added",
+    "title": "כתובות ועצים: Simy Tordjman בת Chalom ו-Solika, Chaloum ב-127 Provost, פניית קבורה נשלחה",
+    "summary": "Simy Simha Tordjman née Elbaz (1916–1997, חולון) בת Chalom (1953) ו-Solika (1974) לפי MyHeritage/BillionGraves; Chaloum Chriqui ב-127 rue du Commandant Provost (1918), האופטיקאי/ספר הוא Mimoun; ELBAZ Sol נפסלה, El Hank נוצרי, Rue Krantz ללא מלאי, פנייה לצוות בן־מסיק נשלחה ואושרה.",
+    "personIds": [
+      "c4eb6176-d436-4e32-8fc0-953ae63b0860"
+    ],
+    "storySlugs": [],
+    "assumptionIds": [
+      "asm-chriqui-005"
+    ],
+    "sourceIds": [
+      "src-myheritage-simy-tordjman-elbaz",
+      "src-gallica-addresses-chriqui-elbaz",
+      "src-sultana-burial-where-else-2026"
+    ],
+    "affectedFiles": [
+      "research/sources.json",
+      "research/assumptions.json",
+      "research/dossiers/chriqui-elbaz-casablanca.md",
+      "research/changelog.json"
+    ]
   }
 ]
