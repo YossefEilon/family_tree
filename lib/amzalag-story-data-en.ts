@@ -305,11 +305,11 @@ export const amzalagStoryEn: AmzalagStoryData = {
       key: "shalom_sh",
       group: "roots",
       groupLabel: "Chriqui Dynasty · Gen 2",
-      name: "Shalom & Sultana Chriqui z\"l",
+      name: "Shalom & Sultana Chriqui (née Elbaz) z\"l",
       dates: "Casablanca, Morocco",
       burial: "Unknown (did not make Aliyah to Israel)",
       bio: "Parents of Perla Amzallag, Denise, Rosette, Jojo (Yosef), and Clarisse in Casablanca, Morocco. Did not immigrate to Israel.",
-      rel: "Five children: Perla, Denise, Rosette, Jojo (Yosef) & Clarisse Chriqui",
+      rel: "Shalom's father: Shalom Chriqui · Sultana's maiden name: Elbaz · Five children: Perla, Denise, Rosette, Jojo (Yosef) & Clarisse Chriqui",
     },
     {
       key: "moshe_m",

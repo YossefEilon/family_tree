@@ -1269,5 +1269,54 @@
       "research/dossiers/burial-and-tombstones-audit-2026.md",
       "research/changelog.json"
     ]
+  },
+  {
+    "id": "chg-2026-12-16-chriqui-maiden-father",
+    "date": "2026-12-16",
+    "type": "tree_update",
+    "title": "דיוק שורשי שלום וסולטנה שריקי: שם נעורים אלבז ושם אביו של שלום (שלום)",
+    "summary": "בהתאם לעדות משפחתית ישירה עודכנו כספת המחקר וכרוניקת אמזלג ושריקי (עברית ואנגלית): שם נעוריה של סולטנה שריקי הוא אלבז, ואביו של שלום שריקי נקרא אף הוא שלום.",
+    "personIds": [
+      "cf6e826d-f0e7-4800-8323-ab91c8178881",
+      "c4eb6176-d436-4e32-8fc0-953ae63b0860"
+    ],
+    "storySlugs": [],
+    "assumptionIds": [
+      "asm-chriqui-002"
+    ],
+    "sourceIds": [
+      "src-chriqui-family-testimony-2026"
+    ],
+    "affectedFiles": [
+      "research/assumptions.json",
+      "research/sources.json",
+      "research/changelog.json",
+      "lib/amzalag-story-data.ts",
+      "lib/amzalag-story-data-en.ts"
+    ]
+  },
+  {
+    "id": "chg-2026-12-16-clarisse-chriqui-testimony",
+    "date": "2026-12-16",
+    "type": "source_added",
+    "title": "קליטת עדות קלריס שריקי: קבורת שלום בטירת הכרמל (גיל 67), סולטנה בקזבלנקה (גיל 37) והסב הרב",
+    "summary": "נקלטה עדות ישירה של קלריס שריקי (בת שלום וסולטנה): אבי שלום נקרא שלום/שלמה; סבה היה רב גדול ועשיר בקזבלנקה שכל הרחוב היה בבעלותו; סולטנה נפטרה בגיל 37 וקבורה בקזבלנקה (~1945–1952); ושלום עלה לישראל, נפטר בגיל 67 וקבור בטירת הכרמל. עודכנה asm-chriqui-002 ונפתחה asm-chriqui-003.",
+    "personIds": [
+      "cf6e826d-f0e7-4800-8323-ab91c8178881",
+      "c4eb6176-d436-4e32-8fc0-953ae63b0860"
+    ],
+    "storySlugs": [],
+    "assumptionIds": [
+      "asm-chriqui-002",
+      "asm-chriqui-003"
+    ],
+    "sourceIds": [
+      "src-chriqui-clarisse-testimony-2026"
+    ],
+    "affectedFiles": [
+      "research/sources.json",
+      "research/assumptions.json",
+      "research/changelog.json"
+    ]
   }
 ]
