@@ -1483,16 +1483,18 @@
     "id": "src-bo-morocco-salomon-chriqui-1918-1928",
     "title": "Bulletin Officiel du Protectorat de la République Française au Maroc (מס׳ 312, 775, 843) — סלומון שריקי, יאמנה בת דוד יוסף ו־« Baït Chriqui III / IV »",
     "kind": "archive_record",
-    "archive": "Bulletin Officiel du Maroc (sgg.gov.ma)",
+    "archive": "Bulletin Officiel du Maroc (sgg.gov.ma / Haqia)",
     "date": "1918-09-14 / 1928-12-18",
     "url": "https://www.sgg.gov.ma/BO/bo_fr/1928/bo_843_fr.pdf#page=31",
     "personIds": [
       "shlomo-salomon-chriqui",
       "yamna-bent-david-youssef",
-      "cf6e826d-f0e7-4800-8323-ab91c8178881"
+      "cf6e826d-f0e7-4800-8323-ab91c8178881",
+      "yahya-chriqui-1890",
+      "abraham-chriqui-casablanca"
     ],
     "storySlugs": [],
-    "notes": "BO 843 (18.12.1928, עמ׳ 3230–3231, Réquisitions 309 D ו-310 D): מאשר 'Mme Yamna bent David Youssef, née le 26 mars 1867 [ב-310: 1869], veuve de Chriqui Salomon, décédé à Casablanca le 22 février 1928' (שטר ירושה של סופרי ביה״ד הרבני מ-05.03.1928, ובעלות קודמת לפי מולקיה מאושרת מ-6 רג׳ב 1332 / 21.06.1913). 11 היורשים לפי הסדר (כולם rue Reby-Eliaou n°5): 1° Yahya Chriqui (נ׳ 20.10.1890, נישא למסעודה כהן בפברואר 1917 / 29 בשבט ה׳תרע״ז); 2° Yamna bent David Youssef; 3° Abraham (נישא לחנה זגורי במאי 1917); 4° Josué (רווק); 5° Simon (רווק); 6° Chalom (רווק — ללא שנת לידה, שולל ייחוס 1905); 7° Esther; 8° Judah; 9° Eliezer; 10° Rebecca; 11° Rachel. הנכסים במלאח: Baït Chriqui III (rue Reby-Eliaou 1,3,5,7 & impasse du Consistoire 26, 26 bis, 350 מ״ר, גובל ב-Mimoun Elsfer, Abraham Hayot, Messod Harrach/Toledano, Mme veuve Meïr Benchmol, Mme Salomon Wah…) ו-Dar ben Touila -> Baït Chriqui IV (120 מ״ר).",
+    "notes": "BO 312 (14.10.1918, עמ׳ 951): צו וזירי (Arrêté Viziriel מ־14.09.1918, בחתימת הגראנד וזיר מוחמד אל־מוקרי) המארגן מחדש את Comité de Communauté Israélite de Casablanca וקובע 10 נכבדים (notables israélites) החל מא׳ בתשרי תרע״ט (07.09.1918): Salomon CHRIQUI לצד G. Zagury, A. Bennaroche, A. H. Nahon, David Malka, Elias Ettedgui, Chaloum Mehil, Moses Acoca, Haïm Ohayon ו־J. Banon. BO 775 (החלטה מ־17.08.1927): Salomon Chriqui עדיין מכהן כחבר הוועד 6 חודשים לפני מותו. BO 843 (18.12.1928, עמ׳ 3230–3231, Réquisitions 309 D ו-310 D; ב־Haqia תועתק גם « Dar Salomon Chriqui »): מאשר 'Mme Yamna bent David Youssef, née le 26 mars 1867 [ב-310: 1869], veuve de Chriqui Salomon, décédé à Casablanca le 22 février 1928' (שטר ירושה של סופרי ביה״ד הרבני מ-05.03.1928, ובעלות קודמת לפי מולקיה מאושרת מ-6 רג׳ב 1332 / 21.06.1913). 11 היורשים לפי הסדר (כולם rue Reby-Eliaou n°5): 1° Yahya Chriqui (נ׳ 20.10.1890, נישא למסעודה כהן בפברואר 1917 / 29 בשבט ה׳תרע״ז); 2° Yamna bent David Youssef; 3° Abraham (נישא לחנה זגורי במאי 1917); 4° Josué (רווק); 5° Simon (רווק); 6° Chalom (רווק — ללא שנת לידה, שולל ייחוס 1905); 7° Esther; 8° Judah; 9° Eliezer; 10° Rebecca; 11° Rachel. הנכסים במלאח: Baït Chriqui III (rue Reby-Eliaou 1,3,5,7 & impasse du Consistoire 26, 26 bis, 350 מ״ר) ו-Dar ben Touila -> Baït Chriqui IV (120 מ״ר).",
     "tags": ["chriqui", "casablanca", "bulletin-officiel", "primary-source"]
   },
   {
@@ -1504,10 +1506,13 @@
     "date": "2026-12-16",
     "personIds": [
       "c4eb6176-d436-4e32-8fc0-953ae63b0860",
-      "shlomo-salomon-chriqui"
+      "shlomo-salomon-chriqui",
+      "yahya-chriqui-1890",
+      "abraham-chriqui-casablanca",
+      "judah-chriqui-casablanca"
     ],
     "storySlugs": [],
-    "notes": "סריקה מלאה של כל 58 רשומות CHRIQUI, כל 120 רשומות ELBAZ וכל 52 רשומות SULTANA + SOLTANA: לא נמצא קבר סולטנה שריקי/אלבז (1948). מועמדת יחידה ללא תאריך: ELBAZ Sol (Carré 7Bis (P) P-V3T17) — מצבה שחוקה ובלתי קריאה. האתר מכסה את בן־מסיק בלבד (El Hank אינו מכוסה). אומתו בני משפחת סלומון שריקי: Yahia S. Chriqui (נפ׳ 26.05.1951, גיל 61) ו-Hanna Zagury Chriqui (נפ׳ 16.11.1952). ב-4 כרטיסי ותמונות Chalom ELBAZ (1950, 1953, 1956, Chalom Amram) לא נמצאו שמות הורים או תואר רבני/באבא.",
+    "notes": "סריקה מלאה של כל 58 רשומות CHRIQUI, כל 120 רשומות ELBAZ וכל 52 רשומות SULTANA + SOLTANA: לא נמצא קבר סולטנה שריקי/אלבז (1948) או סלומון שריקי (1928). מועמדת יחידה לסולטנה ללא תאריך: ELBAZ Sol (Carré 7Bis (P) P-V3T17) — מצבה שחוקה ובלתי קריאה. האתר מכסה את בן־מסיק בלבד (El Hank אינו מכוסה). אומתו בני משפחת סלומון שריקי: Yahia S. Chriqui (נפ׳ 26.05.1951, גיל 61) ו-Hanna Zagury Chriqui (נפ׳ 16.11.1952, קבורה בחלקת Yahia Zagury (B), מיקום B-L1T24 — מאמת קשר נישואין למשפחת יחיא זגורי מוועד הקהילה). מועמד לאח יהודה לבדיקה חזותית ('בן שלמה'): CHRIQUI Judah, נפטר 08.06.1949 (י״א בסיוון ה׳תש״ט), מיקום M-L7T37. ב-4 כרטיסי ותמונות Chalom ELBAZ (1950, 1953, 1956, Chalom Amram) לא נמצאו שמות הורים או תואר רבני/באבא.",
     "tags": ["chriqui", "elbaz", "casablanca", "ben-msik", "cemetery", "negative-finding"]
   },
   {
@@ -1545,5 +1550,64 @@
     "storySlugs": [],
     "notes": "סיכום סבב ההמשך הממוקד (16.12.2026): (1) BO 843 (309 D) שלל שנת לידה 1905 לשלום ('6° M. Chalom Chriqui, célibataire'), והוסיף תאריכי נישואין 1917 ליחיא ואברהם; 310 D הוסיף שטר 05.03.1928 ומולקיה 21.06.1913; BO 844, Haqia ו-SGG לא איתרו את Baït Chriqui I–II או 311 D. (2) BOE 1948–1952: אפס תוצאות ל-Augusto/Auguste Elbaz/Chriqui ולוריאציות Chriki/Cheriqui/Chrequi (רק BOE 204/1950). (3) Geneanet: עץ mumublan (Chalom בן Abraham/Hélène) נשלל כערבוב; תוצאות Auguste Elbaz (7) כולן באלג׳יריה; Dafina.net ו-cimetierejuifagadir.com (12/1948–01/1949) ללא תוצאות. (4) neshama.net (0 תוצאות) ו-search.bezikaron.co.il (לא מכסה טירת הכרמל; שתי רחל אמזלג באשדוד/נתניה נשללו). (5) Gallica נחסמה ב-Cloudflare ו-JOWBR דורש כניסה.",
     "tags": ["chriqui", "elbaz", "amzallag", "bulletin-officiel", "boe", "geneanet", "negative-finding"]
+  },
+  {
+    "id": "src-bo-lunion-abraham-chriqui-1932-1934",
+    "title": "רצף הנהגה בוועד הקהילה של קזבלנקה (1932–1934): Abraham S. Chriqui (BO 1007, BO 1112 ו־L'Union Marocaine)",
+    "kind": "archive_record",
+    "archive": "Bulletin Officiel du Maroc (sgg.gov.ma) / הספרייה הלאומית (JPress)",
+    "date": "1932-02-18 / 1934",
+    "url": "https://www.nli.org.il/en/newspapers/unionm/1932/02/18/01/article/17",
+    "personIds": [
+      "abraham-chriqui-casablanca",
+      "shlomo-salomon-chriqui"
+    ],
+    "storySlugs": [],
+    "notes": "שלושה מקורות ראשוניים עצמאיים המאמתים כי אברהם בן שלמה שריקי (Abraham S. Chriqui) ירש את מושב אביו שלמה בוועד הקהילה היהודית של קזבלנקה: Bulletin Officiel n° 1007 (1932, bo_1007_fr.pdf), Bulletin Officiel n° 1112 (1934, bo_1112_fr.pdf), וידיעה ב־L'Union Marocaine מ־18.02.1932 (עמ׳ 1, כתבה 17) המציגה אותו לצד Y. Zagury (יושב ראש הרשימה ומשפחת חותנו של אברהם) ויתר ותיקי הוועד.",
+    "tags": ["chriqui", "zagury", "casablanca", "bulletin-officiel", "jpress", "primary-source"]
+  },
+  {
+    "id": "src-geneanet-ludobonnan-chriqui-2026",
+    "title": "עץ Geneanet של Ludovic BONNAN (ludobonnan, עודכן 10.08.2026) — Salomon CHRIQUI ו־Yamna BEN DAVID YOUSSEF",
+    "kind": "web",
+    "archive": "Geneanet (ludobonnan)",
+    "date": "2026-08-10",
+    "personIds": [
+      "shlomo-salomon-chriqui",
+      "yamna-bent-david-youssef",
+      "abraham-chriqui-casablanca",
+      "simon-chriqui-casablanca"
+    ],
+    "storySlugs": [],
+    "notes": "מקור משני (עץ של 929 נפשות): מתעד את Salomon CHRIQUI (רשום כיליד ~1855, פטירה 1927 — סטייה קלה מהתאריך הרשמי 22.02.1928), את אשתו Yamna BEN DAVID YOUSSEF (~1865–1945, קזבלנקה — פותח יעד חדש לחיפוש מודעת אבל ב־Gallica לשנת 1945), ואת בניהם Abraham (נשוי ל־Hannah ZAGURY) ו־Simon. יצירת קשר עם המחבר היא ההזדמנות המהירה ביותר לאיתור שם אביו של שלמה.",
+    "tags": ["chriqui", "casablanca", "geneanet", "secondary-source"]
+  },
+  {
+    "id": "src-lavenir-illustre-1927-1928-chriqui-ocr",
+    "title": "אזכורי OCR ב־L'Avenir Illustré (NLI / JPress, 1927–1928) — Salomon Chriqui ו־Chriqui (טרם נקראו חזותית)",
+    "kind": "archive_record",
+    "archive": "הספרייה הלאומית — עיתונות יהודית היסטורית (JPress)",
+    "date": "1927-05-20 / 1928-10-19",
+    "url": "https://www.nli.org.il/en/newspapers/lri/1927/05/20/01/article/20",
+    "personIds": [
+      "shlomo-salomon-chriqui"
+    ],
+    "storySlugs": [],
+    "notes": "3 אזכורי OCR שנשלפו ב־L'Avenir Illustré (דורשים פתיחה חזותית של צילום העמוד): 20.05.1927 (article/20 — חיפוש 'Salomon Chriqui', 9 חודשים לפני הפטירה), 13.07.1928 (article/18) ו־19.10.1928 (article/12). חיפוש OCR בגיליונות פברואר–מאי 1928 (6 גיליונות בפברואר–אפריל + 2 במאי) החזיר 0 תוצאות להספד/מודעת אבל — נדרשת סריקה חזותית של עמודי Carnet / Nécrologie ב־29.02.1928, 23.03.1928 ו־30.03.1928.",
+    "tags": ["chriqui", "casablanca", "jpress", "lavenir-illustre", "ocr"]
+  },
+  {
+    "id": "src-salomon-chriqui-1928-press-audit",
+    "title": "מיפוי כיסוי עיתונות מרוקו לפטירת סלומון שריקי (פברואר–מאי 1928) ושאילתות ממצא שלילי",
+    "kind": "archive_record",
+    "archive": "Gallica / NLI / OldNews / USHMM / BNRM / MEAE / AIU / Internet Archive / INSEE",
+    "date": "1928-02 / 1928-05",
+    "personIds": [
+      "shlomo-salomon-chriqui",
+      "yamna-bent-david-youssef"
+    ],
+    "storySlugs": [],
+    "notes": "מיפוי שיטתי המסביר היעדר מודעת אבל מקוונת מ־1928: Le Petit Marocain (Gallica cb344696449: 1934–1955 בלבד), La Vigie marocaine (Gallica cb344718653: 1915–1916, 1934–1955; OldNews בתשלום/חסום), L'Écho du Maroc (Gallica cb327622333: 1933–1955), L'Avenir Illustré (NLI: סרוק ל־1928 אך 0 תוצאות OCR בפברואר–מאי 1928; USHMM RG-81.001M Reel 29 בחדר קריאה בוושינגטון בלבד), BNRM/MEAE (שגיאת DNS/503), AIU (20,168 מסמכים ללא 1928), Internet Archive API (0 פריטים ל־1928), INSEE צרפת (0 תוצאות לילידי קזבלנקה Yahya/Eliezer/Judah/Chalom/Rebecca CHRIQUI), ו־Bulletin Officiel (0 תוצאות להודעת החלפה ל־Salomon Chriqui ב־1928). צעד המשך למודעת 1928: הזמנת סריקת מיקרופילם מ־BnF/BNRM ל־23–29.02.1928.",
+    "tags": ["chriqui", "casablanca", "press-audit", "negative-finding", "gallica"]
   }
 ]

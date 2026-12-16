@@ -1473,5 +1473,40 @@
       "lib/stories-data-en.ts",
       "app/stories/amzalag-story-view.tsx"
     ]
+  },
+  {
+    "id": "chg-2026-12-16-salomon-chriqui-archival-report",
+    "date": "2026-12-16",
+    "type": "tree_update",
+    "title": "שילוב דוח המחקר הארכיוני על שלמה (Salomon) שריקי — ועד הקהילה (1918–1934), קשר זגורי ומיפוי עיתונות 1928",
+    "summary": "שולבו הממצאים החדשים מדוח המחקר על שלמה שריקי מקזבלנקה (נפ׳ 22.02.1928): פירוט הצו הווזירי ב-BO 312 (14.09.1918, א׳ בתשרי תרע״ט / 7.9.1918, 10 נכבדים) ו-BO 775 (17.08.1927), ירושת המושב על ידי בנו אברהם שריקי (Abraham S. Chriqui, 1932–1934 ב-BO 1007/1112 ו-L'Union Marocaine), מיקום קבר חנה זגורי בחלקת Yahia Zagury (B-L1T24) והמועמד יהודה שריקי (M-L7T37) בבן־מסיק, עץ ludobonnan (שלמה ~1855, יאמנה ~1865–1945), מיפוי מלא של עיתונות 1928 ו-5 דיסאמביגואציות. עודכנו כספת המחקר, סיפור השושלת (עברית/אנגלית) ובקשות ChangeRequests ב-Google Sheets.",
+    "personIds": [
+      "shlomo-salomon-chriqui",
+      "yamna-bent-david-youssef",
+      "abraham-chriqui-casablanca",
+      "cf6e826d-f0e7-4800-8323-ab91c8178881",
+      "judah-chriqui-casablanca"
+    ],
+    "storySlugs": [],
+    "assumptionIds": [
+      "asm-chriqui-003",
+      "asm-chriqui-004"
+    ],
+    "sourceIds": [
+      "src-bo-morocco-salomon-chriqui-1918-1928",
+      "src-bo-lunion-abraham-chriqui-1932-1934",
+      "src-ben-msik-elbaz-chriqui-2026",
+      "src-geneanet-ludobonnan-chriqui-2026",
+      "src-lavenir-illustre-1927-1928-chriqui-ocr",
+      "src-salomon-chriqui-1928-press-audit"
+    ],
+    "affectedFiles": [
+      "research/sources.json",
+      "research/assumptions.json",
+      "research/dossiers/chriqui-elbaz-casablanca.md",
+      "research/changelog.json",
+      "lib/stories-data.ts",
+      "lib/stories-data-en.ts"
+    ]
   }
 ]

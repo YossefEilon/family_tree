@@ -145,14 +145,14 @@ export const initialStoriesDataEn: StoriesData = {
       body: [
         "In the early 20th century Casablanca grew into Morocco's economic metropolis and largest Jewish community. Both families — the household of Yosef and Rachel Amzallag and the household of Shalom and Sultana Chriqui — made their home there.",
         "According to Moroccan Jewish naming custom, Yosef and Rachel naming their son Moshe (Maurice) pointed to Yosef's father being Moshe Amzallag the Elder — a reconstruction now directly confirmed by Yosef's tombstone ('son of Moshe z\"l'). Yosef (~1893–1982) made Aliyah to Israel, passed away on 5 Shevat 5742 (January 29, 1982) at age 89, and was laid to rest in the Tirat Carmel Cemetery.",
-        "Unlike the younger generation that made Aliyah in Operation Yachin (1964) and Grandfather Yosef Amzallag, Perla's parents — Shalom and Sultana Chriqui — remained in Casablanca and did not immigrate to Israel (namesakes buried in Ashdod are unrelated). In their Casablanca home grew up their five children: Perla, Denise, Rosette, Jojo (Yosef), and Clarisse.",
+        "Sultana Chriqui (née Elbaz, daughter of 'Baba Shalom' / Auguste Elbaz) passed away in Casablanca during the childbirth of twins Irene and Auguste at age 37 (~December 16, 1948) and is buried there. Shalom son of Shlomo Chriqui (~1900–1968) — son of Yamna bent David Youssef and Shlomo (Salomon) Chriqui (d. Feb 22, 1928), who served for a decade among the ten notables of Casablanca's Jewish Community Committee (1918–1928, BO 312/775) and whose son Abraham inherited his committee seat (1932–1934) and married into the notable Zagury family — made Aliyah to Israel around the time of his daughter Perla (1964), passed away on 2 Av 5728 (July 27, 1968) at age 68, and rests in the Tirat Carmel Cemetery (namesake graves in Ashdod are unrelated).",
       ],
-      quote: "Tombstone inscription at Tirat Carmel Cemetery (Block Tamar B, Plot 3, Row 17, Spot 10): \"Yosef Amzallag son of Moshe z\"l · Passed away 5 Shevat 5742 · Aged 89.\"",
+      quote: 'Tombstone inscription at Tirat Carmel Cemetery (Block Tamar B, Plot 3, Row 17, Spot 10): "Yosef Amzallag son of Moshe z"l · Passed away 5 Shevat 5742 · Aged 89."',
       cite: "Original tombstone photograph (Dec 16, 2026) and Chevra Kadisha records",
       highlights: [
         { label: "Paternal Grandparents", val: "Yosef Amzallag & Rachel Amzallag" },
-        { label: "Maternal Grandparents", val: "Shalom Chriqui & Sultana Chriqui (Casablanca)" },
-        { label: "Grandfather Yosef's Resting Place", val: "Yosef Amzallag at Tirat Carmel Cemetery" },
+        { label: "Maternal Grandparents", val: "Shalom son of Shlomo Chriqui (Tirat Carmel) & Sultana née Elbaz (Casablanca)" },
+        { label: "Resting in Tirat Carmel", val: "Shalom Chriqui (1968) & Yosef Amzallag (1982)" },
       ],
     },
     {

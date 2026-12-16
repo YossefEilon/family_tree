@@ -88,9 +88,17 @@ summary: "שילוב המחקר הארכיוני, סבב ההמשך בדפדפן
   - **נכסים, מיקום ושכנים**: **`« Baït Chriqui III »`** (`rue Reby-Eliaou n°1, 3, 5 et 7 et impasse du Consistoire, n°26 et 26 bis`, `350 מ״ר`, גובל ב־`Mimoun Elsfer`, `Abraham Hayot`, `Messod Harrach / immeuble Toledano`, `Mme veuve Meïr Benchmol rue du Mellah 35`, `Mme Salomon Wah… rue du Mellah 37`) ו־**`« Dar ben Touila »` ← `« Baït Chriqui IV »`** (פינת `rue du Consistoire` ו־`rue Reby-Eliaou`, `120 מ״ר`).
   - **חיפושי המשך (`Haqia`, `SGG`, `BO 844`)**: לא אותרו `Baït Chriqui I–II`, `311 D`, או שם אביו של סלומון (האינדקס אינו מכסה שמות אישיים בנספחים).
 - **הפרכת עצי `Geneanet` (`rika4753` ו־`mumublan`)**: מייחסים ללא מקורות את `Chalom Chriqui` להורים `Abraham Chriqui` ו־`Hélène` (ללא סולטנה ועם אחים מעורבבים) — `[רמז משני בלבד] / [נשלל]`.
+- **מעמד בוועד הקהילה (1918–1928), רצף ההנהגה (1932–1934) וקשר משפחת זגורי**:
+  - **`BO 312` (`14.10.1918`, עמ׳ 951)**: צו וזירי (`14.09.1918`, בחתימת הגראנד וזיר מוחמד אל־מוקרי) ממנה החל מא׳ בתשרי תרע״ט (`07.09.1918`) את `Salomon CHRIQUI` כאחד מ־10 נכבדי `Comité de Communauté Israélite de Casablanca` לצד `G. Zagury`, `A. Bennaroche`, `A. H. Nahon`, `David Malka`, `Elias Ettedgui`, `Chaloum Mehil`, `Moses Acoca`, `Haïm Ohayon` ו־`J. Banon`.
+  - **`BO 775` (`17.08.1927`)**: עדיין מכהן כחבר הוועד 6 חודשים לפני מותו.
+  - **ירושת המושב על ידי בנו אברהם (`Abraham S. Chriqui`, `1932–1934`)**: `BO 1007` (`1932`), `BO 1112` (`1934`) ו־*L'Union Marocaine* (`18.02.1932`, `article/17`) מציגים את `Abraham S. Chriqui` כחבר הוועד לצד `Y. Zagury`.
+  - **בית העלמין בן־מסיק — קשר זגורי ומועמד לאח יהודה**: `CHRIQUI Hanna` (לבית `ZAGURY`) קבורה בחלקת `Yahia Zagury (B)`, מיקום **`B-L1T24`** (מאמת את נישואי אברהם לבת משפחת `Y. Zagury`). מועמד לאח יהודה לבדיקה חזותית ("בן שלמה"): `CHRIQUI Judah`, נפ׳ `08.06.1949` (`11 Sivan 5709`, **`M-L7T37`**).
+  - **עץ `Geneanet` של Ludovic BONNAN (`ludobonnan`, 929 נפשות, עודכן `10.08.2026`, מקור משני)**: מתעד את `Salomon CHRIQUI` (~`1855`–`1927`, סטייה קלה מ־`22.02.1928`), את `Yamna BEN DAVID YOUSSEF` (`~1865–1945`, קזבלנקה — פותח חיפוש למודעת אבל ב־`1945` ב־Gallica), ואת `Abraham × Hannah ZAGURY` ו־`Simon`.
+- **מיפוי כיסוי עיתונות 1928 ושאילתות עם 0 תוצאות (`asm-chriqui-004`)**:
+  - *Le Petit Marocain* (`Gallica cb344696449`: `1934–1955`), *La Vigie marocaine* (`Gallica cb344718653`: `1915–1916`, `1934–1955`; `OldNews` חסום/בתשלום), *L'Écho du Maroc* (`Gallica cb327622333`: `1933–1955`), *L'Avenir Illustré* (`NLI`: `6` גיליונות בפברואר–אפריל + `2` במאי 1928 עם `0` תוצאות OCR — קיימים 3 אזכורי OCR ב־`20.05.1927` `article/20`, `13.07.1928` `article/18` ו־`19.10.1928` `article/12` שטרם נקראו מצילום עמוד; `USHMM RG-81.001M Reel 29` בחדר קריאה בלבד), `BNRM/MEAE` (`DNS/503`), `AIU` (`20,168` מסמכים ללא `1928`), `Internet Archive` (`0` פריטים ל־`1928`), `INSEE` צרפת (`0` תוצאות לילידי קזבלנקה), `BO` (`0` הודעות החלפה ב־`1928`).
 - **ענף אלבז ("באבא שלום" = אוגוסט ואליס)**:
   - קריאת התאום שנולד ב־`12/1948` בשם **אוגוסט (`Auguste`)** מחזקת מאוד כי `"באבא שלום"` ו`"אוגוסט אלבז"` הם אותו אדם.
-  - בדיקת `Haqia`/`SGG`, `Dafina.net`, ו־`Geneanet` (7 תוצאות `Auguste Elbaz` — כולן באלג׳יריה, לא קזבלנקה) לא הניבה רשומות חדשות. `NLI` ו־`Gallica` חסומים ב־Cloudflare.
+  - בדיקת `Haqia`/`SGG`, `Dafina.net`, ו־`Geneanet` (7 תוצאות `Auguste Elbaz` — כולן באלג׳יריה, לא קזבלנקה) לא הניבה רשומות חדשות.
 
 ---
 
@@ -98,12 +106,15 @@ summary: "שילוב המחקר הארכיוני, סבב ההמשך בדפדפן
 - **קברי אשדוד (`asm-chriqui-001`)**: שלום בן רבקה (`05.04.1991`) וסולטנה בת פריחה ושמעון (`02.03.1981`).
 - **אמזלג**: אגרון `63382816` (`01.05.1959`); מודעת אבל רחל אמזלג (`02.01.2013`); פרלה אמזלג בהרצליה (`1923–2014`, BillionGraves); שתי רשומות רחל אמזלג ב־`bezikaron.co.il` (אשדוד `1937–2007` ונתניה).
 - **בן־מסיק ו־Geneanet**: `ELBAZ Sultana née ABENSOUR` (`05.08.1982`); `Soltana Bensoussan` (`26.12.1970`); סולטנה שריקי (סאפי `C247`); עצי `rika4753` ו־`mumublan` (`Abraham/Hélène`); תוצאות `Auguste Elbaz` מאלג׳יריה (`Djelfa/Khenchela`).
+- **תואמי־שם של סלומון ויהודה שריקי (אין למזג)**: `Salomon CHRIQUI` (נפ׳ `19.07.1965`, בן־מסיק); `Salomon Chriqui` מ־*L'Aide Scolaire* מראכש (`1940–1941`, AIU); `Salomon Chriqui`, Défenseur agréé (`1957`); `Salomon CHRIQUI` (`1934–2017` מונטריי / יליד `1937` קזבלנקה); `CHRIQUI Judah` (`1888–1972`).
 - **בני־שם רבניים שנשללו**: רבי שלמה שריקי מאיליג (`נפ׳ 1923`); הרב שלום אלבז מחדרה (`נ׳ ~1920`); רבי שלום אלבאז מהעיר העתיקה בירושלים (`נפ׳ 1931`); באבא שלום איפרגן; שלום אלבז ממקנס.
 
 ---
 
 ## צעדים הבאים לסגירת הפערים הנותרים
 1. **הזמנת תעודות ממדריד (`Registro Civil Central`)**: `certificado literal de nacimiento` (`16.12.1948`) ו־`defunción` (`04.01.1949`) של `Irene Chriqui Elbaz` לחשיפת שמות ארבעת הסבים + חיפוש פטירה ל־`Sultana Elbaz / Chriqui` (`12/1948–01/1949`).
-2. **גישה ישירה (ללא Cloudflare) ל־`Gallica`, `NLI` ו־`GraveZ`**: הספד `Salomon Chriqui` (`02–04/1928`) ו־`Chalom/Auguste/Alice Elbaz` ב־*Le Petit Marocain* / *L'Avenir Illustré*; ובדיקת חלקות מוריס/פרלה/רחל אמזלג ב־`GraveZ` או בח״ק טירת הכרמל.
-3. **בדיקת `JewishGen JOWBR` (עם חשבון)** לקבורות `Elbaz`/`Chriqui` בקזבלנקה (`12/1948–01/1949`) ובחינת רישומי `El Hank`.
-4. **ארכיונים פיזיים (`CCIM` / `CAHJP` / `CZA`)**: פנקסי נישואין בקזבלנקה (`1952`, `~1929`) ורשימות עולי `12/1964` בחטיבה `S6`.
+2. **קריאה חזותית ב־`NLI` (*L'Avenir Illustré*) וב־`Gallica` (`1945`)**: פתיחת צילום הכתבה מ־`20.05.1927` (`article/20`) ועמודי `Carnet / Nécrologie` ב־`29.02.1928`, `23.03.1928` ו־`30.03.1928`; חיפוש מודעת האבל של האלמנה **יאמנה שריקי** ב־`1945` ב־*Le Petit Marocain* / *La Vigie marocaine* (`Gallica`); ובדיקת חלקות מוריס/פרלה/רחל אמזלג ב־`GraveZ` או בח״ק טירת הכרמל.
+3. **בדיקה חזותית של 2 מצבות בבן־מסיק + פנייה ל־`ludobonnan` ב־Geneanet**: צילום `Hanna Chriqui née Zagury` (`B-L1T24`) ו־`Judah Chriqui` (`08.06.1949`, `M-L7T37` — האם נכתב "בן שלמה"), ופנייה ל־Ludovic BONNAN לאיתור שם אביו של שלמה שריקי (`~1855`).
+4. **מיקרופילם `BnF` / `BNRM` ו־`JewishGen JOWBR`**: הזמנת סריקת מיקרופילם ממוקדת ל־*La Vigie marocaine* ו־*Le Petit Marocain* (`23–29.02.1928`) אם תידרש מודעת האבל של 1928, ובדיקת `JOWBR` לקבורות `12/1948–01/1949` ורישומי `El Hank`.
+5. **ארכיונים פיזיים (`CCIM` / `CAHJP` / `CZA`)**: פנקסי נישואין בקזבלנקה (`1952`, `~1929`) ורשימות עולי `12/1964` בחטיבה `S6`.
+
