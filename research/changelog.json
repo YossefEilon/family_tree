@@ -1318,5 +1318,40 @@
       "research/assumptions.json",
       "research/changelog.json"
     ]
+  },
+  {
+    "id": "chg-2026-12-16-amzallag-deep-research",
+    "date": "2026-12-16",
+    "type": "tree_update",
+    "title": "הטמעת דוח המחקר המעודכן של ענף אמזלג (Gallica, אגרון ומיפוי 129 קברי מרוקו)",
+    "summary": "הוקם תיק מחקר ייעודי לענף אמזלג (amzallag-morocco-tirat-carmel.md), נרשמו 4 מקורות חדשים ו־4 השערות עבודה (כולל עקבות Joseph Amzallag ב-Le Petit Marocain 1936–1953 ללא מיזוג, שלילת בן־השם 63382816 באגרון, והממצא השלילי למודעת 1952 ב-Gallica), עודכנה כרוניקת אמזלג ושריקי בחודש העלייה (דצמבר 1964) ובכתובת טירת הכרמל (ש׳ שיטרית 517), והוגשו 2 בקשות ChangeRequest למוריס ופרלה.",
+    "personIds": [
+      "97432ff8-ebfc-4cf2-bdac-3cf81f9a6165",
+      "02e31544-ce6d-4ea9-8274-b89f155a8537",
+      "moshe-amzallag-elder",
+      "1783966365046",
+      "1783966408171"
+    ],
+    "storySlugs": [],
+    "assumptionIds": [
+      "asm-amzallag-001",
+      "asm-amzallag-002",
+      "asm-amzallag-003",
+      "asm-amzallag-004"
+    ],
+    "sourceIds": [
+      "src-amzallag-agron-maurice-perla",
+      "src-amzallag-gallica-petit-marocain-1936-1953",
+      "src-amzallag-cemetery-rabat-casablanca-129",
+      "src-amzallag-gdocs-report-2026"
+    ],
+    "affectedFiles": [
+      "research/dossiers/amzallag-morocco-tirat-carmel.md",
+      "research/sources.json",
+      "research/assumptions.json",
+      "research/changelog.json",
+      "lib/amzalag-story-data.ts",
+      "lib/amzalag-story-data-en.ts"
+    ]
   }
 ]

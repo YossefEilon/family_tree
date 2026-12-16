@@ -1367,5 +1367,70 @@
     "storySlugs": [],
     "notes": "נוסח מלא על המצבה: 'פ״נ אבינו וסבנו היקר יוסף אמזאלג בן משה ז״ל · נפ׳ ה׳ בשבט התשמ״ב · בגיל 89 לחייו · ת נ צ ב ה'. מאמת ישירות את שם האב (משה ז״ל), את תאריך הפטירה (ה׳ בשבט ה׳תשמ״ב = 29.01.1982), את הגיל בפטירה (89, שממנו נגזרת שנת לידה משוערת ~1893), ואת כתיב שם המשפחה 'אמזאלג' על המצבה. התמונה נשמרה ב-public/assets/tombstones/yosef-amzallag-tirat-carmel.jpg וחוברה לכרטיס האדם בעץ ולכרוניקת אמזלג.",
     "tags": ["amzallag", "tirat-carmel", "tombstone", "primary-source"]
+  },
+  {
+    "id": "src-amzallag-agron-maurice-perla",
+    "title": "תמציות מרשם האוכלוסין (אגרון) — משה/מוריס אמזלג (69366029), פרלה אמזלג (69366037) ושלילת 63382816",
+    "kind": "archive_record",
+    "archive": "מרשם אוכלוסין (אגרון)",
+    "date": "1964-12",
+    "personIds": [
+      "1783966365046",
+      "1783966408171",
+      "97432ff8-ebfc-4cf2-bdac-3cf81f9a6165",
+      "02e31544-ce6d-4ea9-8274-b89f155a8537"
+    ],
+    "storySlugs": [],
+    "notes": "מוריס אמזלג (69366029): לידה 25.12.1925 (מרוקו), עלייה 1964-12, הורים יוסף ורחל, בת זוג פרלה אמזלג, כתובת ש׳ שיטרית 517 טירת הכרמל, 4 ילדים, ורשימת 'אחים אפשריים' (איג׳ני גרמן, אנדרה, סמון, מזל טוב אמזלג). פרלה אמזלג (69366037): לידה 1930 (מרוקו), עלייה 1964-12, הורים שלום וסולטנה, בן זוג מוריס אמזלג, כתובת ש׳ שיטרית 517 טירת הכרמל, 4 ילדים. בנוסף נשללה בוודאות רשומה 63382816 (יוסף אמזלג בן משה, נ׳ 1894, עלייה 1956, נפ׳ 01.05.1959) כבן־שם בפער של ~23 שנים מהמצבה המאומתת בטירת הכרמל (29.01.1982).",
+    "tags": ["amzallag", "agron", "tirat-carmel", "aliyah", "disambiguation", "primary-source"]
+  },
+  {
+    "id": "src-amzallag-gallica-petit-marocain-1936-1953",
+    "title": "Gallica (BnF) — סריקת Le Petit Marocain וכלל עיתוני מרוקו (1934–1955): עקבות Joseph Amzallag בקזבלנקה וממצא שלילי ל־1952",
+    "kind": "archive_record",
+    "archive": "Gallica / Bibliothèque nationale de France (Le Petit Marocain, La Vigie marocaine, L'Écho du Maroc, Maroc-Presse)",
+    "date": "1936–1955",
+    "url": "https://gallica.bnf.fr/ark:/12148/bpt6k46916307/f2.image.r=Amzallag",
+    "personIds": [
+      "97432ff8-ebfc-4cf2-bdac-3cf81f9a6165",
+      "1783966365046",
+      "1783966408171"
+    ],
+    "storySlugs": [],
+    "notes": "איתור 4 תיעודים עסקיים־כתובתיים בקזבלנקה עבור Joseph Amzallag (ללא מיזוג לעץ עד אימות): (1) 14.03.1936 עמ׳ 4 (avenue du Général-Drude, commerçant); (2) 07.01.1946 עמ׳ 2 הקמת UNICOMA (66 boulevard Moulay Youssef, représentant de commerce); (3) 15.06.1952 עמ׳ 7 (Casablanca aujourd'hui); (4) 14.01 ו־25.01.1953 עמ׳ 7 רכישת חנות מרוקינרי PARC TENDU (8 bis rue Colbert). ממצא שלילי מלא (0 תוצאות) למודעת אירוסין/נישואין של מוריס ופרלה ב־1952 בכל הכותרים, ושלילת 'Amzallag Maurice' מ־19.06.1951 (תלמיד כיתה ו׳ ב־Lycée Lyautey).",
+    "tags": ["amzallag", "gallica", "petit-marocain", "casablanca", "negative-finding", "disambiguation"]
+  },
+  {
+    "id": "src-amzallag-cemetery-rabat-casablanca-129",
+    "title": "מאגר בתי העלמין היהודיים במרוקו (129 קברי אמזלג) וארכיון מכתבי מוגדור–סאפי (Objet n° 12458)",
+    "kind": "archive_record",
+    "archive": "cimetierejuifrabat.com / cimetierejuifcasablanca.com / judaisme-marocain.org",
+    "date": "1864–1969",
+    "url": "https://www.cimetierejuifrabat.com/",
+    "personIds": [
+      "moshe-amzallag-elder",
+      "97432ff8-ebfc-4cf2-bdac-3cf81f9a6165",
+      "02e31544-ce6d-4ea9-8274-b89f155a8537"
+    ],
+    "storySlugs": [],
+    "notes": "מיפוי 129 קברי אמזלג במרוקו מראה ריכוז של 89.9%–93.8% ברצועת החוף האטלנטי: קזבלנקה בן מסיק (43), רבאט (30), סאפי (25), מוגדור (17), מרקש (9), צפון (1). מועמדים להמשך בדיקה (ללא מיזוג): Moshe Rebbi AMZALLAG (1864–1957, בן מסיק חלקה Rabbi Eliyahou Bis V); Rachel AMZALLAG (נפ׳ 09.07.1961, גיל 80, בן מסיק עמ׳ 1170); ו־Joseph M. Amzallag (סאפי 04.01.1938, Objet n° 12458).",
+    "tags": ["amzallag", "casablanca", "rabat", "safi", "ben-msik", "cemeteries"]
+  },
+  {
+    "id": "src-amzallag-gdocs-report-2026",
+    "title": "דוח מחקר גנאלוגי וארכיוני (מעודכן 16.12.2026): ענף אמזלג (אמזאלג / Amzallag) ממרוקו לטירת הכרמל",
+    "kind": "other",
+    "archive": "תיעוד מחקר פנימי (אמזלג–אילון)",
+    "date": "2026-12-16",
+    "personIds": [
+      "97432ff8-ebfc-4cf2-bdac-3cf81f9a6165",
+      "02e31544-ce6d-4ea9-8274-b89f155a8537",
+      "moshe-amzallag-elder",
+      "1783966365046",
+      "1783966408171"
+    ],
+    "storySlugs": [],
+    "notes": "דוח המחקר המעודכן ליום 16.12.2026 ששולב בתיק research/dossiers/amzallag-morocco-tirat-carmel.md, בכרוניקת אמזלג ושריקי ובבקשות השינוי לעץ.",
+    "tags": ["amzallag", "deep-research", "report", "casablanca", "tirat-carmel"]
   }
 ]
