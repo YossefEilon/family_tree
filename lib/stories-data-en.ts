@@ -511,13 +511,13 @@ export const initialStoriesDataEn: StoriesData = {
     },
     {
       key: "shalom_sh",
-      name: "Shalom & Sultana Chriqui z\"l",
+      name: "Shalom & Sultana Chriqui (née Elbaz) z\"l",
       branch: "amzalag",
       branchLabel: "Chriqui Dynasty · Gen 2",
-      dates: "Casablanca, Morocco",
-      burial: "Unknown (did not make Aliyah to Israel)",
-      bio: "Parents of Perla Amzallag, Denise, Rosette, Jojo (Yosef), and Clarisse (b. 1945) in Casablanca, Morocco. Did not immigrate to Israel.",
-      rel: "Five children: Perla Amzallag, Denise, Rosette, Jojo (Yosef) & Clarisse Chriqui",
+      dates: "Shalom: ~1907 – 2 Av 5735 (Jul 10, 1975), age 68 · Sultana: ~1911–1915 – Dec 16, 1948–1952, age 37",
+      burial: "Shalom: Tirat Carmel (Block Tamar A, Plot 1, Row 13, Spot 17) · Sultana: Casablanca, Morocco",
+      bio: "Shalom ben Shlomo Chriqui (leading father candidate: Salomon Chriqui of Casablanca, d. Feb 22, 1928) and Sultana née Elbaz (daughter of 'Baba Shalom' per Clarisse). Sultana passed away in Casablanca at age 37 (1948–1952); Shalom made Aliyah (~1964) and rests in Tirat Carmel.",
+      rel: "Children: Perla Amzallag, Denise, Rosette, Jojo (Yosef), Clarisse & Irene (1948–1949)",
     },
     {
       key: "moshe_m",
