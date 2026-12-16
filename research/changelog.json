@@ -1589,5 +1589,32 @@
       "research/dossiers/chriqui-elbaz-casablanca.md",
       "research/changelog.json"
     ]
+  },
+  {
+    "id": "chg-2026-12-17-chalom-elbaz-bridge",
+    "date": "2026-12-17",
+    "type": "source_added",
+    "title": "גשר Chalom Elbaz–סולטנה: קבר D-L8T9, Simon בנו, חניפרה 1936–37, מלכה שלילי",
+    "summary": "העמקה על Chalom Elbaz: קברו בבן־מסיק (05.04.1953, גיל 72, D-L8T9, תמונה P4D90736); Simon Elbaz בנו (נפ׳ פריז 06.11.1948 גיל 28, אחים Messod Elie/David/Mme Tordjman, סולטנה לא נזכרת); תיקון — התורם ב-1936–37 מחניפרה, קזבלנקה רק 1939; השערת מלכה/Malka שלילית בקבורה ובעיתונות; Sultana née Abensour מועמדת לאלמנתו. לא נכתב ל-Nodes/Links.",
+    "personIds": [
+      "c4eb6176-d436-4e32-8fc0-953ae63b0860",
+      "irene-chriqui-elbaz-1948",
+      "auguste-chriqui-1948"
+    ],
+    "storySlugs": [],
+    "assumptionIds": [
+      "asm-chriqui-005"
+    ],
+    "sourceIds": [
+      "src-ben-msik-chalom-elbaz-1953",
+      "src-gallica-simon-elbaz-1948",
+      "src-nli-chalom-elbaz-khenifra-1936-1939"
+    ],
+    "affectedFiles": [
+      "research/sources.json",
+      "research/assumptions.json",
+      "research/dossiers/chriqui-elbaz-casablanca.md",
+      "research/changelog.json"
+    ]
   }
 ]

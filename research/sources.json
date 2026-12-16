@@ -1758,5 +1758,73 @@
       "matchid",
       "negative-finding"
     ]
+  },
+  {
+    "id": "src-ben-msik-chalom-elbaz-1953",
+    "title": "בן־מסיק: מצבת Chalom Elbaz (נפ׳ 05.04.1953, גיל 72, D-L8T9) ושלושת תואמי השם; אין סולטנה/מלכה/Alice/Simon 1948",
+    "kind": "archive_record",
+    "archive": "בית העלמין היהודי בן־מסיק, קזבלנקה (cimetierejuifcasablanca.com) / El Hank / Find a Grave / BillionGraves",
+    "date": "2026-12-17",
+    "url": "https://cimetierejuifcasablanca.com/site/photo/grande/P4D90736.jpg",
+    "personIds": [
+      "c4eb6176-d436-4e32-8fc0-953ae63b0860"
+    ],
+    "storySlugs": [],
+    "notes": "סבב 16–17.12.2026: ELBAZ Chalom נפטר 05.04.1953 גיל 72 (כ׳ בניסן ה׳תשי״ג), Carré 4 (D) מיקום D-L8T9, מצבה: 'CHALOM ELBAZ / décédé le 5 Avril 1953 / à l'âge de 72 ans' + שלום אלבז בעברית (שחוק חלקית). תואם מודעת האבל והכתובת 111 avenue des Régiments Coloniaux. אינו בחלקה משפחתית (שורת גברים כרונולוגית; שכנים Azoulay/Dadoun/Malka David/Amzallag Simon). תואמי שם בבן־מסיק: Chalom נפ׳ 19.05.1950 גיל 64 (D-L3T4), Chalom נפ׳ 24.11.1956 גיל 80 (D-L7T23, גם ב-Yahasra כתאריך 10.04.1956 — סתירת תמלול), Chalom Amram ללא תאריך. שלילי: אין ELBAZ Simon 1948 (רק נפ׳ 14.12.1978 גיל 85), אין Alice, אין Sultana/Soltana/Chriqui 1948–49, אין Malka/Malika/Malca/Malkah Elbaz/Chriqui 1948–49 (השערת 'סולטנה זה מלכה' מהמשפחה לא נתמכה בקבורה), El Hank (Geneanet, 521 קברים) ELBAZ/CHRIQUI/MALKA = 0, Find a Grave/BillionGraves שלילי, JOWBR דורש כניסה. ממצא צדדי: ELBAZ Sultana née ABENSOUR נפ׳ 05.08.1982 גיל 83 (P-L13T16), 'אשת המנוח שלום אלבאז' — מועמדת ל-Mme Chalom Elbaz מ-1948, לא ידוע לאיזה שלום הייתה נשואה; אם לשלנו, האם אינה Alice.",
+    "tags": [
+      "elbaz",
+      "chalom-elbaz",
+      "casablanca",
+      "ben-msik",
+      "tombstone",
+      "primary-source",
+      "malka"
+    ]
+  },
+  {
+    "id": "src-gallica-simon-elbaz-1948",
+    "title": "Gallica: מודעת אבל Simon Elbaz (בנו של Chalom, נפ׳ פריז 06.11.1948 גיל 28); אין גשר ישיר לסולטנה, אין Malka",
+    "kind": "archive_record",
+    "archive": "Gallica / BnF — Le Petit Marocain, La Vigie marocaine, L'Écho du Maroc (SRU + ContentSearch + IIIF)",
+    "date": "2026-12-17",
+    "url": "https://gallica.bnf.fr/ark:/12148/bd6t51327345/f3.item",
+    "personIds": [
+      "c4eb6176-d436-4e32-8fc0-953ae63b0860"
+    ],
+    "storySlugs": [],
+    "notes": "סבב 16–17.12.2026, אומת מצילומי עמוד: Le Petit Marocain 09.11.1948 עמ׳ 3 — 'Mme et M. Chalom Elbaz et enfants; Mme et M. Messod Elie Elbaz et enfants; M. David Elbaz et enfants; Mme et M. Tordjman et enfants… Simon ELBAZ, leur fils, frère, beau-frère, neveu, oncle et allié, survenue à Paris le 6 novembre 1948 à l'âge de 28 ans… 111, Avenue des Régiments Coloniaux' (ark:/12148/bd6t51327345); הלווייתו/קבורתו 22.11.1948 (ark:/12148/bd6t5132745w). Simon נ׳ ~1920, בנו של Chalom; Messod Elie, David ו-Mme Tordjman ככל הנראה אחים/אחות נשואה. סולטנה/שריקי אינם נזכרים אף שסולטנה חייתה אז — היעדרות מחלישה, לא מפריכה. La Vigie marocaine 27/30.09.1943: 'Mme Yemna Bendavidouyoussef, veuve de Salomon Chriqui' — בנה Judah מיופה כוח יחיד, אחיו Abraham/Yahia/Simon/Chalom (מאמת Chaloum בן סלומון ויאמנה). שלילי: 'Chalom Elbaz' adj 1934–1955 = 2 בלבד (1948, 1953); אין remerciements אביב 1953; 'Malka/Malika Elbaz/Chriqui' = 0 (שני 'Malka Chriqui' הם שם משפחה Malka לצד Chriqui); Alice Elbaz = 3 הידועות בלבד. תואם שם: Shalom Elbaz חי ב-1955, בעל Rachel née Simoni (La Vigie 24.10.1955) — אינו שלנו. לא בוצע תמלול ממצה של כל מודעות אבל Elbaz (1,221 גיליונות co-occurrence).",
+    "tags": [
+      "elbaz",
+      "simon-elbaz",
+      "chriqui",
+      "casablanca",
+      "gallica",
+      "obituary",
+      "primary-source",
+      "malka"
+    ]
+  },
+  {
+    "id": "src-nli-chalom-elbaz-khenifra-1936-1939",
+    "title": "NLI: Chalom Elbaz בחניפרה 1936–1937 ובקזבלנקה 1939 (תיקון); אין Malka/נישואין/לידת פרלה",
+    "kind": "archive_record",
+    "archive": "NLI JPress — L'Avenir Illustré / L'Union Marocaine / NOAR / La Voix des Communautés",
+    "date": "2026-12-17",
+    "url": "https://www.nli.org.il/he/newspapers/lri/1939/05/31/01/article/9",
+    "personIds": [
+      "c4eb6176-d436-4e32-8fc0-953ae63b0860"
+    ],
+    "storySlugs": [],
+    "notes": "סבב 16–17.12.2026, אומת מצילומים, תיקון לסבב הקודם: Chalom Elbaz אינו תורם קזבלנקה ב-1936–1937 אלא בקבוצת KHENIFRA של Messod Amar (L'Avenir Illustré 30.06.1936 article/20; 31.05.1937 article/19, Chekel 5697 מס׳ 428, לצד Ruben ו-Ehya Elbaz באותה רשימה). רק ב-31.05.1939 (article/9, Chekel 5699 מס׳ 169) הוא ברשימת CASABLANCA של J. Elkrief, לצד Nissim/Hanania Zagoury. מרמז מעבר חניפרה→קזבלנקה או שני תואמי שם — לא הוכח. שלילי בארבעת העיתונים: Malka/Malika Elbaz/Chriqui = 0, Sultana/Chalom/Perla/Chaloum Chriqui = 0, Mme Chalom Elbaz = 0, famille Elbaz = 0; Elbaz AND Chriqui = 11+11 מאמרים (רשימות תורמים/בתי ספר, ללא קרבה מוצהרת); מדורי Carnet אוקטובר–נובמבר 1930 נבדקו חזותית — אין לידת פרלה או נישואי שריקי–אלבז (עמוד אחד חסום שגיאת מערכת).",
+    "tags": [
+      "elbaz",
+      "chalom-elbaz",
+      "khenifra",
+      "casablanca",
+      "nli",
+      "jpress",
+      "correction",
+      "malka"
+    ]
   }
 ]
