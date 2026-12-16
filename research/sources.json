@@ -1660,5 +1660,103 @@
       "bulletin-officiel",
       "disambiguation"
     ]
+  },
+  {
+    "id": "src-gallica-yamna-chalom-elbaz-1945-1953",
+    "title": "Gallica (Le Petit Marocain): מודעת אבל אלמנת סלומון שריקי (10.12.1945) ומודעת אבל Chalom Elbaz בקזבלנקה (05.04.1953); אין מודעה לסולטנה/אירן (12/1948–02/1949)",
+    "kind": "archive_record",
+    "archive": "Gallica / BnF — Le Petit Marocain, La Vigie marocaine (SRU API + ContentSearch + IIIF)",
+    "date": "2026-12-16",
+    "url": "https://gallica.bnf.fr/ark:/12148/bpt6k46916070/f2.item",
+    "personIds": [
+      "shlomo-salomon-chriqui",
+      "yamna-bent-david-youssef",
+      "c4eb6176-d436-4e32-8fc0-953ae63b0860",
+      "irene-chriqui-elbaz-1948"
+    ],
+    "storySlugs": [],
+    "notes": "סבב 16.12.2026 (ערב), אומת מצילומי עמוד: (1) Le Petit Marocain 10.12.1945 עמ׳ 2, AVIS DE DECES במסגרת שחורה: 'Madame Veuve Salomon CHRIQUI née Ben David Yousset' נפטרה 10.12.1945 'dans sa 80e année', הלוויה 11.12.1945 15:00, בית האבל 14 rue du Commandant Cottenest, קזבלנקה. אבלים: Abraham, Yahia, Josué, Chaloum, Elie, Judah, Simon et A. Chriqui; J. Berdougou, D. Dahan, S. Harbonne; משפחות Zagury, Bénazéraf, Elbaz, Fhima ו-Chriqui מ־Rabat. השם הפרטי יאמנה אינו מודפס; הזיהוי נשען על 'Veuve Salomon Chriqui née Ben David Yousset' + עץ ludobonnan (שם נרשם 19.12.1945 — מתוקן ל-10.12.1945). גיל 80 מרמז לידה ~1865 (מול 1867/1869 ב-BO 843). ARK ark:/12148/bpt6k46916070. אין כפילות ב-La Vigie ואין remerciements עד 02/1946. (2) Le Petit Marocain 05.04.1953 עמ׳ 4: 'M. CHALOM ELBAZ' נפטר בקזבלנקה 'dans sa 72e année' (נ׳ ~1881/82), הלוויה 05.04.1953 14:00, 111 avenue des Régiments Coloniaux angle rue Worthington; אלמנתו 'Mme Vve Chalom Elbaz' ללא שם פרטי (Alice לא נזכרת), ילדים/חתנים/נכדים ללא שמות. ARK ark:/12148/bd6t51407624. מועמד חזק ל'באבא שלום' (אב לסולטנה ~1911 בגיל ~30), נבדל מ-Chalom Elbaz הסופר ממרקש; טרם הוכח. (3) Le Petit Marocain 09.11.1948 עמ׳ 3: מודעת אבל Simon Elbaz, בין האבלים 'Mme Chalom Elbaz' (ark:/12148/bd6t51327345) — אותו חוג משפחתי בקזבלנקה, שבועות לפני פטירת סולטנה. (4) שלילי ממשי: אין מודעת אבל/remerciements לסולטנה או לאירן ב-Le Petit Marocain או La Vigie marocaine, 12/1948–02/1949 — 'Chriqui' מופיע רק ב-8 גיליונות + 1 בהתאמה, כולם סווגו (מודעות אופטיקאי/מספרה, תאונת Robert Chriqui, אבל Joseph Harroch); שום גיליון אינו מכיל גם Elbaz וגם Chriqui; עמודי avis של 17–18.12.1948 ו-05.01.1949 נבדקו חזותית. שאילתות 0 (adj): Sultana/Soltana/Irene Chriqui, Chriqui Elbaz, Chalom Chriqui בשני הכותרים. (5) 1934–1955 בשלושת הכותרים: 'Auguste Elbaz' adj = 0; 'Alice Elbaz' adj = 3 (שני false positives 1934; Alice Elbaz בת 39, 47 rue de l'Aviation, תאונת דרכים 27.02.1952, נ׳ ~1913 — נשללת כאם סולטנה, ark:/12148/bd6t5133300n); 'Chalom Elbaz' adj = 2 (הנ״ל). שיטת SRU אומתה בבקרת 'Casablanca' (77 גיליונות).",
+    "tags": [
+      "chriqui",
+      "elbaz",
+      "casablanca",
+      "gallica",
+      "le-petit-marocain",
+      "obituary",
+      "primary-source"
+    ]
+  },
+  {
+    "id": "src-boe-expanded-scan-1920-1965",
+    "title": "BOE מורחב 1920–1965: אין רשומה נוספת למשפחה מעבר ל-BOE 204; צו 29.12.1948 חל על מצרים/יוון בלבד",
+    "kind": "archive_record",
+    "archive": "Boletín Oficial del Estado (Gazeta 1920–1959 + חיפוש מודרני 1960–1965)",
+    "date": "2026-12-16",
+    "url": "https://www.boe.es/buscar/gazeta.php",
+    "personIds": [
+      "c4eb6176-d436-4e32-8fc0-953ae63b0860",
+      "irene-chriqui-elbaz-1948",
+      "auguste-chriqui-1948"
+    ],
+    "storySlugs": [],
+    "notes": "סבב 16.12.2026 (ערב). Gazeta 1920–1959: Chriqui = מסמך יחיד (BOE 204, 23.07.1950, עמ׳ 1572, אומת מחדש ב-PDF; כותרת הרשימה: ספרדים שנפטרו במחוז הקונסולרי קזבלנקה ברבעון הראשון 1949, קונסול Teodoro Varela, 08.04.1949). Elbaz = 5 מסמכים בלבד: BOE 204; BOE 315 (11.11.1942, עמ׳ 9098) Tammo Edery Elbaz מ-Nador — נשלל; BOE 352 (18.12.1953) Isaac Benzaquen Elbaz — נשלל קודם; BOE 77 (18.03.1955, נספח עמ׳ 860–868) Elbaz לא מזוהה, ללא קישור קזבלנקה באינדקס — לא למזג; BOE 205 (27.08.1959, עמ׳ 11426) Mauricio Kadoch Elbaz (איות Kadoch, לא Katíoch), נ׳ 1891 תטואן, בן Hain ו-Esther, בעל Yvette Lombroso, נפ׳ קזבלנקה 22.02.1959 — נשלל. 0 תוצאות: Soltana, Zoltana, Chriki/Cheriqui/Chrequi/Seriqui/Xriqui, Chalom, Yamna+(Elbaz/Chriqui/Casablanca), (Auguste/Agostinho)+(Elbaz/Chriqui), 'Augusto/Auguste Elbaz/Chriqui', 'Alice/Alicia Elbaz/Chriqui/Elbas/Albaz', Elbas+Casablanca, Albaz+Casablanca; Sultana+(Elbaz/Chriqui/Elbas/Albaz) = BOE 204 בלבד. תיקון חשוב: Decreto-Ley de 29 de diciembre de 1948 (BOE 9, 09.01.1949, עמ׳ 118) מכיר באזרחות ספרדית ל'antiguos protegidos españoles en Egipto y Grecia' בלבד (בקשה לקונסוליות במצרים/יוון תוך שנה) — אינו חל על protegidos במרוקו/קזבלנקה ככתבו, ואין בו שם משפחה. אין צו התאזרחות, נישואין, רישום אזרחי או נדל״ן למשפחה. פער כיסוי: חיפוש BOE מודרני 1960–1965 מכסה מדורים I–III ו-V, אך מדור IV (Administración de Justicia) רק מ-2009 — 1960–1965 מדור IV אינו ניתן לחיפוש טקסט מלא (פער, לא 0). ב-1960–1965 במדורים הניתנים לחיפוש: כל וריאציות שם המשפחה = 0.",
+    "tags": [
+      "chriqui",
+      "elbaz",
+      "casablanca",
+      "boe",
+      "spain",
+      "negative-finding",
+      "correction"
+    ]
+  },
+  {
+    "id": "src-nli-lavenir-visual-1927-1939",
+    "title": "NLI JPress קריאה חזותית: L'Avenir Illustré 1927–1928 ו-1936–1939, L'Union Marocaine 1938; אין הספד לסלומון בפברואר–אפריל 1928",
+    "kind": "archive_record",
+    "archive": "NLI JPress — L'Avenir Illustré / L'Union Marocaine / NOAR / La Voix des Communautés",
+    "date": "2026-12-16",
+    "url": "https://www.nli.org.il/he/newspapers/unionm/1938/03/31/01/article/11",
+    "personIds": [
+      "shlomo-salomon-chriqui",
+      "yamna-bent-david-youssef",
+      "c4eb6176-d436-4e32-8fc0-953ae63b0860"
+    ],
+    "storySlugs": [],
+    "notes": "סבב 16.12.2026 (ערב), NLI היה נגיש. אומת מצילום עמוד: (1) L'Avenir Illustré 20.05.1927 article/20: רשימת תורמי Keren Hayesod בקזבלנקה, 'Salomon Chriqui … 500 frs'. (2) 13.07.1928 article/18: תודות מנהלי בית ספר Alliance לתורמי פרסים; ברשימה גם 'Mlle Chriqui' וגם 'M. A. Elbaz'. (3) 19.10.1928 article/12: חלוקת פרסים ב-Maghen David (25 rue Anfa, 04.10.1928), פרסים 'par les fils de feu S. Chriqui'. (4) L'Union Marocaine 31.03.1938 article/11: אירוסי Rachel Chriqui, 'fille [de] Mme Veuve Salomon Chriqui, l'ancien trésorier de notre Communauté', עם Salomon Horbann — סלומון היה גזבר הקהילה לשעבר; Rachel בתו. (5) שלילי חזותי: אין מודעת אבל/הספד לסלומון שריקי במדורי Chronique Locale/Nécrologie בגיליונות 29.02, 23.03, 30.03, 20.04, 30.04.1928 (17.02 קודם לפטירתו), אף שהעיתון פרסם הספדים לאחרים (Samuel Benazeraf 23.03.1928; הצלם M. Ravel 30.03.1928). בדיקת מדורים, לא קריאת כל עמודי הגיליונות. (6) OCR/תצוגה מקדימה בלבד: 'Chalom Elbaz' תורם בקזבלנקה ב-L'Avenir Illustré 30.06.1936 article/13 (5 פרנק, אזכרת Grand Rabbin Raphaël Encaoua), 31.05.1937 article/11 (Chekel 5697, מס׳ 428), 31.05.1939 article/9 (Chekel 5699, מס׳ 169) — זהות לא הוכחה, אין אינדיקציה למרקש. (7) נשלל: L'Union Marocaine 20.09.1933 article/7, נישואי Mlle Alice Elbaz ל-Hanania Assor — צעירה מדי להיות אם סולטנה. חיפושי ביטוי מדויק (טווחי ארכיון: L'Avenir 1926–1940, L'Union 1932–1940, NOAR 1946–1952, La Voix 1950–1963): 'Auguste Elbaz' 0 בכל הארבעה; 'Sultana Elbaz' 0; 'Baït/Bait Chriqui' 0; 'Chalom Chriqui' 0; 'Chalom Elbaz' רק 3 הנ״ל ב-L'Avenir; 'Alice Elbaz' רק הנשללת; 'Salomon Chriqui' = 1927 + false adjacency 1932 (Jacob Chriqui) + 1938.",
+    "tags": [
+      "chriqui",
+      "elbaz",
+      "casablanca",
+      "nli",
+      "jpress",
+      "lavenir-illustre",
+      "primary-source"
+    ]
+  },
+  {
+    "id": "src-haqia-geneanet-insee-scan-dec2026",
+    "title": "Haqia/SGG, Geneanet ludobonnan, INSEE/matchID, Dafina, Geni: אין Auguste/Alice/Sultana Elbaz מקזבלנקה; מאגר 21 מועמדי Elbaz ילידי קזבלנקה",
+    "kind": "web",
+    "archive": "Haqia / SGG / Geneanet / INSEE-matchID / Dafina / Geni",
+    "date": "2026-12-16",
+    "url": "https://deces.matchid.io/search?advanced=true&fuzzy=false&ln=Elbaz&bd=1900-1925&bc=Casablanca",
+    "personIds": [
+      "c4eb6176-d436-4e32-8fc0-953ae63b0860",
+      "shlomo-salomon-chriqui",
+      "yamna-bent-david-youssef"
+    ],
+    "storySlugs": [],
+    "notes": "סבב 16.12.2026 (ערב). Haqia: 0 לכל השאילתות (Auguste/Alice/Sultana/Chalom Elbaz, rue Reby-Eliaou, rue du Consistoire, '311 D' réquisition, Baït Chriqui, אף 'Elbaz Casablanca' = 0) — נספחי BO/הודעות בקשות אינם באינדקס. SGG (sgg.gov.ma) לא נגיש (timeout ×2) — חסום, לא 0; 311 D והלאה ו-Baït Chriqui I/II טרם נקראו ב-PDF רשמי. Geneanet ludobonnan: Salomon CHRIQUI נ׳ 1855 קזבלנקה, נפ׳ 1927 (סותר 22.02.1928), הורים Abraham Chriqui ו-'? ?', אשתו Yamna 1865–19.12.1945 (מתוקן: 10.12.1945 לפי Gallica), 9 ילדים כולל Shalom Charles (ללא תאריכים/בת זוג/ילדים — סולטנה אינה בעץ); מקור יחיד מצוין: 'Geni World Family Tree', ללא מקור ראשוני. חיפוש ELBAZ בעץ = 0 (אין Auguste/Alice/Sultana/אחים); CHRIQUI = 22. עצים מקבילים: רק Sylviane Sultana Elbaz (נ׳ 07.05.1905 Bou Saada, אלג׳יריה, הורים Jacob Elbaz × Zohra Bénichou) — נשללה. INSEE/matchID (פטירות בצרפת מ-1970 בלבד, ללא שמות הורים): Elbaz מדויק, ילידי קזבלנקה 1900–1925, נפטרו בצרפת = 21: Lisa 1923, Raphael 1914, David 1915, Raoul 1925, Amram 1908, Elicha 1917, Rachel 1911, Simy 1917, Eliaou 1925, Esther 1925, Alice 1924, Isaac 1918, Esther 1907, Simy 1924, Esther 1919, Raphael 1921, Albert 1923, Fortunée 1913, Henri 1921, Aaron 1922, Charles 04/1923–05.10.2017 פריז. מאגר מועמדים לדור האחים בלבד, לא הוכחת קרבה. Alice ELBAZ: ילידת 07/1924 קזבלנקה, נפ׳ 26.03.2012 Marseille 8e (act 359) וילידת 1927 קזבלנקה — צעירות מסולטנה, אינן אמה; ייתכן קרובה צעירה, לא הוכח. Sultana ELBAZ: 5, כולן ילידות אלג׳יריה; Auguste ELBAZ: 0. Dafina/Geni: אין ממצא חדש; מקור ה-Geni של ludobonnan לא אותר כפרופיל ציבורי.",
+    "tags": [
+      "elbaz",
+      "chriqui",
+      "casablanca",
+      "haqia",
+      "geneanet",
+      "insee",
+      "matchid",
+      "negative-finding"
+    ]
   }
 ]

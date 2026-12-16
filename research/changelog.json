@@ -1558,5 +1558,36 @@
       "research/dossiers/chriqui-elbaz-casablanca.md",
       "research/changelog.json"
     ]
+  },
+  {
+    "id": "chg-2026-12-16-chriqui-elbaz-evening-scan",
+    "date": "2026-12-16",
+    "type": "source_added",
+    "title": "סבב ערב: אבל יאמנה 10.12.1945, Chalom Elbaz קזבלנקה נפ׳ 1953, BOE 1920–1965 שלילי, תיקון צו 1948",
+    "summary": "ארבעה חיפושים מקבילים (BOE, NLI JPress, Gallica, Haqia/Geneanet/INSEE): אותרה מודעת האבל של אלמנת סלומון שריקי (Le Petit Marocain 10.12.1945) ומודעת אבל Chalom Elbaz מקזבלנקה (05.04.1953, מועמד ל'באבא שלום'); אין מודעה לסולטנה/אירן 12/1948–02/1949 ואין 'Auguste Elbaz' בעיתונות מרוקו; BOE 1920–1965 שלילי מעבר ל-BOE 204 וצו 29.12.1948 תוקן למצרים/יוון בלבד; L'Avenir Illustré 1927–1928 נקרא חזותית (אין הספד לסלומון; Rachel בת סלומון וגזברותו, L'Union Marocaine 1938); ludobonnan ללא Elbaz ו-INSEE נתן מאגר 21 מועמדים. לא נכתב ל-Nodes/Links.",
+    "personIds": [
+      "c4eb6176-d436-4e32-8fc0-953ae63b0860",
+      "irene-chriqui-elbaz-1948",
+      "auguste-chriqui-1948",
+      "shlomo-salomon-chriqui",
+      "yamna-bent-david-youssef"
+    ],
+    "storySlugs": [],
+    "assumptionIds": [
+      "asm-chriqui-004",
+      "asm-chriqui-005"
+    ],
+    "sourceIds": [
+      "src-gallica-yamna-chalom-elbaz-1945-1953",
+      "src-boe-expanded-scan-1920-1965",
+      "src-nli-lavenir-visual-1927-1939",
+      "src-haqia-geneanet-insee-scan-dec2026"
+    ],
+    "affectedFiles": [
+      "research/sources.json",
+      "research/assumptions.json",
+      "research/dossiers/chriqui-elbaz-casablanca.md",
+      "research/changelog.json"
+    ]
   }
 ]
