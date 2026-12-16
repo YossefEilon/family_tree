@@ -1609,5 +1609,56 @@
     "storySlugs": [],
     "notes": "מיפוי שיטתי המסביר היעדר מודעת אבל מקוונת מ־1928: Le Petit Marocain (Gallica cb344696449: 1934–1955 בלבד), La Vigie marocaine (Gallica cb344718653: 1915–1916, 1934–1955; OldNews בתשלום/חסום), L'Écho du Maroc (Gallica cb327622333: 1933–1955), L'Avenir Illustré (NLI: סרוק ל־1928 אך 0 תוצאות OCR בפברואר–מאי 1928; USHMM RG-81.001M Reel 29 בחדר קריאה בוושינגטון בלבד), BNRM/MEAE (שגיאת DNS/503), AIU (20,168 מסמכים ללא 1928), Internet Archive API (0 פריטים ל־1928), INSEE צרפת (0 תוצאות לילידי קזבלנקה Yahya/Eliezer/Judah/Chalom/Rebecca CHRIQUI), ו־Bulletin Officiel (0 תוצאות להודעת החלפה ל־Salomon Chriqui ב־1928). צעד המשך למודעת 1928: הזמנת סריקת מיקרופילם מ־BnF/BNRM ל־23–29.02.1928.",
     "tags": ["chriqui", "casablanca", "press-audit", "negative-finding", "gallica"]
+  },
+  {
+    "id": "src-elbaz-casablanca-archival-scan-dec2026",
+    "title": "סריקה משלימה (BOE 1910–1965, BO מרוקו, עיתונות, Registro Civil Central ו-SCEC) — הורי ואחי סולטנה אלבז בקזבלנקה",
+    "kind": "web",
+    "archive": "BOE / SGG / Ministerio de Justicia (ES) / France Diplomatie (SCEC) / NLI / Geneanet / AIU",
+    "date": "2026-12-16",
+    "url": "https://www.mjusticia.gob.es/ciudadania/registros/registro-civil-central",
+    "personIds": [
+      "c4eb6176-d436-4e32-8fc0-953ae63b0860",
+      "irene-chriqui-elbaz-1948",
+      "auguste-chriqui-1948"
+    ],
+    "storySlugs": [],
+    "notes": "סריקה ממוקדת לאיתור הורי ואחי סולטנה לבית אלבז: (1) BOE 1910–1965: BOE 204 (23.07.1950, עמ׳ 1572) נותר הרשומה היחידה של Chriqui Elbaz; זוהו להבחנה Mauricio Katíoch Elbaz (נ׳ 1891 תטואן, נפ׳ 22.02.1959 קזבלנקה, בעלה של Yvette Lombroso, BOE 205/1959) ו-Isaac Benzaquen Elbaz (בן שלמה, קזבלנקה, BOE 352/1953). (2) Registro Civil Central (Calle de la Montera 18, Madrid / sede.mjusticia.gob.es): אומת נוהל בקשת certificado literal de nacimiento/defunción לקונסוליית קזבלנקה (מפרט abuelos paternos y maternos). (3) BO מרוקו (sgg.gov.ma): Chalom Elbaz מהמינוי כסופר (soffer) ב-BO 1782 (20.12.1946) והחלפתו ב-BO 1924 (09.09.1949) הוא שלום אלבז ממרקש (לא קזבלנקה); בקזבלנקה נמצאו רק אזכורי נדל״ן מוקדמים (BO 387/1920, BO 422/1920, BO 562/1923) וללא Auguste/Alice Elbaz ב-BO/JORF. (4) עיתונות: אזכור Auguste Elbaz ב-Le Petit Marocain (1944, Geneanet) שייך למשפחת Léon Elbaz מ-Djelfa באלג׳יריה; L'Avenir Illustré ו-L'Union Marocaine נסגרו ב-1940 תחת וישי. (5) SCEC נאנט מחזיק בפנקסי מרוקו המשוחזרים (1933–1956, כלל גישה של 75/100 שנה).",
+    "tags": [
+      "elbaz",
+      "chriqui",
+      "casablanca",
+      "boe",
+      "registro-civil-central",
+      "bulletin-officiel",
+      "scec",
+      "disambiguation"
+    ]
+  },
+  {
+    "id": "src-elbaz-chriqui-deep-scan-dec2026-b",
+    "title": "העמקת מחקר ארכיבאי: CADN נאנט, AGA אלקלה, עיתונות NLI (1934–1961), BO 1786/775/387, והבחנת תואמי-שם",
+    "kind": "web",
+    "archive": "CADN (Nantes) / BOE / AGA / NLI JPress / SGG / CCJM / Geni / Darnna / Geneanet",
+    "date": "2026-12-16",
+    "url": "https://archivesdiplomatiques.diplomatie.gouv.fr/search/results?q=Maroc",
+    "personIds": [
+      "c4eb6176-d436-4e32-8fc0-953ae63b0860",
+      "irene-chriqui-elbaz-1948",
+      "auguste-chriqui-1948"
+    ],
+    "storySlugs": [],
+    "notes": "סבב העמקה (16.12.2026): (1) ספרד / קונסוליית קזבלנקה: כותרת BOE 204 (23.07.1950, עמ׳ 1571–1572) מאמתת כי הנפטרים ברשימה הוכרו כאזרחים ספרדים ('fallecimiento de los españoles siguientes'), בסמוך לצו 29.12.1948 ליוצאי חסות ספרד במרוקו; תיקי הקונסוליה בקזבלנקה (31, Rue d'Alger) מרוכזים ב-Archivo General de la Administración (AGA, Alcalá de Henares). (2) צרפת (CADN נאנט): ה-Centre des Archives Diplomatiques de Nantes מחזיק בפנקסי העירייה של קזבלנקה (כולל 'État civil dit des Indigènes' 1920–1923+ ותיקי 'Questions juives' / וישי), בנוסף ל-SCEC (1933–1956). (3) עיתונות NLI: ב-L'Avenir Illustré (01.09.1935) חתומים Abram, Elias ו-Léon Elbaz (ללא Chalom/Auguste) לצד Joseph ו-Léon Amzallag; ב-07.06.1935 מופיעים Mimon Elbaz ו-David E. Chriqui / Juda Chriki; ב-La Voix des Communautés (01.04.1961) Ison Elbaz; ב-L'Union Marocaine (30.11.1937) נשללה 'Mme Rébecca Hanania Elbaz' (בת 23, מסאפי, משפחות Elbaz/Hatchuel); ב-31.12.1938 מופיעה Esther Chriqui (אחיינית Abraham J. Ruimy) וב-24.01.1935 Moïse Elbaz. (4) BO מרוקו: BO 1786 (17.01.1947, עמ׳ 46) שלל מינוי סופר ממשפחת אלבז בקזבלנקה (מונה Rebby Amram Zini); BO 775 (1927) מציג את Salomon Chriqui בסמיכות ל-Moïse Amzallag; BO 387 (1920) מתעד את Elias Elbaz ב-13, rue de la Croix-Rouge. (5) שלילות תואמי-שם: Hassiba Afriat (Elbaz) ו-Sultana Afriat ב-Geni (הורים Yekoutiel Michael Elbaz ו-Hanna Soulika Ovadia); 'Baba Chalom' באזמור (Bensimon, Darnna) ובנתניה (איפרגן); Salomon Elbaz מ-Sidi Bel Abbès (1967); Perla Yvette Chriqui (בת Abraham David Chriqui, Geneanet).",
+    "tags": [
+      "elbaz",
+      "chriqui",
+      "casablanca",
+      "cadn",
+      "aga",
+      "boe",
+      "nli",
+      "bulletin-officiel",
+      "disambiguation"
+    ]
   }
 ]

@@ -1508,5 +1508,55 @@
       "lib/stories-data.ts",
       "lib/stories-data-en.ts"
     ]
+  },
+  {
+    "id": "chg-2026-12-16-elbaz-parents-siblings-scan",
+    "date": "2026-12-16",
+    "type": "source_added",
+    "title": "תיעוד סריקה משלימה להורי ואחי סולטנה לבית אלבז בקזבלנקה (asm-chriqui-005)",
+    "summary": "נפתחה השערת המחקר asm-chriqui-005 בעקבות אישור המשפחה כי 'באבא שלום' הוא אבי סולטנה לבית אלבז, ונוסף מקור הסריקה המשלימה (BOE 1910–1965, BO מרוקו, עיתונות, Registro Civil Central במדריד ו-SCEC נאנט) הכולל שלילת תואמי-שם (Mauricio Katíoch Elbaz, Isaac Benzaquen Elbaz, Chalom Elbaz ממרקש, Auguste Elbaz מ-Djelfa).",
+    "personIds": [
+      "c4eb6176-d436-4e32-8fc0-953ae63b0860",
+      "irene-chriqui-elbaz-1948",
+      "auguste-chriqui-1948"
+    ],
+    "storySlugs": [],
+    "assumptionIds": [
+      "asm-chriqui-005"
+    ],
+    "sourceIds": [
+      "src-elbaz-casablanca-archival-scan-dec2026"
+    ],
+    "affectedFiles": [
+      "research/sources.json",
+      "research/assumptions.json",
+      "research/dossiers/chriqui-elbaz-casablanca.md",
+      "research/changelog.json"
+    ]
+  },
+  {
+    "id": "chg-2026-12-16-elbaz-deep-research-b",
+    "date": "2026-12-16",
+    "type": "source_added",
+    "title": "העמקת מחקר ארכיבאי: CADN נאנט, AGA אלקלה, עיתונות NLI (1934–1961), BO ושלילות תואמי-שם",
+    "summary": "שולב סבב העמקה ארכיבאי להורי ואחי סולטנה לבית אלבז: פענוח כותרת BOE 204 ('fallecimiento de los españoles siguientes') וצו 29.12.1948 מול תיקי קונסוליית קזבלנקה ב-AGA, הבחנת CADN נאנט ('État civil dit des Indigènes' + 'Questions juives') מול SCEC, סריקת BO 1786/775/387 ועיתונות NLI (1934–1961), ושלילת תואמי-שם (סאפי 1937, Geni אלבז-עובדיה, Darnna אזמור, נתניה, Sidi Bel Abbès ו-Geneanet Perla).",
+    "personIds": [
+      "c4eb6176-d436-4e32-8fc0-953ae63b0860",
+      "irene-chriqui-elbaz-1948",
+      "auguste-chriqui-1948"
+    ],
+    "storySlugs": [],
+    "assumptionIds": [
+      "asm-chriqui-005"
+    ],
+    "sourceIds": [
+      "src-elbaz-chriqui-deep-scan-dec2026-b"
+    ],
+    "affectedFiles": [
+      "research/sources.json",
+      "research/assumptions.json",
+      "research/dossiers/chriqui-elbaz-casablanca.md",
+      "research/changelog.json"
+    ]
   }
 ]

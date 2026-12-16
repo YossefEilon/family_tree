@@ -118,3 +118,40 @@ summary: "שילוב המחקר הארכיוני, סבב ההמשך בדפדפן
 4. **מיקרופילם `BnF` / `BNRM` ו־`JewishGen JOWBR`**: הזמנת סריקת מיקרופילם ממוקדת ל־*La Vigie marocaine* ו־*Le Petit Marocain* (`23–29.02.1928`) אם תידרש מודעת האבל של 1928, ובדיקת `JOWBR` לקבורות `12/1948–01/1949` ורישומי `El Hank`.
 5. **ארכיונים פיזיים (`CCIM` / `CAHJP` / `CZA`)**: פנקסי נישואין בקזבלנקה (`1952`, `~1929`) ורשימות עולי `12/1964` בחטיבה `S6`.
 
+---
+
+## סבב מחקר משלים: הוריה ואחיה של סולטנה לבית אלבז (asm-chriqui-005, 16.12.2026)
+
+### 1. מסלול מדריד וקונסוליית ספרד בקזבלנקה (`Registro Civil Central`, `BOE 204`, `AGA`)
+- **פענוח כותרת `BOE 204` (`23.07.1950`, עמ׳ 1571–1572)**: הרשימה מופיעה תחת הכותרת `Españoles fallecidos en el extranjero` (`fallecimiento de los españoles siguientes`), המאמתת כי הנפטרים ברשימה — ובכללם התינוקת **`Irene Chriqui Elbaz`** (`hija de Chaloum y de Sultana`, נ׳ `16.12.1948`, נפ׳ `04.01.1949`) — הוכרו כאזרחים ספרדים או יוצאי חסות ספרדית בקזבלנקה. מועד הרישום סמוך לצו **`Decreto-Ley de 29 de diciembre de 1948`**, שהסדיר מתן אזרחות ספרדית ליוצאי חסות ספרד במרוקו (*protegidos*).
+- **פנייה ל־`Registro Civil Central` (מדריד)**: אומת נוהל בקשת `certificado literal de nacimiento` (`16.12.1948`) ו־`certificado literal de defunción` (`04.01.1949`) דרך `Calle de la Montera 18, Madrid` / `sede.mjusticia.gob.es` (`registrocivilcentral.atencionalciudadano@justicia.es`). תעודות מלאות אלו צפויות לפרט את **`abuelos paternos y maternos`** (ארבעת הסבים).
+- **תיקי קונסוליית ספרד בקזבלנקה ב־`AGA`**: תיקי הקונסוליה ההיסטורית בקזבלנקה (`31, Rue d'Alger`) — לרבות רישומי *protegidos* ובקשות אזרחות מכוח צו `29.12.1948` — מרוכזים בארכיון **`Archivo General de la Administración` (`AGA`, Alcalá de Henares)**.
+
+### 2. ארכיוני צרפת בנאנט: הבחנה בין `CADN` ל־`SCEC`
+- **`CADN` (Centre des Archives Diplomatiques de Nantes)**: מחזיק בפנקסי העירייה והמנהל של קזבלנקה מתקופת הפרוטקטורט, ובראשם סדרת **`État civil dit des Indigènes`** (לרבות פנקסי `1920–1929`, לידות ונישואין) וכן תיקי **`Questions juives` / תקופת וישי**.
+- **`SCEC` (Service Central d'État Civil, Nantes)**: מחזיק בפנקסי המעמד האזרחי המשוחזרים ממרוקו לשנים **`1933–1956`** (בכפוף לכללי גישה של `75/100` שנה לרישומי לידה ונישואין).
+
+### 3. ממצאי ושלילות `Bulletin Officiel` (`BO`) ועיתונות `NLI` (`1934–1961`)
+- **`Bulletin Officiel` מרוקו (`sgg.gov.ma`)**:
+  - **`BO 1782` (`20.12.1946`) ו־`BO 1924` (`09.09.1949`)**: המינוי של `Chalom Elbaz` כסופר (*soffer*) והחלפתו מתייחסים ל**שלום אלבז ממרקש** (לא קזבלנקה).
+  - **`BO 1786` (`17.01.1947`, עמ׳ 46)**: שלל מינוי סופר ממשפחת אלבז בקזבלנקה — לתפקיד מונה `Rebby Amram Zini`.
+  - **`BO 775` (`1927`)**: מתעד את `Salomon Chriqui` בסמיכות ל־`Moïse Amzallag`.
+  - **`BO 387` (`1920`), `BO 422` (`1920`), `BO 562` (`1923`)**: אזכורי נדל״ן מוקדמים בקזבלנקה (לרבות `Elias Elbaz` ב־`13, rue de la Croix-Rouge`, `BO 387`); ללא `Auguste Elbaz` או `Alice Elbaz` ב־`BO` וב־`JORF`.
+- **עיתונות `NLI JPress` (`1934–1961`)**:
+  - *L'Avenir Illustré* (`01.09.1935`): חתומים `Abram`, `Elias` ו־`Léon Elbaz` (ללא `Chalom`/`Auguste`), לצד `Joseph` ו־`Léon Amzallag`.
+  - *L'Avenir Illustré* (`07.06.1935`): מופיעים `Mimon Elbaz`, `David E. Chriqui` ו־`Juda Chriki`.
+  - *L'Union Marocaine* (`24.01.1935`, `31.12.1938`): מוזכרים `Moïse Elbaz` ו־`Esther Chriqui` (אחיינית `Abraham J. Ruimy`).
+  - *La Voix des Communautés* (`01.04.1961`): מוזכר `Ison Elbaz`.
+  - *L'Avenir Illustré* ו־*L'Union Marocaine* נסגרו ב־`1940` תחת משטר וישי ולכן אינם מכסים את פטירת סולטנה ב־`12/1948`.
+- **תואמי־שם שנשללו בסבב זה (אין למזג)**:
+  - **`BOE`**: `Mauricio Katíoch Elbaz` (נ׳ `1891` תטואן, נפ׳ `22.02.1959` קזבלנקה, בעלה של `Yvette Lombroso`, `BOE 205/1959`); `Isaac Benzaquen Elbaz` (בן שלמה, קזבלנקה, `BOE 352/1953`).
+  - **אלג׳יריה**: `Auguste Elbaz` ב־*Le Petit Marocain* (`1944`, Geneanet) — שייך למשפחת `Léon Elbaz` מ־`Djelfa`; `Salomon Elbaz` מ־`Sidi Bel Abbès` (`1967`).
+  - **סאפי (`L'Union Marocaine`, `30.11.1937`)**: `Mme Rébecca Hanania Elbaz` (בת 23, מסאפי, משפחות `Elbaz/Hatchuel`).
+  - **`Geni` / `Darnna` / `Geneanet` / ישראל**: `Hassiba Afriat (Elbaz)` ו־`Sultana Afriat` (הורים `Yekoutiel Michael Elbaz` ו־`Hanna Soulika Ovadia`); `"Baba Chalom"` באזמור (`Bensimon`, Darnna) ובנתניה (`איפרגן`); `Perla Yvette Chriqui` (בת `Abraham David Chriqui`, Geneanet).
+
+### 4. שאלון 5 השאלות הממוקד לקלריס ולבני המשפחה
+1. **שמות אחים ואחיות של סולטנה (דודים ודודות מצד אלבז)**: מי היו אחיה ואחיותיה של סולטנה שריקי לבית אלבז, והיכן חיו או נקברו (קזבלנקה, צרפת, ישראל)?
+2. **זהות הסב בעל הרחוב ושם הרחוב**: לאיזה סב יוחס הרחוב בקזבלנקה, ומה היה שם הרחוב המדויק (והרובע)?
+3. **מוצא משפחת אלבז לפני קזבלנקה**: מהיכן הגיעו הורי סולטנה ("באבא שלום"/אוגוסט ואליס) לפני השתקעותם בקזבלנקה (למשל פאס, מקנס, מרקש, טנג׳יר/תטואן או תאפילאלת)?
+4. **מקור הקשר הספרדי**: האם הזיקה לקונסוליה הספרדית בקזבלנקה (`BOE 204`) הגיעה מצד משפחת **שריקי**, מצד משפחת **אלבז** (אזרחות/חסות ספרדית או צו `1948`), או מרישום אישי ספציפי?
+5. **מועד ומקום פטירה וקבורה של "באבא שלום" ואליס**: האם אביה של סולטנה ("באבא שלום"/אוגוסט) ואמה (אליס) נפטרו ונקברו בקזבלנקה (בן־מסיק / `El Hank`), עלו לישראל, או היגרו לצרפת — ובאילו שנים?
