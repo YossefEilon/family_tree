@@ -275,7 +275,7 @@ export default function AmzalagStoryView({
                     {isEn ? "Shalom (d. 1968) · Tirat Carmel" : "בן שלמה (נפ׳ 1968) · טירת הכרמל"}
                   </text>
                   <text x="688" y="227" textAnchor="end" fontSize="10.5" fill="#8A641E">
-                    {isEn ? "Sultana (d. 1948–52) · Casablanca" : "סולטנה (1948–1952) · קזבלנקה"}
+                    {isEn ? "Sultana (d. Dec 1948) · Casablanca" : "סולטנה (נפ׳ 12/1948) · קזבלנקה"}
                   </text>
                 </g>
 

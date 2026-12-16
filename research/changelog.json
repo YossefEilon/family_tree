@@ -1436,5 +1436,42 @@
       "lib/stories-data-en.ts",
       "app/stories/amzalag-story-view.tsx"
     ]
+  },
+  {
+    "id": "chg-2026-12-16-chriqui-twins-auguste-followup",
+    "date": "2026-12-16",
+    "type": "tree_update",
+    "title": "עדות קלריס (פטירת סולטנה בלידת התאומים, התאום אוגוסט) וסבב המשך בדפדפן חי (BO 843, BOE, Geneanet)",
+    "summary": "שילוב עדות ישירה מדרגה ראשונה של קלריס כי סולטנה נפטרה בלידת התאומים (~16.12.1948, גיל 37, לידה ~1911) ולאחד מהם קראו אוגוסט (Auguste, המחזק ש'באבא שלום' = אוגוסט אלבז), יחד עם סבב המשך בדפדפן חי: שלילת שנת 1905 ב-BO 843/309 D, הוספת שטר הירושה 05.03.1928 ומולקיה 21.06.1913 ב-310 D, סריקת BOE 1948–1952 (0 תוצאות לאוגוסט/סולטנה), שלילת עץ mumublan ב-Geneanet, ובדיקות אגאדיר/Dafina/neshama/bezikaron. הוכנו בקשות ChangeRequests להוספת אוגוסט ועדכון סולטנה, שלום, אירן, סלומון ויאמנה.",
+    "personIds": [
+      "cf6e826d-f0e7-4800-8323-ab91c8178881",
+      "c4eb6176-d436-4e32-8fc0-953ae63b0860",
+      "irene-chriqui-elbaz-1948",
+      "auguste-chriqui-1948",
+      "shlomo-salomon-chriqui",
+      "yamna-bent-david-youssef"
+    ],
+    "storySlugs": [],
+    "assumptionIds": [
+      "asm-chriqui-002",
+      "asm-chriqui-003",
+      "asm-amzalag-002"
+    ],
+    "sourceIds": [
+      "src-chriqui-clarisse-baba-shalom-twins-2026",
+      "src-bo-morocco-salomon-chriqui-1918-1928",
+      "src-chriqui-browser-followup-dec2026"
+    ],
+    "affectedFiles": [
+      "research/dossiers/chriqui-elbaz-casablanca.md",
+      "research/sources.json",
+      "research/assumptions.json",
+      "research/changelog.json",
+      "lib/amzalag-story-data.ts",
+      "lib/amzalag-story-data-en.ts",
+      "lib/stories-data.ts",
+      "lib/stories-data-en.ts",
+      "app/stories/amzalag-story-view.tsx"
+    ]
   }
 ]

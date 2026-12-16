@@ -1449,18 +1449,19 @@
   },
   {
     "id": "src-chriqui-clarisse-baba-shalom-twins-2026",
-    "title": "עדות המשך של קלריס שריקי — אבי סולטנה ('באבא שלום' אלבז) והזיכרון המשפחתי על תאומים שנפטרו",
+    "title": "עדות המשך של קלריס שריקי — פטירת סולטנה בלידת התאומים, קריאת התאום אוגוסט, ואבי סולטנה ('באבא שלום')",
     "kind": "oral_history",
     "archive": "תיעוד מנהל עץ המשפחה (אמזלג–אילון)",
     "date": "2026-12-16",
     "personIds": [
       "cf6e826d-f0e7-4800-8323-ab91c8178881",
       "c4eb6176-d436-4e32-8fc0-953ae63b0860",
-      "irene-chriqui-elbaz-1948"
+      "irene-chriqui-elbaz-1948",
+      "auguste-chriqui-1948"
     ],
     "storySlugs": [],
-    "notes": "שתי עדויות משלימות מדרגה ראשונה: (1) אביה של סולטנה אלבז כונה 'באבא שלום' (מפצל את מסורת 'הסב הרב והעשיר' בין הצד התורני של אלבז לנכבד בעל הנכסים מצד שריקי); (2) לשלום וסולטנה נפטרו תאומים בקזבלנקה — מתיישב עם רישום אירן שריקי אלבז ב-BOE 204 והוראת סעיף 30 לקודקס האזרחי הספרדי.",
-    "tags": ["chriqui", "elbaz", "casablanca", "family-testimony", "twins"]
+    "notes": "עדויות משלימות מדרגה ראשונה של הבת קלריס (16.12.2026): (1) אביה של סולטנה אלבז כונה 'באבא שלום'; (2) סולטנה נפטרה בקזבלנקה בלידת התאומים (מה שממקד את פטירתה בגיל 37 סביב 16.12.1948, תאריך לידתה של אירן שריקי אלבז ב-BOE 204); (3) לאחד התאומים קראו אוגוסט (Auguste) — ככל הנראה ע״ש אביה של סולטנה, מה שמחזק כי 'באבא שלום' ו'אוגוסט אלבז' הם אותו אדם.",
+    "tags": ["chriqui", "elbaz", "casablanca", "family-testimony", "twins", "auguste"]
   },
   {
     "id": "src-boe-204-irene-chriqui-elbaz-1950",
@@ -1491,7 +1492,7 @@
       "cf6e826d-f0e7-4800-8323-ab91c8178881"
     ],
     "storySlugs": [],
-    "notes": "BO 843 (18.12.1928, עמ׳ 3230–3231, Réquisitions 309 D ו-310 D): מאשר 'Mme Yamna bent David Youssef, née le 26 mars 1867 [ב-310: 1869], veuve de Chriqui Salomon, décédé à Casablanca le 22 février 1928' (שטר ירושה של סופרי ביה״ד מ-05.03.1928). 11 היורשים לפי הסדר (כולם rue Reby-Eliaou n°5): 1° Yahya Chriqui (נ׳ 20.10.1890, נשוי ל-Messoda Cohen); 2° Yamna bent David Youssef; 3° Abraham (נשוי ל-Hana Zagury); 4° Josué (רווק); 5° Simon (רווק); 6° Chalom (רווק); 7° Esther; 8° Judah; 9° Eliezer; 10° Rebecca; 11° Rachel. הנכסים במלאח: Baït Chriqui III (rue Reby-Eliaou 1,3,5,7 & impasse du Consistoire 26, 26 bis, 350 מ״ר) ו-Dar ben Touila -> Baït Chriqui IV (120 מ״ר) — מתקן את השם השגוי 'Dar Salomon Chriqui' ואת ההתייחסות לסידי בו קנאדל.",
+    "notes": "BO 843 (18.12.1928, עמ׳ 3230–3231, Réquisitions 309 D ו-310 D): מאשר 'Mme Yamna bent David Youssef, née le 26 mars 1867 [ב-310: 1869], veuve de Chriqui Salomon, décédé à Casablanca le 22 février 1928' (שטר ירושה של סופרי ביה״ד הרבני מ-05.03.1928, ובעלות קודמת לפי מולקיה מאושרת מ-6 רג׳ב 1332 / 21.06.1913). 11 היורשים לפי הסדר (כולם rue Reby-Eliaou n°5): 1° Yahya Chriqui (נ׳ 20.10.1890, נישא למסעודה כהן בפברואר 1917 / 29 בשבט ה׳תרע״ז); 2° Yamna bent David Youssef; 3° Abraham (נישא לחנה זגורי במאי 1917); 4° Josué (רווק); 5° Simon (רווק); 6° Chalom (רווק — ללא שנת לידה, שולל ייחוס 1905); 7° Esther; 8° Judah; 9° Eliezer; 10° Rebecca; 11° Rachel. הנכסים במלאח: Baït Chriqui III (rue Reby-Eliaou 1,3,5,7 & impasse du Consistoire 26, 26 bis, 350 מ״ר, גובל ב-Mimoun Elsfer, Abraham Hayot, Messod Harrach/Toledano, Mme veuve Meïr Benchmol, Mme Salomon Wah…) ו-Dar ben Touila -> Baït Chriqui IV (120 מ״ר).",
     "tags": ["chriqui", "casablanca", "bulletin-officiel", "primary-source"]
   },
   {
@@ -1506,7 +1507,7 @@
       "shlomo-salomon-chriqui"
     ],
     "storySlugs": [],
-    "notes": "סריקה מלאה של כל 58 רשומות CHRIQUI, כל 120 רשומות ELBAZ וכל 52 רשומות SULTANA + SOLTANA: לא נמצא קבר סולטנה שריקי/אלבז (1948–1952). מועמדת יחידה ללא תאריך: ELBAZ Sol (Carré 7Bis (P) P-V3T17) — מצבה שחוקה ובלתי קריאה. האתר מכסה את בן־מסיק בלבד (El Hank אינו מכוסה). אומתו בני משפחת סלומון שריקי: Yahia S. Chriqui (נפ׳ 26.05.1951, גיל 61) ו-Hanna Zagury Chriqui (נפ׳ 16.11.1952). ב-4 כרטיסי ותמונות Chalom ELBAZ (1950, 1953, 1956, Chalom Amram) לא נמצאו שמות הורים או תואר רבני/באבא.",
+    "notes": "סריקה מלאה של כל 58 רשומות CHRIQUI, כל 120 רשומות ELBAZ וכל 52 רשומות SULTANA + SOLTANA: לא נמצא קבר סולטנה שריקי/אלבז (1948). מועמדת יחידה ללא תאריך: ELBAZ Sol (Carré 7Bis (P) P-V3T17) — מצבה שחוקה ובלתי קריאה. האתר מכסה את בן־מסיק בלבד (El Hank אינו מכוסה). אומתו בני משפחת סלומון שריקי: Yahia S. Chriqui (נפ׳ 26.05.1951, גיל 61) ו-Hanna Zagury Chriqui (נפ׳ 16.11.1952). ב-4 כרטיסי ותמונות Chalom ELBAZ (1950, 1953, 1956, Chalom Amram) לא נמצאו שמות הורים או תואר רבני/באבא.",
     "tags": ["chriqui", "elbaz", "casablanca", "ben-msik", "cemetery", "negative-finding"]
   },
   {
@@ -1523,5 +1524,26 @@
     "storySlugs": [],
     "notes": "רשומה 20192624: שלום שריקי ('Chriqi Chalom'), אב: שלמה, נפטר 27.07.1968 (2 Av 5728), גיל 68, בית העלמין טירת הכרמל (מאשר את הקריאה המדויקת 'התשכ״ח' בצילום המצבה). רשומה 20209709: מוריס משה אמזלג, נולד 25.12.1925, נפטר 03.01.2016 (22 Tevet 5776), גיל 90, טירת הכרמל (ללא שדה חלקה). לרחל ולפרלה אמזלג לא נמצאו רשומות בטירת הכרמל; GraveZ חסום Cloudflare.",
     "tags": ["chriqui", "amzallag", "tirat-carmel", "billiongraves", "primary-source"]
+  },
+  {
+    "id": "src-chriqui-browser-followup-dec2026",
+    "title": "סבב המשך בדפדפן חי — קריאה חוזרת של BO 843 (309 D / 310 D), סריקת BOE 1948–1952, Geneanet/Dafina, ובתי עלמין חלופיים",
+    "kind": "web",
+    "archive": "SGG / Haqia / BOE / Geneanet / Dafina / Cimetière Juif Agadir / Neshama / Bezikaron",
+    "url": "https://www.sgg.gov.ma/BO/bo_fr/1928/bo_843_fr.pdf",
+    "date": "2026-12-16",
+    "personIds": [
+      "cf6e826d-f0e7-4800-8323-ab91c8178881",
+      "c4eb6176-d436-4e32-8fc0-953ae63b0860",
+      "shlomo-salomon-chriqui",
+      "yamna-bent-david-youssef",
+      "irene-chriqui-elbaz-1948",
+      "auguste-chriqui-1948",
+      "97432ff8-ebfc-4cf2-bdac-3cf81f9a6165",
+      "02e31544-ce6d-4ea9-8274-b89f155a8537"
+    ],
+    "storySlugs": [],
+    "notes": "סיכום סבב ההמשך הממוקד (16.12.2026): (1) BO 843 (309 D) שלל שנת לידה 1905 לשלום ('6° M. Chalom Chriqui, célibataire'), והוסיף תאריכי נישואין 1917 ליחיא ואברהם; 310 D הוסיף שטר 05.03.1928 ומולקיה 21.06.1913; BO 844, Haqia ו-SGG לא איתרו את Baït Chriqui I–II או 311 D. (2) BOE 1948–1952: אפס תוצאות ל-Augusto/Auguste Elbaz/Chriqui ולוריאציות Chriki/Cheriqui/Chrequi (רק BOE 204/1950). (3) Geneanet: עץ mumublan (Chalom בן Abraham/Hélène) נשלל כערבוב; תוצאות Auguste Elbaz (7) כולן באלג׳יריה; Dafina.net ו-cimetierejuifagadir.com (12/1948–01/1949) ללא תוצאות. (4) neshama.net (0 תוצאות) ו-search.bezikaron.co.il (לא מכסה טירת הכרמל; שתי רחל אמזלג באשדוד/נתניה נשללו). (5) Gallica נחסמה ב-Cloudflare ו-JOWBR דורש כניסה.",
+    "tags": ["chriqui", "elbaz", "amzallag", "bulletin-officiel", "boe", "geneanet", "negative-finding"]
   }
 ]
