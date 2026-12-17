@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { FamilyGraph, Person } from "@/lib/domain";
 import { diffPersonFields, type ChangeRequest } from "@/lib/changes";
-import { reviewChangeRequest, reviewChangeRequestsBatch } from "@/lib/google-sheet";
+import { fetchGoogleSheetBundle, reviewChangeRequest, reviewChangeRequestsBatch } from "@/lib/google-sheet";
 import { personName } from "@/lib/i18n";
 import { useLanguage } from "./language-provider";
 import { UiIcon } from "./ui-icon";
@@ -65,6 +65,7 @@ export default function ChangeReviewPanel({
   const [busyId, setBusyId] = useState<string | null>(null);
   const [stagedDecisions, setStagedDecisions] = useState<Record<string, "approve" | "reject">>({});
   const [isSubmittingBatch, setIsSubmittingBatch] = useState(false);
+  const [isRefreshing, setIsRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -180,6 +181,20 @@ export default function ChangeReviewPanel({
     }
   };
 
+  const handleRefresh = async () => {
+    if (isRefreshing || isSubmittingBatch || busyId !== null) return;
+    setError(null);
+    setIsRefreshing(true);
+    try {
+      const bundle = await fetchGoogleSheetBundle();
+      onUpdated({ graph: bundle.graph, changeRequests: bundle.changeRequests });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : t.loading.saveFailed);
+    } finally {
+      setIsRefreshing(false);
+    }
+  };
+
   const items = tab === "pending" ? pending : history;
 
   return (
@@ -190,7 +205,19 @@ export default function ChangeReviewPanel({
             <h2>{t.changes.reviewsModalTitle}</h2>
             <p className="modal-subtitle">{t.changes.reviewsModalSubtitle}</p>
           </div>
-          <button type="button" className="button ghost" onClick={onClose} disabled={isSubmittingBatch} aria-label={t.profile.closeAria}>✕</button>
+          <div className="review-header-actions">
+            <button
+              type="button"
+              className="button small-btn ghost review-refresh-btn"
+              onClick={() => void handleRefresh()}
+              disabled={isRefreshing || isSubmittingBatch || busyId !== null}
+              aria-label={t.changes.refreshTitle}
+              title={t.changes.refreshTitle}
+            >
+              {isRefreshing ? t.changes.refreshingBtn : t.changes.refreshBtn}
+            </button>
+            <button type="button" className="button ghost" onClick={onClose} disabled={isSubmittingBatch} aria-label={t.profile.closeAria}>✕</button>
+          </div>
         </div>
 
         <div className="review-tabs" role="tablist">

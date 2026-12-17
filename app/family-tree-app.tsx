@@ -552,6 +552,63 @@ function HebrewCalendarPanel({
               const mainPerson = persons[0];
               const age = mainPerson ? ageLabel(mainPerson, new Date(), locale) : undefined;
 
+              if (persons.length === 1 && mainPerson) {
+                const pName = personName(mainPerson, locale);
+                const sigLabel = event.type === "significant"
+                  ? (event.label.split(" — ")[0] || eventTypeLabel(event.type, locale))
+                  : eventTypeLabel(event.type, locale);
+
+                return (
+                  <button
+                    key={event.id}
+                    type="button"
+                    className={`calendar-event-card calendar-event-card--single ${event.type}`}
+                    onClick={() => {
+                      onSelectPerson(mainPerson.id);
+                      onClose();
+                    }}
+                    title={t.calendar.openCardTitle(pName)}
+                  >
+                    <div className="calendar-event-avatar-wrap">
+                      <PersonAvatar person={mainPerson} size="small" />
+                      <span className="calendar-avatar-badge" aria-hidden="true">
+                        {eventIcon(event.type)}
+                      </span>
+                    </div>
+
+                    <div className="calendar-event-title-area">
+                      <div className="calendar-event-title-row">
+                        <h4 className="calendar-event-label">{pName}</h4>
+                        <span className={`calendar-event-tag ${event.type}`}>
+                          {sigLabel}
+                        </span>
+                      </div>
+
+                      <div className="calendar-event-meta-row">
+                        <span className="calendar-event-date-chip">
+                          <UiIcon name="calendar" size="xs" /> {event.date}
+                        </span>
+                        {event.type === "birthday" && age && (
+                          <span className="calendar-event-age-chip">
+                            {t.calendar.agePrefix(age)}
+                          </span>
+                        )}
+                        {event.type === "memorial" && mainPerson.deathYear && (
+                          <span className="calendar-event-memorial-chip">
+                            {t.calendar.passedInYear(mainPerson.deathYear)}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    <span className="calendar-card-chevron" aria-hidden="true">
+                      <span className="calendar-chevron-desktop">{t.calendar.toFullCard} ↗</span>
+                      <span className="calendar-chevron-mobile">{locale === "he" ? "‹" : "›"}</span>
+                    </span>
+                  </button>
+                );
+              }
+
               return (
                 <article
                   key={event.id}
@@ -574,42 +631,28 @@ function HebrewCalendarPanel({
                         <span className="calendar-event-date-chip">
                           <UiIcon name="calendar" size="xs" /> {event.date}
                         </span>
-                        {event.type === "birthday" && age && (
-                          <span className="calendar-event-age-chip">
-                            {t.calendar.agePrefix(age)}
-                          </span>
-                        )}
-                        {event.type === "memorial" && mainPerson?.deathYear && (
-                          <span className="calendar-event-memorial-chip">
-                            {t.calendar.passedInYear(mainPerson.deathYear)}
-                          </span>
-                        )}
                       </div>
                     </div>
                   </div>
 
                   {persons.length > 0 ? (
-                    <div className="calendar-event-actions-bar">
+                    <div className="calendar-event-pills-row">
                       {persons.map(person => {
                         const pName = personName(person, locale);
                         return (
                           <button
                             key={person.id}
                             type="button"
-                            className="calendar-card-action-btn"
+                            className="calendar-person-pill"
                             onClick={() => {
                               onSelectPerson(person.id);
                               onClose();
                             }}
                             title={t.calendar.openCardTitle(pName)}
                           >
-                            <div className="calendar-btn-person-info">
-                              <PersonAvatar person={person} size="small" />
-                              <span className="calendar-btn-person-name">{pName}</span>
-                            </div>
-                            <span className="calendar-btn-cta">
-                              {t.calendar.toFullCard} <span aria-hidden="true">↗</span>
-                            </span>
+                            <PersonAvatar person={person} size="small" />
+                            <span className="calendar-person-pill-name">{pName}</span>
+                            <span className="calendar-person-pill-arrow" aria-hidden="true">↗</span>
                           </button>
                         );
                       })}
