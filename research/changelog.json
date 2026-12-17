@@ -1616,5 +1616,30 @@
       "research/dossiers/chriqui-elbaz-casablanca.md",
       "research/changelog.json"
     ]
+  },
+  {
+    "id": "chg-2026-12-17-elbaz-chriqui-5tracks-plan",
+    "date": "2026-12-17",
+    "type": "source_added",
+    "title": "שילוב דוח 5 המסלולים לבחינת הקשר Chalom Elbaz (1953) – סולטנה שריקי (~1911–1948)",
+    "summary": "שולבו ממצאי דוח המחקר הארכיוני בחמישה מסלולים (סטטוס: טרם הוכרע): פער 12 השנים מול Sultana Abensour (P-L13T16), פריצת הדרך בארכיוני פריז (2484W transports de corps לאיתור רובע הפטירה של Simon Elbaz), כתובת הדוא״ל הישירה של קונסוליית ספרד בקזבלנקה (cog.casablanca.rgc@maec.es, 14 Bd de Paris) ונוהל sin CL@VE במדריד, רשומת INSEE של David Elbaz (יליד קזבלנקה, נפ׳ Paris 15e), תיקוני CADLC לה קורנב (447QO/9/1–47) מול CADN נאנט ו־SCEC, תיקון JOWBR / El Hank / Rue Krantz, ו־11+ תואמי־שם שנשללו. לא בוצעו שינויים ב־Nodes/Links או בסיפורים.",
+    "personIds": [
+      "c4eb6176-d436-4e32-8fc0-953ae63b0860",
+      "irene-chriqui-elbaz-1948",
+      "auguste-chriqui-1948"
+    ],
+    "storySlugs": [],
+    "assumptionIds": [
+      "asm-chriqui-005"
+    ],
+    "sourceIds": [
+      "src-elbaz-chriqui-5tracks-gdocs-2026"
+    ],
+    "affectedFiles": [
+      "research/sources.json",
+      "research/assumptions.json",
+      "research/dossiers/chriqui-elbaz-casablanca.md",
+      "research/changelog.json"
+    ]
   }
 ]

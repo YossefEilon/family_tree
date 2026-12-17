@@ -1826,5 +1826,33 @@
       "correction",
       "malka"
     ]
+  },
+  {
+    "id": "src-elbaz-chriqui-5tracks-gdocs-2026",
+    "title": "דוח מחקר ארכיוני (5 מסלולים): בחינת הקשר Chalom Elbaz (נפ׳ 1953) – סולטנה שריקי (~1911–1948)",
+    "kind": "archive_record",
+    "archive": "Google Docs / Archives de Paris (2484W) / Registro Civil Central (Madrid) / CADLC (447QO) / CADN (1MA, 2MA, 11MA) / INSEE",
+    "date": "2026-12-17",
+    "url": "https://docs.google.com/document/d/1BJ-jwJyjuOI70QOD8WIMtLvtwpg7QlpuKnTINbmygZc/edit",
+    "personIds": [
+      "c4eb6176-d436-4e32-8fc0-953ae63b0860",
+      "irene-chriqui-elbaz-1948",
+      "auguste-chriqui-1948"
+    ],
+    "storySlugs": [],
+    "notes": "דוח מחקר גנאלוגי וארכיוני בחמישה מסלולים (סטטוס הכרעה: טרם הוכרע — לא אומת ולא נשלל). ממצאים ופריצות דרך: (1) Archives de Paris: אין tables décennales לשנים 1933–1954; סדרת Répertoires alphabétiques de transports de corps (2484W, כגון 2484W 53 מ־24.10.1948) עוקפת סריקה עיוורת של 20 רובעים לאיתור תעודת הפטירה הסרוקה של Simon Elbaz (06.11.1948) ושם אמו (Alice מול Sultana Abensour); (2) מדריד וקזבלנקה: נוהל sin CL@VE ב־RCC (Plaza de Jacinto Benavente 3), דרישת Certificado literal + נימוק interés legítimo (78 שנה), וכתובת ישירה של קונסוליית ספרד בקזבלנקה — 14 Bd de Paris 4ª planta, cog.casablanca.rgc@maec.es (הכתובת ההיסטורית 31 Rue d'Alger מאכלסת את Instituto Cervantes); (3) David Elbaz ב־INSEE/Geneanet (יליד קזבלנקה, נפ׳ Paris 15e, טעון שליפה ב־matchID), היעדר Messod Elie Elbaz, זיהוי 111 av. des Régiments Coloniaux כ־Boulevard Ziraoui פינת Rue Mohamed Tabit; (4) תיקון ארכיוני: סדרה 447QO (1881–1925, קזבלנקה 1916–1923 כולל État civil dit des Indigènes 447QO/9/1–47 ולידות 1921 447QO/9/16–20) שמורה ב־CADLC לה קורנב ולא בנאנט; CADN נאנט מחזיק 1MA/250/40-41b, 2MA/2/25 (B à K), 11MA/1–2, בעוד 14MA/900 (מקנס) סגור ב־2026; SCEC (1933–1956) מוגבל לאזרחים צרפתים/אירופים בלבד; (5) קבורה: JOWBR מכיל רשומה אחת בלבד בקזבלנקה (Ben M'Sick 2), El Hank הוא בית העלמין האירופי (521 קברים), והישן היהודי שכן ברחוב Krantz (בן־מסיק פעל כבר לאורך כל 1948). כולל פער 12 השנים מול Sultana Abensour (P-L13T16) ו־11+ תואמי־שם שנשללו.",
+    "tags": [
+      "elbaz",
+      "chriqui",
+      "casablanca",
+      "paris-2484w",
+      "madrid-rcc",
+      "cadlc-447qo",
+      "cadn-nantes",
+      "scec",
+      "jowbr",
+      "rue-krantz",
+      "disambiguation"
+    ]
   }
 ]
