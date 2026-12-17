@@ -201,6 +201,48 @@ export function formatBirthDate(birthDate?: string): string | undefined {
   return match ? `${match[3]}/${match[2]}/${match[1]}` : birthDate;
 }
 
+export function formatBirthDateInput(nextValue: string, previousValue = ""): string {
+  const trimmed = nextValue.trim();
+  const isoMatch = trimmed.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (isoMatch) return `${isoMatch[3]}/${isoMatch[2]}/${isoMatch[1]}`;
+
+  const isDeleting = nextValue.length < previousValue.length;
+  if (!isDeleting) {
+    const singleDaySlash = nextValue.match(/^(\d)\/$/);
+    if (singleDaySlash) return `0${singleDaySlash[1]}/`;
+    const singleMonthSlash = nextValue.match(/^(\d{2})\/(\d)\/$/);
+    if (singleMonthSlash) return `${singleMonthSlash[1]}/0${singleMonthSlash[2]}/`;
+  }
+
+  const digits = nextValue.replace(/\D/g, "").slice(0, 8);
+  if (digits.length === 0) return "";
+  if (digits.length === 1) return digits;
+  if (digits.length === 2) return isDeleting ? digits : `${digits}/`;
+  if (digits.length === 3) return `${digits.slice(0, 2)}/${digits.slice(2)}`;
+  if (digits.length === 4) {
+    return isDeleting
+      ? `${digits.slice(0, 2)}/${digits.slice(2)}`
+      : `${digits.slice(0, 2)}/${digits.slice(2)}/`;
+  }
+  return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
+}
+
+export function parseBirthDateInput(value: string): { iso: string; year: number } | undefined {
+  const match = value.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (!match) return undefined;
+  const [, day, month, year] = match;
+  const candidate = `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`;
+  const parsed = new Date(`${candidate}T00:00:00`);
+  if (
+    parsed.getFullYear() !== Number(year) ||
+    parsed.getMonth() + 1 !== Number(month) ||
+    parsed.getDate() !== Number(day)
+  ) {
+    return undefined;
+  }
+  return { iso: candidate, year: Number(year) };
+}
+
 export function currentHebrewMonth(date = new Date()): string {
   const jerusalemDate = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jerusalem", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(date);
   const datePart = (type: string) => Number(jerusalemDate.find(part => part.type === type)?.value);
@@ -240,6 +282,17 @@ export function isBirthdayInCurrentHebrewMonth(person: Person, date = new Date()
   return Boolean(birthMonth && birthMonth === currentHebrewMonth(date));
 }
 
+function hebrewDayAndYear(value: string): { day: number; year: number } {
+  const parts = hebrewDateParts(value);
+  if (parts) return { day: parts.day, year: parts.year };
+  const dayAndMonth = value.match(/^(.+?) ב(.+)$/);
+  const day = dayAndMonth ? hebrewNumeralValue(dayAndMonth[1]) : undefined;
+  return {
+    day: day && day >= 1 && day <= 30 ? day : Number.MAX_SAFE_INTEGER,
+    year: Number.MAX_SAFE_INTEGER,
+  };
+}
+
 export function monthlyEvents(graph: FamilyGraph, date = new Date(), locale: "he" | "en" = "he"): MonthlyEvent[] {
   const month = currentHebrewMonth(date);
   const events: MonthlyEvent[] = [];
@@ -269,7 +322,13 @@ export function monthlyEvents(graph: FamilyGraph, date = new Date(), locale: "he
       .join(joiner);
     events.push({ id: `anniversary-${index}`, type: "anniversary", label: `${anniversaryPrefix} — ${names}`, date: relationship.hebrewMarriageDate, personIds: [relationship.sourceId, relationship.targetId] });
   }
-  return events.sort((left, right) => left.date.localeCompare(right.date, locale));
+  return events.sort((left, right) => {
+    const a = hebrewDayAndYear(left.date);
+    const b = hebrewDayAndYear(right.date);
+    if (a.day !== b.day) return a.day - b.day;
+    if (a.year !== b.year) return a.year - b.year;
+    return left.label.localeCompare(right.label, locale);
+  });
 }
 
 export const STORY_KEY_TO_MATCHERS: Record<string, { exactIds?: string[]; nameKeywords: string[] }> = {

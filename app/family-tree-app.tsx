@@ -937,8 +937,8 @@ function ProfileViewPanel({
               👤 {isMe ? t.perspective.isMeBadge : t.perspective.setAsMeBtn}
             </button>
           )}
-          <button className="button ghost close-btn" onClick={onClose} aria-label={t.profile.closeAria}><CloseIcon /></button>
         </div>
+        <button type="button" className="button close-btn profile-modal-close-btn" onClick={onClose} aria-label={t.profile.closeAria}><CloseIcon /></button>
       </div>
 
       {(isPendingNew || (pendingRequests && pendingRequests.length > 0)) && (
@@ -2584,6 +2584,11 @@ export default function HomePage() {
     setSuggestEditPerson(null);
     setSuggestRelativeForId(null);
     setSuggestNewOpen(false);
+    const nextSelectedId = created.targetId ?? created.payload.person?.id ?? null;
+    if (nextSelectedId) {
+      setSelectedId(nextSelectedId);
+      setExplorerPersonId(nextSelectedId);
+    }
     showToast(t.changes.submitSuccessToast);
   };
 

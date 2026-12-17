@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ageLabel, findPersonInGraph, isEffectivelyDeceased, monthlyEvents, personSchema, type Person } from "./domain";
+import { ageLabel, findPersonInGraph, formatBirthDateInput, isEffectivelyDeceased, monthlyEvents, parseBirthDateInput, personSchema, type Person } from "./domain";
 
 const person = (fields: Partial<Person> = {}): Person => ({
   id: "person", familyId: "default", name: "אדם", birthYear: 2021,
@@ -42,6 +42,20 @@ describe("monthlyEvents", () => {
   it("still shows the memorial day of a deceased person", () => {
     const events = monthlyEvents(graph, adarDate);
     expect(events.some(event => event.id === "memorial-dead" && event.type === "memorial")).toBe(true);
+  });
+
+  it("sorts events within a month by Hebrew day numerically rather than alphabetically", () => {
+    const unorderedGraph = {
+      people: [
+        person({ id: "p24", name: "כ״ד", hebrewBirthDate: "כ״ד באדר תש״ן" }),
+        person({ id: "p15", name: "ט״ו", hebrewBirthDate: "ט״ו באדר תש״ם" }),
+        person({ id: "p10", name: "י׳", hebrewBirthDate: "י׳ באדר תש״ס" }),
+        person({ id: "p02", name: "ב׳", isAlive: false, deathYear: 2010, hebrewDeathDate: "ב׳ באדר תש״ע" }),
+      ],
+      relationships: [],
+    };
+    const events = monthlyEvents(unorderedGraph, adarDate);
+    expect(events.map(e => e.personIds[0])).toEqual(["p02", "p10", "p15", "p24"]);
   });
 });
 
@@ -115,3 +129,36 @@ describe("isEffectivelyDeceased", () => {
     expect(ageLabel(living, refDate, "he")).toBe("36 שנים");
   });
 });
+
+describe("formatBirthDateInput", () => {
+  it("automatically inserts slashes as digits are typed in dd/mm/yyyy format", () => {
+    expect(formatBirthDateInput("1", "")).toBe("1");
+    expect(formatBirthDateInput("15", "1")).toBe("15/");
+    expect(formatBirthDateInput("15/0", "15/")).toBe("15/0");
+    expect(formatBirthDateInput("15/03", "15/0")).toBe("15/03/");
+    expect(formatBirthDateInput("15/03/1990", "15/03/199")).toBe("15/03/1990");
+  });
+
+  it("allows deleting past auto-inserted slashes without trapping the cursor", () => {
+    expect(formatBirthDateInput("15/03", "15/03/")).toBe("15/03");
+    expect(formatBirthDateInput("15", "15/")).toBe("15");
+    expect(formatBirthDateInput("1", "15")).toBe("1");
+    expect(formatBirthDateInput("", "1")).toBe("");
+  });
+
+  it("pads single-digit day/month when slash is typed manually and converts ISO pastes", () => {
+    expect(formatBirthDateInput("5/", "5")).toBe("05/");
+    expect(formatBirthDateInput("05/3/", "05/3")).toBe("05/03/");
+    expect(formatBirthDateInput("15031990", "")).toBe("15/03/1990");
+    expect(formatBirthDateInput("1990-03-15", "")).toBe("15/03/1990");
+  });
+});
+
+describe("parseBirthDateInput", () => {
+  it("parses valid dd/mm/yyyy dates to ISO and rejects invalid calendar dates", () => {
+    expect(parseBirthDateInput("15/03/1990")).toEqual({ iso: "1990-03-15", year: 1990 });
+    expect(parseBirthDateInput("31/02/1990")).toBeUndefined();
+    expect(parseBirthDateInput("15/03/199")).toBeUndefined();
+  });
+});
+

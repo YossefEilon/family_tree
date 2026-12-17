@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { formatBirthDateInput, parseBirthDateInput } from "@/lib/domain";
 import { useLanguage } from "./language-provider";
 
 const hebrewBirthMonths = ["תשרי", "חשוון", "כסלו", "טבת", "שבט", "אדר א׳", "אדר ב׳", "ניסן", "אייר", "סיוון", "תמוז", "אב", "אלול"];
@@ -58,21 +59,21 @@ export function BirthDateFields({ birthDate, hebrewBirthDate, onChange }: { birt
   const formattedBirthDate = birthDate ? birthDate.split("-").reverse().join("/") : "";
   useEffect(() => setTypedBirthDate(formattedBirthDate), [formattedBirthDate]);
   const updateTypedBirthDate = (value: string) => {
-    setTypedBirthDate(value);
-    const match = value.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
-    if (!match) return;
-    const [, day, month, year] = match;
-    const paddedDay = day.padStart(2, "0");
-    const paddedMonth = month.padStart(2, "0");
-    const candidate = `${year}-${paddedMonth}-${paddedDay}`;
-    const parsed = new Date(`${candidate}T00:00:00`);
-    if (parsed.getFullYear() === Number(year) && parsed.getMonth() + 1 === Number(month) && parsed.getDate() === Number(day)) {
-      setBirthDate(candidate);
-      onChange("birthYear", Number(year));
+    const formatted = formatBirthDateInput(value, typedBirthDate);
+    setTypedBirthDate(formatted);
+    if (!formatted) {
+      setBirthDate("");
+      onChange("birthYear", undefined);
+      return;
+    }
+    const parsed = parseBirthDateInput(formatted);
+    if (parsed) {
+      setBirthDate(parsed.iso);
+      onChange("birthYear", parsed.year);
     }
   };
   return <>
-    <label className="field">{t.editor.gregorianBirth}<div className="date-picker"><input className="date-display" type="text" dir="ltr" inputMode="numeric" value={typedBirthDate} placeholder={t.editor.gregorianBirthPlaceholder} onChange={event => updateTypedBirthDate(event.target.value)} onBlur={() => setTypedBirthDate(formattedBirthDate)} aria-label={t.editor.gregorianBirthAria} /><input ref={datePickerRef} className="calendar-input" type="date" lang={locale === "en" ? "en-US" : "he-IL"} value={birthDate ?? ""} onChange={event => { setBirthDate(event.target.value); onChange("birthYear", event.target.value ? Number(event.target.value.slice(0, 4)) : undefined); }} aria-label={t.editor.gregorianPickerAria} /></div></label>
+    <label className="field">{t.editor.gregorianBirth}<div className="date-picker"><input className="date-display" type="text" dir="ltr" inputMode="numeric" maxLength={10} value={typedBirthDate} placeholder={t.editor.gregorianBirthPlaceholder} onChange={event => updateTypedBirthDate(event.target.value)} onBlur={() => setTypedBirthDate(formattedBirthDate)} aria-label={t.editor.gregorianBirthAria} /><input ref={datePickerRef} className="calendar-input" type="date" lang={locale === "en" ? "en-US" : "he-IL"} value={birthDate ?? ""} onChange={event => { setBirthDate(event.target.value); onChange("birthYear", event.target.value ? Number(event.target.value.slice(0, 4)) : undefined); }} aria-label={t.editor.gregorianPickerAria} /></div></label>
     <HebrewDateFields value={hebrewBirthDate} label={t.editor.hebrewBirth} onChange={value => onChange("hebrewBirthDate", value)} />
   </>;
 }
