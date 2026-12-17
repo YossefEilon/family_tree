@@ -1641,5 +1641,27 @@
       "research/dossiers/chriqui-elbaz-casablanca.md",
       "research/changelog.json"
     ]
+  },
+  {
+    "id": "chg-2026-12-17-yamna-death-1945-cr",
+    "date": "2026-12-17",
+    "type": "tree_sync",
+    "title": "הגשת בקשת שינוי לשנת הפטירה של יאמנה שריקי (1945) ועדכון נתוני הסיפור",
+    "summary": "הוגשה בקשת ChangeRequest (cr-yamna-death-1945-def370dd, סטטוס pending) לעדכון deathYear=1945, hebrewDeathDate (ו׳ בטבת ה׳תש״ו) וביוגרפיה עבור yamna-bent-david-youssef עפ״י מודעת האבל ב-Le Petit Marocain (10.12.1945), וכן עודכן תאריך פטירתה (10.12.1945) בנתוני סיפור אמזלג–שריקי.",
+    "personIds": [
+      "yamna-bent-david-youssef"
+    ],
+    "storySlugs": [
+      "amzalag"
+    ],
+    "assumptionIds": [],
+    "sourceIds": [
+      "src-gallica-yamna-chalom-elbaz-1945-1953"
+    ],
+    "affectedFiles": [
+      "lib/amzalag-story-data.ts",
+      "lib/stories-data.ts",
+      "research/changelog.json"
+    ]
   }
 ]
