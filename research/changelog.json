@@ -1689,5 +1689,55 @@
       "research/dossiers/chriqui-elbaz-casablanca.md",
       "research/changelog.json"
     ]
+  },
+  {
+    "id": "chg-2026-12-17-maurice-amzallag-tombstone",
+    "date": "2026-12-17",
+    "type": "source_added",
+    "title": "צילום מצבה ומיקום קבורה מדויק למוריס (משה) אמזלג ז״ל בטירת הכרמל (גוש תמר ג, חלקה 4, שורה 3, מקום 3)",
+    "summary": "נשמרה תמונת המצבה המקורית ב-public/assets/tombstones/maurice-amzallag-tirat-carmel.jpg וחוברה לכרטיס האדם בעץ (1783966365046) ולכרוניקת אמזלג–שריקי, תועד המקור ב-sources.json ובתיקי המחקר, והוגשה בקשת ChangeRequest לעדכון מקום הקבורה המדויק, תאריך הפטירה (2016 / כ״ב בטבת תשע״ו), סימון isAlive=false ונוסח המצבה המלא.",
+    "personIds": [
+      "1783966365046"
+    ],
+    "storySlugs": [],
+    "assumptionIds": [],
+    "sourceIds": [
+      "src-tombstone-maurice-amzallag-tirat-carmel-2026"
+    ],
+    "affectedFiles": [
+      "public/assets/tombstones/maurice-amzallag-tirat-carmel.jpg",
+      "lib/person-stories/index.ts",
+      "lib/amzalag-story-data.ts",
+      "lib/amzalag-story-data-en.ts",
+      "research/sources.json",
+      "research/dossiers/amzallag-morocco-tirat-carmel.md",
+      "research/dossiers/burial-and-tombstones-audit-2026.md",
+      "research/changelog.json"
+    ]
+  },
+  {
+    "id": "chg-2026-12-17-perla-amzallag-tombstone",
+    "date": "2026-12-17",
+    "type": "source_added",
+    "title": "צילום מצבה ומיקום קבורה מדויק לפרלה אמזלג (לבית שריקי) ז״ל בטירת הכרמל (גוש רימון א, חלקה 1, שורה 25, מקום 14)",
+    "summary": "נשמרה תמונת המצבה המקורית ב-public/assets/tombstones/perla-amzallag-tirat-carmel.jpg וחוברה לכרטיס האדם בעץ (1783966408171) ולכרוניקת אמזלג–שריקי, תועד המקור ב-sources.json ובתיקי המחקר, והוגשה בקשת ChangeRequest לעדכון מקום הקבורה המדויק, סימון isAlive=false והביוגרפיה.",
+    "personIds": [
+      "1783966408171"
+    ],
+    "storySlugs": [],
+    "assumptionIds": [],
+    "sourceIds": [
+      "src-tombstone-perla-amzallag-tirat-carmel-2026"
+    ],
+    "affectedFiles": [
+      "public/assets/tombstones/perla-amzallag-tirat-carmel.jpg",
+      "lib/person-stories/index.ts",
+      "lib/amzalag-story-data.ts",
+      "lib/amzalag-story-data-en.ts",
+      "research/sources.json",
+      "research/dossiers/amzallag-morocco-tirat-carmel.md",
+      "research/dossiers/burial-and-tombstones-audit-2026.md",
+      "research/changelog.json"
+    ]
   }
 ]

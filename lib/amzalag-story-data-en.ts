@@ -218,6 +218,26 @@ export const amzalagStoryEn: AmzalagStoryData = {
       tombstoneAlt: "Tombstone of Shalom ben Shlomo Chriqui z\"l at Tirat Carmel Cemetery",
     },
     {
+      id: "cem-tirat-carmel-maurice",
+      name: "Tirat Carmel Cemetery — Maurice (Moshe) Amzallag",
+      location: "Tirat Carmel, Israel",
+      summary:
+        "Resting place of Maurice (Moshe) Amzallag z\"l (son of Rachel and Yosef z\"l, Dec 25, 1925 – 22 Tevet 5776 / Jan 3, 2016). Verified plot: Block Tamar G, Plot 4, Row 3, Spot 3. Headstone inscription: \"A noble and humble man · מוריס (משה) אמזלג · MAURICE AMZALLAG · son of Rachel and Yosef z\"l\".",
+      buriedNames: ["Maurice (Moshe) Amzallag z\"l"],
+      tombstoneSrc: "/assets/tombstones/maurice-amzallag-tirat-carmel.jpg",
+      tombstoneAlt: "Tombstone of Maurice (Moshe) Amzallag z\"l at Tirat Carmel Cemetery",
+    },
+    {
+      id: "cem-tirat-carmel-perla",
+      name: "Tirat Carmel Cemetery — Perla Amzallag",
+      location: "Tirat Carmel, Israel",
+      summary:
+        "Resting place of Perla Amzallag (née Chriqui) z\"l (daughter of Sultana and Shalom z\"l, Oct 20, 1930 – 26 Nisan 5786 / Apr 13, 2026). Verified plot: Block Rimon A, Plot 1, Row 25, Spot 14. Headstone inscription: \"Thou art all fair, my love; there is no spot in thee · פרלה אמזלג · daughter of Sultana and Shalom z\"l\".",
+      buriedNames: ["Perla Amzallag (née Chriqui) z\"l"],
+      tombstoneSrc: "/assets/tombstones/perla-amzallag-tirat-carmel.jpg",
+      tombstoneAlt: "Tombstone of Perla Amzallag z\"l at Tirat Carmel Cemetery",
+    },
+    {
       id: "cem-casablanca-ketubah",
       name: "Casablanca: Ben M'Sik & Rabbinical Court Ketubah Register (1952)",
       location: "Casablanca, Morocco",
@@ -265,7 +285,7 @@ export const amzalagStoryEn: AmzalagStoryData = {
       branch: "Operation Yachin Settlement in Israel",
       desc: "In December 1964 Moshe and Perla Amzallag settled at 517 Sh. Shitrit St. in Tirat Carmel. Both grandfathers rest in Tirat Carmel Cemetery: Shalom ben Shlomo Chriqui (1968, age 68) and Yosef Amzallag ben Moshe (1982, age 89).",
       figures: ["Shalom ben Shlomo Chriqui (Tirat Carmel)", "Yosef Amzallag (Tirat Carmel)", "Moshe & Perla Amzallag", "Yitzhak & Livnat Eilon"],
-      memorial: "Tirat Carmel Cemetery: Shalom Chriqui (Tamar A, 1/13/17) & Yosef Amzallag (Tamar B, 3/17/10) · Residence: 517 Sh. Shitrit St.",
+      memorial: "Tirat Carmel Cemetery: Shalom Chriqui (Tamar A, 1/13/17), Yosef Amzallag (Tamar B, 3/17/10), Maurice Amzallag (Tamar G, 4/3/3) & Perla Amzallag (Rimon A, 1/25/14) · Residence: 517 Sh. Shitrit St.",
     },
   ],
   nameChains: {
@@ -334,7 +354,7 @@ export const amzalagStoryEn: AmzalagStoryData = {
       groupLabel: "Casablanca & Aliyah · Gen 3",
       name: "Moshe (Maurice) Amzallag\u00A0z\"l",
       dates: "8 Tevet 5686 (Dec 25, 1925) – 22 Tevet 5776 (Jan 3, 2016)",
-      burial: "Israel",
+      burial: "Tirat Carmel Cemetery (Block Tamar G, Plot 4, Row 3, Spot 3)",
       bio: "Son of Yosef and Rachel Amzallag. Born in Morocco, married Perla née Chriqui in Casablanca in 1952, and made Aliyah with her and their children to Israel in Operation Yachin in December 1964 (residing at 517 Sh. Shitrit St., Tirat Carmel).",
       rel: "Wife: Perla Amzallag · Children: Yitzhak Eilon, Irene Rosenthal, Patrick Amzallag & Rachel Ben-Yosef",
     },
@@ -344,7 +364,7 @@ export const amzalagStoryEn: AmzalagStoryData = {
       groupLabel: "Casablanca & Aliyah · Gen 3",
       name: "Perla Amzallag (née Chriqui) z\"l",
       dates: "28 Tishrei 5691 (Oct 20, 1930) – 26 Nisan 5786 (Apr 13, 2026)",
-      burial: "Israel",
+      burial: "Tirat Carmel Cemetery (Block Rimon A, Plot 1, Row 25, Spot 14)",
       bio: "Born in Casablanca to Shalom and Sultana Chriqui. Left a remarkable life diary chronicling 34 years in Casablanca, the hardships of WWII and Vichy rule, secretarial training, her 1952 marriage to Moshe, and their December 1964 Aliyah to Israel (517 Sh. Shitrit St., Tirat Carmel).",
       rel: "Husband: Moshe (Maurice) Amzallag · Siblings: Denise, Rosette, Jojo, Clarisse & twins Irene & Auguste (Dec 1948) · Children: Yitzhak Eilon, Irene, Patrick & Rachel",
     },

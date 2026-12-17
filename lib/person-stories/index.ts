@@ -474,6 +474,28 @@ export const STANDALONE_TOMBSTONE_PHOTOS: Record<string, PersonTombstonePhoto> =
       en: "Tirat Carmel Cemetery — Block Tamar B, Plot 3, Row 17, Spot 10 · \"Yosef Amzallag son of Moshe z\"l · Passed away 5 Shevat 5742 · Aged 89\" (Jan 29, 1982)",
     },
   },
+  "1783966365046": {
+    src: "/assets/tombstones/maurice-amzallag-tirat-carmel.jpg",
+    alt: {
+      he: "מצבת מוריס (משה) אמזלג בן רחל ויוסף ז״ל בבית העלמין טירת הכרמל",
+      en: "Tombstone of Maurice (Moshe) Amzallag son of Rachel and Yosef z\"l at Tirat Carmel Cemetery",
+    },
+    caption: {
+      he: "בית העלמין טירת הכרמל — גוש תמר ג, חלקה 4, שורה 3, מקום 3 · ״פ״נ בעלי אבינו וסבנו היקר והאהוב איש אציל וענו מוריס (משה) אמזלג · MAURICE AMZALLAG · בן רחל ויוסף ז״ל · נלב״ע כ״ב טבת תשע״ו · 25.12.1925 – 3.1.2016 · ת.נ.צ.ב.ה״",
+      en: "Tirat Carmel Cemetery — Block Tamar G, Plot 4, Row 3, Spot 3 · \"Maurice (Moshe) Amzallag · son of Rachel and Yosef z\"l · Passed away 22 Tevet 5776 · 25.12.1925 – 3.1.2016\"",
+    },
+  },
+  "1783966408171": {
+    src: "/assets/tombstones/perla-amzallag-tirat-carmel.jpg",
+    alt: {
+      he: "מצבת פרלה אמזלג בת סולטנה ושלום ז״ל בבית העלמין טירת הכרמל",
+      en: "Tombstone of Perla Amzallag daughter of Sultana and Shalom z\"l at Tirat Carmel Cemetery",
+    },
+    caption: {
+      he: "בית העלמין טירת הכרמל — גוש רימון א, חלקה 1, שורה 25, מקום 14 · ״כֻּלָּךְ יָפָה רַעְיָתִי וּמוּם אֵין בָּךְ (שיר השירים ד׳, ז׳) · פ״נ אמנו, אחותנו וסבתנו היקרה והאהובה פרלה אמזלג בת סולטנה ושלום ז״ל · נפטרה כ״ו בניסן תשפ״ו · 20.10.1930 – 13.04.2026״",
+      en: "Tirat Carmel Cemetery — Block Rimon A, Plot 1, Row 25, Spot 14 · \"Perla Amzallag · daughter of Sultana and Shalom z\"l · Passed away 26 Nisan 5786 · 20.10.1930 – 13.04.2026\"",
+    },
+  },
 };
 
 export function getPersonTombstonePhoto(personId: string): PersonTombstonePhoto | null {
