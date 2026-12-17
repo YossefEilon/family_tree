@@ -1739,5 +1739,46 @@
       "research/dossiers/burial-and-tombstones-audit-2026.md",
       "research/changelog.json"
     ]
+  },
+  {
+    "id": "chg-2026-12-17-rachel-yosef-amzallag-research",
+    "date": "2026-12-17",
+    "type": "tree_update",
+    "title": "הטמעת דוח מחקר רחל ויוסף אמזלג (17–18.12.2026) ורשימת עולים 27.12.1964",
+    "summary": "שולב דוח המחקר המלא וצילום רשימת העולים מארכיון המדינה (גל-15505/12): אימות עליית מוריס, פרלה, חנניה, אירן ויצחק במטוס ב־27.12.1964 (תעודה 239277, טירת הכרמל); עדות יצחק אילון על פטירת רחל במרוקו (~1976) ועליית יוסף אחריה; שלילת מועמדות 1961/1948/1934/1925 וסריקות 1963–1965; והוגשו 3 בקשות ChangeRequest ממתינות לעדכון רחל, יוסף ומוריס בעץ החי.",
+    "personIds": [
+      "02e31544-ce6d-4ea9-8274-b89f155a8537",
+      "97432ff8-ebfc-4cf2-bdac-3cf81f9a6165",
+      "1783966365046",
+      "1783966408171"
+    ],
+    "storySlugs": [],
+    "assumptionIds": [
+      "asm-amzallag-001",
+      "asm-amzallag-002",
+      "asm-amzallag-003",
+      "asm-amzallag-004",
+      "asm-amzallag-005",
+      "asm-amzallag-006"
+    ],
+    "sourceIds": [
+      "src-amzallag-isa-olim-1964-12-27",
+      "src-amzallag-yitzhak-testimony-2026-12-17",
+      "src-amzallag-isa-1963-1965-negative",
+      "src-amzallag-morocco-yahasra-negative-2026",
+      "src-amzallag-vigie-coframaur-1951-1955",
+      "src-amzallag-france-candidates-2026"
+    ],
+    "affectedFiles": [
+      "research/files/amzallag/amzalag-olim-27-12-1964.jpg",
+      "research/sources.json",
+      "research/assumptions.json",
+      "research/dossiers/amzallag-morocco-tirat-carmel.md",
+      "research/changelog.json",
+      "lib/amzalag-story-data.ts",
+      "lib/amzalag-story-data-en.ts",
+      "lib/stories-data.ts",
+      "lib/stories-data-en.ts"
+    ]
   }
 ]

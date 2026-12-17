@@ -22,8 +22,8 @@ export const amzalagStoryEn: AmzalagStoryData = {
     housesDesc: "House of Amzallag (Silversmiths) · House of Chriqui (Sephardic Exiles)",
     aliyahYear: "1964",
     aliyahYearDesc: "Aliyah to Israel from Casablanca in Operation Yachin",
-    sourcesCount: "5 Sources",
-    sourcesCountDesc: "Perla's diary, Tirat Carmel tombstone, Agron (1964), Morocco & Gallica",
+    sourcesCount: "9 Sources",
+    sourcesCountDesc: "Perla's diary, Dec 27, 1964 flight manifest (ISA), Tirat Carmel tombstones, family testimony, Agron & Gallica",
   },
   origins: [
     {
@@ -81,13 +81,13 @@ export const amzalagStoryEn: AmzalagStoryData = {
       title: "The Founding Generation in Morocco: Yosef & Rachel Amzallag · Shalom & Sultana Chriqui",
       body: [
         "In the early 20th century Casablanca grew into Morocco's economic metropolis and largest Jewish community. Both families — the household of Yosef and Rachel Amzallag and the household of Shalom and Sultana Chriqui — made their home there.",
-        "According to Moroccan Jewish naming custom, Yosef and Rachel naming their son Moshe (Maurice) pointed to Yosef's father being Moshe Amzallag the Elder — a reconstruction now directly confirmed by Yosef's tombstone ('son of Moshe z\"l'). Yosef (~1893–1982) made Aliyah to Israel, passed away on 5 Shevat 5742 (January 29, 1982) at age 89, and was laid to rest in the Tirat Carmel Cemetery.",
+        "According to Moroccan Jewish naming custom, Yosef and Rachel naming their son Moshe (Maurice) pointed to Yosef's father being Moshe Amzallag the Elder — a reconstruction now directly confirmed by Yosef's tombstone ('son of Moshe z\"l'). Per direct family testimony (Yitzhak Eilon, 2026), Rachel passed away and was buried in Morocco roughly 6 years before Yosef (~1976); after her passing, Yosef (~1893–1982) immigrated to Israel and lived with Maurice and Perla, passing away on 5 Shevat 5742 (January 29, 1982) at age 89 and resting in the Tirat Carmel Cemetery.",
         "Sultana Chriqui (née Elbaz, daughter of 'Baba Shalom' / Auguste Elbaz) passed away in Casablanca in childbirth of the twins Irene and Auguste at age 37 (around December 16, 1948) and is buried there. Shalom ben Shlomo Chriqui (~1900–1968, son of Salomon Chriqui and Yamna bent David Youssef of Casablanca per BO 843) made Aliyah to Israel around the time of his daughter Perla's Aliyah (1964), passed away on 2 Av 5728 (July 27, 1968) at age 68, and rests in Tirat Carmel Cemetery (namesakes buried in Ashdod are unrelated).",
       ],
       quote: "Shalom Chriqui tombstone inscription at Tirat Carmel Cemetery (Block Tamar A, Plot 1, Row 13, Spot 17): \"Here lies our dear father and grandfather, the righteous and pious Shalom son of Shlomo Chriqui · Passed away 2 Av 5728 · Aged 68.\"",
       cite: "Original Tirat Carmel tombstone photographs (Dec 16, 2026), BillionGraves & Clarisse Chriqui testimony",
       highlights: [
-        { label: "Paternal Grandparents", val: "Yosef & Rachel Amzallag (Yosef at Tirat Carmel)" },
+        { label: "Paternal Grandparents", val: "Yosef Amzallag (Tirat Carmel, 1982) & Rachel Amzallag (Morocco, ~1976)" },
         { label: "Maternal Grandparents", val: "Shalom ben Shlomo Chriqui (Tirat Carmel) & Sultana née Elbaz (Casablanca)" },
         { label: "Resting Place in Tirat Carmel", val: "Shalom Chriqui (1968) & Yosef Amzallag (1982)" },
       ],
@@ -148,21 +148,21 @@ export const amzalagStoryEn: AmzalagStoryData = {
       id: "amzalag-ch5",
       era: "Chapter V · December 1964 to Present",
       loc: "Casablanca → Tirat Carmel & Haifa, Israel",
-      title: 'Aliyah to Israel in "Operation Yachin" (December 1964) and the Uniting Generation',
+      title: 'Aliyah by Airplane in "Operation Yachin" (Dec 27, 1964) and the Uniting Generation',
       body: [
-        "In December 1964 (Kislev–Tevet 5725, Agron 69366029/69366037), at the height of Operation Yachin bringing Moroccan Jewry home, Moshe (Maurice) and Perla Amzallag left Casablanca with their children, made Aliyah to Israel, and settled in Tirat Carmel (517 Sh. Shitrit St.). Around the same time, Perla's widowed father, Shalom ben Shlomo Chriqui, also made Aliyah from Casablanca.",
-        "The family put down deep roots in Israel. Shalom Chriqui passed away on 2 Av 5728 (July 27, 1968) at age 68 and rests in Tirat Carmel; Moshe (Maurice) passed away on 22 Tevet 5776 (January 3, 2016) at age 90, and Perla lived a long life, passing away on 26 Nisan 5786 (April 13, 2026) at age 95. Their son Yitzhak Hebraized his surname to Eilon and married Livnat Elbaz in 1981.",
+        "On December 27, 1964 (22 Tevet 5725), at the height of Operation Yachin, Moshe (Maurice) and Perla Amzallag arrived in Israel **by airplane** (Israel State Archives official flight manifest, GL-15505/12, lines 72–76: Maurice 1925, Perla 1930, Hanania 1953, Irene 1956, Yitzhak 1960; immigrant certificate 239277, destination: 'Tira' / Tirat Carmel) — a primary archival record correcting the oral memory of arriving by ship. The family settled in Tirat Carmel (517 Sh. Shitrit St.), and around the same time Perla's widowed father, Shalom ben Shlomo Chriqui, also made Aliyah.",
+        "The family put down deep roots in Israel. Shalom Chriqui passed away on 2 Av 5728 (July 27, 1968) at age 68 and rests in Tirat Carmel. Moshe's father, Yosef Amzallag, immigrated to Israel after his wife Rachel's passing in Morocco (~1976) and lived with Maurice and Perla until his passing in 1982. Moshe (Maurice) passed away on 22 Tevet 5776 (January 3, 2016) at age 90, and Perla lived a long life, passing away on 26 Nisan 5786 (April 13, 2026) at age 95. Their son Yitzhak Hebraized his surname to Eilon and married Livnat Elbaz in 1981.",
       ],
       quote: '"I had three children in Morocco and we left Casablanca (making Aliyah to Israel in 1964)."',
-      cite: "From the life diary of Perla Amzallag & Population Registry (Dec 1964)",
+      cite: "From the life diary of Perla Amzallag & Dec 27, 1964 airplane passenger manifest (Israel State Archives GL-15505/12)",
       highlights: [
-        { label: "Date of Aliyah", val: "December 1964 (5725) · 517 Sh. Shitrit St., Tirat Carmel" },
+        { label: "Date & Mode of Aliyah", val: "Dec 27, 1964 by airplane (GL-15505/12, cert. 239277) · 517 Sh. Shitrit St., Tirat Carmel" },
         { label: "Moshe (Maurice) Amzallag", val: "Passed 22 Tevet 5776 (Jan 3, 2016)" },
         { label: "Perla Amzallag", val: "Passed 26 Nisan 5786 (Apr 13, 2026)" },
       ],
       emphasis: {
         numeral: "1964",
-        caption: "Operation Yachin (December 1964) — Aliyah of Moshe and Perla Amzallag with their children from Casablanca to Tirat Carmel after 34 years in Morocco.",
+        caption: "Dec 27, 1964 Aliyah Flight (Israel State Archives GL-15505/12) — Arrival of Moshe and Perla Amzallag with their children from Casablanca to Tirat Carmel after 34 years in Morocco.",
       },
     },
   ],
@@ -333,9 +333,9 @@ export const amzalagStoryEn: AmzalagStoryData = {
       group: "roots",
       groupLabel: "Founding Generation · Gen 2",
       name: "Yosef & Rachel Amzallag z\"l",
-      dates: "Yosef: ~1893, Morocco – 5 Shevat 5742 (Jan 29, 1982), age 89",
-      burial: "Yosef: Tirat Carmel Cemetery (Block Tamar B, Plot 3, Row 17, Spot 10)",
-      bio: "Founders of the Amzallag branch in Morocco and parents of Moshe (Maurice) Amzallag. Yosef (son of Moshe z\"l) made Aliyah to Israel, passed away on 5 Shevat 5742 at age 89, and rests in Tirat Carmel Cemetery (surname inscribed 'אמזאלג').",
+      dates: "Yosef: ~1893 – 5 Shevat 5742 (Jan 29, 1982), age 89 · Rachel: d. ~1976",
+      burial: "Yosef: Tirat Carmel Cemetery (Block Tamar B, Plot 3, Row 17, Spot 10) · Rachel: Morocco",
+      bio: "Founders of the Amzallag branch in Morocco and parents of Moshe (Maurice) Amzallag. Per family testimony (2026), Rachel passed away and was buried in Morocco ~6 years before Yosef (~1976), and Yosef immigrated to Israel after her passing to live with Maurice and Perla. Passed away on 5 Shevat 5742 at age 89 and rests in Tirat Carmel Cemetery (surname inscribed 'אמזאלג').",
       rel: "Yosef's father: Moshe Amzallag the Elder (confirmed on tombstone) · Son: Moshe (Maurice) Amzallag",
     },
     {
@@ -355,7 +355,7 @@ export const amzalagStoryEn: AmzalagStoryData = {
       name: "Moshe (Maurice) Amzallag\u00A0z\"l",
       dates: "8 Tevet 5686 (Dec 25, 1925) – 22 Tevet 5776 (Jan 3, 2016)",
       burial: "Tirat Carmel Cemetery (Block Tamar G, Plot 4, Row 3, Spot 3)",
-      bio: "Son of Yosef and Rachel Amzallag. Born in Morocco, married Perla née Chriqui in Casablanca in 1952, and made Aliyah with her and their children to Israel in Operation Yachin in December 1964 (residing at 517 Sh. Shitrit St., Tirat Carmel).",
+      bio: "Son of Yosef and Rachel Amzallag. Born in Morocco, married Perla née Chriqui in Casablanca in 1952, and made Aliyah with her and their children to Israel by airplane on Dec 27, 1964 (Israel State Archives GL-15505/12, cert. 239277 · 517 Sh. Shitrit St., Tirat Carmel).",
       rel: "Wife: Perla Amzallag · Children: Yitzhak Eilon, Irene Rosenthal, Patrick Amzallag & Rachel Ben-Yosef",
     },
     {
@@ -365,7 +365,7 @@ export const amzalagStoryEn: AmzalagStoryData = {
       name: "Perla Amzallag (née Chriqui) z\"l",
       dates: "28 Tishrei 5691 (Oct 20, 1930) – 26 Nisan 5786 (Apr 13, 2026)",
       burial: "Tirat Carmel Cemetery (Block Rimon A, Plot 1, Row 25, Spot 14)",
-      bio: "Born in Casablanca to Shalom and Sultana Chriqui. Left a remarkable life diary chronicling 34 years in Casablanca, the hardships of WWII and Vichy rule, secretarial training, her 1952 marriage to Moshe, and their December 1964 Aliyah to Israel (517 Sh. Shitrit St., Tirat Carmel).",
+      bio: "Born in Casablanca to Shalom and Sultana Chriqui. Left a remarkable life diary chronicling 34 years in Casablanca, the hardships of WWII and Vichy rule, secretarial training, her 1952 marriage to Moshe, and their Dec 27, 1964 Aliyah by airplane to Israel (517 Sh. Shitrit St., Tirat Carmel).",
       rel: "Husband: Moshe (Maurice) Amzallag · Siblings: Denise, Rosette, Jojo, Clarisse & twins Irene & Auguste (Dec 1948) · Children: Yitzhak Eilon, Irene, Patrick & Rachel",
     },
     {
@@ -389,7 +389,7 @@ export const amzalagStoryEn: AmzalagStoryData = {
     {
       id: 2,
       title: "Tirat Carmel Tombstone & Burial Record — Yosef Amzallag (אמזאלג) son of Moshe z\"l (Block Tamar B, Plot 3, Row 17, Spot 10 · 5 Shevat 5742, age 89)",
-      host: "Original Tombstone Photograph (Dec 16, 2026) · Tirat Carmel Chevra Kadisha",
+      host: "Original Tombstone Photograph (Dec 16–17, 2026) · Tirat Carmel Chevra Kadisha",
       category: "archive",
     },
     {
@@ -412,13 +412,26 @@ export const amzalagStoryEn: AmzalagStoryData = {
     },
     {
       id: 6,
+      title: "Israel State Archives (GL-15505/12) — Airplane Immigrant Manifest of Dec 27, 1964 (Certificate 239277, Tirat Carmel)",
+      host: "Israel State Archives · Maurice (1925), Perla (1930), Hanania (1953), Irene (1956), Yitzhak (1960)",
+      url: "https://www.archives.gov.il/details/0009l8v",
+      category: "archive",
+    },
+    {
+      id: 7,
+      title: "First-Hand Family Testimony (Yitzhak Eilon, Dec 17, 2026) — Rachel's Passing in Morocco (~1976) & Yosef's Subsequent Aliyah",
+      host: "Amzallag–Eilon Family Archive",
+      category: "memoir",
+    },
+    {
+      id: 8,
       title: "Israel Population Registry Extracts (Agron 69366029 & 69366037) — Dec 1964 Aliyah & Tirat Carmel Residence (517 Sh. Shitrit St.)",
       host: "Population Registry (Dec 1964) · Disambiguation excluding namesake 63382816",
       category: "archive",
     },
     {
-      id: 7,
-      title: "Atlantic Coast Mapping of 129 Amzallag Graves in Morocco & Gallica Press Survey (Le Petit Marocain, 1934–1955)",
+      id: 9,
+      title: "Atlantic Coast Mapping of 129 Amzallag Graves in Morocco & Gallica Press Survey (Le Petit Marocain & La Vigie marocaine, 1934–1955)",
       host: "cimetierejuifrabat.com · Bibliothèque nationale de France (BnF / Gallica)",
       url: "https://gallica.bnf.fr/ark:/12148/bpt6k46916307/f2.image.r=Amzallag",
       category: "archive",

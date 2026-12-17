@@ -504,9 +504,9 @@ export const initialStoriesDataEn: StoriesData = {
       name: "Yosef Amzallag (אמזאלג) z\"l",
       branch: "amzalag",
       branchLabel: "Amzallag Dynasty · Gen 2",
-      dates: "~1893, Morocco – 5 Shevat 5742 (Jan 29, 1982), age 89",
-      burial: "Tirat Carmel Cemetery (Block Tamar B, Plot 3, Row 17, Spot 10)",
-      bio: "Son of Moshe z\"l, patriarch of the Amzallag branch in Morocco, husband of Rachel Amzallag, and father of Moshe (Maurice) Amzallag. Made Aliyah to Israel, passed away on 5 Shevat 5742 (Jan 29, 1982) at age 89, and rests in Tirat Carmel Cemetery (surname inscribed 'אמזאלג').",
+      dates: "Yosef: ~1893 – 5 Shevat 5742 (Jan 29, 1982), age 89 · Rachel: d. ~1976",
+      burial: "Yosef: Tirat Carmel Cemetery (Block Tamar B, Plot 3, Row 17, Spot 10) · Rachel: Morocco",
+      bio: "Son of Moshe z\"l, patriarch of the Amzallag branch in Morocco, husband of Rachel Amzallag, and father of Moshe (Maurice) Amzallag. Per family testimony (2026), Rachel passed away and was buried in Morocco ~6 years before him (~1976), and Yosef immigrated to Israel after her passing to live with Maurice and Perla. Passed away 5 Shevat 5742 (Jan 29, 1982) at age 89 and rests in Tirat Carmel (surname inscribed 'אמזאלג').",
       rel: "Father: Moshe Amzallag the Elder · Wife: Rachel Amzallag · Son: Moshe (Maurice) Amzallag",
     },
     {
@@ -525,8 +525,8 @@ export const initialStoriesDataEn: StoriesData = {
       branch: "amzalag",
       branchLabel: "Amzallag Dynasty · Gen 3",
       dates: "8 Tevet 5686 (Dec 25, 1925) – 22 Tevet 5776 (Jan 3, 2016)",
-      burial: "Israel",
-      bio: "Son of Yosef and Rachel Amzallag. Born in Morocco, married Perla née Chriqui in Casablanca in 1952, and made Aliyah with her and their children to Israel in 1964.",
+      burial: "Tirat Carmel Cemetery (Block Tamar G, Plot 4, Row 3, Spot 3)",
+      bio: "Son of Yosef and Rachel Amzallag. Born in Morocco, married Perla née Chriqui in Casablanca in 1952, and made Aliyah with her and their children to Israel by airplane on Dec 27, 1964 (Israel State Archives GL-15505/12, cert. 239277, Tirat Carmel).",
       rel: "Wife: Perla Amzallag · Children: Yitzhak Eilon, Irene Rosenthal, Patrick Amzallag & Rachel Ben-Yosef",
     },
     {

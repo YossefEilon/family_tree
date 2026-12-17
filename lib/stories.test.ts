@@ -67,14 +67,14 @@ describe("Amzallag & Chriqui Family Story Data", () => {
     expect(amzalagStorySchema.safeParse(amzalagStoryEn).success).toBe(true);
   });
 
-  it("contains all 5 chapters, 3 origins, 4 yahrzeits, 5 cemeteries, 4 stations, 5 figures, and 7 sources", () => {
+  it("contains all 5 chapters, 3 origins, 4 yahrzeits, 5 cemeteries, 4 stations, 5 figures, and 9 sources", () => {
     expect(amzalagStoryHe.chapters).toHaveLength(5);
     expect(amzalagStoryHe.origins).toHaveLength(3);
     expect(amzalagStoryHe.yahrzeits).toHaveLength(4);
     expect(amzalagStoryHe.cemeteries).toHaveLength(5);
     expect(amzalagStoryHe.geoStations).toHaveLength(4);
     expect(amzalagStoryHe.figures).toHaveLength(5);
-    expect(amzalagStoryHe.sources).toHaveLength(7);
+    expect(amzalagStoryHe.sources).toHaveLength(9);
     expect(amzalagStoryHe.chapters[0].title).toContain("יוסף ורחל אמזלג");
     expect(amzalagStoryHe.chapters[4].title).toContain("מבצע יכין");
     expect(amzalagStoryHe.chapters[4].emphasis?.numeral).toBe("1964");
