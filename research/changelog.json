@@ -1645,15 +1645,13 @@
   {
     "id": "chg-2026-12-17-yamna-death-1945-cr",
     "date": "2026-12-17",
-    "type": "tree_sync",
+    "type": "tree_update",
     "title": "הגשת בקשת שינוי לשנת הפטירה של יאמנה שריקי (1945) ועדכון נתוני הסיפור",
     "summary": "הוגשה בקשת ChangeRequest (cr-yamna-death-1945-def370dd, סטטוס pending) לעדכון deathYear=1945, hebrewDeathDate (ו׳ בטבת ה׳תש״ו) וביוגרפיה עבור yamna-bent-david-youssef עפ״י מודעת האבל ב-Le Petit Marocain (10.12.1945), וכן עודכן תאריך פטירתה (10.12.1945) בנתוני סיפור אמזלג–שריקי.",
     "personIds": [
       "yamna-bent-david-youssef"
     ],
-    "storySlugs": [
-      "amzalag"
-    ],
+    "storySlugs": [],
     "assumptionIds": [],
     "sourceIds": [
       "src-gallica-yamna-chalom-elbaz-1945-1953"
@@ -1661,6 +1659,34 @@
     "affectedFiles": [
       "lib/amzalag-story-data.ts",
       "lib/stories-data.ts",
+      "research/changelog.json"
+    ]
+  },
+  {
+    "id": "chg-2026-12-17-elbaz-chriqui-5archives-update",
+    "date": "2026-12-17",
+    "type": "source_added",
+    "title": "שילוב ממצאי הסריקה הישירה בחמשת הארכיונים (מהדורה מעודכנת 17.12.2026): אקט פטירת Simon ELBAZ, קבר rue Krantz, ניפוי INSEE ועוגן 1930",
+    "summary": "שולבו ב-Research Vault (ללא שינוי בסיפור המשפחתי או בעץ החי) ממצאי הבדיקה הישירה בדפדפן: (1) חשיפת אקט הפטירה של Simon ELBAZ בפריז 4 (06.11.1948, 4D 306 אקט 1333, V12E 164) — נולד בקזבלנקה 15.09.1920, הורים Chalom ELBAZ ו-Solika ELBAZ מ-111 av. des Régiments Coloniaux, השולל סופית את Sultana Abensour (P-L13T16); (2) מודעת ההלוויה של Simon ב-Le Petit Marocain (21–22.11.1948) בבית העלמין הישן rue Krantz המסבירה את היעדר קבר סולטנה (~16.12.1948) מבן־מסיק; (3) ניפוי INSEE/matchID של 22 ילידי קזבלנקה — אימות David (ניס 1993, 01688), Elie (טולוז 2012, 323) ו-David (פריז 15 2014, 2605) ושלילת Elie מקרטיי (פאס) ואוברווילייה (אוראן); (4) עוגן Shalom Elbaz ב-NLI JPress (07.08.1930, Par M. A. Lévy); (5) אימות ccimsec@gmail.com ושליחת חבילת הפניות המעודכנת.",
+    "personIds": [
+      "c4eb6176-d436-4e32-8fc0-953ae63b0860",
+      "irene-chriqui-elbaz-1948",
+      "auguste-chriqui-1948"
+    ],
+    "storySlugs": [],
+    "assumptionIds": [
+      "asm-chriqui-005"
+    ],
+    "sourceIds": [
+      "src-paris-4d306-simon-elbaz-1948",
+      "src-gallica-simon-elbaz-inhumation-krantz-1948",
+      "src-insee-matchid-elbaz-casablanca-2026",
+      "src-nli-shalom-elbaz-1930-ccim-wjc-2026"
+    ],
+    "affectedFiles": [
+      "research/sources.json",
+      "research/assumptions.json",
+      "research/dossiers/chriqui-elbaz-casablanca.md",
       "research/changelog.json"
     ]
   }

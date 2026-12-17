@@ -1854,5 +1854,94 @@
       "rue-krantz",
       "disambiguation"
     ]
+  },
+  {
+    "id": "src-paris-4d306-simon-elbaz-1948",
+    "title": "ארכיון פריז: תעודת פטירה Simon ELBAZ (06.11.1948, רובע 4, 4D 306, אקט 1333) ו־Tables annuelles V12E 164",
+    "kind": "certificate",
+    "archive": "Archives de Paris (Paris 4e — Hôtel-Dieu)",
+    "date": "1948-11-08",
+    "url": "https://archives.paris.fr/archives-numerisees/etat-civil-de-paris/etat-civil-a-partir-de-1860/consulter-les-actes-detat-civil",
+    "personIds": [
+      "c4eb6176-d436-4e32-8fc0-953ae63b0860"
+    ],
+    "storySlugs": [],
+    "notes": "אומת במקור ראשוני: Tables annuelles Décès 1948 רובע 4 (V12E 164, תמונה 6/11: 'ELBAZ Simon 1333') ואקט פטירה מלא 4D 306 (תמונה 14/20, אקט 1333, נרשם 08.11.1948 על פי הצהרת René TUNY עובד Hôtel-Dieu). תמלול מילולי: 'Le six novembre mil neuf cent quarante-huit, neuf heures cinq, est décédé, 1 Place du Parvis, Simon ELBAZ, né à Casablanca (Maroc), le quinze septembre mil neuf cent vingt, employé de bureau, domicilié à Casablanca (Maroc), avenue des Régiments Coloniaux 111, fils de Chalom ELBAZ, et de Solika ELBAZ, époux sans profession, domiciliés à Casablanca (Maroc), avenue des Régiments Coloniaux 111. - Célibataire.' בדיקות שלילה: 2484W 53 הוא כרך 1949; 2484W 50 (נובמבר 1948, תמונה 19/21 אות E) ללא ELBAZ; סריקת Tables annuelles שללה רבעים 10–15, 18–20. שולל סופית את Sultana Abensour (P-L13T16) כאם סימון או אשת Chalom ELBAZ (1953), אך שם האם Solika ELBAZ (רמז משני במצבה בחולון: אלקיים) יוצר חיכוך מול Alice ומול שנת הלידה ~1899.",
+    "tags": [
+      "elbaz",
+      "simon-elbaz",
+      "casablanca",
+      "archives-de-paris",
+      "4d-306",
+      "v12e-164",
+      "solika-elbaz",
+      "primary-source"
+    ]
+  },
+  {
+    "id": "src-gallica-simon-elbaz-inhumation-krantz-1948",
+    "title": "Gallica: מודעת הלוויה של Simon Elbaz בבית העלמין הישן rue Krantz (Le Petit Marocain, 21–22.11.1948) וחיפושי כתובת 111 av. des Régiments Coloniaux",
+    "kind": "archive_record",
+    "archive": "BnF Gallica — Le Petit Marocain / La Vigie marocaine",
+    "date": "1948-11-21",
+    "url": "https://gallica.bnf.fr/ark:/12148/bd6t5132745w/f3.item",
+    "personIds": [
+      "c4eb6176-d436-4e32-8fc0-953ae63b0860",
+      "irene-chriqui-elbaz-1948"
+    ],
+    "storySlugs": [],
+    "notes": "אומת במקור ראשוני: Le Petit Marocain 21–22.11.1948 עמ׳ 3 (ark:/12148/bd6t5132745w/f3.item) — הלוויית Simon Elbaz ב־22.11.1948 בשעה 14:30 עם התכנסות בבית העלמין היהודי הישן ב־rue Krantz (באב מראכש, נסגר סופית ב־01.03.1950). מסביר מדוע סימון וסולטנה (~16.12.1948) נעדרים מאינדקס בן־מסיק (פנקסי rue Krantz אינם מקוונים). בדיקות שלילה נלוות: אין Remerciements בחלונות 10.11–15.12.1948 ו־06.04–15.05.1953 (שם האלמנה אינו מופיע, רק Mme Vve Chalom Elbaz); חיפוש כתובת 111 avenue des Régiments Coloniaux פינת rue Worthington (1930–1956) העלה 5 גיליונות בלבד ומתוכם רק 2 של משפחת אלבז (09.11.1948 ו־05.04.1953); La Vigie marocaine 31.03.1950 (ark:/12148/bpt6k5149002z, Soupe populaire) לא חשף את שמו הפרטי של רואה החשבון M. Elbaz.",
+    "tags": [
+      "elbaz",
+      "simon-elbaz",
+      "rue-krantz",
+      "gallica",
+      "casablanca",
+      "primary-source"
+    ]
+  },
+  {
+    "id": "src-insee-matchid-elbaz-casablanca-2026",
+    "title": "INSEE / matchID ו־Geneanet: ניפוי 22 ילידי קזבלנקה בשם ELBAZ (1900–1925) ומועמדי האחים (ניס 1993, טולוז 2012, פריז 15 2014)",
+    "kind": "archive_record",
+    "archive": "INSEE / matchID (deces.matchid.io) & Geneanet (henrihadida)",
+    "date": "2026-12-17",
+    "url": "https://deces.matchid.io/search?advanced=true&view=table&ln=ELBAZ&bd=1900-1925&bc=Casablanca",
+    "personIds": [
+      "c4eb6176-d436-4e32-8fc0-953ae63b0860"
+    ],
+    "storySlugs": [],
+    "notes": "אומת במקור ראשוני (נתוני INSEE) ורמז משני (קשר משפחתי): הופקה רשימת 22 ילידי קזבלנקה בשם ELBAZ (1900–1925). מועמדים מובילים לאחי סימון להזמנת copie intégrale חינמית: David ELBAZ (נ׳ 13.03.1915 קזבלנקה – נפ׳ 12.04.1993 ניס, Acte 01688), Elie ELBAZ (נ׳ 01.02.1917 קזבלנקה – נפ׳ 21.05.2012 טולוז, Acte 323), David ELBAZ (נ׳ 11.12.1936 קזבלנקה – נפ׳ 03.09.2014 פריז 15, Acte 2605), ומועמד משני David ELBAZ (03.10.1933 קזבלנקה – 09.08.2021 ישראל, Acte 867). נשללו סופית: Elie (קרטיי, יליד פאס 21.09.1916, Acte 57) ו־Elie (אוברווילייה, יליד אוראן 25.03.1927, Acte 555). דיסאמביגואציית פריז 15: ילידי קזבלנקה Sultana Suzanne (1936–2002), Albert (1934), Elie (1937), Joseph (1923); נשללו Lucile (סטיף), Thérèse (אסוירה), Bernard Elie (בוז׳אד). אין אף Messod/Messaoud ELBAZ יליד מרוקו ב־INSEE; ב־Tordjman ילידי קזבלנקה (1900–1928) אותרו 20 רשומות אך סימי מחולון אינה בקובץ. Geneanet (henrihadida): Viviane ELBAZ (נ׳ 11.04.1926 קזבלנקה) × David CHRIQUI (נ׳ 22.04.1914 רבאט), ללא הורים ומקורות.",
+    "tags": [
+      "elbaz",
+      "insee",
+      "matchid",
+      "geneanet",
+      "casablanca",
+      "disambiguation"
+    ]
+  },
+  {
+    "id": "src-nli-shalom-elbaz-1930-ccim-wjc-2026",
+    "title": "NLI JPress (07.08.1930): Shalom Elbaz בקזבלנקה (Par M. A. Lévy) ואימות כתובת CCIM הרשמית (ccimsec@gmail.com)",
+    "kind": "archive_record",
+    "archive": "NLI JPress (L'Avenir Illustré) / World Jewish Congress (CCIM)",
+    "date": "1930-08-07",
+    "url": "https://www.nli.org.il/en/newspapers/lri/1930/08/07/01/article/13",
+    "personIds": [
+      "c4eb6176-d436-4e32-8fc0-953ae63b0860"
+    ],
+    "storySlugs": [],
+    "notes": "אומת במקור ראשוני: בגיליון L'Avenir Illustré מתאריך 07.08.1930 (article/13, משלמי השקל 5690 בקזבלנקה) מופיע Shalom Elbaz תחת קבוצת (Par M. A. Lévy) (תיקון לשם האספן M. S. S. Amiel), לצד Juda Chriky ו־Josué Chriqui בקבוצות אחרות ללא ציון קרבה. יחד עם לידת סימון בקזבלנקה ב־1920, 'חיכוך חניפרה' נחלש משמעותית (הזיהוי מול תורם חניפרה 1936–1937 נותר פתוח). חיפושים רוחביים 1928–1940: Shalom Elbaz פעם אחת בלבד (1930); Chalom Elbaz לפני 1936 = 0; Chriqui+Elbaz נישואין 1928–1930 = 0; Sultana Elbaz = 0. בנוסף אומת ב־WJC ערוץ הפנייה הרשמי לקהילת יהודי קזבלנקה (CCIM): ccimsec@gmail.com (מזכ״ל Serge Berdugo, טל׳ +212 522 48 78 51 / +212 522 29 57 52), ונוקתה הטעות מול ccimaroc.com (לשכת המסחר האיטלקית במרוקו).",
+    "tags": [
+      "elbaz",
+      "chriqui",
+      "nli",
+      "jpress",
+      "ccim",
+      "wjc",
+      "casablanca",
+      "primary-source"
+    ]
   }
 ]
