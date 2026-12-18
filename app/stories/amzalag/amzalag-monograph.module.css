@@ -1070,15 +1070,16 @@
   gap: 1rem;
   padding: 0.9rem 1.15rem;
   border-radius: var(--mono-radius-md);
-  background: rgba(197, 48, 48, 0.18);
-  border: 1px solid rgba(245, 198, 170, 0.28);
+  background: var(--mono-tint);
+  border: 1px solid var(--mono-border-strong);
+  border-inline-start: 4px solid var(--mono-accent);
 }
 
 .emphasisNumeral {
   font-family: var(--mono-serif);
   font-size: 2rem;
   font-weight: 900;
-  color: #ffd5c2;
+  color: var(--mono-accent);
   line-height: 1;
 }
 
@@ -1086,6 +1087,19 @@
   margin: 0;
   font-size: 0.95rem;
   line-height: 1.55;
+  color: var(--mono-ink);
+}
+
+.chapterSpreadMemorial .emphasisCallout {
+  background: rgba(197, 48, 48, 0.18);
+  border: 1px solid rgba(245, 198, 170, 0.28);
+}
+
+.chapterSpreadMemorial .emphasisNumeral {
+  color: #ffd5c2;
+}
+
+.chapterSpreadMemorial .emphasisCallout p {
   color: #fff4ee;
 }
 

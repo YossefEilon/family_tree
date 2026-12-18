@@ -59,14 +59,14 @@ export const AMZALAG_CHAPTER_MEDIA: Record<string, ChapterMediaPlate> = {
     bioSlugs: ["shlomo-salomon-chriqui"],
   },
   "amzalag-ch5": {
-    src: "/assets/stories/cover-amzalag-casablanca.webp",
+    src: "/assets/stories/amzalag-olim-27-12-1964.jpg",
     alt: {
-      he: "איור מורשת של שושלת אמזלג ושריקי מקזבלנקה לישראל במבצע יכין",
-      en: "Heritage illustration of the Amzallag & Chriqui journey from Casablanca to Israel in Operation Yachin",
+      he: "רשימת העולים שהגיעו באוירון ב־27.12.1964 (ארכיון המדינה גל-15505/12, שורות 72–76: משפחת מוריס ופרלה אמזלג)",
+      en: "Dec 27, 1964 airplane immigrant manifest (Israel State Archives GL-15505/12, lines 72–76: Maurice & Perla Amzallag family)",
     },
     caption: {
-      he: "מקזבלנקה לטירת הכרמל (27.12.1964) — עליית משה ופרלה אמזלג במטוס ב״מבצע יכין״",
-      en: "From Casablanca to Tirat Carmel (Dec 27, 1964) — Aliyah of Moshe & Perla Amzallag by airplane in Operation Yachin",
+      he: "צילום מקורי מארכיון המדינה (גל-15505/12, 27.12.1964, שורות 72–76): מוריס (1925), פרלה (1930), חנניה (1953), אירן (1956) ויצחק (1960), תעודת עולה 239277 לטירת הכרמל",
+      en: "Original Israel State Archives scan (GL-15505/12, Dec 27, 1964, lines 72–76): Maurice (1925), Perla (1930), Hanania (1953), Irene (1956) & Yitzhak (1960), cert. 239277 to Tirat Carmel",
     },
     bioSlugs: [],
   },

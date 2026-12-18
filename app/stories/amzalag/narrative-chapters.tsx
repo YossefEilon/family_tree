@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import type { AmzalagChapter, AmzalagStoryData } from "@/lib/amzalag-story-data";
 import { withLocaleParam, type Locale } from "@/lib/i18n";
@@ -8,7 +8,8 @@ import { getPersonStoryCatalogBySlug } from "@/lib/person-stories";
 import { UiIcon } from "../../ui-icon";
 import { renderBidiText, renderWithLinks } from "../components/render-links";
 import { inferHeritageStampRegion, StoryChapterStamp } from "../components/story-chapter-ornament";
-import { AMZALAG_CHAPTER_MEDIA } from "./amzalag-media-map";
+import { StoryModal } from "../components/story-modal";
+import { AMZALAG_CHAPTER_MEDIA, type ChapterMediaPlate } from "./amzalag-media-map";
 import styles from "./amzalag-monograph.module.css";
 
 interface NarrativeChaptersProps {
@@ -30,6 +31,7 @@ export function stripChapterPrefix(era: string): string {
 export function NarrativeChapters({ locale, chapters, etymologies = [] }: NarrativeChaptersProps) {
   const isEn = locale === "en";
   const isRtl = !isEn;
+  const [lightboxPlate, setLightboxPlate] = useState<ChapterMediaPlate | null>(null);
 
   const bioHref = (slug: string) => {
     const params = new URLSearchParams();
@@ -120,12 +122,22 @@ export function NarrativeChapters({ locale, chapters, etymologies = [] }: Narrat
 
                 {media && (
                   <figure className={styles.chapterPlate}>
-                    <img
-                      src={media.src}
-                      alt={media.alt[locale]}
-                      className={styles.chapterPlateImg}
-                      loading="lazy"
-                    />
+                    <button
+                      type="button"
+                      className={styles.tombstoneImgBtn}
+                      onClick={() => setLightboxPlate(media)}
+                      aria-label={isEn ? `Enlarge: ${media.alt[locale]}` : `הגדל: ${media.alt[locale]}`}
+                    >
+                      <img
+                        src={media.src}
+                        alt={media.alt[locale]}
+                        className={styles.chapterPlateImg}
+                        loading="lazy"
+                      />
+                      <span className={styles.tombstoneZoomHint}>
+                        {isEn ? "Enlarge" : "הגדלה"}
+                      </span>
+                    </button>
                     <figcaption className={styles.chapterPlateCap}>
                       {renderBidiText(media.caption[locale], isRtl)}
                     </figcaption>
@@ -212,6 +224,27 @@ export function NarrativeChapters({ locale, chapters, etymologies = [] }: Narrat
           );
         })}
       </div>
+
+      <StoryModal
+        open={Boolean(lightboxPlate)}
+        onClose={() => setLightboxPlate(null)}
+        title={lightboxPlate?.alt[locale]}
+        closeLabel={isEn ? "Close" : "סגירה"}
+        maxWidth="840px"
+      >
+        {lightboxPlate && (
+          <div>
+            <img
+              src={lightboxPlate.src}
+              alt={lightboxPlate.alt[locale]}
+              className={styles.lightboxImg}
+            />
+            <p className={styles.lightboxCaption}>
+              {renderBidiText(lightboxPlate.caption[locale], isRtl)}
+            </p>
+          </div>
+        )}
+      </StoryModal>
     </section>
   );
 }
