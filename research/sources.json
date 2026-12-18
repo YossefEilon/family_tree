@@ -1512,7 +1512,7 @@
       "judah-chriqui-casablanca"
     ],
     "storySlugs": [],
-    "notes": "סריקה מלאה של כל 58 רשומות CHRIQUI, כל 120 רשומות ELBAZ וכל 52 רשומות SULTANA + SOLTANA: לא נמצא קבר סולטנה שריקי/אלבז (1948) או סלומון שריקי (1928). מועמדת יחידה לסולטנה ללא תאריך: ELBAZ Sol (Carré 7Bis (P) P-V3T17) — מצבה שחוקה ובלתי קריאה. האתר מכסה את בן־מסיק בלבד (El Hank אינו מכוסה). אומתו בני משפחת סלומון שריקי: Yahia S. Chriqui (נפ׳ 26.05.1951, גיל 61) ו-Hanna Zagury Chriqui (נפ׳ 16.11.1952, קבורה בחלקת Yahia Zagury (B), מיקום B-L1T24 — מאמת קשר נישואין למשפחת יחיא זגורי מוועד הקהילה). מועמד לאח יהודה לבדיקה חזותית ('בן שלמה'): CHRIQUI Judah, נפטר 08.06.1949 (י״א בסיוון ה׳תש״ט), מיקום M-L7T37. ב-4 כרטיסי ותמונות Chalom ELBAZ (1950, 1953, 1956, Chalom Amram) לא נמצאו שמות הורים או תואר רבני/באבא.",
+    "notes": "סריקה מלאה של כל 58 רשומות CHRIQUI, כל 120 רשומות ELBAZ וכל 52 רשומות SULTANA + SOLTANA: לא נמצא קבר סולטנה שריקי/אלבז (1948) או סלומון שריקי (1928). מועמדת יחידה לסולטנה ללא תאריך: ELBAZ Sol (Carré 7Bis (P) P-V3T17) — מצבה שחוקה ובלתי קריאה. האתר מכסה את בן־מסיק בלבד (El Hank אינו מכוסה). אומתו בני משפחת סלומון שריקי (ותוקנו חזותית ב־18.12.2026): Yahia S. Chriqui (נפ׳ 26.05.1951, גיל 61, E-L3T40) ו-Hanna Zagury Chriqui (נפ׳ 16.11.1952, חלקה L-L13T13 — תיקון מ-B-L1T24 השייכת ל-Samuel CHRIQUI). מועמד לאח יהודה: CHRIQUI Judah, נפטר 08.06.1949 (י״א בסיוון ה׳תש״ט), חלקה O-L3T40 (תיקון מ-M-L7T37 השייכת ל-Zahra CHRIQUI; בבדיקה חזותית האבן מכוסה חזזיות ללא 'בן שלמה' קריא). ב-4 כרטיסי ותמונות Chalom ELBAZ (1950, 1953, 1956, Chalom Amram) לא נמצאו שמות הורים או תואר רבני/באבא.",
     "tags": ["chriqui", "elbaz", "casablanca", "ben-msik", "cemetery", "negative-finding"]
   },
   {
@@ -2141,5 +2141,80 @@
     "storySlugs": [],
     "notes": "שלושה רמזים בלתי מוצלבים (ללא שמות הורים): (1) דני (מוני) סלע 1961–2022 במנוחה נכונה כפר סבא; (2) מודעת אבל דני סלע ז״ל גמלאי שב״כ 25.04.2022 (avelim.co.il); (3) דניאל סלע 2006 בית העלמין מורשה (neshama.net/memorials/192729). טעונים אימות משפחתי.",
     "tags": ["sela", "billiongraves", "avelim", "leads"]
+  },
+  {
+    "id": "src-gemini-shlomo-chriqui-2026",
+    "title": "דוח מחקר גנאלוגי וארכיוני (Gemini Deep Research): שלמה (סלומון) שריקי מקזבלנקה (נפ׳ 22.02.1928)",
+    "kind": "web",
+    "archive": "Google Docs (Gemini Deep Research)",
+    "date": "2026-12-18",
+    "url": "https://docs.google.com/document/d/19szhLlofsrEznSsGdJoamL-UPO9G2mYvEqqYiRxR-sc/edit",
+    "personIds": [
+      "shlomo-salomon-chriqui",
+      "yamna-bent-david-youssef",
+      "yahya-chriqui-1890",
+      "abraham-chriqui-casablanca",
+      "josue-chriqui-casablanca",
+      "esther-chriqui-casablanca",
+      "judah-chriqui-casablanca",
+      "rebecca-chriqui-casablanca"
+    ],
+    "storySlugs": [],
+    "notes": "דוח מחקר מעמיק שחשף מעמד sujet espagnol ונישואי 15.09.1881 ב-BO 545/729, מינוי 1925 ב-BO 658, נכסי Fondouk Salomon Sriqui, משפחת דוד יוסף בקזבלנקה ופדאלה (BO 473, 1113/1271/1441/1642), זיהוי אסתר ברדוגו (L-L3T23, prob), תיקון חלקות בבן־מסיק (L-L13T13, O-L3T40) וחישובי לוח עברי והיג׳רי.",
+    "tags": ["chriqui", "sriqui", "casablanca", "deep-research", "sujet-espagnol"]
+  },
+  {
+    "id": "src-ben-msik-chriqui-visual-v2-2026",
+    "title": "דוח קבורה ומצבות (מתוקן ומאומת חזותית) — 10 מצבות משפחת שלמה שריקי בבית העלמין בן־מסיק, קזבלנקה",
+    "kind": "archive_record",
+    "archive": "cimetierejuifcasablanca.com (בדיקה חזותית 18.12.2026)",
+    "date": "2026-12-18",
+    "url": "https://www.cimetierejuifcasablanca.com/site/recherche.php?recherche=CHRIQUI",
+    "personIds": [
+      "yahya-chriqui-1890",
+      "abraham-chriqui-casablanca",
+      "esther-chriqui-casablanca",
+      "judah-chriqui-casablanca",
+      "simon-chriqui-casablanca"
+    ],
+    "storySlugs": [],
+    "notes": "בדיקה חזותית של 10 צילומי מצבות: (1) יחיא ס׳ שריקי (E-L3T40, מוצ״ש כ״א באייר תשי״א / 26.05.1951); (2) חנה זגורי אשת אברהם שריקי (L-L13T13, כ״ח בחשוון תשי״ג / 16.11.1952 — תיקון מ-B-L1T24); (3) אסתר ברדוגו לבית שריקי (L-L3T23, 1904–24.08.1962, prob); (4) יהודה שריקי (O-L3T40, 08.06.1949, שחוק ללא 'בן שלמה' — תיקון מ-M-L7T37); (5) אסתר שאבבא פחימא (M-L5T16, 25.03.1905–17.03.1997, lead); (6–8) קברים שחוקים D-L8T38, D-L3T40, Z-L7T32 (התש[?]); (9–10) הפרדת B-L1T24 (Samuel CHRIQUI 1915–2002) ו-M-L7T37 (Zahra CHRIQUI 1890–1990). באף אחת מ-10 המצבות לא מופיע הכיתוב 'בן/בת שלמה'.",
+    "tags": ["chriqui", "ben-msik", "tombstones", "visual-verification"]
+  },
+  {
+    "id": "src-bo-545-729-841-658-sriqui",
+    "title": "Bulletin Officiel du Maroc — BO 545 (1923), BO 658 (1925), BO 729 (1926), BO 841 (1928), BO 489, BO 255, BO 473, BO 849",
+    "kind": "archive_record",
+    "archive": "Bulletin Officiel du Maroc (sgg.gov.ma / Haqia)",
+    "date": "1917 / 1928-12-04",
+    "url": "https://www.sgg.gov.ma/BO/bo_fr/1923/bo_545_fr.pdf",
+    "personIds": [
+      "shlomo-salomon-chriqui",
+      "yamna-bent-david-youssef",
+      "yahya-chriqui-1890",
+      "abraham-chriqui-casablanca",
+      "judah-chriqui-casablanca"
+    ],
+    "storySlugs": [],
+    "notes": "BO 545 (03.04.1923, Réq. 5715°): Salomon Sriqui, sujet espagnol, נישא ל-Yamna ben David Youssef ב-15.09.1881, רכש Fondouk Salomon Sriqui (2,000 מ״ר); BO 729 (1926): נישואי 11.09.1881 ו-Fondouk Sriqui; BO 658 (02.06.1925, עמ׳ 945, צו 15.04.1925): חבר ועד קהילת קזבלנקה; BO 841 (04.12.1928, Réq. 12667 C): פטירת 22.02.1928, 11 יורשים ו-Baït Chriqui (2,209 מ״ר); BO 489 (1922); BO 255 (1917, héritiers David Sriqui מרבאט); BO 473 (1921, Saada bent David Youssef); BO 849 (1929, Judah Chriqui).",
+    "tags": ["chriqui", "sriqui", "bulletin-officiel", "sujet-espagnol", "primary-source"]
+  },
+  {
+    "id": "src-nli-gallica-chriqui-children-1930-1941",
+    "title": "עיתונות מרוקו (NLI JPress ו־Gallica, 1930–1941) — ילדי שלמה שריקי ועיזבונו",
+    "kind": "archive_record",
+    "archive": "NLI JPress (L'Avenir Illustré / L'Union Marocaine) · Gallica (La Vigie marocaine)",
+    "date": "1930-08-07 / 1941-01-01",
+    "url": "https://gallica.bnf.fr/ark:/12148/bpt6k5145911s/f4.image",
+    "personIds": [
+      "shlomo-salomon-chriqui",
+      "yahya-chriqui-1890",
+      "josue-chriqui-casablanca",
+      "eliezer-chriqui-casablanca",
+      "rachel-chriqui-casablanca"
+    ],
+    "storySlugs": [],
+    "notes": "L'Avenir Illustré 07.08.1930 (art. 13): Josué Chriqui משלם השקל הציוני; L'Union Marocaine 30.04.1934: Eliezer S. Chriqui מכר חנות ב-2 rue de l'Horloge ל-Iahia S. Chriqui; 24.01.1935: נישואי Josué Chriqui אחי Abraham; 31.03.1938: אירוסי Rachel Chriqui ל-Salomon Horbann; La Vigie marocaine 01.01.1941: מכירה שיפוטית של Fondouk Salomon Chriqui (4516 C), Dar Chriqui (4515 C) ו-Baït Chriqui V (11374 C).",
+    "tags": ["chriqui", "casablanca", "nli", "gallica", "primary-source"]
   }
 ]

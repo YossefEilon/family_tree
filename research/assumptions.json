@@ -749,8 +749,8 @@
   },
   {
     "id": "asm-chriqui-003",
-    "title": "נעילת זיהוי סלומון ויאמנה שריקי (BO 312, 775, 843) ורצף ההנהגה (Abraham S. Chriqui, זגורי) מול 'באבא שלום' / אוגוסט אלבז",
-    "statement": "הצלבת BO 312 (14.10.1918, א׳ בתשרי תרע״ט / 7.9.1918), BO 775 (17.08.1927), BO 843 (18.12.1928, עמ׳ 3230–3231, 309 D ו-310 D), BO 1007/1112 ו־L'Union Marocaine (1932–1934) נועלת את זיהוי הורי שלום שריקי ומעמד המשפחה: סלומון שריקי (כיהן כעשור כאחד מ־10 נכבדי ועד הקהילה היהודית בקזבלנקה 1918–1928; נפ׳ 22.02.1928), יאמנה בת דוד יוסף (נ׳ 26.03.1867/1869; לפי עץ ludobonnan נפטרה 1945) ו־10 ילדיהם (6° Chalom, רווק; בנו Abraham S. Chriqui ירש את מושבו בוועד הקהילה 1932–1934 ונישא לחנה זגורי הקבורה בחלקת Yahia Zagury B-L1T24). בצד אלבז: קריאת התאום שנולד ב-12/1948 בשם אוגוסט (עדות קלריס) מחזקת ש'באבא שלום' ו'אוגוסט אלבז' הם אותו אדם.",
+    "title": "נעילת זיהוי סלומון ויאמנה שריקי (BO 312, 545, 658, 729, 775, 841, 843) ורצף ההנהגה (Abraham S. Chriqui, זגורי) מול 'באבא שלום' / אוגוסט אלבז",
+    "statement": "הצלבת BO 312 (14.10.1918), BO 545 (03.04.1923), BO 658 (02.06.1925), BO 729 (1926), BO 775 (17.08.1927), BO 841 (04.12.1928), BO 843 (18.12.1928), BO 1007/1112 ו־L'Union Marocaine (1932–1934) נועלת את זיהוי הורי שלום שריקי ומעמד המשפחה: סלומון (Salomon Sriqui/Chriqui, נתין ספרדי sujet espagnol; נישא ליאמנה בת דוד יוסף ב־15.09.1881 / כ״א באלול תרמ״א; כיהן כעשור כאחד מ־10 נכבדי ועד הקהילה היהודית בקזבלנקה 1918–1928; נפ׳ 22.02.1928 / א׳ באדר תרפ״ח), יאמנה בת דוד יוסף (נ׳ 26.03.1867/1869, נפ׳ 10.12.1945) ו־10 ילדיהם (6° Chalom, רווק; בנו Abraham S. Chriqui ירש את מושבו בוועד הקהילה 1932–1934 ונישא לחנה זגורי הקבורה בבן־מסיק חלקה L-L13T13). בצד אלבז: קריאת התאום שנולד ב-12/1948 בשם אוגוסט (עדות קלריס) מחזקת ש'באבא שלום' ו'אוגוסט אלבז' הם אותו אדם, ומעמד הנתין הספרדי של סלומון מסביר את רישום אירן ב־BOE 204.",
     "status": "investigating",
     "confidence": "ok",
     "personIds": [
@@ -763,71 +763,81 @@
     ],
     "storySlugs": [],
     "evidenceFor": [
-      "BO 312 (14.10.1918, עמ׳ 951, צו וזירי 14.09.1918 בתוקף מ־7.9.1918 / א׳ תשרי תרע״ט) ו־BO 775 (17.08.1927): Salomon CHRIQUI מכהן בעשרת נכבדי ועד הקהילה היהודית של קזבלנקה לצד G. Zagury ויתר הנכבדים.",
-      "BO 843 (18.12.1928, עמ׳ 3230–3231, 309 D ו-310 D): זיהוי מלא של סלומון שריקי (נפ׳ 22.02.1928, שטר 05.03.1928, מולקיה 21.06.1913), יאמנה בת דוד יוסף (26.03.1867/1869), 10 הילדים (יחיא נ׳ 20.10.1890 ונישא 2/1917; אברהם נישא 5/1917; 6° Chalom רווק ללא 1905) והנכסים Baït Chriqui III/IV.",
+      "BO 545 (03.04.1923, בקשה 5715°) ו־BO 729 (1926): Salomon Sriqui מתועד כנתין ספרדי (sujet espagnol) שנישא ל־Yamna ben David Youssef כדת משה וישראל בקזבלנקה ב־15.09.1881 (כ״א באלול תרמ״א; ב־BO 729 נרשם 11.09.1881).",
+      "BO 312 (14.10.1918, עמ׳ 951), BO 658 (02.06.1925, עמ׳ 945, צו וזירי 15.04.1925) ו־BO 775 (17.08.1927): Salomon CHRIQUI מכהן ברציפות בעשרת נכבדי ועד הקהילה היהודית של קזבלנקה.",
+      "BO 841 (04.12.1928, בקשה 12667 C) ו־BO 843 (18.12.1928, עמ׳ 3230–3231, 309 D ו-310 D): זיהוי מלא של סלומון שריקי (נפ׳ 22.02.1928 / א׳ באדר תרפ״ח, שטר 05.03.1928, מולקיה 1913/1914), יאמנה בת דוד יוסף (26.03.1867/1869), 10 הילדים (יחיא נ׳ 20.10.1890 ונישא 2/1917; אברהם נישא 5/1917; 6° Chalom רווק ללא 1905) והנכסים Baït Chriqui / III / IV.",
       "BO 1007 (1932), BO 1112 (1934) ו־L'Union Marocaine (18.02.1932): אברהם בן שלמה שריקי (Abraham S. Chriqui) יורש את מושב אביו בוועד הקהילה לצד Y. Zagury.",
-      "בן־מסיק מאמת את אחי שלום: Yahia S. Chriqui (נפ׳ 26.05.1951, גיל 61) ו-Hanna Zagury Chriqui (נפ׳ 16.11.1952, בחלקת Yahia Zagury B-L1T24).",
+      "בן־מסיק מאמת חזותית (18.12.2026): Yahia S. Chriqui (נפ׳ 26.05.1951, גיל 61, E-L3T40) ו-Hanna Zagury Chriqui (נפ׳ 16.11.1952, L-L13T13 — כיתוב עברי 'חנה אשת [...] אברהם שריקי [...] זגורי'; תיקון מ-B-L1T24).",
       "עדות קלריס (16.12.2026) כי אבי סולטנה כונה 'באבא שלום' והתאום שנולד בדצמבר 1948 נקרא אוגוסט (Auguste) — ככל הנראה על שמו."
     ],
     "evidenceAgainst": [
-      "בסבב הדפדפן החי (16.12.2026): Baït Chriqui I–II, 311 D (BO 844) ושם אביו של סלומון לא אותרו ב-Haqia/SGG; עץ mumublan ב-Geneanet נשלל כערבוב; תוצאות Auguste Elbaz ב-Geneanet הן מאלג׳יריה; עיתונות 1928 ב-Gallica אינה סרוקה (Le Petit Marocain מ־1934, La Vigie מ־1934, L'Écho מ־1933)."
+      "בסבב הדפדפן החי (16.12.2026): Baït Chriqui I–II, 311 D (BO 844) ושם אביו של סלומון לא אותרו ב-Haqia/SGG; עץ mumublan ב-Geneanet נשלל כערבוב; תוצאות Auguste Elbaz ב-Geneanet הן מאלג׳יריה; עיתונות 1928 ב-Gallica אינה סרוקה."
     ],
     "sourceIds": [
       "src-chriqui-clarisse-testimony-2026",
       "src-chriqui-clarisse-baba-shalom-twins-2026",
       "src-chriqui-tombstone-tirat-carmel-2026",
       "src-bo-morocco-salomon-chriqui-1918-1928",
+      "src-bo-545-729-841-658-sriqui",
       "src-bo-lunion-abraham-chriqui-1932-1934",
       "src-ben-msik-elbaz-chriqui-2026",
+      "src-ben-msik-chriqui-visual-v2-2026",
       "src-chriqui-browser-followup-dec2026",
-      "src-geneanet-ludobonnan-chriqui-2026"
+      "src-geneanet-ludobonnan-chriqui-2026",
+      "src-gemini-shlomo-chriqui-2026"
     ],
     "nextSteps": [
-      "הזמנת תעודת הלידה של Irene Chriqui Elbaz ממדריד לחשיפת שמות ארבעת הסבים (אימות סופי של 'באבא שלום' / אוגוסט אלבז)."
+      "הזמנת תעודת הלידה של Irene Chriqui Elbaz ממדריד (Registro Civil Central) לחשיפת שמות ארבעת הסבים (אימות סופי של 'באבא שלום' / אוגוסט אלבז).",
+      "בדיקת תיקי הקונסוליה הספרדית בקזבלנקה בארכיון AGA (אלקלה דה אנארס) עבור Salomon Sriqui (sujet espagnol)."
     ],
     "createdAt": "2026-12-16",
-    "updatedAt": "2026-12-16"
+    "updatedAt": "2026-12-18"
   },
   {
     "id": "asm-chriqui-004",
-    "title": "איתור שם אביו של שלמה (Salomon) שריקי, מצבתו (1928) ומודעת האבל של יאמנה (1945) בקזבלנקה",
-    "statement": "טרם אותרו שם אביו של שלמה שריקי (יליד ~1855 לפי עץ ludobonnan ב-Geneanet, נפטר 22.02.1928 בקזבלנקה) ומיקום מצבתו מ-1928. עץ ludobonnan מציין כי אשתו יאמנה בת דוד יוסף נפטרה בקזבלנקה ב-1945 — שנה המכוסה במלואה בעיתוני Gallica — וכן קיימים 3 אזכורי OCR ב-L'Avenir Illustré (1927–1928) ומועמד בבן־מסיק לאח יהודה (08.06.1949).",
+    "title": "איתור שם אביו של שלמה (Salomon) שריקי, מצבתו (1928) ומעקב ילדיו בקזבלנקה",
+    "statement": "טרם אותרו שם אביו של שלמה שריקי (יליד ~1853–1861 לפי נישואי 1881, נפטר 22.02.1928 / א׳ באדר תרפ״ח בקזבלנקה) ומיקום מצבתו מ-1928 (ככל הנראה בבית העלמין הישן rue Krantz). גילוי מעמדו כנתין ספרדי (sujet espagnol, BO 545) וקשר BO 255 (héritiers David Sriqui מרבאט ו-Abraham Sriqui מקזבלנקה, 1917) פותחים מסלול קונסולרי בארכיון AGA בספרד. בדיקה חזותית של 10 מצבות בבן־מסיק (18.12.2026) שללה הופעת 'בן/בת שלמה' על האבנים, תיקנה את חלקת יהודה שריקי (O-L3T40) ואת חלקת חנה זגורי (L-L13T13), וזיהתה בסבירות גבוהה את הבת אסתר ברדוגו (L-L3T23).",
     "status": "investigating",
     "confidence": "lead",
     "personIds": [
       "shlomo-salomon-chriqui",
       "yamna-bent-david-youssef",
+      "esther-chriqui-casablanca",
       "judah-chriqui-casablanca"
     ],
     "storySlugs": [],
     "evidenceFor": [
-      "עץ ludobonnan ב-Geneanet (929 נפשות, עודכן 10.08.2026) מתעד את אותו הזוג בדיוק (Salomon CHRIQUI ~1855–1927 ו-Yamna BEN DAVID YOUSSEF ~1865–1945).",
-      "3 אזכורי OCR ב-L'Avenir Illustré (NLI): 20.05.1927 (article/20), 13.07.1928 (article/18) ו-19.10.1928 (article/12).",
-      "בבן־מסיק תועד CHRIQUI Judah, נפטר 08.06.1949 (י״א בסיוון ה׳תש״ט, מיקום M-L7T37) — מועמד לאח יהודה.",
-      "מודעת אבל רשמית ב-Le Petit Marocain (10.12.1945, עמ׳ 2, Gallica ark:/12148/bpt6k46916070): 'Veuve Salomon CHRIQUI née Ben David Yousset' נפטרה 10.12.1945 בגיל 80, 14 rue du Commandant Cottenest — מאמת את שנת 1945 ומתקן את תאריך העץ (19.12) ל-10.12; אבלים כוללים Chaloum Chriqui ומשפחת Elbaz.",
-      "L'Union Marocaine 31.03.1938 (NLI, אומת מצילום): Rachel Chriqui בת 'Mme Veuve Salomon Chriqui, l'ancien trésorier de notre Communauté' התארסה ל-Salomon Horbann — סלומון היה גזבר הקהילה.",
-      "L'Avenir Illustré נקרא חזותית: תרומת Salomon Chriqui 500 frs ל-Keren Hayesod (20.05.1927); 'les fils de feu S. Chriqui' תרמו פרס (19.10.1928)."
+      "עץ ludobonnan ב-Geneanet (929 נפשות, עודכן 10.08.2026) מתעד את הזוג (Salomon CHRIQUI ~1855–1927 ו-Yamna BEN DAVID YOUSSEF ~1865–1945) ורושם אב בשם Abraham Chriqui (מקור Geni בלבד, ללא מקור ראשוני).",
+      "מודעת אבל רשמית ב-Le Petit Marocain (10.12.1945, עמ׳ 2, Gallica ark:/12148/bpt6k46916070): 'Veuve Salomon CHRIQUI née Ben David Yousset' נפטרה 10.12.1945 בגיל 80, 14 rue du Commandant Cottenest — מאמת את 1945; אבלים כוללים Chaloum Chriqui, J. Berdougou, D. Dahan, S. Harbonne, ומשפחות Zagury, Bénazéraf, Elbaz, Fhima ו-Chriqui מרבאט.",
+      "L'Union Marocaine 31.03.1938 (NLI): אירוסי Rachel Chriqui ל-Salomon Horbann; 24.01.1935: נישואי Josué Chriqui; 30.04.1934: עסקת Eliezer S. Chriqui ו-Iahia S. Chriqui; L'Avenir Illustré 07.08.1930: Josué Chriqui משלם שקל.",
+      "דוח המצבות המאומת חזותית בבן־מסיק (18.12.2026): אסתר ברדוגו לבית שריקי (1904–24.08.1962, L-L3T23, prob), יהודה שריקי (נפ׳ 08.06.1949, O-L3T40, שחוק ללא 'בן שלמה' קריא), ואסתר שאבבא פחימא (25.03.1905–17.03.1997, M-L5T16, lead).",
+      "BO 255 (1917): בעלות משותפת ברבאט של héritiers David Sriqui מרבאט ו-Abraham Sriqui מקזבלנקה."
     ],
     "evidenceAgainst": [
-      "שלושת היומונים הצרפתיים ב-Gallica אינם מכסים את פברואר–אפריל 1928, ו-L'Avenir Illustré החזיר 0 תוצאות OCR בטווח פברואר–מאי 1928; סלומון שריקי לא נמצא באינדקס בן־מסיק (נדרשת בדיקת El Hank או מיקרופילם BnF/BNRM).",
-      "אין הספד לסלומון במדורי Chronique Locale/Nécrologie של L'Avenir Illustré, 29.02–30.04.1928 (בדיקה חזותית 16.12.2026); שם אביו ומצבתו עדיין לא אותרו. בעץ ludobonnan אביו רשום Abraham Chriqui (מקור Geni בלבד, ללא מקור ראשוני) ושנת פטירתו 1927 סותרת את 22.02.1928."
+      "בבדיקה חזותית של כל 10 מצבות שריקי בבן־מסיק (18.12.2026), באף מצבה לא נמצא הכיתוב 'בן שלמה' או 'בת שלמה'.",
+      "שלושת היומונים הצרפתיים ב-Gallica אינם מכסים את פברואר–אפריל 1928, ו-L'Avenir Illustré (פברואר–אפריל 1928) נבדק חזותית ללא הספד לסלומון; סלומון שריקי לא נמצא באינדקס בן־מסיק (נקבר ככל הנראה ב-rue Krantz).",
+      "המקור היחיד לשם האב Abraham Chriqui הוא עץ ludobonnan (הנשען על Geni), ללא צילום מסמך ראשוני."
     ],
     "sourceIds": [
       "src-geneanet-ludobonnan-chriqui-2026",
       "src-lavenir-illustre-1927-1928-chriqui-ocr",
       "src-salomon-chriqui-1928-press-audit",
       "src-ben-msik-elbaz-chriqui-2026",
+      "src-ben-msik-chriqui-visual-v2-2026",
       "src-gallica-yamna-chalom-elbaz-1945-1953",
       "src-nli-lavenir-visual-1927-1939",
-      "src-haqia-geneanet-insee-scan-dec2026"
+      "src-nli-gallica-chriqui-children-1930-1941",
+      "src-bo-545-729-841-658-sriqui",
+      "src-gemini-shlomo-chriqui-2026"
     ],
     "nextSteps": [
-      "בדיקה חזותית של שתי מצבות בבן־מסיק: Hanna Chriqui née Zagury (B-L1T24) ו-Judah Chriqui (08.06.1949, M-L7T37 — האם נכתב 'בן שלמה').",
-      "פנייה ל-Ludovic BONNAN (ludobonnan) ב-Geneanet לאיתור שם אביו של שלמה שריקי.",
-      "הזמנת סריקת מיקרופילם מ-BnF/BNRM ל-La Vigie marocaine ו-Le Petit Marocain לתאריכים 23–29 בפברואר 1928 (רק אם תידרש מודעת האבל של 1928)."
+      "פנייה ל-AGA (אלקלה דה אנארס) לבדיקת פנקסי Matrícula de Españoles של קונסוליית ספרד בקזבלנקה (1880–1928) עבור Salomon Sriqui / Chriqui.",
+      "הורדה וקריאה ידנית של PDF ב-SGG: bo_729_fr.pdf, bo_463_fr.pdf, bo_795_fr.pdf (17.01.1928), bo_255_fr.pdf ו-bo_473_fr.pdf.",
+      "פנייה ל-CCIM (ccimsec@gmail.com) לבדיקת פנקסי rue Krantz לפברואר 1928 ודצמבר 1945 ושטר הירושה מ-05.03.1928.",
+      "פנייה ל-Ludovic BONNAN (ludobonnan) ב-Geneanet לבירור מקור שם האב Abraham Chriqui, והשגת Généalo-J n° 135 (ענף Rebecca Chriqui)."
     ],
     "createdAt": "2026-12-16",
-    "updatedAt": "2026-12-16"
+    "updatedAt": "2026-12-18"
   },
   {
     "id": "asm-amzalag-002",

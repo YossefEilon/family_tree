@@ -1818,5 +1818,46 @@
       "research/assumptions.json",
       "research/changelog.json"
     ]
+  },
+  {
+    "id": "chg-2026-12-18-shlomo-chriqui-research-burials",
+    "date": "2026-12-18",
+    "type": "tree_update",
+    "title": "הטמעת דוח Gemini, סוכן הדפדפן ודוח המצבות החזותי עבור שלמה (סלומון) שריקי (sujet espagnol, נישואי 1881, תיקוני בן־מסיק)",
+    "summary": "שולבו ממצאי שלושת דוחות המחקר על שלמה שריקי (1928): (1) BO 545 (1923) ו-BO 729 (1926) תיעדו כי Salomon Sriqui היה נתין ספרדי (sujet espagnol) שנישא ליאמנה בת דוד יוסף ב-15.09.1881 (כ״א באלול תרמ״א); (2) BO 658 (1925) ו-BO 841 (04.12.1928) הרחיבו את תיעוד הוועד והנכסים; (3) תאריך הפטירה 22.02.1928 אומת לא׳ באדר ה׳תרפ״ח; (4) דוח המצבות החזותי בבן־מסיק תיקן את חלקת חנה זגורי ל-L-L13T13 (מ-B-L1T24) ואת חלקת יהודה ל-O-L3T40 (מ-M-L7T37), זיהה את הבת אסתר ברדוגו (L-L3T23, prob), ושלל כיתוב 'בן/בת שלמה' על כל 10 המצבות; (5) חולצו 3 תמונות מצבות ל-public/assets/tombstones/, עודכנו כרוניקת אמזלג–שריקי והוגשו בקשות ChangeRequests (כולל תאריכי נישואין, קבורה ותמונות מצבה).",
+    "personIds": [
+      "shlomo-salomon-chriqui",
+      "yamna-bent-david-youssef",
+      "yahya-chriqui-1890",
+      "abraham-chriqui-casablanca",
+      "josue-chriqui-casablanca",
+      "esther-chriqui-casablanca",
+      "judah-chriqui-casablanca",
+      "eliezer-chriqui-casablanca",
+      "rachel-chriqui-casablanca"
+    ],
+    "storySlugs": [],
+    "assumptionIds": [
+      "asm-chriqui-003",
+      "asm-chriqui-004"
+    ],
+    "sourceIds": [
+      "src-gemini-shlomo-chriqui-2026",
+      "src-ben-msik-chriqui-visual-v2-2026",
+      "src-bo-545-729-841-658-sriqui",
+      "src-nli-gallica-chriqui-children-1930-1941"
+    ],
+    "affectedFiles": [
+      "public/assets/tombstones/yahia-s-chriqui-ben-msik.jpg",
+      "public/assets/tombstones/esther-berdugo-chriqui-ben-msik.jpg",
+      "public/assets/tombstones/judah-chriqui-ben-msik.jpg",
+      "research/dossiers/shlomo-salomon-chriqui-deep-research.md",
+      "research/dossiers/chriqui-elbaz-casablanca.md",
+      "research/sources.json",
+      "research/assumptions.json",
+      "research/changelog.json",
+      "lib/stories-data.ts",
+      "lib/stories-data-en.ts"
+    ]
   }
 ]
