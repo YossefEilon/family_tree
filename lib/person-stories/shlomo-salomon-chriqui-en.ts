@@ -108,7 +108,7 @@ export const shlomoSalomonChriquiStoryEn: PersonStoryData = {
       },
     ],
     footnote:
-      "All Hebrew and Gregorian dates in this biography were programmatically verified, and the original archival scans can be inspected in the 'Archival Documents' tab.",
+      "All Hebrew and Gregorian dates in this biography were programmatically verified, and the original archival scans can be inspected in the 'Archival Documents' section.",
   },
   timeline: {
     heading: "Verified Timeline",

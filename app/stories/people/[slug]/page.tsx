@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { buildPersonStoryMetadata } from "@/lib/og-metadata";
 import { getAllPersonStorySlugs, getPersonStoryCatalogBySlug } from "@/lib/person-stories";
+import { usesPersonMonograph } from "../monograph/helpers";
+import PersonMonographView from "../monograph/person-monograph-view";
 import PersonStoryClient from "./person-story-client";
 
 interface PersonStoryPageProps {
@@ -24,5 +26,9 @@ export default async function PersonStoryPage({ params }: PersonStoryPageProps) 
     notFound();
   }
 
-  return <PersonStoryClient slug={slug} />;
+  return usesPersonMonograph(slug) ? (
+    <PersonMonographView slug={slug} />
+  ) : (
+    <PersonStoryClient slug={slug} />
+  );
 }
