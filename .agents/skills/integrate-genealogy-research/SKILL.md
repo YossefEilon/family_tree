@@ -61,6 +61,7 @@ When tree biographical details, dates, burial places, or relationships should be
 1. **Never overwrite `Nodes` or `Links` directly** (do not `POST` `save_graph` or `{ nodes, links }`). All changes must go through the **`ChangeRequests`** tab for admin review.
 2. Fetch the live bundle (`{ nodes, links, changeRequests }`) from `GOOGLE_SHEETS_API_URL` (read-only) to verify exact `targetId`s and avoid duplicate pending requests, and save a timestamped snapshot JSON to the conversation scratch folder.
 3. Build a `ChangeRequest` (`status: "pending"`, `action: "update_person"` / `"create_person"` / `"add_relationship"`, `payload.patch` containing only the new/updated fields) validated against `changeRequestSchema` (`lib/changes.ts`) and serialized with `serializeChangeRequestForSheet` (`lib/google-sheet.ts`).
+   - **Tombstone Photos Rule**: NEVER set `patch.profileImageUrl` to a tombstone photo (`profileImageUrl` is strictly for human portraits). Instead, save tombstone images under `public/assets/tombstones/` and register them in `STANDALONE_TOMBSTONE_PHOTOS` in `lib/person-stories/index.ts` (or `catalog.tombstonePhoto`) so they render next to `burialPlace` via `getPersonTombstonePhoto(person.id)`.
 4. `POST` `{ type: "submit_change_request", request }` to `GOOGLE_SHEETS_API_URL` for each change and confirm HTTP `200` with `{"ok":true}`.
 
 ### 6. BiDi, Mobile & UI Guardrails (Preventing Regressions in New Stories)

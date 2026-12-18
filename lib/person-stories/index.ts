@@ -491,9 +491,53 @@ export const STANDALONE_TOMBSTONE_PHOTOS: Record<string, PersonTombstonePhoto> =
       he: "מצבת פרלה אמזלג בת סולטנה ושלום ז״ל בבית העלמין טירת הכרמל",
       en: "Tombstone of Perla Amzallag daughter of Sultana and Shalom z\"l at Tirat Carmel Cemetery",
     },
+      caption: {
+        he: "בית העלמין טירת הכרמל — גוש רימון א, חלקה 1, שורה 25, מקום 14 · ״כֻּלָּךְ יָפָה רַעְיָתִי וּמוּם אֵין בָּךְ (שיר השירים ד׳, ז׳) · פ״נ אמנו, אחותנו וסבתנו היקרה והאהובה פרלה אמזלג בת סולטנה ושלום ז״ל · נפטרה כ״ו בניסן תשפ״ו · 20.10.1930 – 13.04.2026״",
+        en: "Tirat Carmel Cemetery — Block Rimon A, Plot 1, Row 25, Spot 14 · \"Perla Amzallag · daughter of Sultana and Shalom z\"l · Passed away 26 Nisan 5786 · 20.10.1930 – 13.04.2026\"",
+      },
+    },
+  "cf6e826d-f0e7-4800-8323-ab91c8178881": {
+    src: "/assets/tombstones/shalom-chriqui-tirat-carmel.jpg",
+    alt: {
+      he: "מצבת שלום בן שלמה שריקי ז״ל בבית העלמין טירת הכרמל",
+      en: "Tombstone of Shalom son of Shlomo Chriqui z\"l at Tirat Carmel Cemetery",
+    },
     caption: {
-      he: "בית העלמין טירת הכרמל — גוש רימון א, חלקה 1, שורה 25, מקום 14 · ״כֻּלָּךְ יָפָה רַעְיָתִי וּמוּם אֵין בָּךְ (שיר השירים ד׳, ז׳) · פ״נ אמנו, אחותנו וסבתנו היקרה והאהובה פרלה אמזלג בת סולטנה ושלום ז״ל · נפטרה כ״ו בניסן תשפ״ו · 20.10.1930 – 13.04.2026״",
-      en: "Tirat Carmel Cemetery — Block Rimon A, Plot 1, Row 25, Spot 14 · \"Perla Amzallag · daughter of Sultana and Shalom z\"l · Passed away 26 Nisan 5786 · 20.10.1930 – 13.04.2026\"",
+      he: "בית העלמין טירת הכרמל — גוש תמר א׳, חלקה 1, שורה 13, מקום 17 · ״פ״נ אבינו וסבנו היקר הצדיק והחסיד שלום בן שלמה שריקי · נפ׳ ב׳ אב התשכ״ח · בן 68 לחייו · ת נ צ ב ״ ה · CHRIQI CHALOM״ (27.07.1968)",
+      en: "Tirat Carmel Cemetery — Block Tamar A, Plot 1, Row 13, Spot 17 · \"Shalom son of Shlomo Chriqui · Passed away 2 Av 5728 · Aged 68 · CHRIQI CHALOM\" (July 27, 1968)",
+    },
+  },
+  "yahya-chriqui-1890": {
+    src: "/assets/tombstones/yahia-s-chriqui-ben-msik.jpg",
+    alt: {
+      he: "מצבת יחיא ש. שריקי בבית העלמין בן־מסיק בקזבלנקה",
+      en: "Tombstone of Yahia S. Chriqui at Ben M'Sik Cemetery in Casablanca",
+    },
+    caption: {
+      he: "בית העלמין בן־מסיק, קזבלנקה — Carré 5 (E), שורה 3, קבר 40 (E-L3T40) · ״מצבת קבורת הזקן הכשר יחיא שריקי נלב״ע יום א׳ בש׳ כ״א לחו׳ אייר ימי חייו כששים שנה 5711 · YAHIA S. CHRIQUI · Décédé le 26 Mai 1951 à l'âge de 61 ans״",
+      en: "Ben M'Sik Cemetery, Casablanca — Carré 5 (E), Row 3, Grave 40 (E-L3T40) · \"YAHIA S. CHRIQUI · Passed away 21 Iyar 5711 / May 26, 1951, aged 61\"",
+    },
+  },
+  "esther-chriqui-casablanca": {
+    src: "/assets/tombstones/esther-berdugo-chriqui-ben-msik.jpg",
+    alt: {
+      he: "מצבת אסתר ברדוגו לבית שריקי (זיהוי בסבירות גבוהה) בבית העלמין בן־מסיק בקזבלנקה",
+      en: "Tombstone of Esther Berdugo née Chriqui (probable identification) at Ben M'Sik Cemetery in Casablanca",
+    },
+    caption: {
+      he: "בית העלמין בן־מסיק, קזבלנקה — Carré 7 (L), שורה 3, קבר 23 (L-L3T23) · זיהוי בסבירות גבוהה (prob, ללא ״בת שלמה״ על האבן): ״אסתר בירדוגו 24 אב 5722 · ESTHER BERDUGO NEE CHRIQUI 1904 - 24.8.62״",
+      en: "Ben M'Sik Cemetery, Casablanca — Carré 7 (L), Row 3, Grave 23 (L-L3T23) · Probable ID (prob, no patronymic on stone): \"ESTHER BERDUGO NEE CHRIQUI 1904 - 24.8.62 (24 Av 5722)\"",
+    },
+  },
+  "judah-chriqui-casablanca": {
+    src: "/assets/tombstones/judah-chriqui-ben-msik.jpg",
+    alt: {
+      he: "מצבת יהודה שריקי (מועמד קצה חוט) בבית העלמין בן־מסיק בקזבלנקה",
+      en: "Tombstone of Judah Chriqui (lead candidate) at Ben M'Sik Cemetery in Casablanca",
+    },
+    caption: {
+      he: "בית העלמין בן־מסיק, קזבלנקה — Carré 3 (O), שורה 3, קבר 40 (O-L3T40) · מועמד קצה חוט (lead, אבן מכוסה חזזיות ללא ״בן שלמה״ קריא): ״JUDAH CHRIQUI · D. le 8 Juin 19[49] (י״א בסיוון תש״ט) à l'âge de [29/39?] ans״",
+      en: "Ben M'Sik Cemetery, Casablanca — Carré 3 (O), Row 3, Grave 40 (O-L3T40) · Lead candidate (no legible patronymic): \"JUDAH CHRIQUI · Died June 8, 1949 (11 Sivan 5709), aged [29/39?]\"",
     },
   },
 };
