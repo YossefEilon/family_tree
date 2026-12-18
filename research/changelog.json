@@ -1950,5 +1950,37 @@
       "app/stories/amzalag/memorial-sanctuary.tsx",
       "research/changelog.json"
     ]
+  },
+  {
+    "id": "chg-2026-12-18-yaakov-miriam-twins-research",
+    "date": "2026-12-18",
+    "type": "tree_update",
+    "title": "שילוב מחקר העומק, סריקת הדפדפן ועדות המשפחה על התאומות לבית יעקב ומרים אלבז",
+    "summary": "שולבו עדות משפחתית ישירה מדרגה ראשונה (כי שתי הבנות היו תאומות ונפטרו בסמוך ללידה — asm-elbaz-017), דוח סוכן הדפדפן החי (Gravez, ח״ק חיפה kdh.org.il, BillionGraves, JPress) ודוח המחקר המעמיק מ-Google Docs: תיעוד פער הכיסוי של בית העלמין קריית אתא, סמכות ח״ק חיפה על קבורת נפלים/תינוקות בקריית אתא, פסיקת בג״ץ 7895/18, שלילת כפילי שם ותיקון טעות הקטלוג ב-BillionGraves למצבת יעקב אלבז (124084991), וגיבוש מתווה מנהלי (asm-elbaz-018). עודכנה כרוניקת אלבז והוגשו בקשות ChangeRequests לעדכון isAlive=false ו-lifeStory של שתי התאומות ולתאריך הפטירה של מרים.",
+    "personIds": [
+      "bb5f2d9c-5a60-4bac-a1d6-b7dac0ef6264",
+      "44a62f64-cfdb-40c9-96fa-638827c45055",
+      "1783884446224",
+      "1783974161539"
+    ],
+    "storySlugs": [],
+    "assumptionIds": [
+      "asm-elbaz-017",
+      "asm-elbaz-018"
+    ],
+    "sourceIds": [
+      "src-yaakov-miriam-twins-family-testimony-2026",
+      "src-yaakov-miriam-twins-gdocs-deep-report-2026",
+      "src-yaakov-miriam-twins-browser-agent-2026"
+    ],
+    "affectedFiles": [
+      "research/dossiers/yaakov-miriam-elbaz-twins-deep-research.md",
+      "research/dossiers/elbaz-aflou-ghardaia.md",
+      "research/sources.json",
+      "research/assumptions.json",
+      "research/changelog.json",
+      "lib/stories-data.ts",
+      "lib/stories-data-en.ts"
+    ]
   }
 ]

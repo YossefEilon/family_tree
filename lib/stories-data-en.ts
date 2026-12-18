@@ -294,12 +294,12 @@ export const initialStoriesDataEn: StoriesData = {
       branch: "Reunion of the Branches in Israel",
       desc: "In 1957 the Elbaz and Partouche families from Aflou settled in Kiryat Ata, where cousins Yaakov and Miriam Elbaz married. At Ponevezh Cemetery in Bnei Brak rest Rabbi Ben-Zion and Nedjma Elbaz beside their son Rabbi Elazar Elbaz zt\"l, Chief Rabbi of Giv'at Shmuel, and Grandfather Yosef Amzallag rests in Tirat Carmel.",
       figures: [
-        "Mordechai & Levana Elbaz, Yaakov & Miriam Elbaz, Anna Partouche & two infant daughters (Kiryat Ata)",
+        "Mordechai & Levana Elbaz, Yaakov & Miriam Elbaz, Anna Partouche & twin infant daughters (Kiryat Ata)",
         "Rabbi Ben-Zion & Nedjma Elbaz, Rabbi Elazar Elbaz (Ponevezh Cemetery, Bnei Brak)",
         "Yosef Amzallag (Tirat Carmel)",
         "Yitzhak & Livnat Eilon and their family",
       ],
-      memorial: "Cemeteries: Kiryat Ata (Mordechai, Levana, Yaakov, Miriam, Anna Elbaz & two infant daughters) · Ponevezh Bnei Brak (Rabbi Ben-Zion, Nedjma & Rabbi Elazar Elbaz) · Tirat Carmel (Yosef Amzallag: Block Tamar B, Sec 3, Row 17, Plot 10).",
+      memorial: "Cemeteries: Kiryat Ata (Mordechai, Levana, Yaakov, Miriam, Anna Elbaz & twin infant daughters) · Ponevezh Bnei Brak (Rabbi Ben-Zion, Nedjma & Rabbi Elazar Elbaz) · Tirat Carmel (Yosef Amzallag: Block Tamar B, Sec 3, Row 17, Plot 10).",
     },
   ],
   nameChains: {
@@ -487,7 +487,7 @@ export const initialStoriesDataEn: StoriesData = {
       dates: "28 Tevet 5706 (Jan 1, 1946) – 14 Shevat 5745 (Feb 5, 1985)",
       burial: "Kiryat Ata Cemetery",
       bio: "Son of Mordechai and Levana Elbaz. Made Aliyah from Algeria at age 12 (1958) to Kiryat Ata, and married his first cousin Miriam Elbaz (daughter of his uncle Rabbi Ben-Zion). Passed away young in 1985; his name is carried by seven grandchildren and great-grandchildren.",
-      rel: "Parents: Mordechai & Levana Elbaz · Siblings: Mas'oud, Simcha, Esther, Yosef, Eli, Dina · Wife: Miriam Elbaz · Children: Livnat Eilon, Mordechai, Ben-Zion (Bentzi), Yardena Davidesco & two infant daughters",
+      rel: "Parents: Mordechai & Levana Elbaz · Siblings: Mas'oud, Simcha, Esther, Yosef, Eli, Dina · Wife: Miriam Elbaz · Children: Livnat Eilon, Mordechai, Ben-Zion (Bentzi), Yardena Davidesco & twin infant daughters",
     },
     {
       key: "miriam",
@@ -497,7 +497,7 @@ export const initialStoriesDataEn: StoriesData = {
       dates: "Aflou, Algeria – 5769 (2009)",
       burial: "Kiryat Ata Cemetery",
       bio: "Daughter of Rabbi Ben-Zion and Nedjma Elbaz, sister of Eliyahu hy\"d, Rabbi Elazar, Louise (Saada), and Gabi. Married her cousin Yaakov Elbaz in Kiryat Ata and passed away in 2009. Four great-granddaughters are named after her.",
-      rel: "Parents: Rabbi Ben-Zion & Nedjma Elbaz · Siblings: Eliyahu hy\"d, Rabbi Elazar, Louise (Saada) & Gabi Sellam · Husband: Yaakov Elbaz · Children: Livnat Eilon, Mordechai, Bentzi, Yardena & two infant daughters",
+      rel: "Parents: Rabbi Ben-Zion & Nedjma Elbaz · Siblings: Eliyahu hy\"d, Rabbi Elazar, Louise (Saada) & Gabi Sellam · Husband: Yaakov Elbaz · Children: Livnat Eilon, Mordechai, Bentzi, Yardena & twin infant daughters",
     },
     {
       key: "yosef_am",

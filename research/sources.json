@@ -2216,5 +2216,56 @@
     "storySlugs": [],
     "notes": "L'Avenir Illustré 07.08.1930 (art. 13): Josué Chriqui משלם השקל הציוני; L'Union Marocaine 30.04.1934: Eliezer S. Chriqui מכר חנות ב-2 rue de l'Horloge ל-Iahia S. Chriqui; 24.01.1935: נישואי Josué Chriqui אחי Abraham; 31.03.1938: אירוסי Rachel Chriqui ל-Salomon Horbann; La Vigie marocaine 01.01.1941: מכירה שיפוטית של Fondouk Salomon Chriqui (4516 C), Dar Chriqui (4515 C) ו-Baït Chriqui V (11374 C).",
     "tags": ["chriqui", "casablanca", "nli", "gallica", "primary-source"]
+  },
+  {
+    "id": "src-yaakov-miriam-twins-family-testimony-2026",
+    "title": "עדות משפחתית ישירה — התאומות של יעקב ומרים אלבז נפטרו בסמוך ללידה (18.12.2026)",
+    "kind": "oral_history",
+    "archive": "עדות משפחה ישירה מדרגה ראשונה (משפחת אילון–אלבז)",
+    "date": "2026-12-18",
+    "personIds": [
+      "bb5f2d9c-5a60-4bac-a1d6-b7dac0ef6264",
+      "44a62f64-cfdb-40c9-96fa-638827c45055",
+      "1783884446224",
+      "1783974161539"
+    ],
+    "storySlugs": [],
+    "notes": "עדות ישירה של המשתמש (18.12.2026) המאמתת כי שתי הבנות שנולדו למרים וליעקב אלבז ונפטרו בינקותן היו תאומות שנפטרו בסמוך ללידה.",
+    "tags": ["elbaz", "twins", "family-testimony", "kiryat-ata"]
+  },
+  {
+    "id": "src-yaakov-miriam-twins-gdocs-deep-report-2026",
+    "title": "דוח מחקר עומק (Google Doc) — התאומות לבית יעקב ומרים אלבז (~1958–1985)",
+    "kind": "other",
+    "archive": "Google Docs / Deep Research",
+    "date": "2026-12-18",
+    "url": "https://docs.google.com/document/d/1d_HwctiUH4kf4kaW-UyCHm7VO4pU94_PruFy0S37ABE/edit",
+    "personIds": [
+      "bb5f2d9c-5a60-4bac-a1d6-b7dac0ef6264",
+      "44a62f64-cfdb-40c9-96fa-638827c45055",
+      "1783884446224",
+      "1783974161539"
+    ],
+    "storySlugs": [],
+    "notes": "דוח מחקר מעמיק: אימות אריתמטי ליעקב (23.01.1936–05.02.1985) ולמרים (נפ׳ 18.07.2009), סמכות ח״ק חיפה (kdh.org.il) על קבורת נפלים ותינוקות בקריית אתא, בג״ץ 7895/18 (סגולה פ״ת), נהלי רשות האוכלוסין (2.17.0001, 2.16.0001, 2.15.0001), שמירת סיכום מחלה 100 שנה (תקנות בריאות העם תשל״ז-1976), רמז balouka.net IND=5881, ושלילת כפילי שם.",
+    "tags": ["elbaz", "twins", "deep-research", "gdocs", "israel-archives"]
+  },
+  {
+    "id": "src-yaakov-miriam-twins-browser-agent-2026",
+    "title": "דוח סוכן דפדפן חי — Gravez, ח״ק חיפה (kdh.org.il), BillionGraves ו־JPress (18.12.2026)",
+    "kind": "archive_record",
+    "archive": "Gravez · ח״ק חיפה (kdh.org.il) · BillionGraves · NLI JPress",
+    "date": "2026-12-18",
+    "url": "https://kdh.org.il/niftarim-murchav-serch/search-results-deceased-murchav/?gender=%D7%A0&last_name=%D7%90%D7%9C%D7%91%D7%96&father_name=%D7%99%D7%A2%D7%A7%D7%91",
+    "personIds": [
+      "bb5f2d9c-5a60-4bac-a1d6-b7dac0ef6264",
+      "44a62f64-cfdb-40c9-96fa-638827c45055",
+      "1783974161539",
+      "5f2fbe9d-b876-419a-b0f3-2ae43feee45e",
+      "6c12f382-0eb8-4ae9-99e7-95f30f3c4a3e"
+    ],
+    "storySlugs": [],
+    "notes": "סריקה חיה (18.12.2026): 0 התאמות לתאומות ב-Gravez (32 אלבז+יעקב, קריית אתא אינה מכוסה), ח״ק חיפה kdh.org.il (29 נקבה אלבז, 2 בת יעקב מבוגרות; גם מרדכי 1971 ולבנה 1972 חסרים), BillionGraves (מצבת האב יעקב 124084991 עם טעות קטלוג 'Netanya Old Cemetery' ו-06.02.1985 במקום סגולה פ״ת 05.02.1985; נחלת ראשונים וארץ החיים 0 תינוקות), ו-JPress (שלילת הצפה 17.11.1959 בן מכלוף, מעריב 25.10.1982).",
+    "tags": ["elbaz", "twins", "browser-agent", "negative-search", "kiryat-ata", "gravez", "billiongraves", "jpress"]
   }
 ]
