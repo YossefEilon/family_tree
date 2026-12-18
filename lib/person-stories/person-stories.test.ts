@@ -17,7 +17,7 @@ import {
 describe("person-stories registry", () => {
   it("validates all registered stories (Hebrew required, English when present) against personStoryDataSchema", () => {
     const slugs = getAllPersonStorySlugs();
-    expect(slugs.length).toBeGreaterThanOrEqual(10);
+    expect(slugs.length).toBeGreaterThanOrEqual(11);
 
     for (const slug of slugs) {
       const he = getPersonStoryBySlug(slug, "he");
@@ -38,10 +38,22 @@ describe("person-stories registry", () => {
     expect(new Set(personIds).size).toBe(personIds.length);
   });
 
-  it("links every person story coverSrc to an existing public asset", () => {
+  it("links every person story coverSrc and archival asset to an existing public file", () => {
     for (const entry of PERSON_STORIES_CATALOG) {
       const diskPath = path.join(process.cwd(), "public", entry.coverSrc.replace(/^\//, ""));
       expect(fs.existsSync(diskPath)).toBe(true);
+
+      const he = getPersonStoryBySlug(entry.slug, "he")!;
+      for (const block of he.narrative.blocks) {
+        if (block.type === "photo") {
+          const photoPath = path.join(process.cwd(), "public", block.src.replace(/^\//, ""));
+          expect(fs.existsSync(photoPath)).toBe(true);
+        }
+      }
+      for (const doc of he.archivalDocuments?.items ?? []) {
+        const docPath = path.join(process.cwd(), "public", doc.src.replace(/^\//, ""));
+        expect(fs.existsSync(docPath)).toBe(true);
+      }
     }
   });
 
@@ -107,6 +119,12 @@ describe("person-stories registry", () => {
         hasEn: true,
         familyStoryId: "podlowski",
       },
+      {
+        personId: "shlomo-salomon-chriqui",
+        slug: "shlomo-salomon-chriqui",
+        hasEn: true,
+        familyStoryId: "amzalag",
+      },
     ];
 
     for (const c of cases) {
@@ -125,6 +143,12 @@ describe("person-stories registry", () => {
     // Secondary personId (Nina Sebban-Babi) resolves to the shared couple story
     expect(hasPersonFullStory("nina-zenou-sebban")).toBe(true);
     expect(getPersonStoryCatalogByPersonId("nina-zenou-sebban")?.slug).toBe("avraham-nina-zenou");
+
+    // Secondary personId (Yamna bent David Youssef) resolves to Shlomo (Salomon) Chriqui's story
+    expect(hasPersonFullStory("yamna-bent-david-youssef")).toBe(true);
+    expect(getPersonStoryCatalogByPersonId("yamna-bent-david-youssef")?.slug).toBe(
+      "shlomo-salomon-chriqui",
+    );
 
     expect(hasPersonFullStory("non-existent-id")).toBe(false);
     expect(getPersonStoryBySlug("unknown-slug", "he")).toBeNull();
@@ -149,6 +173,7 @@ describe("person-stories registry", () => {
       expect(en.findings.legend.length).toBe(he.findings.legend.length);
       expect(en.findings.rows.length).toBe(he.findings.rows.length);
       expect(en.deepDives.length).toBe(he.deepDives.length);
+      expect(en.archivalDocuments?.items.length ?? 0).toBe(he.archivalDocuments?.items.length ?? 0);
       expect(en.openQuestions.items.length).toBe(he.openQuestions.items.length);
       expect(en.openQuestions.nextSteps.length).toBe(he.openQuestions.nextSteps.length);
       expect(en.sources.items.length).toBe(he.sources.items.length);

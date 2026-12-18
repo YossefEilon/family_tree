@@ -13,7 +13,8 @@ personIds:
   - "yamna-bent-david-youssef"
   - "irene-chriqui-elbaz-1948"
   - "auguste-chriqui-1948"
-storySlugs: []
+storySlugs:
+  - "shlomo-salomon-chriqui"
 tags:
   - chriqui
   - elbaz

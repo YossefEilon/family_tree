@@ -1859,5 +1859,52 @@
       "lib/stories-data.ts",
       "lib/stories-data-en.ts"
     ]
+  },
+  {
+    "id": "chg-2026-12-18-shlomo-chriqui-story",
+    "date": "2026-12-18",
+    "type": "story_update",
+    "title": "פרסום סיפור החיים האישי של שלמה (סלומון) שריקי עם גלריית מסמכים ארכיוניים ותצלומים מקוריים",
+    "summary": "נוסף סיפור חיים דו-לשוני מלא (עברית ואנגלית) עבור שלמה (סלומון) שריקי (shlomo-salomon-chriqui) בערכת הצבעים cobalt ובשיוך משני גם ליאמנה בת דוד יוסף. שולבה תשתית גלריית מסמכים ארכיוניים ותצוגת הגדלה (Lightbox) עם 8 סריקות ותצלומים מקוריים (גלוית רחוב המלאח, Gallica 1941 ו-1945, ומצבות שלום, יחיא, חנה זגורי L-L13T13, אסתר ברדוגו ויהודה).",
+    "personIds": [
+      "shlomo-salomon-chriqui",
+      "yamna-bent-david-youssef",
+      "yahya-chriqui-1890",
+      "abraham-chriqui-casablanca",
+      "cf6e826d-f0e7-4800-8323-ab91c8178881",
+      "esther-chriqui-casablanca",
+      "judah-chriqui-casablanca"
+    ],
+    "storySlugs": [
+      "shlomo-salomon-chriqui"
+    ],
+    "assumptionIds": [
+      "asm-chriqui-003",
+      "asm-chriqui-004"
+    ],
+    "sourceIds": [
+      "src-bo-morocco-salomon-chriqui-1918-1928",
+      "src-bo-545-729-841-658-sriqui",
+      "src-gallica-yamna-chalom-elbaz-1945-1953",
+      "src-nli-gallica-chriqui-children-1930-1941",
+      "src-ben-msik-chriqui-visual-v2-2026"
+    ],
+    "affectedFiles": [
+      "lib/person-stories/types.ts",
+      "lib/person-stories/shlomo-salomon-chriqui.ts",
+      "lib/person-stories/shlomo-salomon-chriqui-en.ts",
+      "lib/person-stories/index.ts",
+      "lib/person-stories/person-stories.test.ts",
+      "app/stories/people/[slug]/person-story-client.tsx",
+      "app/globals.css",
+      "public/assets/person-stories/shlomo-salomon-chriqui/casablanca-mellah-hero.jpg",
+      "public/assets/person-stories/shlomo-salomon-chriqui/docs/casablanca-rue-du-mellah-postcard.jpg",
+      "public/assets/person-stories/shlomo-salomon-chriqui/docs/le-petit-marocain-1945-12-10-p2.jpg",
+      "public/assets/person-stories/shlomo-salomon-chriqui/docs/la-vigie-marocaine-1941-01-01-p4.jpg",
+      "public/assets/tombstones/hanna-chriqui-zagury-ben-msik.jpg",
+      "research/dossiers/shlomo-salomon-chriqui-deep-research.md",
+      "research/dossiers/chriqui-elbaz-casablanca.md",
+      "research/changelog.json"
+    ]
   }
 ]

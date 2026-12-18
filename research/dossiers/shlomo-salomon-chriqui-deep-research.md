@@ -14,7 +14,8 @@ personIds:
   - "eliezer-chriqui-casablanca"
   - "rebecca-chriqui-casablanca"
   - "rachel-chriqui-casablanca"
-storySlugs: []
+storySlugs:
+  - "shlomo-salomon-chriqui"
 tags:
   - chriqui
   - sriqui

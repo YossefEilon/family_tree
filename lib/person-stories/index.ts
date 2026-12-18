@@ -18,6 +18,8 @@ import { zalmanPudlowskiStoryHe } from "./zalman-pudlowski";
 import { zalmanPudlowskiStoryEn } from "./zalman-pudlowski-en";
 import { yosefElbazStoryHe } from "./yosef-elbaz";
 import { yosefElbazStoryEn } from "./yosef-elbaz-en";
+import { shlomoSalomonChriquiStoryHe } from "./shlomo-salomon-chriqui";
+import { shlomoSalomonChriquiStoryEn } from "./shlomo-salomon-chriqui-en";
 import type { PersonStoryCatalogEntry, PersonStoryData, PersonTombstonePhoto } from "./types";
 
 export * from "./types";
@@ -393,6 +395,40 @@ const PERSON_STORIES_REGISTRY: readonly RegisteredPersonStory[] = [
     stories: {
       he: hershMendelPudlowskiStoryHe,
       en: hershMendelPudlowskiStoryEn,
+    },
+  },
+  {
+    catalog: {
+      slug: shlomoSalomonChriquiStoryHe.slug,
+      personId: shlomoSalomonChriquiStoryHe.personId,
+      secondaryPersonIds: ["yamna-bent-david-youssef"],
+      theme: shlomoSalomonChriquiStoryHe.theme,
+      coverSrc: shlomoSalomonChriquiStoryHe.hero.imageSrc,
+      coverAlt: {
+        he: shlomoSalomonChriquiStoryHe.hero.imageAlt,
+        en: shlomoSalomonChriquiStoryEn.hero.imageAlt,
+      },
+      eyebrow: {
+        he: "~1855–1928 · קזבלנקה · ועד הקהילה",
+        en: "c. 1855–1928 · Casablanca · Community Committee",
+      },
+      title: {
+        he: shlomoSalomonChriquiStoryHe.hero.name,
+        en: shlomoSalomonChriquiStoryEn.hero.name,
+      },
+      subtitle: {
+        he: "נכבד וגזבר ועד הקהילה בקזבלנקה, נתין ספרדי, 10 ילדים ו־8 מסמכים ארכיוניים",
+        en: "Casablanca Community Notable & Treasurer, Spanish Subject, 10 Children & 8 Archival Scans",
+      },
+      metaChips: {
+        he: ["סיפור חיים מלא", "8 מסמכים מקוריים", "10 מקורות"],
+        en: ["Full Biography", "8 Archival Scans", "10 Sources"],
+      },
+      relatedFamilyStoryId: shlomoSalomonChriquiStoryHe.relatedFamilyStoryId,
+    },
+    stories: {
+      he: shlomoSalomonChriquiStoryHe,
+      en: shlomoSalomonChriquiStoryEn,
     },
   },
 ];

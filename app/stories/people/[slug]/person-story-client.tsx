@@ -3,24 +3,30 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { withLocaleParam } from "@/lib/i18n";
-import { getPersonStoryBySlug, hasPersonStoryTranslation } from "@/lib/person-stories";
+import {
+  getPersonStoryBySlug,
+  hasPersonStoryTranslation,
+  type PersonStoryArchivalCategory,
+} from "@/lib/person-stories";
 import { getStoryCatalogEntry } from "@/lib/stories-catalog";
 import { useLanguage } from "../../../language-provider";
 import MobileBottomNav from "../../../mobile-nav";
 import { StoriesHeader } from "../../components/stories-header";
+import { StoryModal } from "../../components/story-modal";
 import { StorySectionFooter, StoryTabBar, type StoryTabItem } from "../../components/story-tab-bar";
-import { renderRichText } from "../../components/render-links";
+import { renderBidiText, renderRichText } from "../../components/render-links";
 import type { ReadingScale } from "../../components/chapter-reader";
 import { PersonStorySuggestModal } from "./person-story-suggest-modal";
 
 const READING_SCALE_KEY = "family_stories_reading_scale";
 
-export type PersonStoryTab = "story" | "timeline" | "findings" | "open" | "sources";
+export type PersonStoryTab = "story" | "timeline" | "findings" | "documents" | "open" | "sources";
 
 const PERSON_STORY_TABS: readonly PersonStoryTab[] = [
   "story",
   "timeline",
   "findings",
+  "documents",
   "open",
   "sources",
 ];
@@ -29,6 +35,18 @@ function parsePersonStoryTab(value: string | null): PersonStoryTab {
   return value && (PERSON_STORY_TABS as readonly string[]).includes(value)
     ? (value as PersonStoryTab)
     : "story";
+}
+
+interface LightboxDoc {
+  title: string;
+  subtitle?: string;
+  badge?: string;
+  src: string;
+  alt: string;
+  caption: string;
+  excerpt?: string;
+  translation?: string;
+  sourceUrl?: string;
 }
 
 interface PersonStoryClientProps {
@@ -49,6 +67,8 @@ export default function PersonStoryClient({ slug }: PersonStoryClientProps) {
   const [readingScale, setReadingScale] = useState<ReadingScale>("md");
   const [suggestOpen, setSuggestOpen] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const [docCategory, setDocCategory] = useState<PersonStoryArchivalCategory | "all">("all");
+  const [lightboxDoc, setLightboxDoc] = useState<LightboxDoc | null>(null);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -90,7 +110,7 @@ export default function PersonStoryClient({ slug }: PersonStoryClientProps) {
 
   const tabs: StoryTabItem<PersonStoryTab>[] = useMemo(() => {
     if (!story) return [];
-    return [
+    const baseTabs: StoryTabItem<PersonStoryTab>[] = [
       {
         id: "story",
         icon: "📖",
@@ -111,6 +131,19 @@ export default function PersonStoryClient({ slug }: PersonStoryClientProps) {
         short: isEn ? "Evidence" : "ממצאים",
         badge: story.findings.rows.length,
       },
+    ];
+
+    if (story.archivalDocuments && story.archivalDocuments.items.length > 0) {
+      baseTabs.push({
+        id: "documents",
+        icon: "🗂️",
+        full: isEn ? "Archival Documents" : "מסמכים וארכיון",
+        short: isEn ? "Archive" : "מסמכים",
+        badge: story.archivalDocuments.items.length,
+      });
+    }
+
+    baseTabs.push(
       {
         id: "open",
         icon: "❓",
@@ -124,8 +157,10 @@ export default function PersonStoryClient({ slug }: PersonStoryClientProps) {
         full: isEn ? "Sources" : "מקורות",
         short: isEn ? "Sources" : "מקורות",
         badge: story.sources.items.length,
-      },
-    ];
+      }
+    );
+
+    return baseTabs;
   }, [isEn, story]);
 
   if (!story) {
@@ -351,7 +386,21 @@ export default function PersonStoryClient({ slug }: PersonStoryClientProps) {
                   }
                   return (
                     <figure key={idx} className="person-story-photo">
-                      <img src={block.src} alt={block.alt} loading="lazy" />
+                      <button
+                        type="button"
+                        className="person-story-photo-btn"
+                        onClick={() =>
+                          setLightboxDoc({
+                            title: block.alt,
+                            src: block.src,
+                            alt: block.alt,
+                            caption: block.caption,
+                          })
+                        }
+                        aria-label={isEn ? `Enlarge: ${block.alt}` : `הגדלה: ${block.alt}`}
+                      >
+                        <img src={block.src} alt={block.alt} loading="lazy" />
+                      </button>
                       <figcaption>{rt(block.caption)}</figcaption>
                     </figure>
                   );
@@ -525,6 +574,132 @@ export default function PersonStoryClient({ slug }: PersonStoryClientProps) {
           </div>
         )}
 
+        {/* Archival Documents Gallery Tab */}
+        {activeTab === "documents" && story.archivalDocuments && (
+          <div className="person-story-tab-panel">
+            <section className="person-story-card">
+              <h2 className="person-story-heading">
+                {story.archivalDocuments.heading}
+                <span className="person-story-rule" aria-hidden="true" />
+              </h2>
+              <p className="person-story-intro">{rt(story.archivalDocuments.intro)}</p>
+
+              <div
+                className="person-story-doc-filters"
+                role="group"
+                aria-label={isEn ? "Filter archival documents" : "סינון מסמכים ארכיוניים"}
+              >
+                {(
+                  [
+                    { id: "all", he: "הכל", en: "All" },
+                    { id: "official_record", he: "רשומות רשמיות", en: "Official Records" },
+                    { id: "press", he: "עיתונות היסטורית", en: "Historical Press" },
+                    { id: "tombstone", he: "מצבות", en: "Tombstones" },
+                    { id: "historical_photo", he: "תצלומים היסטוריים", en: "Historical Photos" },
+                  ] as const
+                ).map((cat) => {
+                  const count =
+                    cat.id === "all"
+                      ? story.archivalDocuments!.items.length
+                      : story.archivalDocuments!.items.filter((d) => d.category === cat.id).length;
+                  if (cat.id !== "all" && count === 0) return null;
+                  return (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      className={`person-story-doc-filter-btn ${docCategory === cat.id ? "active" : ""}`}
+                      onClick={() => setDocCategory(cat.id)}
+                      aria-pressed={docCategory === cat.id}
+                    >
+                      <span>{isEn ? cat.en : cat.he}</span>
+                      <span className="person-story-doc-filter-count">{count}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="person-story-docs-grid">
+                {story.archivalDocuments.items
+                  .filter((doc) => docCategory === "all" || doc.category === docCategory)
+                  .map((doc) => (
+                    <article key={doc.id} className="person-story-doc-card">
+                      <button
+                        type="button"
+                        className="person-story-doc-thumb-btn"
+                        onClick={() =>
+                          setLightboxDoc({
+                            title: doc.title,
+                            subtitle: `${doc.date} · ${doc.archive} · ${doc.reference}`,
+                            badge: doc.certaintyLabel,
+                            src: doc.src,
+                            alt: doc.alt,
+                            caption: doc.caption,
+                            excerpt: doc.excerpt,
+                            translation: doc.translation,
+                            sourceUrl: doc.sourceUrl,
+                          })
+                        }
+                        aria-label={isEn ? `Open document: ${doc.title}` : `פתיחת מסמך: ${doc.title}`}
+                      >
+                        <img src={doc.src} alt={doc.alt} loading="lazy" />
+                        <span className="person-story-doc-zoom-hint" aria-hidden="true">
+                          🔍
+                        </span>
+                      </button>
+
+                      <div className="person-story-doc-body">
+                        <div className="person-story-doc-meta">
+                          <span className="person-story-doc-date">{renderBidiText(doc.date, isContentRtl)}</span>
+                          {doc.certainty && doc.certaintyLabel && (
+                            <span className={`person-story-chip chip-${doc.certainty}`}>
+                              {doc.certaintyLabel}
+                            </span>
+                          )}
+                        </div>
+                        <h3>{rt(doc.title)}</h3>
+                        <p className="person-story-doc-ref">
+                          {rt(doc.archive)} · <span>{rt(doc.reference)}</span>
+                        </p>
+                        <p className="person-story-doc-caption">{rt(doc.caption)}</p>
+                        <div className="person-story-doc-actions">
+                          <button
+                            type="button"
+                            className="person-story-doc-open-btn"
+                            onClick={() =>
+                              setLightboxDoc({
+                                title: doc.title,
+                                subtitle: `${doc.date} · ${doc.archive} · ${doc.reference}`,
+                                badge: doc.certaintyLabel,
+                                src: doc.src,
+                                alt: doc.alt,
+                                caption: doc.caption,
+                                excerpt: doc.excerpt,
+                                translation: doc.translation,
+                                sourceUrl: doc.sourceUrl,
+                              })
+                            }
+                          >
+                            {isEn ? "Inspect Scan & Transcript" : "הגדלה ותעתיק"}
+                          </button>
+                          {doc.sourceUrl && (
+                            <a
+                              href={doc.sourceUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="person-story-doc-ext-link"
+                            >
+                              {isEn ? "Source ↗" : "מקור ↗"}
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    </article>
+                  ))}
+              </div>
+            </section>
+          </div>
+        )}
+
         {/* Tab 4: Open Questions */}
         {activeTab === "open" && (
           <div className="person-story-tab-panel">
@@ -603,6 +778,49 @@ export default function PersonStoryClient({ slug }: PersonStoryClientProps) {
           theme={story.theme}
         />
       </main>
+
+      <StoryModal
+        open={Boolean(lightboxDoc)}
+        onClose={() => setLightboxDoc(null)}
+        title={lightboxDoc?.title}
+        subtitle={lightboxDoc?.subtitle}
+        badge={lightboxDoc?.badge}
+        closeLabel={isEn ? "Close" : "סגירה"}
+        maxWidth="880px"
+      >
+        {lightboxDoc && (
+          <div className="person-story-lightbox-body" dir={contentDir} lang={contentLocale}>
+            <div className="person-story-lightbox-img-wrap">
+              <img src={lightboxDoc.src} alt={lightboxDoc.alt} className="person-story-lightbox-img" />
+            </div>
+            <p className="person-story-lightbox-caption">{rt(lightboxDoc.caption)}</p>
+            {lightboxDoc.excerpt && (
+              <div className="person-story-lightbox-block" dir="ltr" lang="fr">
+                <strong>{isEn ? "Original Transcript:" : "תעתיק מקורי:"}</strong>
+                <p>{lightboxDoc.excerpt}</p>
+              </div>
+            )}
+            {lightboxDoc.translation && (
+              <div className="person-story-lightbox-block">
+                <strong>{isEn ? "Translation / Notes:" : "תרגום והסבר:"}</strong>
+                <p>{rt(lightboxDoc.translation)}</p>
+              </div>
+            )}
+            {lightboxDoc.sourceUrl && (
+              <div className="person-story-lightbox-actions">
+                <a
+                  href={lightboxDoc.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="person-story-pill-link person-story-pill-tree"
+                >
+                  {isEn ? "Open Original Archive ↗" : "פתיחת המקור בארכיון ↗"}
+                </a>
+              </div>
+            )}
+          </div>
+        )}
+      </StoryModal>
 
       <PersonStorySuggestModal
         open={suggestOpen}

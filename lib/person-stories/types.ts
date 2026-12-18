@@ -5,7 +5,7 @@ import type { StoryId } from "../stories-catalog";
 export const personStoryCertaintyGradeSchema = z.enum(["ok", "prob", "lead", "nf"]);
 export type PersonStoryCertaintyGrade = z.infer<typeof personStoryCertaintyGradeSchema>;
 
-export const personStoryThemeSchema = z.enum(["warm", "slate", "emerald"]);
+export const personStoryThemeSchema = z.enum(["warm", "cobalt", "slate", "emerald"]);
 export type PersonStoryTheme = z.infer<typeof personStoryThemeSchema>;
 
 export const personStoryNarrativeBlockSchema = z.discriminatedUnion("type", [
@@ -123,6 +123,32 @@ export const personStorySourceItemSchema = z.object({
 
 export type PersonStorySourceItem = z.infer<typeof personStorySourceItemSchema>;
 
+export const personStoryArchivalCategorySchema = z.enum([
+  "official_record",
+  "press",
+  "tombstone",
+  "historical_photo",
+]);
+export type PersonStoryArchivalCategory = z.infer<typeof personStoryArchivalCategorySchema>;
+
+export const personStoryArchivalDocumentSchema = z.object({
+  id: z.string().min(1),
+  title: z.string().min(1),
+  date: z.string().min(1),
+  archive: z.string().min(1),
+  reference: z.string().min(1),
+  category: personStoryArchivalCategorySchema,
+  src: z.string().min(1),
+  alt: z.string().min(1),
+  caption: z.string().min(1),
+  excerpt: z.string().min(1).optional(),
+  translation: z.string().min(1).optional(),
+  sourceUrl: z.string().url().optional(),
+  certainty: personStoryCertaintyGradeSchema.optional(),
+  certaintyLabel: z.string().min(1).optional(),
+});
+export type PersonStoryArchivalDocument = z.infer<typeof personStoryArchivalDocumentSchema>;
+
 export const storyIdSchema = z.enum(["elbaz", "amzalag", "podlowski", "eissenstat"]);
 
 export const personStoryDataSchema = z.object({
@@ -176,6 +202,13 @@ export const personStoryDataSchema = z.object({
     rows: z.array(personStoryFindingRowSchema).min(1),
   }),
   deepDives: z.array(personStoryDeepDiveSchema),
+  archivalDocuments: z
+    .object({
+      heading: z.string().min(1),
+      intro: z.string().min(1),
+      items: z.array(personStoryArchivalDocumentSchema).min(1),
+    })
+    .optional(),
   openQuestions: z.object({
     heading: z.string().min(1),
     items: z.array(personStoryOpenQuestionSchema).min(1),
