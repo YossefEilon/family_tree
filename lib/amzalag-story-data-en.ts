@@ -17,13 +17,13 @@ export const amzalagStoryEn: AmzalagStoryData = {
   heroVideo: "/videos/amzalag_story_timeline.mp4",
   stats: {
     generations: "5 Generations",
-    generationsDesc: "Documented lineage from Moshe Amzallag the Elder (~1865) to great-grandchildren",
+    generationsDesc: "Documented lineage from Moshe Amzallag the Elder (~1865) & Shlomo Chriqui (~1855) to great-grandchildren",
     houses: "2 Houses",
-    housesDesc: "House of Amzallag (Silversmiths) · House of Chriqui (Sephardic Exiles)",
+    housesDesc: "House of Amzallag (Silversmiths) · House of Chriqui (Spanish Subjects)",
     aliyahYear: "1964",
-    aliyahYearDesc: "Aliyah to Israel from Casablanca in Operation Yachin",
-    sourcesCount: "9 Sources",
-    sourcesCountDesc: "Perla's diary, Dec 27, 1964 flight manifest (ISA), Tirat Carmel tombstones, family testimony, Agron & Gallica",
+    aliyahYearDesc: "Aliyah to Israel by airplane in Operation Yachin (Dec 27, 1964)",
+    sourcesCount: "12 Sources",
+    sourcesCountDesc: "Perla's diary, GL-15505/12, Bulletin Officiel (1918–1928), Gallica/NLI press & Tirat Carmel / Ben M'Sik tombstones",
   },
   origins: [
     {
@@ -76,20 +76,20 @@ export const amzalagStoryEn: AmzalagStoryData = {
   chapters: [
     {
       id: "amzalag-ch1",
-      era: "Chapter I · Late 19th & Early 20th Century",
-      loc: "Morocco → Casablanca",
-      title: "The Founding Generation in Morocco: Yosef & Rachel Amzallag · Shalom & Sultana Chriqui",
+      era: "Chapter I · 1881 – Early 20th Century",
+      loc: "Morocco → Casablanca Mellah",
+      title: "The Founding Generation: Shlomo & Yamna Chriqui · Yosef & Rachel Amzallag · Shalom & Sultana Chriqui",
       body: [
-        "In the early 20th century Casablanca grew into Morocco's economic metropolis and largest Jewish community. Both families — the household of Yosef and Rachel Amzallag and the household of Shalom and Sultana Chriqui — made their home there.",
+        "In the early 20th century Casablanca grew into Morocco's economic metropolis and largest Jewish community. At the head of the Chriqui branch stood **Shlomo (Salomon) Chriqui** (~1855 – Feb 22, 1928 / 1 Adar 5688), a Spanish subject (*sujet espagnol*) who married **Yamna bent David Youssef** (~1867 – Dec 10, 1945) *more judaïco* in Casablanca on September 15, 1881 (21 Elul 5641). By Vizierial Decree of Sept 14, 1918 (BO 312), Shlomo was appointed one of the ten founding notables of the Casablanca Jewish Community Committee, serving continuously for a decade as committee member and Community Treasurer (1918–1928), while holding family compounds in the Mellah (1, 3, 5, 7 rue Rebi Eliaou and 26 impasse du Consistoire — *Baït Chriqui*), a 2,209 m² parcel on Bd Général d'Amade, and a 2,000 m² commercial *fondouk* on Route de Médiouna. After his passing, his estate was divided between Yamna and their ten children (BO 841/843, Dec 1928), and his son Abraham inherited his committee seat (1932–1934).",
         "According to Moroccan Jewish naming custom, Yosef and Rachel naming their son Moshe (Maurice) pointed to Yosef's father being Moshe Amzallag the Elder — a reconstruction now directly confirmed by Yosef's tombstone ('son of Moshe z\"l'). Per direct family testimony (Yitzhak Eilon, 2026), Rachel passed away and was buried in Morocco roughly 6 years before Yosef (~1976); after her passing, Yosef (~1893–1982) immigrated to Israel and lived with Maurice and Perla, passing away on 5 Shevat 5742 (January 29, 1982) at age 89 and resting in the Tirat Carmel Cemetery.",
-        "Sultana Chriqui (née Elbaz, daughter of 'Baba Shalom' / Auguste Elbaz) passed away in Casablanca in childbirth of the twins Irene and Auguste at age 37 (around December 16, 1948) and is buried there. Shalom ben Shlomo Chriqui (~1900–1968, son of Salomon Chriqui and Yamna bent David Youssef of Casablanca per BO 843) made Aliyah to Israel around the time of his daughter Perla's Aliyah (1964), passed away on 2 Av 5728 (July 27, 1968) at age 68, and rests in Tirat Carmel Cemetery (namesakes buried in Ashdod are unrelated).",
+        "Sultana Chriqui (née Elbaz, daughter of 'Baba Shalom' / Auguste Elbaz) passed away in Casablanca in childbirth of the twins Irene and Auguste at age 37 (around December 16, 1948) and is buried there. Shlomo and Yamna's sixth son, Shalom ben Shlomo Chriqui (~1900–1968), made Aliyah to Israel around the time of his daughter Perla's Aliyah (1964), passed away on 2 Av 5728 (July 27, 1968) at age 68, and rests in Tirat Carmel Cemetery (namesakes buried in Ashdod are unrelated).",
       ],
       quote: "Shalom Chriqui tombstone inscription at Tirat Carmel Cemetery (Block Tamar A, Plot 1, Row 13, Spot 17): \"Here lies our dear father and grandfather, the righteous and pious Shalom son of Shlomo Chriqui · Passed away 2 Av 5728 · Aged 68.\"",
-      cite: "Original Tirat Carmel tombstone photographs (Dec 16, 2026), BillionGraves & Clarisse Chriqui testimony",
+      cite: "Bulletin Officiel (BO 312/545/843), Tirat Carmel tombstone photographs (Dec 16, 2026) & Clarisse Chriqui testimony",
       highlights: [
+        { label: "Casablanca Great-Grandparents", val: "Shlomo (Salomon) Chriqui (d. Feb 22, 1928) & Yamna bent David Youssef (d. Dec 10, 1945) · Spanish subject & Treasurer" },
         { label: "Paternal Grandparents", val: "Yosef Amzallag (Tirat Carmel, 1982) & Rachel Amzallag (Morocco, ~1976)" },
-        { label: "Maternal Grandparents", val: "Shalom ben Shlomo Chriqui (Tirat Carmel) & Sultana née Elbaz (Casablanca)" },
-        { label: "Resting Place in Tirat Carmel", val: "Shalom Chriqui (1968) & Yosef Amzallag (1982)" },
+        { label: "Maternal Grandparents", val: "Shalom ben Shlomo Chriqui (Tirat Carmel, 1968) & Sultana née Elbaz (Casablanca, 1948)" },
       ],
     },
     {
@@ -132,7 +132,7 @@ export const amzalagStoryEn: AmzalagStoryData = {
       loc: "Casablanca, Morocco",
       title: "The Chriqui Household in Casablanca, Secretarial Studies, and Marriage to Moshe Amzallag (1952)",
       body: [
-        "In the Casablanca home of Shalom and Sultana Chriqui grew up five siblings: Perla (1930–2026), Denise, Rosette, Jojo (Yosef), and Clarisse (born 1945). Per Clarisse's testimony, their mother Sultana passed away in childbirth of the twins at age 37 (around Dec 16, 1948): infant Irene Chriqui Elbaz (Dec 16, 1948 – Jan 4, 1949, age 19 days, BOE 204) and twin Auguste (likely named after Sultana's father, 'Baba Shalom' / Auguste Elbaz).",
+        "In the Casablanca home of Shalom and Sultana Chriqui grew up five siblings: Perla (1930–2026), Denise, Rosette, Jojo (Yosef), and Clarisse (born 1945). On December 10, 1945 (6 Tevet 5706), great-grandmother Yamna bent David Youssef passed away in Casablanca in her 80th year, with her funeral departing from 14 rue du Commandant Cottenest attended by her seven sons, sons-in-law, and allied families Elbaz, Zagury, Berdugo, Dahan, and Horbann (Le Petit Marocain). Three years later, per Clarisse's testimony, their mother Sultana passed away in childbirth of the twins at age 37 (around Dec 16, 1948): infant Irene Chriqui Elbaz (Dec 16, 1948 – Jan 4, 1949, age 19 days, BOE 204 — registered as a Spanish national at the Spanish Consulate thanks to her grandfather Shlomo's status as a Spanish subject) and twin Auguste (likely named after Sultana's father, 'Baba Shalom' / Auguste Elbaz).",
         "At age 14 Perla learned a modern profession — secretarial work and typing — and began working alongside Muslims and Christians in Casablanca. In 1945, when she was 15, her youngest sister was born and together with her mother Sultana they chose the name Clarisse. In 1952, at age 22, Perla married Moshe (Maurice) Amzallag in Casablanca.",
         "Their children were born in Casablanca: Yitzhak Eilon (born December 1960), Irene Rosenthal, Patrick Amzallag, and Rachel Ben-Yosef (named after her grandmother Rachel). Since the name Yosef was already borne by Perla's brother (Jojo / Yosef Chriqui) and Moshe's father (Yosef Amzallag), Moshe and Perla named their eldest son Yitzhak after another grandfather in the family.",
       ],
@@ -167,6 +167,20 @@ export const amzalagStoryEn: AmzalagStoryData = {
     },
   ],
   yahrzeits: [
+    {
+      id: "yz-shlomo-chriqui",
+      hebrewDate: "1 Adar",
+      name: "Shlomo (Salomon) Chriqui z\"l",
+      gregorianDate: "Feb 22, 1928 (5688)",
+      plot: "Casablanca (likely old rue Krantz cemetery)",
+    },
+    {
+      id: "yz-yamna-chriqui",
+      hebrewDate: "6 Tevet",
+      name: "Yamna Chriqui (bent David Youssef) z\"l",
+      gregorianDate: "Dec 10, 1945 (5706)",
+      plot: "Casablanca (in her 80th year · Le Petit Marocain)",
+    },
     {
       id: "yz-shalom-chriqui",
       hebrewDate: "2 Av",
@@ -329,6 +343,18 @@ export const amzalagStoryEn: AmzalagStoryData = {
   },
   figures: [
     {
+      key: "shlomo_yamna",
+      group: "roots",
+      groupLabel: "Founding Generation · Gen 1",
+      name: "Shlomo (Salomon) & Yamna Chriqui z\"l",
+      dates: "Shlomo: ~1855 – 1 Adar 5688 (Feb 22, 1928) · Yamna: ~1867 – 6 Tevet 5706 (Dec 10, 1945)",
+      burial: "Casablanca, Morocco (Shlomo likely in old rue Krantz cemetery)",
+      bio: "Patriarch of the Casablanca Chriqui branch. A Spanish subject (sujet espagnol) who married Yamna bent David Youssef on Sept 15, 1881, was appointed founding notable of the Casablanca Jewish Community Committee (1918–1928) and Treasurer, and held Baït Chriqui properties in the Mellah and a fondouk on Route de Médiouna.",
+      rel: "Children (10): Yahya, Abraham, Josué, Simon, Shalom, Eliezer, Esther Berdugo, Rebecca, Rachel Horbann & daughter married into Dahan",
+      personId: "shlomo-salomon-chriqui",
+      storySlug: "shlomo-salomon-chriqui",
+    },
+    {
       key: "yosef_am",
       group: "roots",
       groupLabel: "Founding Generation · Gen 2",
@@ -434,6 +460,27 @@ export const amzalagStoryEn: AmzalagStoryData = {
       title: "Atlantic Coast Mapping of 129 Amzallag Graves in Morocco & Gallica Press Survey (Le Petit Marocain & La Vigie marocaine, 1934–1955)",
       host: "cimetierejuifrabat.com · Bibliothèque nationale de France (BnF / Gallica)",
       url: "https://gallica.bnf.fr/ark:/12148/bpt6k46916307/f2.image.r=Amzallag",
+      category: "archive",
+    },
+    {
+      id: 10,
+      title: "Bulletin Officiel du Maroc Nos. 312 (1918), 545 (1923), 658 (1925), 775 (1927) & 841/843 (1928) — Salomon Chriqui",
+      host: "Secrétariat Général du Gouvernement (SGG) · Community committee appointment, Spanish subject status, Mellah properties & 10-child estate",
+      url: "https://www.sgg.gov.ma/BO/bo_fr/1928/bo_843_fr.pdf#page=30",
+      category: "archive",
+    },
+    {
+      id: 11,
+      title: "Le Petit Marocain (Dec 10, 1945, p. 2) & La Vigie marocaine (Jan 1, 1941, p. 4) — Yamna Chriqui Obituary & Estate Sale",
+      host: "Bibliothèque nationale de France (BnF / Gallica)",
+      url: "https://gallica.bnf.fr/ark:/12148/bpt6k46916070/f2.item",
+      category: "archive",
+    },
+    {
+      id: 12,
+      title: "L'Union Marocaine & L'Avenir Illustré (NLI JPress, 1927–1938) & Ben M'Sik Cemetery Tombstones (Yahia S. Chriqui, Hanna Zagury, Esther Berdugo)",
+      host: "National Library of Israel (JPress) · Ben M'Sik Jewish Cemetery Database, Casablanca",
+      url: "https://www.cimetierejuifcasablanca.com/",
       category: "archive",
     },
   ],
