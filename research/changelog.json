@@ -1780,5 +1780,43 @@
       "lib/stories-data.ts",
       "lib/stories-data-en.ts"
     ]
+  },
+  {
+    "id": "chg-2026-12-18-kazula-salem-research",
+    "date": "2026-12-18",
+    "type": "tree_update",
+    "title": "שילוב ממצאי המחקר על קזולה יוסף סלם (1920–2018) ובנו דני סלע והגשת בקשות שינוי",
+    "summary": "אומתה ב־INSEE / matchID (Acte n° 756) לידת קזולה יוסף סלם בגרדאיה (25.07.1920) ופטירתו בישראל (08.12.2018, גיל 98), פוענח כינוי הענף SELLAM (KAZOULA), נוספו צמתי ההורים והאחים המשוערים מ־balouka.net עם הסתייגות מפורשת בסיפור החיים, ותועדו קצות החוט לבנו דני סלע.",
+    "personIds": [
+      "imp-kazula",
+      "imp-danny_sela",
+      "abraham-brahim-sellam-kazoula-1854",
+      "dada-sebban-1890",
+      "esther-demona-sellam-kazoula-1918",
+      "slimane-sellam-kazoula-1927"
+    ],
+    "storySlugs": [
+      "bentzion-elbaz",
+      "najma-elbaz"
+    ],
+    "assumptionIds": [
+      "asm-kazula-001",
+      "asm-kazula-002",
+      "asm-kazula-003"
+    ],
+    "sourceIds": [
+      "src-kazula-insee-matchid-2018",
+      "src-kazula-gdocs-deep-report-2026",
+      "src-kazula-browser-agent-2026",
+      "src-kazula-balouka-ghardaia",
+      "src-danny-sela-leads-2026"
+    ],
+    "affectedFiles": [
+      "research/dossiers/kazula-salem-deep-research.md",
+      "research/dossiers/elbaz-aflou-ghardaia.md",
+      "research/sources.json",
+      "research/assumptions.json",
+      "research/changelog.json"
+    ]
   }
 ]

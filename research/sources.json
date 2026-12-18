@@ -2059,5 +2059,87 @@
     "storySlugs": [],
     "notes": "מועמדים לבדיקת תעודות פטירה מלאות (copie intégrale): (1) Simon AMZALLAG (נ׳ 11.11.1918 קזבלנקה – נפ׳ 16.03.2017 קאן, תעודה 342); (2) Henri AMZALLAG (נ׳ 1934 קזבלנקה – נפ׳ 05.04.2017 סבראן, תעודה 180; מתח גיל מול 1951); (3) Samuel AMZALLAG (נ׳ 23.12.1936 – נפ׳ 19.11.2025 אנטוני). Henri ממונטריאול (1919–2008) נשלל כענף אחר. רשימת מועמדי INSEE מוקדמת (אלברט, קמיל, דוד וכו׳) בוטלה.",
     "tags": ["amzallag", "france", "insee", "disambiguation", "siblings-lead"]
+  },
+  {
+    "id": "src-kazula-insee-matchid-2018",
+    "title": "INSEE matchID — רשומת פטירה Kazoula Youcef Joseph SELLAM (25.07.1920 גרדאיה – 08.12.2018 ישראל, Acte n° 756)",
+    "kind": "archive_record",
+    "archive": "INSEE — Fichier des personnes décédées (deces.matchid.io)",
+    "date": "2018-12-08",
+    "url": "https://deces.matchid.io/id/C67wxLslXxli",
+    "personIds": [
+      "imp-kazula"
+    ],
+    "storySlugs": [],
+    "notes": "רשומה אומתה חי ב־matchID (fichier 2019, ligne 323827, Acte n° 756): SELLAM Kazoula Youcef Joseph, נולד 25.07.1920 ב־Ghardaia (99352), אלג׳יריה; נפטר 08.12.2018 בישראל (99207) בגיל 98.",
+    "tags": ["sellam", "kazoula", "ghardaia", "insee", "matchid"]
+  },
+  {
+    "id": "src-kazula-gdocs-deep-report-2026",
+    "title": "דוח מחקר Gemini Deep Research: קזולה יוסף סלם (1920–2018) ובנו דני סלע",
+    "kind": "web",
+    "archive": "Google Docs (Gemini Deep Research)",
+    "date": "2026-12-18",
+    "url": "https://docs.google.com/document/d/1jpIPlk_oUXd4pVMgVvqjzQ7AIr_sD7YjqDQwhW5LjdY/edit",
+    "personIds": [
+      "imp-kazula",
+      "imp-danny_sela",
+      "abraham-brahim-sellam-kazoula-1854",
+      "dada-sebban-1890",
+      "esther-demona-sellam-kazoula-1918",
+      "slimane-sellam-kazoula-1927"
+    ],
+    "storySlugs": [
+      "bentzion-elbaz",
+      "najma-elbaz"
+    ],
+    "notes": "דוח מחקר מקיף: הצלבת INSEE Acte n° 756 עם balouka.net, פענוח כינוי הענף SELLAM (KAZOULA), המרת תאריכים עבריים, הפרדה משמות דומים ויומן חיפושים שליליים.",
+    "tags": ["sellam", "kazoula", "deep-research", "gdocs"]
+  },
+  {
+    "id": "src-kazula-browser-agent-2026",
+    "title": "דו״ח חיפוש ארכיוני חי (סוכן דפדפן): קזולה יוסף סלם ודני סלע",
+    "kind": "web",
+    "archive": "matchID · BillionGraves · Gravez · JPress · ANOM",
+    "date": "2026-12-18",
+    "personIds": [
+      "imp-kazula",
+      "imp-danny_sela"
+    ],
+    "storySlugs": [],
+    "notes": "אימות חי של כרטיס INSEE ב־matchID (C67wxLslXxli), איתור מועמד דני (מוני) סלע (1961–2022, מנוחה נכונה חלופי, כפר סבא, BillionGraves 56953059), ותיעוד חסימות Cloudflare ב־Gravez/JPress ושגיאת השרת ב־ANOM.",
+    "tags": ["sellam", "kazoula", "matchid", "billiongraves", "browser-agent"]
+  },
+  {
+    "id": "src-kazula-balouka-ghardaia",
+    "title": "מאגר קהילת יהודי עמק המזאב (balouka.net) ו־Geni — ענף SELLAM (KAZOULA) ו־SEBBAN בגרדאיה",
+    "kind": "web",
+    "archive": "balouka.net (IND=12023, n1179.htm, asc1613.htm, IND=13568) · Geni",
+    "date": "2026-12-18",
+    "url": "http://www.balouka.net/fiche.htm?IND=12023",
+    "personIds": [
+      "imp-kazula",
+      "abraham-brahim-sellam-kazoula-1854",
+      "dada-sebban-1890",
+      "esther-demona-sellam-kazoula-1918",
+      "slimane-sellam-kazoula-1927"
+    ],
+    "storySlugs": [],
+    "notes": "מקור משני (lead חזק) המצליב את Yossef SELLAM (KAZOULA) (1920–2018) כבנם של Abraham Brahim Sebban SELLAM (1854–1932) ו־Dada SEBBAN (נ׳ 28.03.1890), עם האחים Esther Demona (1918–1999) ו־Slimane (1927–2004) ואחים־למחצה (בהם אליהו 1887–1949 ב־Geni). דורש אימות סופי דרך copie intégrale של Acte n° 756.",
+    "tags": ["sellam", "kazoula", "sebban", "ghardaia", "balouka", "lead"]
+  },
+  {
+    "id": "src-danny-sela-leads-2026",
+    "title": "מועמדי פטירה וקבורה פתוחים עבור דני סלע (יליד 1961): BillionGraves, avelim.co.il, neshama.net",
+    "kind": "web",
+    "archive": "BillionGraves (56953059) · avelim.co.il · neshama.net",
+    "date": "2026-12-18",
+    "url": "https://billiongraves.com/grave/%D7%93%D7%A0%D7%99-%D7%9E%D7%95%D7%A0%D7%99-%D7%A1%D7%9C%D7%A2/56953059",
+    "personIds": [
+      "imp-danny_sela"
+    ],
+    "storySlugs": [],
+    "notes": "שלושה רמזים בלתי מוצלבים (ללא שמות הורים): (1) דני (מוני) סלע 1961–2022 במנוחה נכונה כפר סבא; (2) מודעת אבל דני סלע ז״ל גמלאי שב״כ 25.04.2022 (avelim.co.il); (3) דניאל סלע 2006 בית העלמין מורשה (neshama.net/memorials/192729). טעונים אימות משפחתי.",
+    "tags": ["sela", "billiongraves", "avelim", "leads"]
   }
 ]

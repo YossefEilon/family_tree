@@ -1447,5 +1447,95 @@
     ],
     "createdAt": "2026-12-16",
     "updatedAt": "2026-12-17"
+  },
+  {
+    "id": "asm-kazula-001",
+    "title": "זיהוי ותאריכי חיים של קזולה יוסף סלם (25.07.1920 גרדאיה – 08.12.2018 ישראל, INSEE Acte n° 756)",
+    "statement": "הרשומה הקונסולרית הצרפתית ב־INSEE (SELLAM Kazoula Youcef Joseph, נולד 25.07.1920 בגרדאיה, נפטר 08.12.2018 בישראל בגיל 98, Acte n° 756) שייכת לקזולה יוסף סלם בעץ, ופותרת את אנומליית הגיל (>105); נדרש עותק מלא (copie intégrale) לאימות שם בת הזוג גבי אלבז ואיתור בית העלמין בישראל.",
+    "status": "investigating",
+    "confidence": "prob",
+    "personIds": [
+      "imp-kazula"
+    ],
+    "storySlugs": [
+      "bentzion-elbaz",
+      "najma-elbaz"
+    ],
+    "evidenceFor": [
+      "אומת חי ב־INSEE / matchID (C67wxLslXxli, Acte n° 756): צירוף השמות הנדיר Kazoula + Youcef + Joseph + Sellam, שנת לידה 1920 באלג׳יריה ופטירה בישראל.",
+      "אריכות ימיו (גיל 98, פטירה בסוף 2018) מסבירה ישירות מדוע נותר מסומן כחי בעץ; התאריך 1920-01-01 בעץ היה אומדן־מקום לשנה."
+    ],
+    "evidenceAgainst": [
+      "אינדקס INSEE הפתוח אינו מציג את שם בת הזוג (גבי אלבז) או את העיר/בית העלמין המדויקים בישראל; חסימות Cloudflare מנעו סריקת Gravez ו־JPress."
+    ],
+    "sourceIds": [
+      "src-kazula-insee-matchid-2018",
+      "src-kazula-gdocs-deep-report-2026",
+      "src-kazula-browser-agent-2026"
+    ],
+    "nextSteps": [
+      "הזמנת copie intégrale חינמית של Acte n° 756 (2018) מ־SCEC נאנט דרך service-public.fr.",
+      "אימות תאריך הפטירה (8.12.2018 / חנוכה תשע״ט) ומקום הקבורה מול המשפחה ובחיפוש ידני ב־Gravez."
+    ],
+    "createdAt": "2026-12-18",
+    "updatedAt": "2026-12-18"
+  },
+  {
+    "id": "asm-kazula-002",
+    "title": "זיהוי הורי קזולה יוסף סלם ואחיו המלאים בגרדאיה (Abraham Brahim SELLAM & Dada SEBBAN — lead מ־balouka.net)",
+    "statement": "על בסיס התאמה מדויקת של שנות החיים (1920–2018) במאגר קהילת המזאב (balouka.net IND=12023), קזולה יוסף סלם הוא בנם של אברהם ברהים סבן סלם־קזולה (1854–1932) ורעייתו השנייה דדה סבן (נ׳ 28.03.1890), ואחיהם המלאים של אסתר דמונה (1918–1999) וסלימאן (1927–2004).",
+    "status": "investigating",
+    "confidence": "lead",
+    "personIds": [
+      "imp-kazula",
+      "abraham-brahim-sellam-kazoula-1854",
+      "dada-sebban-1890",
+      "esther-demona-sellam-kazoula-1918",
+      "slimane-sellam-kazoula-1927"
+    ],
+    "storySlugs": [],
+    "evidenceFor": [
+      "מאגר balouka.net מתעד במפורש את Yossef SELLAM (KAZOULA) עם שנות החיים המדויקות 1920–2018 כבנם של אברהם ברהים ודדה סבן.",
+      "השם 'יוסף' תואם את שם סבו מצד האם (Yossef Taleb Sebban)."
+    ],
+    "evidenceAgainst": [
+      "מאגר balouka.net אינו מתעד את נישואיו לגמרא/גבי אלבז או את ילדיו בישראל, וטרם התקבלה תעודת פטירה מלאה מנאנט או אישור בעל־פה מהמשפחה."
+    ],
+    "sourceIds": [
+      "src-kazula-balouka-ghardaia",
+      "src-kazula-gdocs-deep-report-2026"
+    ],
+    "nextSteps": [
+      "אימות שמות ההורים אברהם ודדה דרך copie intégrale של Acte n° 756 או בשיחה עם גבי/הילדים."
+    ],
+    "createdAt": "2026-12-18",
+    "updatedAt": "2026-12-18"
+  },
+  {
+    "id": "asm-kazula-003",
+    "title": "איתור תאריך פטירה ומקום קבורה של הבן דני סלע (יליד 1961)",
+    "statement": "טרם אומת מועד פטירתו של דני סלע (imp-danny_sela, יליד 1961); המועמד החזק ביותר הוא 'דני (מוני) סלע' (1961–2022, מנוחה נכונה כפר סבא, BillionGraves 56953059), ולצדו מודעת אבל גמלאי שב״כ (25.04.2022) ורשומת מורשה (2006).",
+    "status": "investigating",
+    "confidence": "lead",
+    "personIds": [
+      "imp-danny_sela"
+    ],
+    "storySlugs": [],
+    "evidenceFor": [
+      "התאמת שם ושנת לידה (1961) ברשומת BillionGraves בכפר סבא (1961–2022)."
+    ],
+    "evidenceAgainst": [
+      "בכל שלושת המועמדים חסרים שמות ההורים (קזולה יוסף וגבי) ושמות האחים; צילום המצבה ב־BillionGraves אינו קריא."
+    ],
+    "sourceIds": [
+      "src-danny-sela-leads-2026",
+      "src-kazula-browser-agent-2026",
+      "src-kazula-gdocs-deep-report-2026"
+    ],
+    "nextSteps": [
+      "בדיקה עם המשפחה אם הכינוי 'מוני' מוכר עבור דני סלע ואם נקבר בכפר סבא ב־2022 (או במורשה ב־2006), וחיפוש משלים באגרון."
+    ],
+    "createdAt": "2026-12-18",
+    "updatedAt": "2026-12-18"
   }
 ]

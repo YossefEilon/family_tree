@@ -46,4 +46,46 @@ describe("runGenealogyLinter", () => {
     expect(dup).toBeDefined();
     expect(dup?.personIds).toEqual(["1", "2"]);
   });
+
+  it("ignores false-positive duplicates with distinct spouses, exact birth dates, or genders", () => {
+    const graph: FamilyGraph = {
+      people: [
+        {
+          id: "r1",
+          familyId: "default",
+          name: "רבקה־ריקי ברוכים",
+          nameEn: "Rivka (Riki) Baruchim",
+          birthDate: "1978-02-22",
+          birthYear: 1978,
+          isAlive: true,
+          gender: "female",
+        },
+        {
+          id: "r2",
+          familyId: "default",
+          name: "רבקה ברוכים",
+          nameEn: "Rivka Baruchim",
+          birthDate: "1980-04-22",
+          birthYear: 1980,
+          isAlive: true,
+          gender: "female",
+        },
+        { id: "h1", familyId: "default", name: "אלון ברוכים", isAlive: true, gender: "male" },
+        { id: "h2", familyId: "default", name: "אסף ברוכים", isAlive: true, gender: "male" },
+        { id: "g1", familyId: "default", name: "שלום כהן", nameEn: "Shalom Cohen", birthYear: 1960, isAlive: true, gender: "male" },
+        { id: "g2", familyId: "default", name: "שלום כהן", nameEn: "Shalom Cohen", birthYear: 1960, isAlive: true, gender: "female" },
+        { id: "tw1", familyId: "default", name: "תינוקת אלבז א", nameEn: "Infant Girl Elbaz A", isAlive: true, gender: "female" },
+        { id: "tw2", familyId: "default", name: "תינוקת אלבז ב", nameEn: "Infant Girl Elbaz B", isAlive: true, gender: "female" },
+        { id: "sib1", familyId: "default", name: "אורית אלבז", nameEn: "Orit Elbaz", isAlive: true, gender: "female" },
+        { id: "sib2", familyId: "default", name: "אוריה אלבז", nameEn: "Oria Elbaz", isAlive: true, gender: "neutral" },
+      ],
+      relationships: [
+        { familyId: "default", sourceId: "r1", targetId: "h1", type: "spouse" },
+        { familyId: "default", sourceId: "r2", targetId: "h2", type: "spouse" },
+      ],
+    };
+
+    const report = runGenealogyLinter(buildResearchGraphIndex(graph), 2026);
+    expect(report.issues.filter(i => i.category === "duplicate")).toEqual([]);
+  });
 });
